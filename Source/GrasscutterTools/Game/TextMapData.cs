@@ -42,6 +42,7 @@ namespace GrasscutterTools.Game
 
         public TextMapData(string resourcesDirPath)
         {
+            ManualTextMap = new Dictionary<string, string>();
             LoadManualTextMap(Path.Combine(resourcesDirPath, "ExcelBinOutput", "ManualTextMapConfigData.json"));
             _textMapDirPath = Path.Combine(resourcesDirPath, "TextMap");
             LoadTextMaps(_textMapDirPath);

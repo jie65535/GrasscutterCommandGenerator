@@ -274,6 +274,54 @@ namespace GrasscutterTools.Properties {
                 this["ProjectResourcePath"] = value;
             }
         }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RemoteResourceRepository {
+            get {
+                return ((string)(this["RemoteResourceRepository"]));
+            }
+            set {
+                this["RemoteResourceRepository"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("main")]
+        public string RemoteResourceBranch {
+            get {
+                return ((string)(this["RemoteResourceBranch"]));
+            }
+            set {
+                this["RemoteResourceBranch"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public string RemoteResourceToken {
+            get {
+                return ((string)(this["RemoteResourceToken"]));
+            }
+            set {
+                this["RemoteResourceToken"] = value;
+            }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public bool UseRemoteResourceRepository {
+            get {
+                return ((bool)(this["UseRemoteResourceRepository"]));
+            }
+            set {
+                this["UseRemoteResourceRepository"] = value;
+            }
+        }
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]

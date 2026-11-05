@@ -361,6 +361,7 @@
     <Compile Include="Utils\Logger.cs" />
     <Compile Include="Utils\GithubHelper.cs" />
     <Compile Include="Utils\ProxyHelper.cs" />
+    <Compile Include="Utils\RemoteResourceLoader.cs" />
     <Compile Include="Utils\SparseSet.cs" />
     <Compile Include="Utils\ToggleParser.cs" />
     <Compile Include="Utils\UIUtil.cs" />
