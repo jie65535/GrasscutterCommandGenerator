@@ -115,6 +115,7 @@
 2006:Homeworld_Exterior_Theater
 2007:Homeworld_Exterior_Natlan
 2008:Homeworld_Exterior_NodKrai
+2009:Homeworld_Exterior_Snezhnaya
 2201:尘歌壶室内_蒙德
 2202:尘歌壶室内_璃月
 2203:尘歌壶室内_稻妻
@@ -122,6 +123,7 @@
 2205:Homeworld_Interior_Fd_Apt_01
 2206:Homeworld_Interior_Nt_Apt_01
 2207:Homeworld_Interior_Ndkl_01
+2208:Homeworld_Interior_Zd_Apt_01
 2400:Hall_World_Facility_Group
 2401:Hall_Private_Witch
 2402:Hall_Private_World_Park
@@ -135,6 +137,7 @@
 2418:Hall_Private_Msqy
 2419:Hall_Private_Xymj
 2420:Hall_Private_Gjmy
+2421:Hall_Private_Myqp
 2601:Hall_Private_Witch
 2602:Hall_Private_World_Park
 2611:Hall_Private_Wsqh
@@ -147,6 +150,7 @@
 2618:Hall_Private_Msqy
 2619:Hall_Private_Xymj
 2620:Hall_Private_Gjmy
+2621:Hall_Private_Myqp
 2811:Hall_Public_Wsqh
 2812:Hall_Public_Drxg
 2813:Hall_Public_Wxyc
@@ -157,6 +161,7 @@
 2818:Hall_Public_Msqy
 2819:Hall_Public_Xymj
 2820:Hall_Public_Gjmy
+2821:Hall_Public_Myqp
 20000:关卡玩法测试(test)
 20005:一锤定音的食材
 20006:丘丘人大据点(test)
@@ -385,7 +390,7 @@
 20295:深秘院某处的一间实验室
 20296:「圣地」的虚影
 20297:杜林个人线地城（test）
-20298:
+20298:SCENE_DUNGEON 20298
 20299:菲谢尔线镜像大世界（test）
 20300:莫娜线镜像大世界（test）
 20301:雷泽线镜像大世界（test）
@@ -458,14 +463,32 @@
 20381:（test）7.2主线镜像大世界——火神飙车用
 20382:？？？
 20383:BigWorld_LevelStreaming
+20384:？？?
 20385:（test）7.2 纳西妲梦境地城
+20386:（test）7.3大活动_纳塔镜像大世界
+20387:（test）7.3大活动_蒙德城镜像大世界
+20388:（test）7.3大活动_西风教堂镜像大世界
 20389:（test）7.2 天钉内部
 20390:（test）7.2 神之座
 20391:（test）7.2主线镜像大世界 骑士团
 20392:（test）7.2主线镜像大世界 净善宫
 20393:（test）7.2主线镜像大世界 火神办公室
+20394:（test）7.3主线镜像大世界-凝露镇
+20395:（test）7.3主线镜像大世界-至冬堡广场
+20396:Level_ZD_JXG73
+20397:Level_ZD_AQDungeon73
+20398:BigWorld_LevelStreaming
+20399:（test）7.3主线镜像大世界-仆人火车
+20400:（test）7.3主线镜像大世界-公子战斗1
+20401:（test）7.3主线镜像大世界-公子战斗2
+20402:（test）7.3主线镜像大世界-风仙追逐
 20403:（test）7.2主线镜像大世界 茜特拉莉家
+20404:（test）7.3主线镜像大世界-接天峰冰龙翅膀
+20405:7.3达妮卡人文-镜像大世界（test）
 20410:（test）7.2主线镜像至冬堡——对话用
+20412:追忆：始动光的结末 IV
+20430:BigWorld_LevelStreaming
+20431:BigWorld_LevelStreaming
 30001:迷雾迷宫(test)
 30002:幽境危战·普通
 30003:幽境危战·进阶
@@ -805,6 +828,12 @@
 33914:爬塔（双路）(test)
 33915:爬塔（双路）(test)
 33916:爬塔（双路）(test)
+33917:爬塔（双路）(test)
+33918:爬塔（双路）(test)
+33919:爬塔（双路）(test)
+33920:爬塔（双路）(test)
+33921:爬塔（双路）(test)
+33922:爬塔（双路）(test)
 34100:爬塔第二档-ZHT第1关（单路）(test)
 34101:爬塔第二档-ZHT第2关（单路）(test)
 34102:爬塔第二档-ZHT第3关（单路）(test)
@@ -1270,6 +1299,10 @@
 36113:（test）7.1 藤人跑酷第三关
 36114:（test）7.1 藤人跑酷第四关
 36115:（test）7.1 藤人跑酷第五关
+36116:TestLevel_NT_5.0_Battle01_TSY
+36117:TestLevel_NT_5.0_Battle01_TSY
+36118:TestLevel_NT_5.0_Battle01_TSY
+36119:TestLevel_NT_5.0_Battle01_TSY
 40001:调查遗迹深处的骚动(test)
 40002:Level_UCDungeon01
 40003:Level_UCDungeon01
@@ -1505,6 +1538,10 @@
 40837:精通秘境：共观 II
 40838:精通秘境：共观 III
 40839:精通秘境：共观 IV
+40840:祝圣秘境：冬隙 I
+40841:祝圣秘境：冬隙 II
+40842:祝圣秘境：冬隙 III
+40843:祝圣秘境：冬隙 IV
 40900:炼武秘境：流沙之葬 I
 40901:炼武秘境：流沙之葬 II
 40902:炼武秘境：流沙之葬 III
@@ -1660,6 +1697,8 @@
 41144:Level_Tower_01_Open
 41145:Level_Tower_01_Open
 41146:Level_Tower_01_Open
+41147:Level_Tower_01_Open
+41148:Level_Tower_01_Open
 42001:去年双燕来还去：难度3
 42002:解鞍倚枕画仙桥：难度2
 42003:春水蛾眉各分飞：难度5
@@ -2398,6 +2437,7 @@
 51328:TestLevel_WhiteBox_Vault_GQQ
 51331:（test）7.1 风仙人文追逐
 51332:（test）7.0影域列车ending
+51333:TestLevel_WhiteBox_7_3BOSS
 51334:（test）7.1 TPS声望地城
 51335:（test）7.1 打雪仗小活动地城关卡一
 51336:（test)7.0TPS打靶-大世界火车里
@@ -2408,6 +2448,7 @@
 51343:（test）7.1 TPS声望地城
 51344:（test）7.1 TPS声望地城
 51345:（test）7.1 TPS声望地城
+51347:TestLevel_WhiteBox_7_3BOSS_02
 51349:（test)7.2TPS佣兵模式-关卡1
 51350:（test)7.2TPS佣兵模式-关卡2
 51351:（test)7.2TPS佣兵模式-关卡3
@@ -2425,6 +2466,22 @@
 51374:(test)7.2援救_关卡2_须弥
 51375:(test)7.2援救_关卡3_纳塔
 51376:(test)7.2援救_关卡4_至冬
+51378:（test）7.3机车跑酷_赛道1_回声之子镜像大世界
+51379:（test）7.3机车跑酷_赛道2_悬木人镜像大世界
+51380:（test）7.3机车跑酷_赛道3_流泉之众镜像大世界
+51381:（test）7.3机车跑酷_赛道4_烟迷主镜像大世界
+51382:（test）7.3机车跑酷_赛道5_度假岛镜像大世界
+51383:（test）7.3机车跑酷_赛道6_度假岛镜像大世界
+51384:（test）7.3卧底活动关卡1
+51385:（test）7.3卧底活动关卡2
+51386:（test）7.3卧底活动关卡3
+51387:(test)7.3 3D找茬活动关卡1
+51388:(test)7.3 3D找茬活动关卡2
+51389:(test)7.3 3D找茬活动关卡3
+51390:(test)7.3 3D找茬活动关卡4
+51391:(test)7.3 3D找茬活动关卡5
+51392:（test）7.3怪物自走棋PVE
+51406:Level_Tower_Moon_01
 79999:(test)卡牌观战场景
 90001:UGC_LiHui_01
 90002:UGC功耗测试地城

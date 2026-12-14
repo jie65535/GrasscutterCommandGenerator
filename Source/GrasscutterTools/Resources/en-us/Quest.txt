@@ -1041,10 +1041,10 @@
 80047:[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0
 80048:[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0
 80049:[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0
-80050:[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0
-80051:[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0
-80052:[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0
-80053:[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0
+80050:[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - （test）指引点在恒纳兰那——polygon+岔路优先级+路线解锁$UNRELEASED
+80051:[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - （test）指引点在恒纳兰那-radius$UNRELEASED
+80052:[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - （test）指引点在恒纳兰那-双区域$UNRELEASED
+80053:[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - （test）指引点在恒纳兰那-传送点附近终点$UNRELEASED
 80301:[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - （test）测试任务回滚加载scenetag$UNRELEASED
 80302:[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - （test）测试任务回滚加载scenetag$UNRELEASED
 80303:[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - （test）测试父任务衔接$UNRELEASED
@@ -1372,7 +1372,7 @@
 102802:[N/A] 3086338855 - Talk to everyone
 102803:[N/A] 3086338855 - Leave the Domain
 102804:[N/A] 3086338855 - Talk to everyone
-102805:[N/A] 3086338855 - Talk to everyone
+102805:Chasmic Maze - The ground at the bottom of The Chasm suddenly collapsed, causing everyone to fall in. As it turns out, there is an unknown space further below, and everyone works together to investigate, but the clues that you find are themselves rather suspicious...
 102806:[N/A] 3086338855 - Talk to everyone
 102807:[N/A] 3086338855 - [CHS] - 完成父任务$HIDDEN
 102808:[N/A] 3086338855 - Ascertain if the Domain leads outside
@@ -5979,23 +5979,23 @@
 2070101:A Returning Customer - Talk to Siegfria
 2070102:A Returning Customer - Cook Jade Parcels
 2070103:A Returning Customer - Give the Jade Parcels to Siegfria
-2070104:A Returning Customer - [N/A] 2503131772
+2070104:A Returning Customer - [CHS] - 判定美味的翡玉什锦袋$HIDDEN
 2070105:A Returning Customer - [N/A] 853908780
-2070106:A Returning Customer - [N/A] 4112195564
+2070106:A Returning Customer - [CHS] - 判定奇怪的翡玉什锦袋$HIDDEN
 2070107:A Returning Customer - Talk to Siegfria
 2070201:Question and Answer - Talk to Swan
 2070202:Question and Answer - Talk to Swan
-2070203:Question and Answer - [N/A] 3057360796
-2070204:Question and Answer - [N/A] 3141691628
-2070205:Question and Answer - [N/A] 1966699812
+2070203:Question and Answer - [CHS] - 判定第一题结果$HIDDEN
+2070204:Question and Answer - [CHS] - 判定第二题结果$HIDDEN
+2070205:Question and Answer - [CHS] - 判定第三题结果$HIDDEN
 2070206:Question and Answer - [N/A] 3292006508
 2070207:Question and Answer - [N/A] 3989820444
 2070208:Question and Answer - [N/A] 2857494396
 2070209:Question and Answer - [N/A] 2335518964
 2070210:Question and Answer - [N/A] 2978831276
 2070211:Question and Answer - [N/A] 3090703084
-2070212:Question and Answer - [N/A] 679331276
-2070213:Question and Answer - [N/A] 2200936212
+2070212:Question and Answer - [CHS] - 错2道（第二题对）$HIDDEN
+2070213:Question and Answer - [CHS] - 错2道（第三题对）$HIDDEN
 2070214:Question and Answer - [N/A] 1217305020
 2070301:Leaves on the Wind - Talk to Edith
 2070302:Leaves on the Wind - Search in the tree for 3 traces of the wind
@@ -10095,15 +10095,15 @@
 7080017:Flavor of the Month - Talk to Brook
 7080101:Question and Answer - Talk to Swan
 7080102:Question and Answer - Talk to Swan
-7080103:Question and Answer - [N/A] 1609618132
-7080104:Question and Answer - [N/A] 3509813044
-7080105:Question and Answer - [N/A] 1076755252
-7080106:Question and Answer - [N/A] 3432597164
+7080103:Question and Answer - [CHS] - 判定第一题结果$HIDDEN
+7080104:Question and Answer - [CHS] - 判定第二题结果$HIDDEN
+7080105:Question and Answer - [CHS] - 判定第三题结果$HIDDEN
+7080106:Question and Answer - [CHS] - 全对$HIDDEN
 7080107:Question and Answer - [N/A] 2231017260
-7080108:Question and Answer - [N/A] 2752183916
+7080108:Question and Answer - [CHS] - 错一道（第三题错）$HIDDEN
 7080109:Question and Answer - [N/A] 2311165100
 7080110:Question and Answer - [N/A] 2345122092
-7080111:Question and Answer - [N/A] 3887494908
+7080111:Question and Answer - [CHS] - 错2道（第一题对）$HIDDEN
 7080112:Question and Answer - [N/A] 2975904148
 7080113:Question and Answer - [N/A] 3191551324
 7080114:Question and Answer - [N/A] 1277384476
@@ -10637,7 +10637,7 @@
 7103805:Valor's Afterglow: Return by Sundown - Go to the beacon placement sites to look for Zhiqiong
 7103806:Valor's Afterglow: Return by Sundown - Go to the beacon placement sites to look for Zhiqiong
 7103807:Valor's Afterglow: Return by Sundown - Go to the beacon placement sites to look for Zhiqiong
-7103808:Valor's Afterglow: Return by Sundown - [N/A] 2862322308
+7103808:Valor's Afterglow: Return by Sundown - [CHS] - 寻找NPC进度总控$HIDDEN
 7103810:Valor's Afterglow: Return by Sundown - Defeat the monsters around Zhiqiong
 7103811:Valor's Afterglow: Return by Sundown - Talk to Zhiqiong
 7103813:Valor's Afterglow: Return by Sundown - Talk to Jinwu
@@ -12171,7 +12171,7 @@
 7214204:[CHS] - 荒神社言灵玩法（test）$HIDDEN - [N/A] 4023557164
 7214205:[CHS] - 荒神社言灵玩法（test）$HIDDEN - [N/A] 2267429228
 7214301:[CHS] - 月浴之渊$HIDDEN - [N/A] 2407709300
-7214302:[CHS] - 月浴之渊$HIDDEN - [N/A] 326642628
+7214302:[CHS] - 月浴之渊$HIDDEN - [CHS] - (test)刷NPC$HIDDEN
 7214401:Hiromi's Watch - [CHS] - (test)(隐藏)古云有螭和漂流瓶任务检测$HIDDEN
 7214403:Hiromi's Watch - Go to the north of Narukami Island to find traces of Shun
 7214404:Hiromi's Watch - Go to Jueyun Karst to search for Sun Yu and Little Que'er
@@ -17779,7 +17779,7 @@
 7903202:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [CHS] - (test）隐藏传送去梦$UNRELEASED$HIDDEN
 7903203:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [CHS] - (test）隐藏传送保底$UNRELEASED$HIDDEN
 7903204:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [CHS] - (test）隐藏传送回大世界$UNRELEASED$HIDDEN
-7903205:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [N/A] 1479732700
+7903205:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [CHS] - (test）隐藏传送回去小屋$UNRELEASED$HIDDEN
 7903206:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [CHS] - (test）隐藏传送回梦境$UNRELEASED$HIDDEN
 7903207:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [CHS] - (test）隐藏传送回大世界$UNRELEASED$HIDDEN
 7903208:[CHS] - （test)隐藏任务控制莫娜地城传送2$UNRELEASED$HIDDEN - [CHS] - (test）隐藏传送回大世界$UNRELEASED$HIDDEN

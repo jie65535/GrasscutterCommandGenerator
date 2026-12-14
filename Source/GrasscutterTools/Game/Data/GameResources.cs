@@ -422,21 +422,23 @@ namespace GrasscutterTools.Game.Data
 
                     // Quest
                     sb.Clear();
-                    foreach (var it in QuestData.Values.OrderBy(it => it.Id))
+                    // Keep historical quests and their curated order when a newer dump omits them.
+                    var questIds = GameData.Quests.Ids.Concat(QuestData.Keys.OrderBy(id => id)).Distinct();
+                    foreach (var id in questIds)
                     {
-                        var name = GameData.Quests[it.Id];
-                        if (name == ItemMap.EmptyName)
+                        var name = GameData.Quests[id];
+                        if (QuestData.TryGetValue(id, out var it)
+                            && (name == ItemMap.EmptyName || name.Contains("[N/A]")))
                         {
-                            sb.AppendFormat("{0}:{1} - {2}",
-                                it.Id,
-                                TextMapData.GetText(MainQuestData[it.MainId].TitleTextMapHash.ToString()),
-                                TextMapData.GetText(it.DescTextMapHash.ToString()));
+                            var titleHash = MainQuestData.TryGetValue(it.MainId, out var mainQuest)
+                                ? mainQuest.TitleTextMapHash : 0;
+                            var descHash = it.StepDescTextMapHash != 0 ? it.StepDescTextMapHash : it.DescTextMapHash;
+                            var hasTitle = TextMapData.TryGetText(titleHash.ToString(), out var title);
+                            var hasDesc = TextMapData.TryGetText(descHash.ToString(), out var desc);
+                            if (name == ItemMap.EmptyName || (hasTitle && hasDesc))
+                                name = $"{title} - {desc}";
                         }
-                        else
-                        {
-                            sb.AppendFormat("{0}:{1}", it.Id, name);
-                        }
-                        sb.AppendLine();
+                        sb.AppendFormat("{0}:{1}", id, name).AppendLine();
                     }
                     File.WriteAllText(
                         Path.Combine(dir, "Quest.txt"),
@@ -462,6 +464,8 @@ namespace GrasscutterTools.Game.Data
                             if (name == ItemMap.EmptyName)
                                 name = it.ScriptData;
                         }
+                        if (string.IsNullOrWhiteSpace(name))
+                            name = $"{it.SceneType} {it.Id}";
                         sb.AppendLine($"{it.Id}:{name}");
                     }
                     File.WriteAllText(
@@ -544,6 +548,37 @@ namespace GrasscutterTools.Game.Data
                     Path.Combine(projectResourcesDir, "Weather.txt"),
                     sb.ToString(),
                     Encoding.UTF8);
+
+                // The UI uses these localized files; the root file is only the raw export.
+                foreach (var language in new[] { "zh-cn", "en-us" })
+                {
+                    Thread.CurrentThread.CurrentUICulture = new CultureInfo(language);
+                    GameData.LoadResources();
+                    sb.Clear();
+                    var weatherByScene = WeatherData.GroupBy(it => it.SceneId)
+                        .ToDictionary(scene => scene.Key.ToString(), scene => scene.ToList());
+                    var scenes = GameData.Weathers.Keys.Concat(weatherByScene.Keys).Distinct();
+                    foreach (var scene in scenes)
+                    {
+                        sb.Append("// ").AppendLine(scene);
+                        GameData.Weathers.TryGetValue(scene, out var oldWeather);
+                        if (oldWeather != null)
+                            foreach (var line in oldWeather.Lines)
+                                sb.AppendLine(line);
+                        if (!weatherByScene.TryGetValue(scene, out var weatherItems))
+                            continue;
+                        foreach (var weather in weatherItems)
+                        {
+                            if (oldWeather != null && oldWeather[weather.AreaId] != ItemMap.EmptyName)
+                                continue;
+                            var profileName = weather.ProfileName.Substring(weather.ProfileName.LastIndexOf('/') + 1)
+                                .Replace("ESP_", "");
+                            sb.AppendLine($"{weather.AreaId}:{profileName}");
+                        }
+                    }
+                    File.WriteAllText(Path.Combine(projectResourcesDir, language, "Weather.txt"),
+                        sb.ToString(), Encoding.UTF8);
+                }
 
                 #endregion
 

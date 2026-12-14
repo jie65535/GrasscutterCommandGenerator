@@ -366,6 +366,7 @@
 44000642:RoleCombat_Blessing_IceGrass_Elec_PeaceThorns
 44000647:Activity_Gadget_CharMaster_Tartaglia_WindZone_Gadget
 44000648:RoleCombat_Blessing_CrystalElectric_RockFall
+44000649:SceneObj_ChargeEfficiency_RecoverAllState_NoEnergy
 70010006:本地触发器
 70300017:安柏诱饵-安柏诱饵，不会爆炸
 70320128:SceneObj_Level_Common_Property_Ani_Prop_CharAmuseCoinChecker_01
@@ -453,6 +454,8 @@
 40034318:Absorb_V6_7_JellyfishBomb_Little
 40034319:Absorb_V6_7_SwordFishSlash_Bullet_2
 40034320:ActivityAbility_V7_2_TeyvatDispatch_Mondstadt_Dvalin_Bullet
+40034321:Gadget_Tartaglia_Harbinger_V7_3_NormalAttack_CoAttack_Bullet
+40034322:Gadget_Tartaglia_Harbinger_V7_3_ElementalSkill_CoAttack_Bullet
 40035000:Natsaurus_Mosasaurus_DashAttack_Bullet
 40035001:Natsaurus_Mosasaurus_DashAttack_Bullet_Activity
 40035100:Natsaurus_Drillhead_BackToWall_Bullet
@@ -1155,6 +1158,15 @@
 41148001:Alyosha_ExtraAttack_Bullet
 41148005:Alyosha_ElementalBurst_Gadget
 41148006:Alyosha_ElementalBurst_Gadget_Quest
+41149001:Anastasya_Arrow_01
+41149002:Anastasya_Arrow_02
+41149003:Anastasya_Arrow_03
+41149004:Anastasya_Arrow_04_01
+41149005:Anastasya_Arrow_04_02
+41149006:Anastasya_Arrow_05
+41149007:Anastasya_AimingArrow_WithOutIce
+41149008:Anastasya_AimingArrow_WithIce
+41149009:Anastasya_AimingArrow_Metatron
 41150003:Avatar_Odette_Bullet_FollowAvatar
 41150004:Gadget_Odette_DuoDanceLoopAttackCollider
 42000003:Activity_Pitch_Pot_Throw_Bullet
@@ -1172,6 +1184,7 @@
 42000020:Activity_PVZ_Player_Throw_Bullet
 42000021:Activity_Pitch_Pot_Throw_Darts_Bullet
 42000022:Activity_SnowBallFight_Bullet
+42000023:Activity_7_3_VennessaParkour_PlayerBullet
 42001002:史莱姆岩锥
 42001003:史莱姆气泡-弹道
 42001004:史莱姆-冰锥
@@ -1469,6 +1482,7 @@
 42101033:Hili_Fire_SlimeThrow_MVM2
 42101034:Slime_FireBall_AC
 42101035:Slime_FireBall_MvM2
+42101036:Test_Monster_Arrow_MonsterChessPve
 42102001:火斧暴徒-横波
 42102002:火斧暴徒-纵波
 42102003:火斧暴徒-火史莱姆-着
@@ -1497,6 +1511,7 @@
 42102031:Brute_Rock_ElectricHercules_Slime_Rising
 42102032:Brute_Rock_ElectricHercules_RockWave_Small
 42102033:Brute_Axe_FireSlime_Fire_MvM2
+42102034:Brute_RockWave_MonsterChessPve
 42103005:丘丘萨满-环绕子弹测试
 42103013:丘丘萨满-二阶段旋风
 42103021:Shaman_Fruit_Bullet
@@ -1684,6 +1699,8 @@
 42301008:先遣队-标准-火枪-强化射击
 42301009:先遣队-标准-火枪-爆裂射击
 42301013:Skirmisher_Rifle_Fire_FireEnergyBall
+42301018:Skirmisher_Rifle_Fire_ImproveBullet_MonsterChessPve
+42301019:Skirmisher_Rifle_Fire_BurstBullet_MonsterChessPve
 42301070:Soldier_TPS_Grenade_DoThrow_01
 42301071:Soldier_TPS_Grenade_Interrupt_01
 42301072:Soldier_TPS_Grenade_DoThrow_01_Large
@@ -1711,6 +1728,7 @@
 42303030:Fatuus_Fire_02_MidGadgetTriggerBullet
 42303031:Fatuus_Fire_02_FollowHitBox1
 42303032:Escadron_Ice_MustKill_SecondRushAtk_BladeHeart
+42303033:Escadron_Ice_RushAtk_MonsterChessPve
 42304001:遗迹守卫-激光
 42304004:遗迹猎者追踪弹01
 42304005:遗迹猎者追踪弹02
@@ -2104,6 +2122,7 @@
 42510073:Volkodlak_Whale_Stage02_JetAttack_MultiBullet
 42510075:Snegurochka_Contessa_RangeAttack_MultiBullet_TPS_01
 42510076:Snegurochka_Contessa_RangeAttack_MultiBullet_TPS_02
+42510077:Vila_Glaive_ShootAttackBullet_MonsterChessPve
 42513701:Leshy_Mature_Disaster_Spike
 42513702:Leshy_Mature_Disaster_Bullet
 42513703:Leshy_Mature_Disaster_Burst
@@ -2132,6 +2151,7 @@
 42550010:Eremite_Vulture_Tornado_Bullet_MvM
 42550012:Eremite_Longbows_Arrow_Bullet_MvM
 42550013:Eremite_Longbows_MoveShot_Bullet_MvM
+42550015:Eremite_Longbows_Arrow_Bullet_MonsterChessPve
 42551001:Tribalwarrior_Female_Slim_Slingshot_Mosasaurus_RangedAttack01_Bullet
 42551002:Tribalwarrior_Female_Slim_Slingshot_Mosasaurus_ShrapnelShoot_Bullet
 42551003:Monster_Tribalwarrior_Male_Standard_Chainsword_HookWalker_ChargeFollowBullet
@@ -2520,6 +2540,7 @@
 42624005:Monster_Natsaurus_Shamansaurus_Normal_Elite_Tornado_Bullet
 42624008:Monster_Natsaurus_Shamansaurus_Normal_RotateAttackBullet
 42624010:Monster_Natsaurus_Shamansaurus_Normal_Elite_Tornado_Bullet_LeyLineChallenge
+42624012:Monster_Natsaurus_Shamansaurus_Normal_WaveBullet_MonsterChessPve
 42625007:Monster_Bisonsaurus_Crystal_BulletBallShoot
 42625009:Monster_Bisonsaurus_Crystal_TornadoMove
 42625010:Monster_Bisonsaurus_Crystal_RushBullet
@@ -2605,6 +2626,7 @@
 42631009:Chimera_CrocodileBoar_EnergyAttackExplode
 42631010:Chimera_ScorpionChicken_EnergyAttackExplode
 42631011:Chimera_ScorpionChicken_RangeAtkBullet
+42631013:Chimera_ElephantBird_EnergyAttackExplode_MonsterChessPve
 42631051:Chimera_Manticore_RangedAtk_Bullet
 42631052:Chimera_Manticore_SpecialAtk01_WaveBullet
 42631054:Chimera_Manticore_Laser_Air_Bullet
@@ -2613,6 +2635,11 @@
 42631058:Chimera_Manticore_FlyAtk_Bullet
 42631059:Chimera_Manticore_Absorb_Air_TPSBullet
 42631060:Chimera_Manticore_Absorb_Air_TPSBullet_Slow
+42631070:Chimera_Starlutra_RangedAtk01_Bullet
+42631071:Chimera_Starlutra_SpecialAtk01_Bullet
+42631072:Chimera_Starlutra_RangedAtk02_Bullet
+42631073:Chimera_Starlutra_RangedAtk02_Gadget
+42631074:Chimera_Starlutra_SpecialAtk02_Bullet
 42690001:城市声望词缀 - 草龙卷风
 42802001:野猪-冲撞子弹
 42802002:远古野猪王扔的大雪球
@@ -2697,6 +2724,7 @@
 42903212:公子魔王武装枪突刺-角色
 42903213:公子魔王武装枪突刺-场景
 42903217:公子魔王武装飞轮-场景
+42903220:Gadget_Tartaglia_Harbinger_NormalAttack03_Bullet
 42904001:若陀龙王背刺-岩
 42904002:若陀龙王背刺-雷
 42904003:若陀龙王背刺-冰
@@ -2953,6 +2981,31 @@
 42916019:Ronova_HandMultiBullet
 42916020:Ronova_TurnAtkBullet
 42916021:Ronova_Crow_FollowTarget
+42917002:Metatron_S01_RangeAtk_Atk02
+42917003:Metatron_S01_RangeAtk_Atk03
+42917005:Metatron_S01_Prism_Laser
+42917010:Metatron_S01_Void_AreaAtk
+42917011:Metatron_S01_Seal_RandomAtk
+42917017:Metatron_S01_Underling02_RangeAtk_Bullet
+42917021:Metatron_S01_TimeMolt_AbsorbBullet01
+42917022:Metatron_S01_TimeMolt_AbsorbBullet02
+42917025:Metatron_S01_Eonothem_Cube01
+42917026:Metatron_S01_Eonothem_Cube02
+42917036:Metatron_S01_Ocean_Laser01
+42917037:Metatron_S01_Ocean_Laser02
+42917038:Metatron_S01_Ocean_Laser03
+42917201:Metatron_S03_Stars01
+42917202:Metatron_S03_Stars02
+42917203:Metatron_S03_Stars03
+42917204:Metatron_S03_StarryNight_Bullet01
+42917205:Metatron_S03_StarryNight_Bullet02
+42917206:Metatron_S03_StarryNight_Bullet03
+42917207:Metatron_S03_Barrage_Bullet01
+42917208:Metatron_S03_Barrage_Bullet02
+42917210:Metatron_S03_Barrage_TrackAtkBullet
+42917214:Metatron_S03_EnergyArray_Stars_Bullet
+42917224:Metatron_S03_StarryNight_TrackBullet01
+42917225:Metatron_S03_StarryNight_TrackBullet02
 43805001:Partner_Animal_Electrohercules_JumpAttack
 43805002:Partner_Animal_Electrohercules_JumpAttack_CriticalTrigger
 43805003:Animal_Electrohercules_RangedAttack01_Attack
@@ -3769,6 +3822,15 @@
 73184013:SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_EnemyBullet_01
 73184021:SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_EnemyBullet_02
 73187006:Monster_7_1_SummonBattle_Tribalwarrior_Female_Standard_Launcher_Shamansaurus_MultiBullet
+73193008:SceneObj_Level_Common_Property_Ani_Prop_Wall_Bullet
+73193011:SceneObj_Level_Common_Property_Ani_Prop_Player_Bullet
+73193015:SceneObj_Level_Common_Property_Prop_CapitanoTraining_RingBullet
+73193016:SceneObj_Level_Common_Property_Prop_AQTraining_LaserBullet
+73193017:SceneObj_Level_Common_Property_Prop_CapitanoTraining_LinearBullet
+73193018:SceneObj_Level_Common_Property_Prop_CapitanoTraining_LaserBullet
+73193026:Quest_7_3_Shoot_MachineGunBullet_01
+73193027:Quest_7_3_Shoot_CannonBullet_01
+73193039:SceneObj_Level_Common_Property_Ani_Prop_GatlinBullet
 73195001:SceneObj_Area_Common_Property_Ani_Prop_VineManBullet_01
 73196035:SceneObj_Quest_Zd_Property_Ani_Prop_BankMachineGunBullet_01
 73206003:SceneObj_Area_Common_Property_7_2_STGV2_AirEmenyMagicBall_Bullet
@@ -3783,6 +3845,12 @@
 73209022:SceneObj_Activity_Ani_Prop_DigV2_Boss_Bullet_02
 73210007:SceneObj_Level_Common_Property_DreamFallingCombat_FireBullet_01
 73213003:SceneObj_Activity_Common_Property_Ani_Prop_IcePickaxe_01
+73221003:Bullet_SceneObj_Level_Zd_Property_Ani_Prop_EmpressArrow
+73221006:Bullet_SceneObj_Level_Zd_Property_Ani_Prop_FlyingSword
+73221007:Bullet_SceneObj_Level_Zd_Property_Ani_Prop_FallingIce
+73221008:Bullet_SceneObj_Level_Zd_Property_Ani_Prop_RocksAndBranches
+73221009:Bullet_SceneObj_Level_Zd_Property_Ani_Prop_RocksAndBranches
+73221025:Bullet_SceneObj_Level_Zd_Property_Ani_Prop_EmpressArrow_02
 74033002:Quest_Klee_JumpBomb_02
 74039027:SceneObj_Level_Common_Property_Ani_Prop_NRBigCup_03
 77401320:SceneObject_Hallworld_Drxg_Shooting_Snowball_Bullet_01
@@ -3796,6 +3864,7 @@
 77401918:SceneObject_Hallworld_Msqy_Shooting_Card_Bullet_01
 77402020:SceneObject_Hallworld_Xymj_Shooting_Jade_Rabbit_Bullet_01
 77402122:SceneObject_Hallworld_Gjmy_Shooting_Bullet_01
+77402233:SceneObject_Hallworld_Myqp_Shooting_Bullet_01
 400335201:Natsaurus_PaintSeelie_NormalAttack_Bullet_1
 400335202:Natsaurus_PaintSeelie_NormalAttack_Bullet_2
 420000009:小动物捕捉器（近）
@@ -4016,6 +4085,7 @@
 41136004:Avatar_Mitya_Partner_Enhance_DestroyShard_Gadget
 41136005:Avatar_Mitya_StarSuperConductField
 41137001:SkillObj_Valeriy_Funnel
+41147001:Danica_ElementalArt_Anchor
 41150001:Avatar_Odette_Partner
 41150002:Avatar_Odette_Partner_MoveAsist
 42000011:ActivityAbility_MVM_AvatarSkill_Asist_02
@@ -4193,6 +4263,8 @@
 42102041:SkillObj_Monster_Activity_5_6_NavObstacle_2x2
 42102042:SkillObj_Monster_Activity_5_6_NavObstacle_3x3
 42102043:SkillObj_Monster_Activity_5_6_NavObstacle_4x4
+42102044:MonsterChessPve_DeathExplode_01
+42102045:MonsterChessPve_DeathExplode_02
 42103003:丘丘草萨满-范围草
 42103004:丘丘草萨满-荆棘墙
 42103006:丘丘萨满-子弹环绕点
@@ -4484,6 +4556,7 @@
 42550008:镀金旅团_长弓_空中箭_风场
 42550009:Eremite_Longbows_AirShoot_WindArea_MvM
 42550011:Eremite_Vulture_WindArea_MvM
+42550014:Eremite_Longbows_AirShoot_WindArea_MonsterChessPve
 42551017:Tribalwarrior_Female_Slim_Slingshot_Mosasaurus_Elite_SprayPaintCan_Gadget
 42551018:Tribalwarrior_Female_Slim_Slingshot_Mosasaurus_Elite_SprayPaintCan_Ground
 42551022:Tribalwarrior_Female_Standard_Launcher_Shamansaurus_FloatingAttack_Ring
@@ -4666,6 +4739,7 @@
 42624007:Monster_Natsaurus_Shamansaurus_Normal_Circle_AC
 42624009:Monster_Natsaurus_Shamansaurus_Normal_Elite_MagicCircle
 42624011:Monster_Natsaurus_Shamansaurus_Normal_Elite_Tornado_BulletAnchor_LeyLineChallenge
+42624013:Monster_Natsaurus_Shamansaurus_Normal_Circle_MonsterChessPve
 42625001:Monster_Bisonsaurus_Crystal_BornAnchor
 42625002:Monster_Bisonsaurus_Crystal_CrystalSmall
 42625003:Monster_Bisonsaurus_Crystal_CrystalBig
@@ -4843,6 +4917,8 @@
 42903214:公子魔王武装金闪闪锚点
 42903215:公子魔王武装独角鲸出水伤害
 42903216:公子魔王武装独角鲸入水伤害
+42903218:Gadget_Tartaglia_Harbinger_CoverAttack_SideAnchor
+42903219:SupportSkill_Tartaglia_Harbinger_RushAtk
 42904007:若陀龙王背刺-冰-位置
 42904009:若陀龙王下颚重击-地波-水
 42904012:若陀龙王龙吼-陨石位置
@@ -5109,6 +5185,50 @@
 42916015:Ronova_SoulGadget1
 42916016:Ronova_SoulGadget2
 42916022:Ronova_SupportAtk_Damage
+42917000:Metatron_S01_BornAnchor
+42917001:Metatron_S01_MeleeAtk_Atk03_Pos
+42917004:Metatron_S01_CubeArray
+42917006:空间裂隙
+42917007:空间裂隙
+42917008:空间裂隙
+42917009:空间裂隙
+42917012:Metatron_S01_Seal_TrackAtk
+42917013:Metatron_S01_Seal_Echo
+42917014:Metatron_S01_Flower
+42917015:Metatron_S01_Flower_Atk01_Anchor
+42917016:Metatron_S01_Flower_Atk02_Bullet
+42917018:Metatron_S01_ReviveBuff
+42917019:Metatron_S01_HourGlass
+42917020:Metatron_S01_TimeMolt
+42917023:Metatron_S01_OriginalEnergy
+42917024:Metatron_S01_Seal_AvatarChargeBar
+42917027:Metatron_S01_CurveStone01
+42917028:Metatron_S01_CurveStone02
+42917029:Metatron_S01_Eonothem_AreaAtk
+42917030:Metatron_S01_Eonothem_CubeArray
+42917031:Metatron_S01_Seal_TrackAtk_Pos01
+42917032:Metatron_S01_Seal_TrackAtk_Pos02
+42917033:Metatron_S01_Death_AreaAtk
+42917034:Metatron_S01_Eon_AreaAtk
+42917035:Metatron_S01_Void_Split_Atk
+42917200:Metatron_S03_CenterAnchor
+42917209:Metatron_S03_Barrage_TrackAtkPos
+42917211:Metatron_S03_EnergyArray_Stars01
+42917212:Metatron_S03_EnergyArray_Stars02
+42917213:Metatron_S03_EnergyArray_Stars_Bullet_Pos
+42917215:Metatron_S03_Constrain_Anchor
+42917216:Metatron_S03_Constrain_Seal
+42917217:Metatron_S03_Sting
+42917218:Metatron_S03_Wall
+42917219:Metatron_S03_Echo
+42917220:Metatron_S03_Barrier
+42917221:Metatron_S03_Constrain_Sting01
+42917222:Metatron_S03_Constrain_Sting02
+42917223:Metatron_S03_Constrain_Sting03
+42917226:Metatron_S03_StarryNight_AvatarShield
+42917301:Metatron_S01_AirWall01
+42917302:Metatron_S01_AirWall02
+42917303:Metatron_S03_AirWall01
 43805005:Bullet_Animal_Electrohercules_ElectricBall_OnGround
 43805014:Animal_Electrohercules_Defend_Turorial
 43805019:Monster_Hili_None_ElectricHercules_ThrowBulletAimPoint
@@ -5363,6 +5483,9 @@
 49001081:Gadget_ThunderArea_ForCharMaster_Dehya
 49001084:Gadget_Activity_V6_3_MonsterChess2_DeathRattleImpulse
 49001086:Monster_TPSMercenaries_Debuff_Gadget_LifeBalance_Manager
+49001087:SkillObj_SupportSkill_Player_GoddessStatue
+49001088:SkillObj_SupportSkill_Player_Hollow
+49001089:SkillObj_SupportSkill_Player_WindEye
 70000012:测试用阔叶
 70020001:蒙德城天气
 70020002:风魔龙天气
@@ -11737,6 +11860,37 @@
 70711764:[N/A] 4017385928
 70711765:[N/A] 3271437528
 70711766:[N/A] 932759632
+70711767:[N/A] 2007796192
+70711768:[N/A] 3086728496
+70711769:[N/A] 3846574424
+70711770:[N/A] 3025712200
+70711771:[N/A] 1219735696
+70711772:[N/A] 3793478832
+70711773:[N/A] 239897800
+70711774:[N/A] 1106134520
+70711775:[N/A] 935366808
+70711776:[N/A] 2800967832
+70711777:[N/A] 1549721744
+70711778:[N/A] 2531346632
+70711779:[N/A] 4055459160
+70711780:[N/A] 2119972248
+70711781:[N/A] 4287498424
+70711782:SceneObj_Property_Ani_Prop_SCPiece_04
+70711783:[N/A] 2271177080
+70711784:[N/A] 798455016
+70711785:[N/A] 2601611736
+70711786:[N/A] 2179461336
+70711787:[N/A] 597696736
+70711788:[N/A] 1238870280
+70711789:[N/A] 2355913792
+70711790:[N/A] 4064292112
+70711791:[N/A] 2717587696
+70711792:[N/A] 3737089344
+70711793:[N/A] 695691272
+70711794:[N/A] 3539853744
+70711795:[N/A] 1450981856
+70711796:SceneObj_Property_Ani_Prop_SCPiece_05
+70711797:[N/A] 1931406464
 70720216:火仙灵脚印-仙灵脚印
 70720219:发光仙灵脚印
 70800002:MsgBoard
@@ -18648,6 +18802,40 @@
 73190027:[N/A] 1150785982
 73190028:[N/A] 1289554318
 73190029:SceneObj_Level_Property_Ani_Prop_WhiteTsarEnding_SoundEmptyGadget_01
+73193004:SceneObj_Level_Common_Property_Ani_Prop_IceQueen_CurveMove_Follow
+73193005:SceneObj_Level_Common_Property_Ani_Prop_CameraSwitchTrigger
+73193006:SceneObj_Level_Common_Property_Ani_Prop_SpaceLevelCamera
+73193007:SceneObj_Level_Common_Property_Ani_Prop_Wall_Bullet_Spawner
+73193009:SceneObj_Level_Common_Property_Ani_Prop_BigCube
+73193010:[N/A] 3135639670
+73193012:SceneObj_Level_Common_Property_Prop_TrainingBomb
+73193013:SceneObj_Level_Common_Property_Prop_AQTraining
+73193014:SceneObj_Level_Common_Property_Prop_CapitanoTrainingFacility
+73193019:SceneObj_Level_Common_Property_Ani_Prop_SpaceStageExit
+73193020:SceneObj_Level_Common_Property_Prop_CapitanoTraining_BulletSpawn
+73193021:SceneObj_Level_Common_TL_Bullet_01
+73193022:SceneObj_Level_Common_Property_Ani_Prop_Quest_Shooting
+73193023:SceneObj_Level_Common_Property_Ani_Prop_Quest_Shooting_MonsterSpawn
+73193024:SceneObj_Area_Common_Property_Ani_Prop_SLTClock_01
+73193025:SceneObj_Level_Common_Property_Ani_Prop_MetatronRocks
+73193028:SceneObj_Level_Common_Property_Ani_Prop_MetatronRocks
+73193029:SceneObj_Level_Common_Property_Ani_Prop_MetatronRocks
+73193030:SceneObj_Level_Common_Property_Ani_Prop_SpaceStageOrb
+73193031:SceneObj_Level_Common_Property_Prop_Metatron_SpecialBulletSpawn
+73193032:SceneObj_Level_Common_Property_Prop_Metatron_BulletManager
+73193033:[N/A] 1921967182
+73193034:SceneObj_Level_Common_Property_Ani_Prop_Quest_FixedCamera
+73193035:[N/A] 187359422
+73193036:SceneObj_Level_Common_Property_Ani_Prop_Player_ShootDirection
+73193037:SceneObj_Level_Common_Property_Ani_Prop_MetatronRocks
+73193038:SceneObj_Level_Common_Property_Ani_Prop_BulletTrigger
+73193040:SceneObj_Quest_V7_3_BombBox_EnvDamage
+73193041:SceneObj_Level_Common_Property_Ani_Prop_Quest_Shooting_MonsterGoal
+73193042:SceneObj_Level_Common_Property_Ani_Prop_MetatronOCSound_Trigger
+73193043:SceneObj_Level_Common_Property_Ani_Prop_MetatronOCSound_Trigger
+73193044:SceneObj_Level_Common_Property_Ani_Prop_MetatronOCSound_Trigger
+73193045:SceneObj_Property_Ani_Quest_Fatuimecha_CoreB_MoveA_AttackB_Ice_01_Model
+73193046:SceneObj_Level_Common_Property_Ani_Prop_SpaceStageOrb_Probe
 73194001:[N/A] 2956386406
 73194002:[N/A] 3174444390
 73195002:SceneObj_Area_Common_Property_Ani_Prop_VineManDoor_01_FuelDoor
@@ -18966,6 +19154,201 @@
 73218015:[N/A] 2390969710
 73218016:[N/A] 2850461078
 73218017:[N/A] 889642278
+73219001:SceneObj_Area_Common_Property_Ani_Prop_SpyBalloon_Big_01
+73219002:SceneObj_Area_Common_Property_Ani_Prop_SpyBalloon_Big_02
+73219003:SceneObj_Area_Common_Property_Ani_Prop_SpyBalloon_Big_03
+73219004:SceneObj_Area_Common_Property_Ani_Prop_SpyBalloon_Small_01
+73219005:SceneObj_Area_Common_Property_Ani_Prop_SpyBalloon_Small_02
+73219006:SceneObj_Area_Common_Property_Ani_Prop_SpyBalloon_Small_03
+73219007:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_Dahlia_01
+73219008:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_Dahlia_02
+73219009:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_Dahlia_03
+73219010:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_FiringPlant_01
+73219011:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_FiringPlant_02
+73219012:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_FiringPlant_03
+73219013:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_CliffMushroom_01
+73219014:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_CliffMushroom_02
+73219015:SceneObj_Area_Common_Property_Ani_Prop_SpyFallingFlower_CliffMushroom_03
+73219016:红果果菇
+73219017:苹果
+73219018:肉龙掌
+73219019:颗粒果
+73219020:青蜜莓
+73219021:浪沫羽鳃
+73219022:提交采集物
+73219023:SceneObj_Area_Common_Property_Ani_Prop_SpySmallHbarrier_01
+73219024:SceneObj_Area_Common_Property_Ani_Prop_SpyObarrier_01
+73219025:SceneObj_Area_Common_Property_Ani_Prop_SpyMiddleHbarrier_01
+73219026:SceneObj_Area_Common_Property_Ani_Prop_SpyCollectionMMHBarrier_01
+73219027:SceneObj_Area_Common_Property_Ani_Prop_SpyCollectionMHBarrier_01
+73219028:SceneObj_Area_Common_Property_Ani_Prop_SpyCollectionCBarrier_01
+73219029:SceneObj_Area_Common_Property_Ani_Prop_SpyCbarrier_01
+73219030:SceneObj_Area_Common_Property_VennessaEventEntry_01
+73219031:SceneObj_Area_Common_Property_VennessaEventEntry_02
+73219032:SceneObj_Area_Common_Property_VennessaEventEntry_03
+73219033:互助战斗入口
+73219034:谁是卧底入口
+73219035:机车跑酷入口
+73219036:SceneObj_Area_Common_Property_Ani_Prop_SpyCliffMushroom_01
+73219037:SceneObj_Area_Common_Property_Ani_Prop_SpySpecialMushrooms_01
+73219038:SceneObj_Area_Common_Property_Ani_Prop_SpyApple_01
+73219039:SceneObj_Area_Common_Property_Ani_Prop_SpyRainbowCorn_01
+73219040:SceneObj_Area_Common_Property_Ani_Prop_SpyPeruviana_01
+73220001:SceneObj_Activity_FindDifference_CurveCamera_01
+73220002:SceneObj_Activity_FindDifference_ClickBox_01
+73220003:SceneObj_Activity_FindDifference_DiffObj_01
+73220004:SceneObj_Activity_FindDifference_Hint_01
+73220005:SceneObj_Activity_VennessaEventParkour_JumpGate_01
+73220006:SceneObj_Activity_VennessaEventParkour_SpikeTrap_01
+73220007:SceneObj_Activity_VennessaEventParkour_SpeedBoost_01
+73220008:SceneObj_Activity_VennessaEventParkour_CoinMagnet_01
+73220009:SceneObj_Activity_VennessaEventParkour_DestructibleObstacle_01
+73220010:SceneObj_Activity_FindDifference_SimulateGear_01
+73220011:SceneObj_Activity_VennessaEventParkour_Coin_01
+73220012:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220013:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220014:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220016:SceneObj_Activity_VennessaEventParkour_FinishDetect_01
+73220017:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_BindTrap_01
+73220018:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_AirDefenseTower_01
+73220019:[N/A] 3472055606
+73220020:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_TeleportPlate_01
+73220021:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_DefenseCore_01
+73220022:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_EnhanceFloor_01
+73220023:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_HiliTower_01
+73220024:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_CostGenerator_01
+73220025:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_MonsterBillboard_01
+73220026:SceneObj_Activity_VennessaEventParkour_ArcLight_01
+73220027:SceneObj_Activity_FindDifference_DiffObj_01
+73220028:SceneObj_Activity_FindDifference_DiffObj_01
+73220029:SceneObj_Activity_FindDifference_DiffObj_01
+73220030:SceneObj_Activity_FindDifference_DiffObj_01
+73220031:SceneObj_Activity_FindDifference_DiffObj_01
+73220032:SceneObj_Activity_FindDifference_DiffObj_01
+73220033:SceneObj_Activity_FindDifference_DiffObj_01
+73220034:SceneObj_Activity_FindDifference_DiffObj_01
+73220035:SceneObj_Activity_FindDifference_DiffObj_01
+73220036:SceneObj_Activity_FindDifference_DiffObj_01
+73220037:SceneObj_Activity_FindDifference_DiffObj_01
+73220038:SceneObj_Activity_FindDifference_DiffObj_01
+73220039:SceneObj_Activity_FindDifference_DiffObj_01
+73220040:SceneObj_Activity_FindDifference_DiffObj_01
+73220041:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220042:SceneObj_Activity_FindDifference_DiffObj_01
+73220043:SceneObj_Activity_FindDifference_DiffObj_01
+73220044:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220045:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220046:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220047:SceneObj_Activity_FindDifference_DiffObj_01
+73220048:SceneObj_Activity_FindDifference_DiffObj_01
+73220049:SceneObj_Activity_FindDifference_DiffObj_01
+73220050:SceneObj_Activity_FindDifference_DiffObj_01
+73220051:SceneObj_Activity_FindDifference_DiffObj_01
+73220052:SceneObj_Activity_FindDifference_DiffObj_01
+73220053:SceneObj_Activity_FindDifference_DiffObj_01
+73220054:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220055:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220056:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220057:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220058:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220059:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220060:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220061:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220062:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220063:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220064:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220065:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220066:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220067:SceneObj_Activity_FindDifference_DiffObj_01
+73220068:SceneObj_Activity_FindDifference_DiffObj_01
+73220069:SceneObj_Activity_FindDifference_DiffObj_01
+73220070:SceneObj_Activity_FindDifference_DiffObj_01
+73220071:SceneObj_Activity_FindDifference_DiffObj_01
+73220072:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220073:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220074:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220075:SceneObj_Activity_FindDifference_DiffObj_01
+73220076:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220077:SceneObj_Activity_FindDifference_DiffObj_01
+73220078:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220079:SceneObj_Activity_FindDifference_DiffObj_01
+73220080:SceneObj_Activity_FindDifference_DiffObj_01
+73220081:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220082:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220083:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220084:SceneObj_Activity_FindDifference_DiffObj_01
+73220085:SceneObj_Activity_FindDifference_DiffObj_01
+73220086:SceneObj_Activity_FindDifference_DiffObj_01
+73220087:SceneObj_Activity_FindDifference_DiffObj_01
+73220088:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220089:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220090:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220091:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220092:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220093:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220094:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220095:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220096:SceneObj_Activity_FindDifference_DiffObj_01
+73220097:SceneObj_Activity_FindDifference_DiffObj_01
+73220098:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_BindTrap_01
+73220099:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_AirDefenseTower_01
+73220100:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_TeleportPlate_01
+73220101:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_DefenseCore_01
+73220102:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_EnhanceFloor_01
+73220103:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_HiliTower_01
+73220104:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_CostGenerator_01
+73220105:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_MonsterBillboard_01
+73220106:SpotDifference_Decoration_Stage2_11
+73220107:SceneObj_Area_Common_Property_Ani_Prop_AMCPVEStandTable_01
+73220108:SceneObj_Activity_VennessaEventParkour_ArcLightFinishEffect_01
+73220109:SceneObj_Activity_FindDifference_CylinderHitBox_01
+73220110:SceneObj_Activity_FindDifference_DiffObj_01
+73220111:SceneObj_Activity_FindDifference_DiffObj_01
+73220112:SceneObj_Activity_FindDifference_DiffObj_01
+73220113:SceneObj_Activity_FindDifference_DiffObj_01
+73220114:SceneObj_Activity_FindDifference_DiffObj_01
+73220115:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220116:SceneObj_Activity_FindDifference_DiffObj_01
+73220117:SceneObj_Activity_FindDifference_DiffObj_01
+73220118:SceneObj_Activity_FindDifference_DiffObj_01
+73220119:SceneObj_Activity_FindDifference_DiffObj_01
+73220120:SceneObj_Activity_FindDifference_DiffObj_01
+73220121:SceneObj_Activity_FindDifference_DiffObj_01
+73220122:SceneObj_Activity_FindDifference_DiffObj_01
+73220123:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220124:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220125:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220126:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220127:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220128:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220129:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220130:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220131:SceneObj_Area_Common_Property_Ani_Prop_SpotDifference_Decoration
+73220132:[N/A] 1397742902
+73220133:[N/A] 1199345790
+73220134:[N/A] 1769413694
+73220135:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_AudioListener_01
+73220136:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_Defense_EmptyDamage_01
+73220137:SceneObj_Level_Property_Ani_Prop_MonsterChessPve_BindTrap_EmptyDamage_01
+73220138:[N/A] 1493675030
+73221011:SceneObj_Level_Zd_Property_Ani_Prop_BeastTide_Qte
+73221012:SceneObj_Level_Zd_Property_Ani_Prop_Obstacle_Launcher
+73221013:SceneObj_Level_Zd_Property_Ani_Prop_ZDElecSpecialGate
+73221014:SceneObj_Level_Zd_Property_Ani_Prop_UnicornTrace
+73221015:[N/A] 1202494678
+73221017:SceneObj_Indoor_Zd_Property_Ani_Prop_SeatArrangement_Nameplate
+73221018:SceneObj_Level_Zd_Property_Ani_Prop_SpecialDogSledding_FollowMoveEmpty
+73221019:[N/A] 1112190358
+73221020:[N/A] 1189645654
+73221021:[N/A] 4126476598
+73221022:SceneObj_Level_Zd_Property_Ani_Prop_MonsterTide_Airwall_04
+73221023:[N/A] 976474230
+73221024:SceneObj_Level_Zd_Property_Ani_Prop_SpecialDogSledding_FollowTargetEmpty
+73221026:SceneObj_Level_Zd_Property_Ani_Prop_HugeFallingIce_EmpressArrow_Launcher
+73221027:SceneObj_Level_Zd_Property_Ani_Prop_HugeFallingIce_FollowTargetEmpty
+73221028:SceneObj_Level_Zd_Property_Ani_Prop_FallingIce_GroundCollider
+73221029:SceneObj_Level_Zd_Property_Ani_Prop_StateChangeSpecialGate
+73221030:SceneObj_Level_Zd_Property_Ani_Prop_BeastTide_CameraShake
 73222001:[N/A] 166788294
 73222002:[N/A] 4068496718
 73222003:[N/A] 74109070
@@ -19047,6 +19430,17 @@
 73231029:[N/A] 3387538566
 73231030:[N/A] 2628053486
 73231031:[N/A] 2729835998
+73233001:[N/A] 1870085566
+73233002:[N/A] 186531166
+73233003:SceneObj_Quest_SimpleGadgetHasModel
+73233004:SceneObj_Area_Common_Property_Ani_Prop_ModelOnly_01
+73233005:[N/A] 1726573998
+73233006:[N/A] 3907142806
+73233007:[N/A] 1802309118
+73233008:[N/A] 4294137030
+73233009:[N/A] 1516857846
+73233010:查看
+73241001:[N/A] 1554370870
 74001001:SceneObj_Area_Nt_Prop_AncientNameCollecter_03
 74001002:[N/A] 3639112446
 74001003:[N/A] 2911007494
@@ -20134,6 +20528,35 @@
 74054081:SceneObj_Area_Dq_Property_Ani_Prop_KKShadowFoggy_Fog_01
 74054082:[N/A] 4131328142
 74054083:[N/A] 3500577038
+74055001:查看日程安排
+74055002:查看莫罗佐娃的笔记
+74055003:翻阅手册
+74055004:[N/A] 4248761350
+74055005:[N/A] 3487875078
+74055006:[N/A] 3655259606
+74055007:[N/A] 3950113030
+74055008:[N/A] 3967420862
+74055009:[N/A] 2386352302
+74055010:[N/A] 1299797390
+74055011:[N/A] 1379962158
+74055012:[N/A] 318761150
+74055013:[N/A] 417482854
+74055014:[N/A] 2997453878
+74055015:[N/A] 2444241406
+74055016:[N/A] 3798278606
+74055017:[N/A] 2204812454
+74055018:[N/A] 3263889478
+74055019:[N/A] 71770254
+74055020:[N/A] 2800959902
+74055021:[N/A] 3942081702
+74055022:[N/A] 706480174
+74055023:[N/A] 1985558910
+74055024:SceneObj_Area_Zd_Property_Ani_Prop_ZDBillboard
+74055025:[N/A] 4048109726
+74055026:[N/A] 2491658422
+74055027:[N/A] 848223374
+74055028:[N/A] 351303718
+74055029:[N/A] 2250136054
 74056001:[N/A] 2142858462
 74056002:[N/A] 3071897038
 74056003:[N/A] 959151198
@@ -20151,6 +20574,28 @@
 74057004:[N/A] 1831454134
 74057005:[N/A] 3562257734
 74057006:[N/A] 1197091182
+74058002:[N/A] 3374826534
+74058003:[N/A] 1421231150
+74058004:[N/A] 366787646
+74058005:[N/A] 726088830
+74058006:[N/A] 155710958
+74058009:[N/A] 2881298894
+74058010:[N/A] 807622846
+74058011:[N/A] 2150308166
+74059001:[N/A] 2145598702
+74059002:SceneObj_Area_Snezhnaya_Property_AQPrism
+74059003:SceneObj_Area_Snezhnaya_Property_Ani_Prop_ZDTeleport_01
+74059004:SceneObj_Area_Snezhnaya_Property_Ani_Prop_DungeonMemoryPrism_01
+74059005:[N/A] 4269491326
+74059006:[N/A] 2613693854
+74059007:[N/A] 74286198
+74059008:[N/A] 508670070
+74059009:[N/A] 895057070
+74059010:[N/A] 3786410070
+74059011:[N/A] 700526950
+74059012:[N/A] 2620311846
+74059013:SceneObj_Area_Snezhnaya_Property_Ani_Prop_ZDTeleport_02
+74059014:SceneObj_Area_Nt_NPCObj_Ani_Area_Capitano_01
 77002001:乐高1
 77002002:乐高2
 77002003:乐高3
@@ -20595,6 +21040,63 @@
 77101404:[N/A] 1089637622
 77101405:[N/A] 2288992998
 77101406:[N/A] 1302530310
+77101407:[N/A] 2064992734
+77101408:[N/A] 3148137798
+77101409:[N/A] 3477162470
+77101410:[N/A] 4085736718
+77101411:[N/A] 1060349438
+77101412:[N/A] 416335158
+77101413:[N/A] 3364016574
+77101414:[N/A] 3612146702
+77101415:[N/A] 2627512374
+77101416:[N/A] 2704195958
+77101417:[N/A] 2461711614
+77101418:[N/A] 1636886822
+77101419:[N/A] 1983910262
+77101420:[N/A] 3151632494
+77101421:[N/A] 3457985798
+77101422:[N/A] 2030988606
+77101423:[N/A] 3316615622
+77101424:[N/A] 206691406
+77101425:[N/A] 970576326
+77101426:[N/A] 2560173190
+77101427:[N/A] 3172110846
+77101428:[N/A] 4115311990
+77101429:[N/A] 746926094
+77101430:[N/A] 3843024902
+77101431:[N/A] 2842861006
+77101432:[N/A] 3808178374
+77101433:[N/A] 283864510
+77101434:[N/A] 2294024414
+77101435:[N/A] 1990205902
+77101436:[N/A] 3737014414
+77101437:[N/A] 1970969846
+77101438:[N/A] 843355350
+77101439:[N/A] 3343976902
+77101440:[N/A] 4027468910
+77101441:[N/A] 3036462198
+77101442:[N/A] 4158535702
+77101443:[N/A] 375646254
+77101444:[N/A] 4236407926
+77101445:[N/A] 3297514590
+77101446:[N/A] 1228129446
+77101447:[N/A] 341492094
+77101448:[N/A] 858181062
+77101449:[N/A] 2963558470
+77101450:[N/A] 1698910422
+77101451:[N/A] 4070334606
+77101452:[N/A] 1930889294
+77101453:[N/A] 1549536590
+77101454:[N/A] 4026736726
+77101455:[N/A] 2857009454
+77101456:[N/A] 2054853806
+77101457:[N/A] 1369556302
+77101458:SceneObj_Homeworld_Standard_Door
+77101459:SceneObj_Homeworld_Standard_Door
+77101460:[N/A] 71420262
+77101461:[N/A] 3200954718
+77101462:[N/A] 1292879102
+77101463:[N/A] 3346437438
 77103001:欧式木质桌子-家园物件
 77103002:骑士团的长桌子-家园物件
 77103003:骑士团的长桌子-家园物件
@@ -20644,6 +21146,10 @@
 77103047:霜月圆桌-「柔软天蓝」
 77103048:茶会餐桌-「完美聚会」
 77103049:「暇间茶叙」
+77103050:剧院镜子-「菱光瞬影」
+77103051:餐厅圆桌-「欢语乐宴」
+77103052:宫廷长桌-「长夜静案」
+77103053:宫廷圆桌-「静几留闲」
 77104001:欧式的火炉-家园物件
 77104002:竖琴-家园物件
 77104003:餐厅招牌-家园物件
@@ -20860,6 +21366,7 @@
 77105034:茶会椅子-「暗红洒金」
 77105035:「静叹于风雪夜」
 77105036:室内座椅-「撞色艺术」
+77105037:宫廷座椅-「平稳端直」
 77108001:满是蜡烛的吊灯-家园物件
 77108002:南瓜灯-家园物件
 77108003:发光的烛灯-家园物件
@@ -20906,6 +21413,8 @@
 77108044:「为谁而闪亮的」
 77108045:室内台灯-「柔光」
 77108046:「皎月送秋燕」
+77108047:「高阁的晶色华彩」
+77108048:[N/A] 4115829102
 77109001:欧洲风格的床-家园物件
 77109002:中式床-家园物件
 77109003:稻妻床-家园物件
@@ -21001,6 +21510,7 @@
 77111025:室内地毯-「冰下霜花」
 77111026:室内地毯-「暖色」
 77111027:「循棱印迹」
+77111028:宫廷地毯-「白羽环纹」
 77112001:圆形的木质盾牌-家园物件
 77112002:有棱角的木质盾牌-家园物件
 77112003:特制的宝剑-家园物件
@@ -21064,6 +21574,9 @@
 77112061:「金色的冬天」
 77112062:「谁所追寻的爱」
 77112063:「纯粹之意」
+77112064:剧院挂画-「回旋霜羽」
+77112065:剧院壁炉-「融雪暖意」
+77112066:宫廷挂画-「凝雷成枝」
 77115001:一堆书-家园物件
 77115002:一摞书-家园物件
 77115003:文房四宝-家园物件
@@ -21135,6 +21648,11 @@
 77115077:大大冒险家·快乐
 77115078:大大冒险家·斗志
 77115080:套娃玩具-「冬雪春型」
+77115081:剧院摆饰-「霜色折光」
+77115082:餐厅饮品桶-「满溢清芬」
+77115083:餐厅饮品桶-「醇香待引」
+77115084:餐厅茶壶-「青瓷凝味」
+77115085:餐厅杯盏-「素棱嵌金」
 77190001:画架白盒（正式勿用此id）-家园物件
 77200001:红顶的杂货摊位-家园物件
 77200002:蓝顶的水果摊位-家园物件
@@ -21540,11 +22058,16 @@
 77201025:城镇小摊-「节约时间」
 77201026:城镇小摊-「惬意时刻」
 77201027:「缘于朝贺的赠礼」
+77201028:至冬堡邸-「凛晶高阁」
 77201029:「流转的甘醇」
 77201030:「会聚的阶台」
 77201031:「纳风的棚荫」
 77201032:「无约的相会」
 77201033:「心连心的相助」
+77201034:城镇地板-「支撑」
+77201035:「缘于解蔽的赠礼」
+77201036:庆典舞台-「抚创昭途」
+77201037:金属地板-「列铁如道」
 77203001:收纳着碗的桌子-家园物件
 77203002:放着一些工具的锻造桌-家园物件
 77203003:木头方桌-家园物件
@@ -21580,6 +22103,7 @@
 77203033:立式小型透明展示柜
 77203034:「无用的忠告」
 77203035:「垂织柔缎」
+77203036:金属长桌-「平定重案」
 77204001:木头架子-家园物件
 77204002:有盾牌和宝剑的武器堆-家园物件
 77204003:零散几把武器的武器架-家园物件
@@ -21995,6 +22519,11 @@
 77204414:「蕴热的谷槽」
 77204415:工厂护栏-「明确界定」
 77204416:酒馆吧台-「相逢弧度」
+77204417:城镇栏杆-「屏护」
+77204418:「冲天车车」
+77204419:「束缚过去的镣铐」
+77204420:「开辟未来的剑刃」
+77204421:金属书架-「置卷归列」
 77205001:木质长椅-家园物件
 77205002:石质的长椅-家园物件
 77205003:谷歌椅子-家园物件
@@ -22024,6 +22553,7 @@
 77205029:「等待的余温」
 77205030:酒馆坐凳-「平稳着陆」
 77205031:「稳固的支撑」
+77205032:金属方凳-「规整收案」
 77206001:室外茶桌-家园物件
 77206002:室外木质饮茶桌-家园物件
 77206003:璃月戏台道具桌帷-家园物件
@@ -22342,6 +22872,7 @@
 77213197:「野下霜丛」
 77213198:[N/A] 3805062574
 77213199:「莹莹萃珍」
+77213200:雪原草丛-「结草留趣」
 77214001:小型石堆-家园物件
 77214002:中型石堆-家园物件
 77214003:大块石头-家园物件
@@ -22382,6 +22913,7 @@
 77214038:「雪原利齿」
 77214039:[N/A] 923112774
 77214040:去废石
+77214041:覆素岩
 77215001:旅行人的书堆-家园物件
 77215002:木质细围栏-家园物件
 77215003:木质细围栏2-家园物件
@@ -22843,6 +23375,8 @@
 77311008:SceneObj_Homeworld_Ani_Exterior_Ndkl_Thing_Prop_MagnetBridge
 77311009:SceneObj_Homeworld_Ani_Exterior_Ndkl_Thing_Prop_MagnetBridge
 77311010:SceneObj_Homeworld_Ani_Exterior_Ndkl_Thing_Prop_MagnetBridge
+77311011:SceneObj_Homeworld_Ani_Exterior_Zd_Thing_Prop_MjGuangqiao_01
+77311012:SceneObj_Homeworld_Ani_Exterior_Zd_Thing_Prop_MjGuangqiao_02
 77320001:2.7扭蛋机器人_模型A_动作1
 77320002:2.7扭蛋机器人_模型A_动作2
 77320003:2.7扭蛋机器人_模型A_动作3
@@ -23153,6 +23687,30 @@
 77402120:[N/A] 3301966225
 77402121:SceneObject_Hallworld_Ani_Gjmy_Prop_Jiazi_01
 77402124:SceneObject_Hallworld_Ani_Gjmy_Prop_Gangqin_01
+77402200:SceneObject_Hallworld_Ani_Common_Prop_CrystalBall_01
+77402201:[N/A] 221358465
+77402202:[N/A] 2862700577
+77402203:[N/A] 3507517745
+77402204:[N/A] 143195545
+77402205:[N/A] 785879281
+77402206:[N/A] 818763009
+77402207:[N/A] 1853358081
+77402208:[N/A] 257074361
+77402209:[N/A] 3737385089
+77402210:[N/A] 1077583993
+77402211:[N/A] 1638921433
+77402212:[N/A] 2888529985
+77402213:[N/A] 2672700865
+77402214:[N/A] 2862152961
+77402215:[N/A] 1664408897
+77402216:[N/A] 1641563153
+77402217:[N/A] 1098496489
+77402218:[N/A] 2430673201
+77402219:[N/A] 880043481
+77402220:[N/A] 1338519665
+77402234:SceneObject_Hallworld_Myqp_Chess_WinFx
+77402235:SceneObject_Hallworld_Myqp_Gaoshipai_R
+77402236:SceneObject_Hallworld_Myqp_Gaoshipai_B
 77500001:[N/A] 4118654865
 77500002:[N/A] 4158606561
 77500003:[N/A] 3688719865
@@ -23463,6 +24021,186 @@
 80012009:SceneObj_Beyond_Test
 80012010:SceneObj_Beyond_Test
 80012011:SceneObj_Beyond_Test
+80013002:SceneObj_Beyond_Test
+80013003:SceneObj_Beyond_Test
+80013004:SceneObj_Beyond_Test
+80013005:SceneObj_Beyond_Test
+80013006:SceneObj_Beyond_Test
+80013007:SceneObj_Beyond_Test
+80013008:SceneObj_Beyond_Test
+80013009:SceneObj_Beyond_Test
+80013010:SceneObj_Beyond_Test
+80013011:SceneObj_Beyond_Test
+80013012:SceneObj_Beyond_Test
+80013013:SceneObj_Beyond_Test
+80013014:SceneObj_Beyond_Test
+80013015:SceneObj_Beyond_Test
+80013016:SceneObj_Beyond_Test
+80013017:SceneObj_Beyond_Test
+80013018:SceneObj_Beyond_Test
+80013019:SceneObj_Beyond_Test
+80013020:SceneObj_Beyond_Test
+80013021:SceneObj_Beyond_Test
+80013022:SceneObj_Beyond_Test
+80013023:SceneObj_Beyond_Test
+80013024:SceneObj_Beyond_Test
+80013025:SceneObj_Beyond_Test
+80013026:SceneObj_Beyond_Test
+80013027:SceneObj_Beyond_Test
+80013028:SceneObj_Beyond_Test
+80013029:SceneObj_Beyond_Test
+80013030:SceneObj_Beyond_Test
+80013031:SceneObj_Beyond_Test
+80013032:SceneObj_Beyond_Test
+80013033:SceneObj_Beyond_Test
+80013034:SceneObj_Beyond_Test
+80013035:SceneObj_Beyond_Test
+80013036:SceneObj_Beyond_Test
+80013037:SceneObj_Beyond_Test
+80013038:SceneObj_Beyond_Test
+80013039:SceneObj_Beyond_Test
+80013040:SceneObj_Beyond_Test
+80013041:SceneObj_Beyond_Test
+80014001:SceneObj_Beyond_Test
+80014002:SceneObj_Beyond_Test
+80014003:SceneObj_Beyond_Test
+80014004:SceneObj_Beyond_Test
+80014005:SceneObj_Beyond_Test
+80014006:SceneObj_Beyond_Test
+80014007:SceneObj_Beyond_Test
+80014008:SceneObj_Beyond_Test
+80014009:SceneObj_Beyond_Test
+80014010:SceneObj_Beyond_Test
+80014011:SceneObj_Beyond_Test
+80014012:SceneObj_Beyond_Test
+80014013:SceneObj_Beyond_Test
+80014014:SceneObj_Beyond_Test
+80014015:SceneObj_Beyond_Test
+80014016:SceneObj_Beyond_Test
+80014017:SceneObj_Beyond_Test
+80014018:SceneObj_Beyond_Test
+80014019:SceneObj_Beyond_Test
+80014020:SceneObj_Beyond_Test
+80015001:SceneObj_Beyond_Test
+80015002:SceneObj_Beyond_Test
+80015003:SceneObj_Beyond_Test
+80015004:SceneObj_Beyond_Test
+80015005:SceneObj_Beyond_Test
+80015006:SceneObj_Beyond_Test
+80015007:SceneObj_Beyond_Test
+80015008:SceneObj_Beyond_Test
+80015009:SceneObj_Beyond_Test
+80015010:SceneObj_Beyond_Test
+80015011:SceneObj_Beyond_Test
+80015012:SceneObj_Beyond_Test
+80015013:SceneObj_Beyond_Test
+80015014:SceneObj_Beyond_Test
+80015015:SceneObj_Beyond_Test
+80015016:SceneObj_Beyond_Test
+80015017:SceneObj_Beyond_Test
+80015018:SceneObj_Beyond_Test
+80015019:SceneObj_Beyond_Test
+80015020:SceneObj_Beyond_Test
+80016001:SceneObj_Beyond_Test
+80016002:SceneObj_Beyond_Test
+80016003:SceneObj_Beyond_Test
+80016004:SceneObj_Beyond_Test
+80016005:SceneObj_Beyond_Test
+80016006:SceneObj_Beyond_Test
+80016007:SceneObj_Beyond_Test
+80016008:SceneObj_Beyond_Test
+80016009:SceneObj_Beyond_Test
+80016010:SceneObj_Beyond_Test
+80016011:SceneObj_Beyond_Test
+80016012:SceneObj_Beyond_Test
+80016013:SceneObj_Beyond_Test
+80016014:SceneObj_Beyond_Test
+80016015:SceneObj_Beyond_Test
+80016016:SceneObj_Beyond_Test
+80016017:SceneObj_Beyond_Test
+80016018:SceneObj_Beyond_Test
+80016019:SceneObj_Beyond_Test
+80016020:SceneObj_Beyond_Test
+80017001:SceneObj_Beyond_Test
+80017002:SceneObj_Beyond_Test
+80017003:SceneObj_Beyond_Test
+80017004:SceneObj_Beyond_Test
+80017005:SceneObj_Beyond_Test
+80017006:SceneObj_Beyond_Test
+80017007:SceneObj_Beyond_Test
+80017008:SceneObj_Beyond_Test
+80017009:SceneObj_Beyond_Test
+80017010:SceneObj_Beyond_Test
+80017011:SceneObj_Beyond_Test
+80017012:SceneObj_Beyond_Test
+80017013:SceneObj_Beyond_Test
+80017014:SceneObj_Beyond_Test
+80017015:SceneObj_Beyond_Test
+80017016:SceneObj_Beyond_Test
+80017017:SceneObj_Beyond_Test
+80017018:SceneObj_Beyond_Test
+80017019:SceneObj_Beyond_Test
+80017020:SceneObj_Beyond_Test
+80017021:SceneObj_Beyond_Test
+80017022:SceneObj_Beyond_Test
+80017023:SceneObj_Beyond_Test
+80017024:SceneObj_Beyond_Test
+80017025:SceneObj_Beyond_Test
+80017026:SceneObj_Beyond_Test
+80017027:SceneObj_Beyond_Test
+80017028:SceneObj_Beyond_Test
+80017029:SceneObj_Beyond_Test
+80017030:SceneObj_Beyond_Test
+80017031:SceneObj_Beyond_Test
+80017032:SceneObj_Beyond_Test
+80017033:SceneObj_Beyond_Test
+80017034:SceneObj_Beyond_Test
+80017035:SceneObj_Beyond_Test
+80017036:SceneObj_Beyond_Test
+80017037:SceneObj_Beyond_Test
+80017038:SceneObj_Beyond_Test
+80017039:SceneObj_Beyond_Test
+80017040:SceneObj_Beyond_Test
+80018001:SceneObj_Beyond_Test
+80018002:SceneObj_Beyond_Test
+80018003:SceneObj_Beyond_Test
+80018004:SceneObj_Beyond_Test
+80018005:SceneObj_Beyond_Test
+80018006:SceneObj_Beyond_Test
+80018007:SceneObj_Beyond_Test
+80018008:SceneObj_Beyond_Test
+80018009:SceneObj_Beyond_Test
+80018010:SceneObj_Beyond_Test
+80018011:SceneObj_Beyond_Test
+80018012:SceneObj_Beyond_Test
+80018013:SceneObj_Beyond_Test
+80018014:SceneObj_Beyond_Test
+80018015:SceneObj_Beyond_Test
+80018016:SceneObj_Beyond_Test
+80018017:SceneObj_Beyond_Test
+80018018:SceneObj_Beyond_Test
+80018019:SceneObj_Beyond_Test
+80018020:SceneObj_Beyond_Test
+80019001:SceneObj_Beyond_Test
+80019002:SceneObj_Beyond_Test
+80019003:SceneObj_Beyond_Test
+80019004:SceneObj_Beyond_Test
+80019005:SceneObj_Beyond_Test
+80019006:SceneObj_Beyond_Test
+80019007:SceneObj_Beyond_Test
+80019008:SceneObj_Beyond_Test
+80019009:SceneObj_Beyond_Test
+80019010:SceneObj_Beyond_Test
+80019011:SceneObj_Beyond_Test
+80019012:SceneObj_Beyond_Test
+80019013:SceneObj_Beyond_Test
+80019014:SceneObj_Beyond_Test
+80019015:SceneObj_Beyond_Test
+80019016:SceneObj_Beyond_Test
+80019017:SceneObj_Beyond_Test
+80019018:SceneObj_Beyond_Test
+80019019:SceneObj_Beyond_Test
+80019020:SceneObj_Beyond_Test
 80900001:SceneObj_Beyond_Test
 80900002:SceneObj_Beyond_Test
 80900003:SceneObj_Beyond_Test
@@ -26135,6 +26873,203 @@
 80902672:SceneObj_Beyond_Test
 80902673:SceneObj_Beyond_Test
 80902674:SceneObj_Beyond_Test
+80902675:SceneObj_Beyond_Test
+80902676:SceneObj_Beyond_Test
+80902677:SceneObj_Beyond_Test
+80902678:SceneObj_Beyond_Test
+80902679:SceneObj_Beyond_Test
+80902680:SceneObj_Beyond_Test
+80902681:SceneObj_Beyond_Test
+80902682:SceneObj_Beyond_Test
+80902683:SceneObj_Beyond_Test
+80902684:SceneObj_Beyond_Test
+80902685:SceneObj_Beyond_Test
+80902686:SceneObj_Beyond_Test
+80902687:SceneObj_Beyond_Test
+80902688:SceneObj_Beyond_Test
+80902689:SceneObj_Beyond_Test
+80902690:SceneObj_Beyond_Test
+80902691:SceneObj_Beyond_Test
+80902692:SceneObj_Beyond_Test
+80902693:SceneObj_Beyond_Test
+80902694:SceneObj_Beyond_Test
+80902695:SceneObj_Beyond_Test
+80902696:SceneObj_Beyond_Test
+80902697:SceneObj_Beyond_Test
+80902698:SceneObj_Beyond_Test
+80902699:SceneObj_Beyond_Test
+80902700:SceneObj_Beyond_Test
+80902701:SceneObj_Beyond_Test
+80902702:SceneObj_Beyond_Test
+80902703:SceneObj_Beyond_Test
+80902704:SceneObj_Beyond_Test
+80902705:SceneObj_Beyond_Test
+80902706:SceneObj_Beyond_Test
+80902707:SceneObj_Beyond_Test
+80902708:SceneObj_Beyond_Test
+80902709:SceneObj_Beyond_Test
+80902710:SceneObj_Beyond_Test
+80902711:SceneObj_Beyond_Test
+80902712:SceneObj_Beyond_Test
+80902713:SceneObj_Beyond_Test
+80902714:SceneObj_Beyond_Test
+80902715:SceneObj_Beyond_Test
+80902716:SceneObj_Beyond_Test
+80902717:SceneObj_Beyond_Test
+80902718:SceneObj_Beyond_Test
+80902719:SceneObj_Beyond_Test
+80902720:SceneObj_Beyond_Test
+80902721:SceneObj_Beyond_Test
+80902722:SceneObj_Beyond_Test
+80902723:SceneObj_Beyond_Test
+80902724:SceneObj_Beyond_Test
+80902725:SceneObj_Beyond_Test
+80902726:SceneObj_Beyond_Test
+80902727:SceneObj_Beyond_Test
+80902728:SceneObj_Beyond_Test
+80902729:SceneObj_Beyond_Test
+80902730:SceneObj_Beyond_Test
+80902731:SceneObj_Beyond_Test
+80902732:SceneObj_Beyond_Test
+80902733:SceneObj_Beyond_Test
+80902734:SceneObj_Beyond_Test
+80902735:SceneObj_Beyond_Test
+80902736:SceneObj_Beyond_Test
+80902737:SceneObj_Beyond_Test
+80902738:SceneObj_Beyond_Test
+80902739:SceneObj_Beyond_Test
+80902740:SceneObj_Beyond_Test
+80902741:SceneObj_Beyond_Test
+80902742:SceneObj_Beyond_Test
+80902743:SceneObj_Beyond_Test
+80902744:SceneObj_Beyond_Test
+80902745:SceneObj_Beyond_Test
+80902746:SceneObj_Beyond_Test
+80902747:SceneObj_Beyond_Test
+80902748:SceneObj_Beyond_Test
+80902749:SceneObj_Beyond_Test
+80902750:SceneObj_Beyond_Test
+80902751:SceneObj_Beyond_Test
+80902752:SceneObj_Beyond_Test
+80902753:SceneObj_Beyond_Test
+80902754:SceneObj_Beyond_Test
+80902755:SceneObj_Beyond_Test
+80902756:SceneObj_Beyond_Test
+80902757:SceneObj_Beyond_Test
+80902758:SceneObj_Beyond_Test
+80902759:SceneObj_Beyond_Test
+80902760:SceneObj_Beyond_Test
+80902761:SceneObj_Beyond_Test
+80902762:SceneObj_Beyond_Test
+80902763:SceneObj_Beyond_Test
+80902764:SceneObj_Beyond_Test
+80902765:SceneObj_Beyond_Test
+80902766:SceneObj_Beyond_Test
+80902767:SceneObj_Beyond_Test
+80902768:SceneObj_Beyond_Test
+80902769:SceneObj_Beyond_Test
+80902770:SceneObj_Beyond_Test
+80902771:SceneObj_Beyond_Test
+80902772:SceneObj_Beyond_Test
+80902773:SceneObj_Beyond_Test
+80902774:SceneObj_Beyond_Test
+80902775:SceneObj_Beyond_Test
+80902776:SceneObj_Beyond_Test
+80902777:SceneObj_Beyond_Test
+80902778:SceneObj_Beyond_Test
+80902779:SceneObj_Beyond_Test
+80902780:SceneObj_Beyond_Test
+80902781:SceneObj_Beyond_Test
+80902782:SceneObj_Beyond_Test
+80902783:SceneObj_Beyond_Test
+80902784:SceneObj_Beyond_Test
+80902785:SceneObj_Beyond_Test
+80902786:SceneObj_Beyond_Test
+80902787:SceneObj_Beyond_Test
+80902788:SceneObj_Beyond_Test
+80902789:SceneObj_Beyond_Test
+80902790:SceneObj_Beyond_Test
+80902791:SceneObj_Beyond_Test
+80902792:SceneObj_Beyond_Test
+80902793:SceneObj_Beyond_Test
+80902794:SceneObj_Beyond_Test
+80902795:SceneObj_Beyond_Test
+80902796:SceneObj_Beyond_Test
+80902797:SceneObj_Beyond_Test
+80902798:SceneObj_Beyond_Test
+80902799:SceneObj_Beyond_Test
+80902800:SceneObj_Beyond_Test
+80902801:SceneObj_Beyond_Test
+80902802:SceneObj_Beyond_Test
+80902803:SceneObj_Beyond_Test
+80902804:SceneObj_Beyond_Test
+80902805:SceneObj_Beyond_Test
+80902806:SceneObj_Beyond_Test
+80902807:SceneObj_Beyond_Test
+80902808:SceneObj_Beyond_Test
+80902809:SceneObj_Beyond_Test
+80902810:SceneObj_Beyond_Test
+80902811:SceneObj_Beyond_Test
+80902812:SceneObj_Beyond_Test
+80902813:SceneObj_Beyond_Test
+80902814:SceneObj_Beyond_Test
+80902815:SceneObj_Beyond_Test
+80902816:SceneObj_Beyond_Test
+80902817:SceneObj_Beyond_Test
+80902818:SceneObj_Beyond_Test
+80902819:SceneObj_Beyond_Test
+80902820:SceneObj_Beyond_Test
+80902821:SceneObj_Beyond_Test
+80902822:SceneObj_Beyond_Test
+80902823:SceneObj_Beyond_Test
+80902824:SceneObj_Beyond_Test
+80902825:SceneObj_Beyond_Test
+80902826:SceneObj_Beyond_Test
+80902827:SceneObj_Beyond_Test
+80902828:SceneObj_Beyond_Test
+80902829:SceneObj_Beyond_Test
+80902830:SceneObj_Beyond_Test
+80902831:SceneObj_Beyond_Test
+80902832:SceneObj_Beyond_Test
+80902833:SceneObj_Beyond_Test
+80902834:SceneObj_Beyond_Test
+80902835:SceneObj_Beyond_Test
+80902836:SceneObj_Beyond_Test
+80902837:SceneObj_Beyond_Test
+80902838:SceneObj_Beyond_Test
+80902839:SceneObj_Beyond_Test
+80902840:SceneObj_Beyond_Test
+80902841:SceneObj_Beyond_Test
+80902842:SceneObj_Beyond_Test
+80902843:SceneObj_Beyond_Test
+80902844:SceneObj_Beyond_Test
+80902845:SceneObj_Beyond_Test
+80902846:SceneObj_Beyond_Test
+80902847:SceneObj_Beyond_Test
+80902848:SceneObj_Beyond_Test
+80902849:SceneObj_Beyond_Test
+80902850:SceneObj_Beyond_Test
+80902851:SceneObj_Beyond_Test
+80902852:SceneObj_Beyond_Test
+80902853:SceneObj_Beyond_Test
+80902854:SceneObj_Beyond_Test
+80902855:SceneObj_Beyond_Test
+80902856:SceneObj_Beyond_Test
+80902857:SceneObj_Beyond_Test
+80902858:SceneObj_Beyond_Test
+80902859:SceneObj_Beyond_Test
+80902860:SceneObj_Beyond_Test
+80902861:SceneObj_Beyond_Test
+80902862:SceneObj_Beyond_Test
+80902863:SceneObj_Beyond_Test
+80902864:SceneObj_Beyond_Test
+80902865:SceneObj_Beyond_Test
+80902866:SceneObj_Beyond_Test
+80902867:SceneObj_Beyond_Test
+80902868:SceneObj_Beyond_Test
+80902869:SceneObj_Beyond_Test
+80902870:SceneObj_Beyond_Test
+80902871:SceneObj_Beyond_Test
 90000003:引导者派蒙
 90000006:NPC_Guide_Paimon_UnderWater
 90000008:test开启
@@ -29006,6 +29941,8 @@
 73184010:SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_NormalEnemy_01
 73184011:SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_RareEnemy_01
 73184012:SceneObj_Area_Common_Property_Ani_Prop_SnowballFight_EliteEnemy_01
+73193001:SceneObj_Area_Common_Property_Ani_WhiteBox_CameraLookPoint_01
+73193002:SceneObj_Area_Common_Property_Ani_WhiteBox_CameraPosPoint_01
 73195005:SceneObj_Area_Common_Property_Ani_Prop_VineManSpirit_01
 73195007:SceneObj_Area_Common_Property_Ani_Prop_MaliceEnemy_01
 73195013:SceneObj_Area_Common_Property_Ani_Prop_MaliceEnemy_VisualOnly_01
@@ -29056,6 +29993,10 @@
 73207023:SceneObj_Level_Common_Property_Ani_Prop_LightWall_Huge
 73210006:SceneObj_Level_Common_Property_Ani_Prop_IrminsulDocPollutedBlock_01
 73210013:SceneObj_Level_Common_Property_DreamFallingCombat_CityRotateAixs_01
+73221002:SceneObj_Level_Zd_Property_Ani_Prop_Avalanche
+73221004:SceneObj_Level_Zd_Property_Ani_Prop_FlyingMonsterTide
+73221005:SceneObj_Level_Zd_Property_Ani_Prop_HugeFallingIce
+73221031:SceneObj_Level_Zd_Property_Ani_Prop_FallingRocks_Ambient
 73224004:SceneObj_Area_Nt_Property_Ani_Prop_Common_SimplePlatform
 73224005:SceneObj_Area_Nt_Property_Ani_Prop_Common_SimplePlatform
 73224006:SceneObj_Area_Nt_Property_Ani_Prop_Common_SimplePlatform
@@ -29099,6 +30040,18 @@
 77402017:SceneObject_Hallworld_Ani_Xymj_Prop_Qiuqian_01
 77402101:SceneObject_Hallworld_Ani_Gjmy_Light_Diaodeng_EverLit_01
 77402123:SceneObject_Hallworld_Gjmy_Prop_Spotlight_01
+77402221:SceneObject_Hallworld_Myqp_Chess_Piece
+77402222:SceneObject_Hallworld_Myqp_Chess_Piece
+77402223:SceneObject_Hallworld_Myqp_Chess_Piece
+77402224:SceneObject_Hallworld_Myqp_Chess_Piece
+77402225:SceneObject_Hallworld_Myqp_Chess_Piece
+77402226:SceneObject_Hallworld_Myqp_Chess_Piece
+77402227:SceneObject_Hallworld_Myqp_Chess_Piece
+77402228:SceneObject_Hallworld_Myqp_Chess_Piece
+77402229:SceneObject_Hallworld_Myqp_Chess_Piece
+77402230:SceneObject_Hallworld_Myqp_Chess_Piece
+77402231:SceneObject_Hallworld_Myqp_Chess_Piece
+77402232:SceneObject_Hallworld_Myqp_Chess_Piece
 707111112:SceneObj_Penumbra_Common_Property_Ani_Prop_QuestPlatformMove_01
 707111113:SceneObj_Penumbra_Common_Property_Ani_Prop_QuestPlatformMove_01
 
@@ -29159,8 +30112,10 @@
 45008004:SceneObj_Area_Zd_Property_Ani_Prop_Snowball_Activity_01
 45008010:SceneObj_Activity_Ani_Prop_HumanisticPlay_SnowBall_Vehicle_01
 45008020:Vehicle_Paimon_01
+45008030:[N/A] 798105775
 45008040:Vehicle_VineManRunDoll_01
 45008050:Vehicle_PlayerMiningRobo_01
+45008060:Vehicle_VennessaParkour_01
 
 // 怪物装备
 50004001:木棍
@@ -29341,6 +30296,7 @@
 50004187:MonEquip_Tachi_01
 50004188:MonEquip_Tachi_05
 50004195:MonEquip_Snegurochka_Staff
+50004196:MonEquip_Shield_01_Rock_MonsterChessPve
 50004197:MonEquip_Oprichnik_EnergyShield_TPS_Breakable
 50008001:MonEquip_Axe_01
 50008002:MonEquip_Staff_Fire_01
@@ -29479,6 +30435,7 @@
 50012433:Weapon_Claymore_Metal
 50012435:Weapon_Claymore_Metal
 50012436:Weapon_Claymore_Metal
+50012438:Weapon_Claymore_Metal
 50012501:天空之傲-Equip_Claymore_Dvalin
 50012502:狼的末路-Equip_Claymore_Wolfmound
 50012503:松籁响起之时-Equip_Claymore_Widsith
@@ -29494,6 +30451,7 @@
 50012514:Weapon_Claymore_Metal
 50012515:Weapon_Claymore_Metal
 50012516:Weapon_Claymore_Metal
+50012517:Weapon_Claymore_Metal
 50013101:新手长枪-Equip_Pole_Gewalt
 50013201:铁尖枪-Equip_Pole_Rod
 50013301:白缨枪-Equip_Pole_Ruby
@@ -29654,6 +30612,7 @@
 50015514:Weapon_Bow_Metal
 50015515:Weapon_Bow_Metal
 50015516:Weapon_Bow_Metal
+50015517:Weapon_Bow_Metal
 50016001:TPS_Avatar_AutoWeapon_AssaultRifle_01
 50016002:TPS_Avatar_AutoWeapon_AssaultRifle_Electric_02
 50016003:TPS_Avatar_AutoWeapon_GrenadeLauncher_01
@@ -30328,11 +31287,14 @@
 73176044:SceneObj_Area_Zd_Property_Ani_Prop_DriftingIce_01
 73177008:SceneObj_Area_Fd_Property_Ani_Prop_MecDragonfly
 73181005:SceneObj_Area_NodKrai_Property_Orca_CurveMove_01
+73193003:SceneObj_Level_Common_Property_Ani_Prop_IceQueen_CurveMove_Root
 73195010:SceneObj_Area_Common_Property_Ani_Prop_MaliceEnemyFollowTarget_01
 73196011:SceneObj_Area_Zd_Property_Ani_Prop_VaultTrain_01
 73196037:SceneObj_Quest_Zd_Property_Ani_Prop_FlyingSwordSoul_01
 73196053:SceneObj_Quest_Zd_Property_Ani_Prop_VaultTrain_02
 73213001:SceneObj_Area_Zd_Property_Ani_Prop_ShadowMavuika_01
+73220015:SceneObj_Activity_VennessaEventParkour_FinalPerformance_01
+73221010:SceneObj_Level_Zd_Property_Ani_Prop_SpecialDogSledding
 74045027:SceneObj_Area_Zd_Property_Ani_Prop_TransferStationTrain_02
 74045033:SceneObj_Stages_Common_Property_Ani_Prop_MarkOfLife_01
 74047055:SceneObj_Area_Zd_Property_Ani_Prop_TransferStationTrain_01
@@ -30340,6 +31302,7 @@
 74051030:SceneObj_Area_Zd_Property_Ani_Prop_TransferStationTrain_01
 74053009:SceneObj_Area_Zd_Property_Ani_Prop_PlayerTrain_03_V7_1_MainQuest
 74056012:SceneObj_Area_Zd_Property_Ani_Prop_TransferStationTrain_01
+74058007:SceneObj_Area_Zd_Property_Ani_Prop_TransferStationTrain_02
 77015012:SceneObj_Homeworld_Exterior_Nt_Build_FireBalloon_01
 707111116:SceneObj_Area_Fd_Property_Ani_Prop_Waterwayship_02
 
@@ -30897,6 +31860,7 @@
 73176079:SceneObj_Area_Property_Ani_Prop_SnezhnayaSeelieBase_01
 73177040:SceneObj_Gear_Operator_Normal_FollowMove_Operator_V67_02
 73182020:SceneObj_Gear_Operator_Invisible_Operator_FollowMove
+73221016:SceneObj_Indoor_Zd_Property_Ani_Prop_SeatArrangement_Worktop_01
 74030058:SceneObj_Gear_Operator_Invisible_Operator_05
 74033007:SceneObj_Gear_ElemForce_Base
 77015013:SceneObj_Homeworld_Exterior_Nt_Build_FireBalloon_Summon_Operator

@@ -32,5 +32,8 @@ namespace GrasscutterTools.Game.Data.Excels
 
         [JsonProperty("order")]
         public int Order { get; set; }
+
+        [JsonProperty("stepDescTextMapHash")]
+        public long StepDescTextMapHash { get; set; }
     }
 }

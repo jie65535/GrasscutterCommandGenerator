@@ -115,6 +115,7 @@
 243:Prismatic Crystal
 244:Celebration Chronal Nexus
 245:Celebration Chronal Nexus
+246:Ode of Aspiration
 315:Mondstadt Reputation EXP
 317:Liyue Reputation EXP
 314:Inazuma Reputation EXP
@@ -133,6 +134,7 @@
 405:Eastern Threat Suppression
 406:Central Threat Suppression
 407:Northern Threat Suppression
+408:Festive Cheer
 
 // Material
 // Fire Master Avatar Talent Item
@@ -267,7 +269,9 @@
 4137:Valeriy
 4140:Vodyanitsa
 4143:Vesna
+4147:Danica
 4148:Alyosha
+4149:Anastasya
 4150:Odette
 
 // Adsorbate
@@ -431,7 +435,9 @@
 5137:Valeriy's Stella Fortuna
 5140:Vodyanitsa's Stella Fortuna
 5143:Vesna's Stella Fortuna
+5147:Danica's Stella Fortuna
 5148:Alyosha's Stella Fortuna
+5149:Anastasya's Stella Fortuna
 5150:Odette's Stella Fortuna
 
 // Avatar Talent Material
@@ -557,7 +563,9 @@
 6137:Valeriy's Stella Fortuna
 6140:Vodyanitsa's Stella Fortuna
 6143:Vesna's Stella Fortuna
+6147:Danica's Stella Fortuna
 6148:Alyosha's Stella Fortuna
+6149:Anastasya's Stella Fortuna
 6150:Odette's Stella Fortuna
 
 // Cricket
@@ -761,6 +769,8 @@
 121743:Special Ice Cream Container
 121744:Danica's Special Tea and Treats
 121747:Splendid Gift Box
+121780:Special Ice Cream Container
+121781:Special Ice Cream Container
 200008:Moon Lights the Sky, Spring Blossoms High
 
 // Elem Crystal
@@ -1506,6 +1516,11 @@
 132058:Royal Snowrealm Okroshkas
 132059:Royal Snowball Blooms Atop Snowfields
 132060:Royal Caviar Blini
+132061:Grace of Everwinter
+132062:Order of the Morning
+132063:Suspicious Berry Crumble Roll
+132064:Berry Crumble Roll
+132065:Delicious Berry Crumble Roll
 111006:Heatshield Potion
 111007:Desiccant Potion
 111008:Frostshield Potion
@@ -1522,6 +1537,255 @@
 111019:Forest Essential Oil
 111029:"Pure Water"
 111032:Strength Tonic
+
+// Exchange
+100011:Mushroom
+100012:Sweet Flower
+100013:Carrot
+100014:Radish
+100015:Snapdragon
+100016:Mint
+100017:Wheat
+100018:Cabbage
+100019:Silver Lotus
+100020:Pinecone
+100021:Wolfhook
+100022:Valberry
+100023:Cecilia
+100024:Windwheel Aster
+100025:Philanemo Mushroom
+100026:Lotus Head
+100027:Jueyun Chili
+100028:Noctilucous Jade
+100029:Silk Flower
+100030:Glaze Lily
+100031:Qingxin
+100032:Horsetail
+100033:Starconch
+100034:Violetgrass
+100051:Berry
+100052:Mist Flower Corolla
+100053:Flaming Flower Stamen
+100054:Electro Crystal
+100055:Small Lamp Grass
+100056:Calla Lily
+100057:Dandelion Seed
+100058:Cor Lapis
+100061:Raw Meat
+100062:Bird Egg
+100063:Matsutake
+100064:Fowl
+100072:Butterfly Wings
+100073:Crab
+100074:Crab Roe
+100075:Salt
+100076:Onion
+100077:Pepper
+100078:Milk
+100079:Tomato
+100080:Potato
+100081:Frog
+100082:Luminescent Spine
+100083:Lizard Tail
+100084:Fish
+100085:Crystal Core
+100086:Raw Meat (S)
+100087:Fowl (S)
+100088:Tofu
+100089:Almond
+100090:Loach Pearl
+100091:Bamboo Shoot
+100092:Rice
+100093:Shrimp Meat
+100094:Chilled Meat
+100095:Eel Meat
+100096:Glabrous Beans
+100097:Mysterious Meat
+100098:Coffee Beans
+100099:Fermented Juice
+100100:Rye
+110017:Honey
+101001:Iron Chunk
+101002:White Iron Chunk
+101003:Crystal Chunk
+101004:Magical Crystal Chunk
+101006:Starsilver
+101008:Amethyst Lump
+101009:Condessence Crystal
+101010:Rainbowdrop Crystal
+101101:Northlander Sword Billet
+101102:Northlander Bow Billet
+101103:Northlander Claymore Billet
+101104:Northlander Catalyst Billet
+101105:Northlander Polearm Billet
+101111:Midlander Sword Billet
+101112:Midlander Bow Billet
+101113:Midlander Claymore Billet
+101114:Midlander Catalyst Billet
+101115:Midlander Polearm Billet
+101116:Borderland Sword Billet
+101117:Borderland Bow Billet
+101118:Borderland Claymore Billet
+101119:Borderland Catalyst Billet
+101120:Borderland Polearm Billet
+101201:Onikabuto
+101202:Sakura Bloom
+101203:Crystal Marrow
+101204:Dendrobium
+101205:Naku Weed
+101206:Sea Ganoderma
+101207:Sango Pearl
+101208:Amakumo Fruit
+101209:Fluorescent Fungus
+101210:Seagrass
+101211:Lavender Melon
+101213:Rukkhashava Mushrooms
+101214:Padisarah
+101215:Nilotpala Lotus
+101216:Harra Fruit
+101217:Kalpalata Lotus
+101218:Zaytun Peach
+101219:Sumeru Rose
+101220:Henna Berry
+101221:Ajilenakh Nut
+101222:Sand Grease Pupa
+101223:Mourning Flower
+101224:Trishiraite
+101225:Scarab
+101228:Viparyas
+101229:Pluie Lotus
+101231:Marcotte
+101232:Beryl Conch
+101233:Romaritime Flower
+101234:Tidalga
+101235:Lumidouce Bell
+101236:Rainbow Rose
+101237:Lumitoile
+101238:Lakelight Lily
+101239:Subdetection Unit
+101240:Spring of the First Dewdrop
+101241:Clearwater Jade
+101242:Chenyu Adeptea
+101243:Grainfruit
+101245:Spinel Fruit
+101246:Cacahuatl
+101247:Sprayfeather Gill
+101248:Brilliant Chrysanthemum
+101249:Quenepa Berry
+101250:Saurian Claw Succulent
+101251:Embercore Flower
+101252:Glowing Hornshroom
+101253:Withering Purpurbloom
+101254:Skysplit Gembloom
+101255:Dracolite
+101256:Red Berryshroom
+101257:Portable Bearing
+101259:Icy Pebble
+101261:Frostlamp Flower
+101262:Nocturnal Blossom
+101263:Moonfall Silver
+101264:Lakkaberry
+101265:Midsommar Berry
+101268:Winter Icelea
+101269:Pine Amber
+101270:Teardrop of the Moon
+101271:Windrest Flower
+101272:Etherwing Moth
+101273:Fairy Wormwood
+101274:Kristallfold
+101275:Frostfairy Flower
+101276:Flockingweed
+101277:Golden Fern
+101278:Red Beet
+101279:Glaciafruit
+101280:Snowball Flower
+101281:Rimecurrant
+101282:Lumifluorite
+101285:Lanternberry
+101401:Fabric
+101402:Red Dye
+101403:Yellow Dye
+101404:Blue Dye
+100618:Strange Tooth
+100619:Empowered Dragontooth
+110000:Crafted Items
+110001:Flour
+110002:Cream
+110003:Smoked Fowl
+110004:Butter
+110005:Ham
+110006:Sugar
+110008:Jam
+110009:Cheese
+110010:Bacon
+110011:Sausage
+110012:Smoked Fish
+110013:Dried Fish
+110014:Spice
+110015:Smetana
+110016:Rye Flour
+131000:Medaka
+131001:Glaze Medaka
+131002:Sweet-Flower Medaka
+131003:Aizen Medaka
+131004:Dawncatcher
+131005:Crystalfish
+131006:Lunged Stickleback
+131007:Betta
+131008:Venomspine Fish
+131009:Akai Maou
+131010:Snowstrider
+131011:Golden Koi
+131012:Rusty Koi
+131013:Brown Shirakodai
+131014:Purple Shirakodai
+131015:Tea-Colored Shirakodai
+131016:Abiding Angelfish
+131017:Raimei Angelfish
+131019:Pufferfish
+131020:Bitter Pufferfish
+131021:Divda Ray
+131022:Formalo Ray
+131023:True Fruit Angler
+131024:Peach of the Deep Waves
+131025:Sandstorm Angler
+131026:Sunset Cloud Angler
+131027:Lazurite Axe Marlin
+131028:Halcyon Jade Axe Marlin
+131029:Streaming Axe Marlin
+131030:Rippling Heartfeather Bass
+131031:Blazing Heartfeather Bass
+131032:Maintenance Mek: Initial Configuration
+131033:Maintenance Mek: Water Body Cleaner
+131034:Maintenance Mek: Situation Controller
+131035:Maintenance Mek: Platinum Collection
+131036:Maintenance Mek: Gold Leader
+131037:Jade Heartfeather Bass
+131038:Floral Rapidfighting Fish
+131039:Diving Rapidfighting Fish
+131040:Magma Rapidfighting Fish
+131041:Greenwave Sunfish
+131042:Dusk Sunfish
+131043:Phony Phlogiston Unihornfish
+131044:Pseudoshark Unihornfish
+131045:Secret Source Scout Sweeper
+131046:Common Axehead Fish
+131047:Frosted Axehead Fish
+131048:Blazing Axehead Fish
+131049:Veggie Mauler Shark
+131050:Neon Mauler Shark
+131051:Azuregaze Crystal-Eye
+131052:Nightgaze Crystal-Eye
+131053:Cerulean Doppeldrake
+131054:Charcoal Snowfin
+131055:Cream Snowfin
+131056:Moonlight Snowfin
+131057:Ruby Starbloom Fish
+131058:Frostpetal Starbloom Fish
+131059:Iridescent Starbloom Fish
+200001:Lantern Fiber
+200002:Wick Material
+200003:Plaustrite Shard
 
 // Notice Add Hp
 100001:Apple
@@ -1869,256 +2133,12 @@
 132054:Mitya's Ice Cream
 132055:Valeriy's Ice Cream
 132057:Royal Medovik
+132066:Anastasya-Themed Ice Cream
+132067:Danica-Themed Ice Cream
+132068:Suspicious Tea Party Prelude: Lucky Latte
+132069:Tea Party Prelude: Lucky Latte
+132070:Delicious Tea Party Prelude: Lucky Latte
 121374:Apple Cider
-
-// Exchange
-100011:Mushroom
-100012:Sweet Flower
-100013:Carrot
-100014:Radish
-100015:Snapdragon
-100016:Mint
-100017:Wheat
-100018:Cabbage
-100019:Silver Lotus
-100020:Pinecone
-100021:Wolfhook
-100022:Valberry
-100023:Cecilia
-100024:Windwheel Aster
-100025:Philanemo Mushroom
-100026:Lotus Head
-100027:Jueyun Chili
-100028:Noctilucous Jade
-100029:Silk Flower
-100030:Glaze Lily
-100031:Qingxin
-100032:Horsetail
-100033:Starconch
-100034:Violetgrass
-100051:Berry
-100052:Mist Flower Corolla
-100053:Flaming Flower Stamen
-100054:Electro Crystal
-100055:Small Lamp Grass
-100056:Calla Lily
-100057:Dandelion Seed
-100058:Cor Lapis
-100061:Raw Meat
-100062:Bird Egg
-100063:Matsutake
-100064:Fowl
-100072:Butterfly Wings
-100073:Crab
-100074:Crab Roe
-100075:Salt
-100076:Onion
-100077:Pepper
-100078:Milk
-100079:Tomato
-100080:Potato
-100081:Frog
-100082:Luminescent Spine
-100083:Lizard Tail
-100084:Fish
-100085:Crystal Core
-100086:Raw Meat (S)
-100087:Fowl (S)
-100088:Tofu
-100089:Almond
-100090:Loach Pearl
-100091:Bamboo Shoot
-100092:Rice
-100093:Shrimp Meat
-100094:Chilled Meat
-100095:Eel Meat
-100096:Glabrous Beans
-100097:Mysterious Meat
-100098:Coffee Beans
-100099:Fermented Juice
-100100:Rye
-110017:Honey
-101001:Iron Chunk
-101002:White Iron Chunk
-101003:Crystal Chunk
-101004:Magical Crystal Chunk
-101006:Starsilver
-101008:Amethyst Lump
-101009:Condessence Crystal
-101010:Rainbowdrop Crystal
-101101:Northlander Sword Billet
-101102:Northlander Bow Billet
-101103:Northlander Claymore Billet
-101104:Northlander Catalyst Billet
-101105:Northlander Polearm Billet
-101111:Midlander Sword Billet
-101112:Midlander Bow Billet
-101113:Midlander Claymore Billet
-101114:Midlander Catalyst Billet
-101115:Midlander Polearm Billet
-101116:Borderland Sword Billet
-101117:Borderland Bow Billet
-101118:Borderland Claymore Billet
-101119:Borderland Catalyst Billet
-101120:Borderland Polearm Billet
-101201:Onikabuto
-101202:Sakura Bloom
-101203:Crystal Marrow
-101204:Dendrobium
-101205:Naku Weed
-101206:Sea Ganoderma
-101207:Sango Pearl
-101208:Amakumo Fruit
-101209:Fluorescent Fungus
-101210:Seagrass
-101211:Lavender Melon
-101213:Rukkhashava Mushrooms
-101214:Padisarah
-101215:Nilotpala Lotus
-101216:Harra Fruit
-101217:Kalpalata Lotus
-101218:Zaytun Peach
-101219:Sumeru Rose
-101220:Henna Berry
-101221:Ajilenakh Nut
-101222:Sand Grease Pupa
-101223:Mourning Flower
-101224:Trishiraite
-101225:Scarab
-101228:Viparyas
-101229:Pluie Lotus
-101231:Marcotte
-101232:Beryl Conch
-101233:Romaritime Flower
-101234:Tidalga
-101235:Lumidouce Bell
-101236:Rainbow Rose
-101237:Lumitoile
-101238:Lakelight Lily
-101239:Subdetection Unit
-101240:Spring of the First Dewdrop
-101241:Clearwater Jade
-101242:Chenyu Adeptea
-101243:Grainfruit
-101245:Spinel Fruit
-101246:Cacahuatl
-101247:Sprayfeather Gill
-101248:Brilliant Chrysanthemum
-101249:Quenepa Berry
-101250:Saurian Claw Succulent
-101251:Embercore Flower
-101252:Glowing Hornshroom
-101253:Withering Purpurbloom
-101254:Skysplit Gembloom
-101255:Dracolite
-101256:Red Berryshroom
-101257:Portable Bearing
-101259:Icy Pebble
-101261:Frostlamp Flower
-101262:Nocturnal Blossom
-101263:Moonfall Silver
-101264:Lakkaberry
-101265:Midsommar Berry
-101268:Winter Icelea
-101269:Pine Amber
-101270:Teardrop of the Moon
-101271:Windrest Flower
-101272:Etherwing Moth
-101273:Fairy Wormwood
-101274:Kristallfold
-101275:Frostfairy Flower
-101276:Flockingweed
-101277:Golden Fern
-101278:Red Beet
-101279:Glaciafruit
-101280:Snowball Flower
-101281:Rimecurrant
-101282:Lumifluorite
-101285:Lanternberry
-101401:Fabric
-101402:Red Dye
-101403:Yellow Dye
-101404:Blue Dye
-100618:Strange Tooth
-100619:Empowered Dragontooth
-110000:Crafted Items
-110001:Flour
-110002:Cream
-110003:Smoked Fowl
-110004:Butter
-110005:Ham
-110006:Sugar
-110008:Jam
-110009:Cheese
-110010:Bacon
-110011:Sausage
-110012:Smoked Fish
-110013:Dried Fish
-110014:Spice
-110015:Smetana
-110016:Rye Flour
-131000:Medaka
-131001:Glaze Medaka
-131002:Sweet-Flower Medaka
-131003:Aizen Medaka
-131004:Dawncatcher
-131005:Crystalfish
-131006:Lunged Stickleback
-131007:Betta
-131008:Venomspine Fish
-131009:Akai Maou
-131010:Snowstrider
-131011:Golden Koi
-131012:Rusty Koi
-131013:Brown Shirakodai
-131014:Purple Shirakodai
-131015:Tea-Colored Shirakodai
-131016:Abiding Angelfish
-131017:Raimei Angelfish
-131019:Pufferfish
-131020:Bitter Pufferfish
-131021:Divda Ray
-131022:Formalo Ray
-131023:True Fruit Angler
-131024:Peach of the Deep Waves
-131025:Sandstorm Angler
-131026:Sunset Cloud Angler
-131027:Lazurite Axe Marlin
-131028:Halcyon Jade Axe Marlin
-131029:Streaming Axe Marlin
-131030:Rippling Heartfeather Bass
-131031:Blazing Heartfeather Bass
-131032:Maintenance Mek: Initial Configuration
-131033:Maintenance Mek: Water Body Cleaner
-131034:Maintenance Mek: Situation Controller
-131035:Maintenance Mek: Platinum Collection
-131036:Maintenance Mek: Gold Leader
-131037:Jade Heartfeather Bass
-131038:Floral Rapidfighting Fish
-131039:Diving Rapidfighting Fish
-131040:Magma Rapidfighting Fish
-131041:Greenwave Sunfish
-131042:Dusk Sunfish
-131043:Phony Phlogiston Unihornfish
-131044:Pseudoshark Unihornfish
-131045:Secret Source Scout Sweeper
-131046:Common Axehead Fish
-131047:Frosted Axehead Fish
-131048:Blazing Axehead Fish
-131049:Veggie Mauler Shark
-131050:Neon Mauler Shark
-131051:Azuregaze Crystal-Eye
-131052:Nightgaze Crystal-Eye
-131053:Cerulean Doppeldrake
-131054:Charcoal Snowfin
-131055:Cream Snowfin
-131056:Moonlight Snowfin
-131057:Ruby Starbloom Fish
-131058:Frostpetal Starbloom Fish
-131059:Iridescent Starbloom Fish
-200001:Lantern Fiber
-200002:Wick Material
-200003:Plaustrite Shard
 
 // Fish Bait
 111023:Fruit Paste Bait
@@ -4117,6 +4137,8 @@
 129001:Tears Among the Stars
 129002:Obsidian Ancient Name
 129003:Moon-Prayer Blossom From Columbina
+129004:Memories Before "Dawn"
+129005:Orb of Fulfilled Wishes
 120752:[CHS] - （test）锈舵酒吧菜单
 120753:Strange Message
 120754:Wangshan Hall Backup Key
@@ -4936,6 +4958,14 @@
 121741:[CHS] - (test)斯露德的手镯
 121745:Clue Image: Minecart
 121746:Clue Image: Furnace Ash
+121748:Portable "Palace Maid Special Training Program" Calendar
+121749:Palace Maid Special Training Program
+121750:Morozova's Notes
+121751:Morozova's Notes
+121752:Morozova's Notes
+121753:Morozova's Notes
+121779:Morozova's Notes
+121754:Postelnitskaya Court Housekeeping Manual
 121755:Letter Copy
 121756:Suspicious Advertisement
 121757:Between the Newspaper Pages
@@ -4949,6 +4979,7 @@
 121771:Case Record (II)
 121772:Case Record (III)
 121773:Case Record (IV)
+121777:A Letter from the Fatui
 220068:[CHS] - (test)赤沙石板
 339901:Beginner Player Badge
 339902:Advanced Player Badge
@@ -4978,6 +5009,25 @@
 
 // Beyond Costume Selectable Chest
 115047:Set Gift Box: Gallop
+
+// Selectable Chest
+116002:BP Bounty
+116003:BP Pick 1 of 3 Test Bundle
+116004:Guidance of the Land of Wind
+116005:Philosophies of the Land of Wind
+116006:Guidance of the Land of Geo
+116007:Philosophies of the Land of Geo
+116008:[CHS] - (test)BP免费高级礼包
+116009:[CHS] - (test)BP付费高级礼包
+116010:Guidance of the Land of Thunder
+116011:Philosophies of the Land of Thunder
+116012:Guidance of the Land of Verdure
+116013:Philosophies of the Land of Verdure
+116014:Guide to the Original Current
+116015:Philosophies of the Original Current
+116016:Guides of a Journey
+116017:Philosophies of a Journey
+116018:Traveling Bounties
 
 // Avatar Material
 104101:Brilliant Diamond Sliver
@@ -5337,6 +5387,10 @@
 113091:Severed Tail of the Sky-Roamer
 113092:Vagabond's Cracked Armor
 113093:Shattered Stability Anchor
+113094:Effulgent Illusion's Armor
+113095:Effulgent Illusion's Crown
+113096:Effulgent Illusion's Essence
+113097:Damaged Flint
 114001:Tile of Decarabian's Tower
 114002:Debris of Decarabian's City
 114003:Fragment of Decarabian's Epic
@@ -5460,25 +5514,7 @@
 200127:Golden Strings
 200128:Refined Heart
 200129:Tea-Scented Tassel
-
-// Selectable Chest
-116002:BP Bounty
-116003:BP Pick 1 of 3 Test Bundle
-116004:Guidance of the Land of Wind
-116005:Philosophies of the Land of Wind
-116006:Guidance of the Land of Geo
-116007:Philosophies of the Land of Geo
-116008:[CHS] - (test)BP免费高级礼包
-116009:[CHS] - (test)BP付费高级礼包
-116010:Guidance of the Land of Thunder
-116011:Philosophies of the Land of Thunder
-116012:Guidance of the Land of Verdure
-116013:Philosophies of the Land of Verdure
-116014:Guide to the Original Current
-116015:Philosophies of the Original Current
-116016:Guides of a Journey
-116017:Philosophies of a Journey
-116018:Traveling Bounties
+200130:Condensed Crystallum
 
 // Consume Batch Use
 107009:Fragile Resin
@@ -5514,6 +5550,8 @@
 117029:Domain Reliquary: Tier I
 117030:Domain Reliquary: Tier II
 117031:Domain Reliquary: Tier I
+117032:Domain Reliquary: Tier II
+117033:Domain Reliquary: Tier I
 
 // Spice Food
 101715:Fragrant Vegetarian Abalone
@@ -6034,6 +6072,8 @@
 109670:Recipe: Caviar Blini
 109671:Recipe: Solyanka
 109672:Recipe: Snowy Nocturne
+109673:Recipe: Berry Crumble Roll
+109674:Recipe: Tea Party Prelude: Lucky Latte
 111020:Small Pretty Crystal
 111021:Medium Pretty Crystal
 111022:Big Pretty Crystal
@@ -6157,6 +6197,7 @@
 222003:"Swirling Scene in a Bottle"
 222004:Scroll of the Fiery Firmament
 222005:Sphere of Fleeting Shadow
+222006:Winterlight Frostpane
 
 // Home Seed
 130001:Silk Flower Seed
@@ -6844,6 +6885,9 @@
 210301:Snezhnaya: Snow Wings
 210302:Achievement: Stillness
 210303:Travel Notes: Sacred Spirit
+210304:Anastasya: Miracle
+210305:Danica: Haven
+210306:Travel Notes: Bequeathed Bounty
 
 // Avatar Trace
 215001:Echo: Dandelion Knight
@@ -7030,6 +7074,7 @@
 
 // Change Ornament
 220141:Mitya's Accessory Box
+220142:A Small Gift for Danica
 
 // Fireworks
 223001:The Mountain Clouds Let Down Golden Rain
@@ -7286,6 +7331,14 @@
 318218:Expert Guidance
 318219:Time to Work
 318220:Comforting the Clerk
+318221:Happy Days
+318222:Dignified Poise
+318223:Leisurely Moment
+318224:Ready and Relaxed
+318225:Casual Stretches
+318226:Leisurely Moment
+318227:Feathermoon Ring Dance
+318228:Adeptal Countenance
 
 // Music Game Book Theme
 319001:Fantastical Marvel
@@ -7469,6 +7522,7 @@
 326145:Columbina
 326146:Illuga
 326147:Varka
+326148:Linnea
 326500:Undivided Heart
 326501:Cold-Blooded Strike
 326502:Steady Breathing
@@ -7626,6 +7680,7 @@
 326654:Ode to Ascension
 326655:"For None May Take From Us Our Freedom of Song"
 326656:Dawn's Return
+326657:Master Adventurer
 327000:Magic Guide
 327001:Sacrificial Fragments
 327002:Skyward Atlas
@@ -7835,6 +7890,8 @@
 328087:Elemental Transfiguration: Overload Blessing
 328088:Zeitlind
 328089:Elemental Transfiguration: Burning Blessing
+328090:The Eye of Ibni-Belum
+328091:Elemental Transfiguration: Frozen Blessing
 329000:Elemental Resonance: Woven Ice
 329001:Elemental Resonance: Shattering Ice
 329002:Elemental Resonance: Woven Waters
@@ -7958,6 +8015,7 @@
 329120:Feasting in a Shared Toast
 329121:Return of the Three Moons
 329122:Streaming Song
+329123:To the Moon
 334000:Ganyu
 334001:Kaeya
 334002:Chongyun
@@ -8106,6 +8164,7 @@
 334145:Columbina
 334146:Illuga
 334147:Varka
+334148:Linnea
 334500:Undivided Heart
 334501:Cold-Blooded Strike
 334502:Steady Breathing
@@ -8263,6 +8322,7 @@
 334654:Ode to Ascension
 334655:"For None May Take From Us Our Freedom of Song"
 334656:Dawn's Return
+334657:Master Adventurer
 335000:Magic Guide
 335001:Sacrificial Fragments
 335002:Skyward Atlas
@@ -8472,6 +8532,8 @@
 336087:Elemental Transfiguration: Overload Blessing
 336088:Zeitlind
 336089:Elemental Transfiguration: Burning Blessing
+336090:The Eye of Ibni-Belum
+336091:Elemental Transfiguration: Frozen Blessing
 337000:Elemental Resonance: Woven Ice
 337001:Elemental Resonance: Shattering Ice
 337002:Elemental Resonance: Woven Waters
@@ -8595,6 +8657,7 @@
 337120:Feasting in a Shared Toast
 337121:Return of the Three Moons
 337122:Streaming Song
+337123:To the Moon
 
 // Gcg Card
 330000:Ganyu
@@ -8745,6 +8808,7 @@
 330145:Columbina
 330146:Illuga
 330147:Varka
+330148:Linnea
 330500:Undivided Heart
 330501:Cold-Blooded Strike
 330502:Steady Breathing
@@ -8902,6 +8966,7 @@
 330654:Ode to Ascension
 330655:"For None May Take From Us Our Freedom of Song"
 330656:Dawn's Return
+330657:Master Adventurer
 331000:Magic Guide
 331001:Sacrificial Fragments
 331002:Skyward Atlas
@@ -9111,6 +9176,8 @@
 332087:Elemental Transfiguration: Overload Blessing
 332088:Zeitlind
 332089:Elemental Transfiguration: Burning Blessing
+332090:The Eye of Ibni-Belum
+332091:Elemental Transfiguration: Frozen Blessing
 333000:Elemental Resonance: Woven Ice
 333001:Elemental Resonance: Shattering Ice
 333002:Elemental Resonance: Woven Waters
@@ -9234,6 +9301,7 @@
 333120:Feasting in a Shared Toast
 333121:Return of the Three Moons
 333122:Streaming Song
+333123:To the Moon
 
 // Gcg Card Back
 339000:Origin
@@ -9345,8 +9413,8 @@
 341802:Super Awesome Magic Key
 341803:A Touch of Frost in Scorching Summer!
 341901:Unbreakable: Durandarte
-341902:Exaiphanes Blade
-341903:Exaiphanes Blade
+341902:Exaiphanes Blade: First Light
+341903:Exaiphanes Blade: Brilliance
 
 // Furniture Suite Formula
 350001:Adventurer Camp
@@ -9458,6 +9526,15 @@
 350109:Solitary Light in the Long Night
 350110:Promising Workshops
 350111:Crescent Moon Serenity
+350112:A Stay Before the Curtains Rise
+350113:Hospitality in Every Detail
+350114:A Moment of Quiet Contemplation
+350115:Cozy Home by the Hearth
+350116:A Corner of the Frostbound City
+350117:Snow-Covered Pond
+350118:A Fine Vintage Brewed from Memories
+350119:Stronghold of Iron Discipline
+350120:Home in the Glow of Lanterns
 
 // Furniture Formula
 380101:Timber Wall With Jade Eaves
@@ -10847,6 +10924,31 @@
 380487:Dreams in the Dancing Light
 380488:Night Winds Roam with Evening Stars
 380489:Factory Floor Lamp: Reliable Illumination
+381351:Theater Mirror: Gleam of Passing Shadows
+381352:Dining Round Table: Mirthful Feast
+381353:Court Long Table: Quietude of the Long Night
+381354:Court Round Table: Moment of Repose
+382138:Court Chair: Dignified Bearing
+382328:Court Carpet: Wreath of White Plumes
+384527:Theater Painting: Swirling Frost Feathers
+384528:Theater Fireplace: Snowmelt Warmth
+384529:Court Painting: Branched Lightning
+383444:Theater Ornament: Prismatic Frostlight
+383445:Dining Beverage Dispenser: Brimming Fragrance
+383446:Dining Beverage Dispenser: Bouquet Awaiting the Tap
+383447:Dining Teapot: Flavor Sealed in Celadon
+383448:Dining Drinkware: Lines Traced in Gold
+394854:A Gift for Lifting the Veil
+394133:Town Railing: Protective Border
+391030:Town Flooring: Support
+394336:Metal Long Table: A Steadfast Surface
+394228:Metal Square Stool: Orderly Case Files
+391031:Metal Floor: Iron Rails in Formation
+393520:Metal Bookshelf: Volumes in Order
+380108:Frost-Patterned Wall of the Grand Hall
+380308:Grand Hall's Orderly Dome
+380208:Grand Hall's Unadorned Stone
+380508:Crystalline Splendor of the Grand Hall
 
 // Furniture
 369101:Jade-Eyed Cat
@@ -10981,6 +11083,8 @@
 368221:Vodyanitsa
 368222:Valeriy
 368223:Mitya
+368224:Anastasya
+368225:Danica
 360101:Timber Wall With Jade Eaves
 360102:Dark Wood Arch Wall
 360201:Traditional Cedar Flooring
@@ -13376,6 +13480,40 @@
 360487:Dreams in the Dancing Light
 360488:Night Winds Roam with Evening Stars
 360489:Factory Floor Lamp: Reliable Illumination
+360108:Frost-Patterned Wall of the Grand Hall
+360308:Grand Hall's Orderly Dome
+360208:Grand Hall's Unadorned Stone
+360508:Crystalline Splendor of the Grand Hall
+364308:Crystal-Set Door of the Great Hall
+364408:Sturdy Support of the Great Hall
+375108:Snezhnayan Estate: Frostcrystal Great Hall
+361351:Theater Mirror: Gleam of Passing Shadows
+361352:Dining Round Table: Mirthful Feast
+361353:Court Long Table: Quietude of the Long Night
+361354:Court Round Table: Moment of Repose
+362138:Court Chair: Dignified Bearing
+362328:Court Carpet: Wreath of White Plumes
+364527:Theater Painting: Swirling Frost Feathers
+364528:Theater Fireplace: Snowmelt Warmth
+364529:Court Painting: Branched Lightning
+363444:Theater Ornament: Prismatic Frostlight
+363445:Dining Beverage Dispenser: Brimming Fragrance
+363446:Dining Beverage Dispenser: Bouquet Awaiting the Tap
+363447:Dining Teapot: Flavor Sealed in Celadon
+363448:Dining Drinkware: Lines Traced in Gold
+374854:A Gift for Lifting the Veil
+374855:Celebration Stage: A Path Forged Through Healing
+371030:Town Flooring: Support
+371031:Metal Floor: Iron Rails in Formation
+374133:Town Railing: Protective Border
+374856:Sky Racer
+374857:Shackles That Bind the Past
+374858:Blade That Forged the Future
+374336:Metal Long Table: A Steadfast Surface
+373520:Metal Bookshelf: Volumes in Order
+374228:Metal Square Stool: Orderly Case Files
+372530:Snowfield Grass: A Little Touch of Whimsy
+372245:Snow-Capped Rock
 360001:Wall 1
 360002:Wall 2
 360003:Floor 1
