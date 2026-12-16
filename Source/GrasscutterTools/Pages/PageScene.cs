@@ -113,27 +113,19 @@ namespace GrasscutterTools.Pages
             }
             ChkIncludeSceneId.Enabled = true;
 
-            // 可以直接弃用 scene 命令
-            var name = ListScenes.SelectedItem as string;
-            var id = ItemMap.ToId(name);
-            if (RbListScene.Checked)
+            var id = ItemMap.ToId((string)ListScenes.SelectedItem);
+            if (RbListScene.Checked) GenerateDestination("Scene", id);
+            else if (RbListDungeons.Checked) GenerateDestination("Dungeon", id);
+            else if (RbListCutScene.Checked) GenerateDestination("Cutscene", id);
+        }
+
+        internal void GenerateDestination(string kind, int id)
+        {
+            switch (kind)
             {
-                if (CommandVersion.Check(CommandVersion.V1_2_2))
-                {
-                    SetCommand("/tp", $"0 400 0 {id}");
-                }
-                else
-                {
-                    SetCommand("/scene", id.ToString());
-                }
-            }
-            else if (RbListDungeons.Checked)
-            {
-                SetCommand("/dungeon", id.ToString());
-            }
-            else if (RbListCutScene.Checked)
-            {
-                SetCommand("/cutscene", id.ToString());
+                case "Scene": QuickCommands.Scene(SetCommand, id); break;
+                case "Dungeon": SetCommand("/dungeon", id.ToString()); break;
+                case "Cutscene": SetCommand("/cutscene", id.ToString()); break;
             }
         }
 
@@ -142,19 +134,25 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void BtnTeleport_Click(object sender, EventArgs e)
         {
-            string args = $"{NUDTpX.Value} {NUDTpY.Value} {NUDTpZ.Value}";
-            if (ChkIncludeSceneId.Checked && RbListScene.Checked && ListScenes.SelectedIndex != -1)
-                args += $" {GameData.Scenes.Ids[ListScenes.SelectedIndex]}";
-            SetCommand("/tp", args);
+            // A filtered list index no longer corresponds to the full scene table.
+            int? scene = ChkIncludeSceneId.Checked && RbListScene.Checked && ListScenes.SelectedItem is string selected
+                ? ItemMap.ToId(selected) : null;
+            GenerateTeleport($"{NUDTpX.Value} {NUDTpY.Value} {NUDTpZ.Value}", scene);
         }
+
+        internal void GenerateTeleport(string coordinates, int? scene) =>
+            SetCommand("/tp", scene.HasValue ? $"{coordinates} {scene}" : coordinates);
 
         /// <summary>
         /// 冻结游戏时间
         /// </summary>
         private void BtnFreezeTime_Click(object sender, EventArgs e)
         {
-            SetCommand("/prop", "is_game_time_locked  on");
+            GenerateTimeLock(true);
         }
+
+        internal void GenerateTimeLock(bool locked) =>
+            SetCommand("/prop", "is_game_time_locked " + (locked ? "on" : "off"));
 
         private void ListScenes_MeasureItem(object sender, System.Windows.Forms.MeasureItemEventArgs e)
         {

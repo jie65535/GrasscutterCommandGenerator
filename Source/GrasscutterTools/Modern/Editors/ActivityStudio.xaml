@@ -1,0 +1,119 @@
+<UserControl x:Class="GrasscutterTools.Modern.ActivityStudio" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="clr-namespace:GrasscutterTools.Modern"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Foreground="{DynamicResource Ink}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{DynamicResource StudioTools}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="Open" Background="{DynamicResource Paper}" MinWidth="75" ToolTip="Ctrl+O"/>
+                    <Button x:Name="SaveAs" Margin="6,0"/>
+                    <Button x:Name="Save" Style="{DynamicResource PrimaryAction}" MinWidth="86" ToolTip="Ctrl+S"/>
+                </StackPanel>
+                <Border Style="{DynamicResource StudioFileIcon}">
+                    <TextBlock Text="&#xE943;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                    <TextBlock x:Name="FileLabel" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="Status" Foreground="{DynamicResource Accent}" FontSize="12.5"
+                               TextWrapping="Wrap" MaxHeight="36" TextTrimming="CharacterEllipsis"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Style.Triggers>
+                                    <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.9*"/><ColumnDefinition Width="1.18*" MinWidth="344"/><ColumnDefinition/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{DynamicResource Sheet}">
+                <DockPanel>
+                    <TextBlock x:Name="AllTitle" DockPanel.Dock="Top" FontSize="17" FontWeight="SemiBold"/>
+                    <TextBox x:Name="Search" DockPanel.Dock="Top" Margin="0,13,0,8" Padding="9,6"
+                             local:TextField.Clearable="True"/>
+                    <ComboBox x:Name="Group" DockPanel.Dock="Top" Margin="0,0,0,9"/>
+                    <Grid>
+                        <ListBox x:Name="Catalog">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel>
+                                        <TextBlock Text="{Binding Id}" Foreground="{DynamicResource Accent}" Width="68" FontFamily="Consolas"/>
+                                        <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}"/>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <StackPanel x:Name="NoMatch" Visibility="Collapsed" VerticalAlignment="Center" Margin="10">
+                            <TextBlock x:Name="NoMatchText" TextAlignment="Center" TextWrapping="Wrap"
+                                       Foreground="{DynamicResource Subtle}" Margin="0,0,0,10"/>
+                            <Button x:Name="ClearFilter" HorizontalAlignment="Center"/>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="1" Style="{DynamicResource Sheet}" Margin="12,0">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0">
+                        <Button x:Name="Delete" Background="{DynamicResource Paper}" Margin="0,0,8,0"/>
+                        <Button x:Name="Apply" Background="{DynamicResource Selection}" FontWeight="SemiBold" MinHeight="36"/>
+                    </DockPanel>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                        <StackPanel Margin="0,0,4,0">
+                            <Border Background="{DynamicResource Selection}" CornerRadius="10" Padding="13">
+                                <StackPanel>
+                                    <TextBlock x:Name="ActivityName" FontWeight="SemiBold" FontSize="18" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="Duration" Margin="0,6,0,0" Foreground="{DynamicResource Accent}" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </Border>
+                            <TextBlock x:Name="IdLabel" Style="{DynamicResource StudioFieldLabel}" Margin="0,14,0,5"/>
+                            <TextBox x:Name="Id"/>
+                            <UniformGrid Rows="1" Margin="0,12,0,0">
+                                <StackPanel Margin="0,0,5,0"><TextBlock x:Name="TypeLabel" Style="{DynamicResource StudioFieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="Kind"/></StackPanel>
+                                <StackPanel Margin="5,0,0,0"><TextBlock x:Name="ScheduleLabel" Style="{DynamicResource StudioFieldLabel}" Margin="0,0,0,5"/><TextBox x:Name="Schedule"/></StackPanel>
+                            </UniformGrid>
+                            <TextBlock x:Name="ConditionLabel" Style="{DynamicResource StudioFieldLabel}" Margin="0,12,0,5"/>
+                            <TextBox x:Name="Conditions" MinHeight="34" TextWrapping="Wrap"/>
+                            <UniformGrid Rows="1" Margin="0,14,0,10">
+                                <StackPanel Margin="0,0,4,0"><TextBlock x:Name="StartLabel" Style="{DynamicResource StudioFieldLabel}" Margin="0,0,0,5"/><DatePicker x:Name="Start" Height="34"/></StackPanel>
+                                <StackPanel Margin="4,0,0,0"><TextBlock x:Name="EndLabel" Style="{DynamicResource StudioFieldLabel}" Margin="0,0,0,5"/><DatePicker x:Name="End" Height="34"/></StackPanel>
+                            </UniformGrid>
+                            <UniformGrid Rows="1">
+                                <Button x:Name="Week" Background="{DynamicResource Paper}" Margin="0,0,4,0"/>
+                                <Button x:Name="Fortnight" Background="{DynamicResource Paper}" Margin="2,0"/>
+                                <Button x:Name="Month" Background="{DynamicResource Paper}" Margin="4,0,0,0"/>
+                            </UniformGrid>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{DynamicResource Sheet}">
+                <DockPanel>
+                    <TextBlock x:Name="ConfigTitle" DockPanel.Dock="Top" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,13"/>
+                    <Grid>
+                        <ListBox x:Name="Entries">
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <StackPanel Margin="0,3">
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Foreground="{DynamicResource Accent}" Text="{Binding State}" FontSize="12"/>
+                                            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Name}" FontWeight="SemiBold"/>
+                                        </DockPanel>
+                                        <TextBlock Text="{Binding Period}" Margin="0,6,0,0" Foreground="{DynamicResource Subtle}" FontSize="13" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <TextBlock x:Name="Empty" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap" VerticalAlignment="Center" TextAlignment="Center" Padding="15"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -18,7 +18,7 @@
       <Value Profile="(Default)">TextMapCHS</Value>
     </Setting>
     <Setting Name="RemoteUid" Type="System.Decimal" Scope="User">
-      <Value Profile="(Default)">10001</Value>
+      <Value Profile="(Default)">0</Value>
     </Setting>
     <Setting Name="Host" Type="System.String" Scope="User">
       <Value Profile="(Default)">http://127.0.0.1:443</Value>
@@ -27,9 +27,6 @@
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="TokenCache" Type="System.String" Scope="User">
-      <Value Profile="(Default)" />
-    </Setting>
-    <Setting Name="CommandVersion" Type="System.String" Scope="User">
       <Value Profile="(Default)" />
     </Setting>
     <Setting Name="IsTopMost" Type="System.Boolean" Scope="User">
@@ -91,6 +88,33 @@
     </Setting>
     <Setting Name="WindowOpacity" Type="System.Int32" Scope="User">
       <Value Profile="(Default)">100</Value>
+    </Setting>
+    <Setting Name="UseClassicUI" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="ThemeMode" Type="System.String" Scope="User">
+      <Value Profile="(Default)">System</Value>
+    </Setting>
+    <Setting Name="MotionMode" Type="System.String" Scope="User">
+      <Value Profile="(Default)">System</Value>
+    </Setting>
+    <Setting Name="CoverPath" Type="System.String" Scope="User">
+      <Value Profile="(Default)"></Value>
+    </Setting>
+    <Setting Name="ModernSize" Type="System.Drawing.Size" Scope="User">
+      <Value Profile="(Default)">0, 0</Value>
+    </Setting>
+    <Setting Name="JournalScene" Type="System.Int32" Scope="User">
+      <Value Profile="(Default)">0</Value>
+    </Setting>
+    <Setting Name="JournalPins" Type="System.String" Scope="User">
+      <Value Profile="(Default)">PageGiveItem,PageAvatar,PageGiveArtifact,PageGiveWeapon</Value>
+    </Setting>
+    <Setting Name="CompactRail" Type="System.Boolean" Scope="User">
+      <Value Profile="(Default)">False</Value>
+    </Setting>
+    <Setting Name="FoldedGroups" Type="System.String" Scope="User">
+      <Value Profile="(Default)">3,4</Value>
     </Setting>
   </Settings>
 </SettingsFile>

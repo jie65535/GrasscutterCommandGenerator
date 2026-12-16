@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionKeptReviewAfterSignIn" xml:space="preserve"><value>Действие сохранено. Проверьте его после входа.</value></data>
+  <data name="ActionsDefaultToYourAccountNoTarget" xml:space="preserve"><value>По умолчанию действия применяются к вашему аккаунту. UID получателя не нужен.</value></data>
+  <data name="AdminConnection" xml:space="preserve"><value>Служба управления</value></data>
+  <data name="AdminEndpoint" xml:space="preserve"><value>Адрес управления</value></data>
+  <data name="AdminToken" xml:space="preserve"><value>Токен администратора</value></data>
+  <data name="AdminTools" xml:space="preserve"><value>Управление</value></data>
+  <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>Уже есть код? Введите его и войдите.</value></data>
+  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>Запросите адрес gRPC и токен у администратора.</value></data>
+  <data name="Back" xml:space="preserve"><value>Назад</value></data>
+  <data name="BottomRightOfTheGameScreen" xml:space="preserve"><value>Внизу справа в игре</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Отменено</value></data>
+  <data name="CertificateCheckFailedAskTheHostFor" xml:space="preserve"><value>Проверка сертификата не пройдена. Уточните адрес.</value></data>
+  <data name="CheckPlayerStatusAndCodeCooldown" xml:space="preserve"><value>Проверьте игрока и интервал запросов</value></data>
+  <data name="CheckTheAddressForExampleHttp127" xml:space="preserve"><value>Проверьте адрес, например http://127.0.0.1:443</value></data>
+  <data name="CheckTheFourDigitCodeInGame" xml:space="preserve"><value>Проверьте четыре цифры кода в игре.</value></data>
+  <data name="CheckTheServerAddressPortAndHTTP" xml:space="preserve"><value>Проверьте сервер, адрес, порт и HTTP/HTTPS.</value></data>
+  <data name="CheckTheTargetPlayerBeforeRunningActions" xml:space="preserve"><value>Перед запуском проверьте получателя.</value></data>
+  <data name="ClipboardBusyTryAgain" xml:space="preserve"><value>Буфер обмена занят. Повторите попытку.</value></data>
+  <data name="CodeFromTheGame" xml:space="preserve"><value>Код из игры</value></data>
+  <data name="CodeSentCheckYourInGameMessages" xml:space="preserve"><value>Код отправлен. Проверьте сообщения в игре.</value></data>
+  <data name="ConnectToAServer" xml:space="preserve"><value>Подключение</value></data>
+  <data name="ConnectWithYourGameAccount" xml:space="preserve"><value>Вход через игровой аккаунт</value></data>
+  <data name="Connected" xml:space="preserve"><value>Подключено</value></data>
+  <data name="ConnectedNoNeedToSignInAgain" xml:space="preserve"><value>Подключение активно. Повторный вход не нужен.</value></data>
+  <data name="ConnectedNothingSent" xml:space="preserve"><value>Подключено. Ещё не отправлено.</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Подключение…</value></data>
+  <data name="ConnectionTitle" xml:space="preserve"><value>‹  Подключение</value></data>
+  <data name="Console" xml:space="preserve"><value>Консоль</value></data>
+  <data name="ConsoleSignInFailedCheckTheToken" xml:space="preserve"><value>Не удалось войти в консоль. Уточните токен и права у владельца сервера.</value></data>
+  <data name="ConsoleToken" xml:space="preserve"><value>Токен консоли</value></data>
+  <data name="CopyCommand" xml:space="preserve"><value>Копировать</value></data>
+  <data name="CouldNotSaveOnThisPCYou" xml:space="preserve"><value>Не удалось сохранить. Подключение доступно.</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Отключиться</value></data>
+  <data name="EnterTheFourDigitCodeFromThe" xml:space="preserve"><value>Введите четыре цифры из игры.</value></data>
+  <data name="EnterTheFourDigitsFromYourIn" xml:space="preserve"><value>Введите четыре цифры из сообщения в игре.</value></data>
+  <data name="EnterTheGameWorldThenChooseSend" xml:space="preserve"><value>Войдите в мир и нажмите «Получить код». Код придёт в игре.</value></data>
+  <data name="EnterTheTargetPlayerSUIDAnd" xml:space="preserve"><value>Введите UID получателя и подключитесь.</value></data>
+  <data name="EnterTheTokenProvidedByTheServer" xml:space="preserve"><value>Введите токен от владельца сервера.</value></data>
+  <data name="EnterTheUIDAtTheBottomRight" xml:space="preserve"><value>Введите UID из правого нижнего угла игры. Токен не нужен. Проверка адреса не отправляет код.</value></data>
+  <data name="EnterTheUIDShownInTheGame" xml:space="preserve"><value>Укажите UID игрока из игры.</value></data>
+  <data name="FindConsole" xml:space="preserve"><value>1. Свой сервер? Найдите окно консоли с журналом сервера.</value></data>
+  <data name="FourDigits" xml:space="preserve"><value>4 цифры</value></data>
+  <data name="GivingItemsOrCharactersRequiresPermission" xml:space="preserve"><value>Нет права выдавать предметы или персонажей</value></data>
+  <data name="HTTPIsUnencryptedAskTheHostFor" xml:space="preserve"><value>HTTP без шифрования. Запросите адрес HTTPS.</value></data>
+  <data name="HostingByDefaultConsoleTokenIsInPlugins" xml:space="preserve"><value>Свой сервер? По умолчанию consoleToken находится в plugins/opencommand-plugin/config.json в папке сервера.</value></data>
+  <data name="HostingOpenSetupGuide" xml:space="preserve"><value>Установка на сервер</value></data>
+  <data name="HowToGrantAccess" xml:space="preserve"><value>Как выдать права</value></data>
+  <data name="ImportInventoryGOOD" xml:space="preserve"><value>Импорт инвентаря  ·  GOOD</value></data>
+  <data name="InGameCode" xml:space="preserve"><value>Код из игры</value></data>
+  <data name="KeepThisFormAndYourSavedServers" xml:space="preserve"><value>Введённые данные и сохранённые серверы останутся.</value></data>
+  <data name="MyInGameUID" xml:space="preserve"><value>Мой UID в игре</value></data>
+  <data name="NoOpenCommandResponseCheckThePluginAddress" xml:space="preserve"><value>Нет ответа OpenCommand. Проверьте адрес, порт и версию плагина.</value></data>
+  <data name="OnSomeoneElseSServerTellThe" xml:space="preserve"><value>Играете на чужом сервере? Сообщите владельцу свой UID и нужное действие, чтобы он проверил права.</value></data>
+  <data name="Online" xml:space="preserve"><value>В сети </value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>Нет прав</value></data>
+  <data name="PlayerOfflineSignInToTheGame" xml:space="preserve"><value>Игрок не в сети. Войдите в игру и проверьте UID и сервер.</value></data>
+  <data name="PlayerVerificationFailedRequestANewCode" xml:space="preserve"><value>Проверка игрока не пройдена. Запросите новый код.</value></data>
+  <data name="PluginAvailable" xml:space="preserve"><value>Плагин доступен</value></data>
+  <data name="ReadyChooseSendCodeToContinue" xml:space="preserve"><value>Адрес доступен. Нажмите «Получить код».</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>Войти снова</value></data>
+  <data name="ReconnectDirectlyOrChooseUseANew" xml:space="preserve"><value>Подключитесь снова или выберите «Войти по коду».</value></data>
+  <data name="Region" xml:space="preserve"><value>Регион</value></data>
+  <data name="RegionAndCertificate" xml:space="preserve"><value>Регион и сертификат</value></data>
+  <data name="RequestDeclinedUnsent" xml:space="preserve"><value>Отклонён запрос №{0}, не отправлено {1}</value></data>
+  <data name="Resend" xml:space="preserve"><value>Повторить</value></data>
+  <data name="ResendInS" xml:space="preserve"><value>Повтор · {0} с</value></data>
+  <data name="Review" xml:space="preserve"><value>Проверить</value></data>
+  <data name="RunPermissionCommand" xml:space="preserve"><value>2. Проверьте UID, вставьте команду в консоль и нажмите Enter. Право сохранится у аккаунта. После выдачи повторите только невыполненные действия.</value></data>
+  <data name="SavedServers" xml:space="preserve"><value>Сохранённые серверы</value></data>
+  <data name="SecureConnectionFailedCheckTheCertificateHost" xml:space="preserve"><value>Ошибка TLS. Проверьте сертификат, имя сервера и поддержку HTTP/2.</value></data>
+  <data name="SendCode" xml:space="preserve"><value>Получить код</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Адрес сервера</value></data>
+  <data name="ServerType" xml:space="preserve"><value>Тип сервера</value></data>
+  <data name="SessionExpiredSignInAgain" xml:space="preserve"><value>Сеанс истёк. Войдите снова.</value></data>
+  <data name="SessionRestoredTheNextActionChecksExpiry" xml:space="preserve"><value>Сеанс восстановлен. Проверим при первой операции.</value></data>
+  <data name="SignInWith" xml:space="preserve"><value>Способ входа</value></data>
+  <data name="TargetUID" xml:space="preserve"><value>UID получателя</value></data>
+  <data name="TargetUidShort" xml:space="preserve"><value>UID получателя</value></data>
+  <data name="TeleportingRequiresPermission" xml:space="preserve"><value>Нет права на телепортацию</value></data>
+  <data name="Test" xml:space="preserve"><value>Проверить</value></data>
+  <data name="TestAddress" xml:space="preserve"><value>Проверить адрес</value></data>
+  <data name="TheMissingPermissionIsUnclearCheckThe" xml:space="preserve"><value>Неясно, какого права не хватает. Проверьте UID получателя и нажмите «Ответ».</value></data>
+  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>На сервере нужен плагин OpenCommand. Для своего ПК попробуйте адрес по умолчанию. В остальных случаях уточните адрес плагина у владельца.</value></data>
+  <data name="TimedOutCheckTheServerAddressAnd" xml:space="preserve"><value>Тайм-аут. Проверьте сервер, адрес и порт.</value></data>
+  <data name="TrustedCAFile" xml:space="preserve"><value>Файл доверенного УЦ</value></data>
+  <data name="TryAgainInS" xml:space="preserve"><value>Повторите через {0} с</value></data>
+  <data name="UseANewCode" xml:space="preserve"><value>Войти по коду</value></data>
+  <data name="UseConsoleTokenFromThePluginConfigKeep" xml:space="preserve"><value>Введите consoleToken из настроек плагина. Не публикуйте его.</value></data>
+  <data name="UseHTTPSRemotelyAddTheCAFor" xml:space="preserve"><value>Для удалённого входа нужен HTTPS. Укажите УЦ для частного сертификата.</value></data>
+  <data name="UseThisIfYourHostGaveYou" xml:space="preserve"><value>Если владелец сервера выдал вам consoleToken.</value></data>
+  <data name="UsingAConsoleToken" xml:space="preserve"><value>Вход с токеном консоли</value></data>
+  <data name="VerifyAndConnect" xml:space="preserve"><value>Войти по коду</value></data>
+  <data name="VerifyAndConnectHelp" xml:space="preserve"><value>Введите четыре цифры из игры и нажмите «Войти по коду». По умолчанию действия применяются к вашему аккаунту.</value></data>
+  <data name="ViewReply" xml:space="preserve"><value>Ответ</value></data>
+  <data name="WaitBeforeRequestingAnotherCodeCheckThe" xml:space="preserve"><value>Подождите перед повторным запросом. Проверьте сообщение в игре.</value></data>
+  <data name="YourAccountLacksPermissionForThisAction" xml:space="preserve"><value>Недостаточно прав для этого действия</value></data>
+</root>

@@ -10,10 +10,10 @@ IS_SPRING_AUTO_USE:Is_spring_auto_use:
 SPRING_AUTO_USE_PERCENT:Spring_auto_use_percent:
 IS_FLYABLE:Is_flyable:
 IS_WEATHER_LOCKED:Is_weather_locked:
-IS_GAME_TIME_LOCKED:Is_game_time_locked:
+IS_GAME_TIME_LOCKED:Остановить игровое время:Управляет сменой дня и ночи. Другие таймеры могут продолжать работать.
 IS_TRANSFERABLE:Is_transferable:
-MAX_STAMINA:Max_stamina:
-CUR_PERSIST_STAMINA:Cur_persist_stamina:
+MAX_STAMINA:Лимит выносливости:От 0 до 24000. Для бега без затрат включите бесконечную выносливость. Запишите исходное значение, программа не может его узнать.
+CUR_PERSIST_STAMINA:Потрачено выносливости:От 0 до текущего лимита выносливости.
 CUR_TEMPORARY_STAMINA:Cur_temporary_stamina:
 PLAYER_LEVEL:Player_level:
 PLAYER_EXP:Player_exp:

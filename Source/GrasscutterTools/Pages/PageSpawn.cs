@@ -39,6 +39,7 @@ namespace GrasscutterTools.Pages
         {
             InitializeComponent();
             if (DesignMode) return;
+            InitSpawnFeedback();
             InitSpawnRecord();
         }
 
@@ -87,7 +88,37 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private string[] SelectedEntityTypeLines;
 
-        
+        private bool locating;
+
+        // Quick search locates a row, leaving the actual choice (and command) to the user.
+        internal bool LocateEntity(int id, bool isGadget)
+        {
+            if (EntityList == null) return false;
+            var groups = isGadget ? GameData.Gadgets : GameData.Monsters;
+            int category = isGadget ? GameData.Monsters.Count : 0;
+            foreach (var map in groups.Values)
+            {
+                category++;
+                int index = Array.IndexOf(map.Ids, id);
+                if (index < 0) continue;
+                locating = true;
+                try
+                {
+                    TCSpawnItems.SelectedTab = TPSpawnItems;
+                    TCSpawnSettings.SelectedTab = TPSpawnArgs;
+                    CmbFilterEntity.SelectedIndex = category;
+                    TxtEntityFilter.Text = id.ToString();
+                    // A substring search could also match an unrelated internal name.
+                    ListEntity.Items.Clear();
+                    ListEntity.Items.Add(map.Lines[index]);
+                    UpdateSpawnFeedback();
+                }
+                finally { locating = false; }
+                return true;
+            }
+            return false;
+        }
+
         /// <summary>
         /// 类别选中时触发
         /// </summary>
@@ -105,7 +136,9 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LoadEntityList()
         {
-            UIUtil.ListBoxFilter(ListEntity, SelectedEntityTypeLines, TxtEntityFilter.Text);
+            if (locating) return;
+            UIUtil.ListBoxFilter(ListEntity, SelectedEntityTypeLines, IdQuery.Normalize(TxtEntityFilter.Text));
+            UpdateSpawnFeedback();
         }
 
         /// <summary>
@@ -131,6 +164,8 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void ListEntity_SelectedIndexChanged(object sender, EventArgs e)
         {
+            BtnSaveSpawnLog.Enabled = ListEntity.SelectedIndex >= 0;
+            if (locating || ListEntity.SelectedIndex < 0) return;
             // 根据当前所在页面确定要做的事情
 
             // 攻击修改界面
@@ -164,6 +199,7 @@ namespace GrasscutterTools.Pages
         /// 生成命令记录
         /// </summary>
         private List<GameCommand> SpawnCommands;
+        private string initialSpawnCommands;
 
         /// <summary>
         /// 初始化生成记录
@@ -179,6 +215,7 @@ namespace GrasscutterTools.Pages
             {
                 SpawnCommands = new List<GameCommand>();
             }
+            initialSpawnCommands = GameCommand.ToString(SpawnCommands);
         }
 
         /// <summary>
@@ -186,7 +223,10 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void SaveSpawnRecord()
         {
-            File.WriteAllText(SpawnCommandsRecordPath, GameCommand.ToString(SpawnCommands));
+            var text = GameCommand.ToString(SpawnCommands);
+            if (text == initialSpawnCommands) return;
+            Core.Storage.AtomicFile.WriteText(SpawnCommandsRecordPath, text);
+            initialSpawnCommands = text;
         }
 
         /// <summary>
@@ -210,15 +250,13 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void BtnSaveSpawnLog_Click(object sender, EventArgs e)
         {
-            // 不再重新生成，直接记录当前命令行的内容
-            //if (GenSpawnEntityCommand())
-            {
-                var cmdText = GetCommand();
-                var cmd = new GameCommand($"{ListEntity.SelectedItem} | {cmdText}", cmdText);
-                SpawnCommands.Add(cmd);
-                ListSpawnLogs.Items.Add(cmd.Name);
-                SaveSpawnRecord();
-            }
+            if (ListEntity.SelectedItem is not string entity) return;
+            var cmdText = GetCommand();
+            if (string.IsNullOrWhiteSpace(cmdText)) return;
+            var cmd = new GameCommand($"{entity} | {cmdText}", cmdText);
+            SpawnCommands.Add(cmd);
+            ListSpawnLogs.Items.Add(cmd.Name);
+            SaveSpawnRecord();
         }
 
         /// <summary>
@@ -260,30 +298,23 @@ namespace GrasscutterTools.Pages
             var selectedItem = ListEntity.SelectedItem as string;
             var id = ItemMap.ToId(selectedItem);
 
-            if (CommandVersion.Check(CommandVersion.V1_3_1))
+            var args = id.ToString();
+            void CheckAndConnect(NumericUpDown input, int value, string prefix)
             {
-                var args = id.ToString();
-                void CheckAndConnect(NumericUpDown input, int value, string prefix)
-                {
-                    if (input.Value > value)
-                        args += prefix + input.Value;
-                }
-                CheckAndConnect(NUDEntityAmout, 1, " x");
-                CheckAndConnect(NUDEntityLevel, 1, " lv");
-                CheckAndConnect(NUDEntityHp, -1, " hp");
-                CheckAndConnect(NUDEntityMaxHp, 0, " maxhp");
-                CheckAndConnect(NUDEntityAtk, -1, " atk");
-                CheckAndConnect(NUDEntityDef, -1, " def");
-                if (NUDEntityPosX.Value != 0 || NUDEntityPosY.Value != 0 || NUDEntityPosZ.Value != 0)
-                    args += $" {NUDEntityPosX.Value} {NUDEntityPosY.Value} {NUDEntityPosZ.Value}";
-                if (ChkNoAggressiveness.Checked)
-                    args += " ai12001001";
-                SetCommand("/spawn", args);
+                if (input.Value > value)
+                    args += prefix + input.Value;
             }
-            else
-            {
-                SetCommand("/spawn", $"{id} {NUDEntityAmout.Value} {NUDEntityLevel.Value}");
-            }
+            CheckAndConnect(NUDEntityAmout, 1, " x");
+            CheckAndConnect(NUDEntityLevel, 1, " lv");
+            CheckAndConnect(NUDEntityHp, -1, " hp");
+            CheckAndConnect(NUDEntityMaxHp, 0, " maxhp");
+            CheckAndConnect(NUDEntityAtk, -1, " atk");
+            CheckAndConnect(NUDEntityDef, -1, " def");
+            if (NUDEntityPosX.Value != 0 || NUDEntityPosY.Value != 0 || NUDEntityPosZ.Value != 0)
+                args += $" {NUDEntityPosX.Value} {NUDEntityPosY.Value} {NUDEntityPosZ.Value}";
+            if (ChkNoAggressiveness.Checked)
+                args += " ai12001001";
+            SetCommand("/spawn", args);
         }
 
         #endregion -- 生成参数 --

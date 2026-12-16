@@ -110,6 +110,39 @@ namespace GrasscutterTools.Pages
             TxtGameItemFilter.Clear();
         }
 
+        private bool syncingItemInputs;
+
+        internal bool DropMode
+        {
+            get => ChkDrop.Checked;
+            set
+            {
+                syncingItemInputs = true;
+                try
+                {
+                    ChkDrop.Checked = value;
+                }
+                finally { syncingItemInputs = false; }
+            }
+        }
+
+        internal void SyncItemInputs(int amount, int level)
+        {
+            syncingItemInputs = true;
+            try
+            {
+                NUDGameItemAmout.Value = amount;
+                NUDGameItemLevel.Value = level;
+            }
+            finally { syncingItemInputs = false; }
+        }
+
+        internal void BuildItemCommand(SetCommandHandler send, int id, int amount, int level)
+        {
+            if (!DropMode) QuickCommands.Item(send, id, amount, level);
+            else send("/spawn", $"{id} x{amount} lv{level}");
+        }
+
         /// <summary>
         /// 生成获取物品命令
         /// </summary>
@@ -121,30 +154,7 @@ namespace GrasscutterTools.Pages
             {
                 var id = ItemMap.ToId(name);
 
-                NUDGameItemLevel.Enabled = true;
-                if (ChkDrop.Checked)
-                {
-                    if (CommandVersion.Check(CommandVersion.V1_3_1))
-                    {
-                        SetCommand("/spawn", $"{id} x{NUDGameItemAmout.Value} lv{NUDGameItemLevel.Value}");
-                    }
-                    else if (CommandVersion.Check(CommandVersion.V1_2_2))
-                    {
-                        SetCommand("/spawn", $"{id} {NUDGameItemAmout.Value} {NUDGameItemLevel.Value}");
-                    }
-                    else
-                    {
-                        NUDGameItemLevel.Enabled = false;
-                        SetCommand("/drop", $"{id} {NUDGameItemAmout.Value}");
-                    }
-                }
-                else
-                {
-                    if (CommandVersion.Check(CommandVersion.V1_2_2))
-                        SetCommand("/give", $"{id} x{NUDGameItemAmout.Value} lv{NUDGameItemLevel.Value}");
-                    else
-                        SetCommand("/give", $"{id} {NUDGameItemAmout.Value} {NUDGameItemLevel.Value}");
-                }
+                BuildItemCommand(SetCommand, id, (int)NUDGameItemAmout.Value, (int)NUDGameItemLevel.Value);
                 return true;
             }
             return false;
@@ -155,7 +165,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void GiveItemsInputChanged(object sender, EventArgs e)
         {
-            GenGiveItemCommand();
+            if (!syncingItemInputs) GenGiveItemCommand();
         }
 
 
@@ -187,12 +197,20 @@ namespace GrasscutterTools.Pages
             }
         }
 
-        /// <summary>
-        /// 保存获取物品记录
-        /// </summary>
-        private void SaveGiveItemRecord()
+        internal IReadOnlyList<GameCommand> ItemRecords => GiveItemCommands;
+
+        // Persist first so a failed write leaves both views unchanged.
+        internal void SaveItemRecords(List<GameCommand> records)
         {
-            File.WriteAllText(GiveItemCommandsRecordPath, GameCommand.ToString(GiveItemCommands));
+            Core.Storage.AtomicFile.WriteText(GiveItemCommandsRecordPath, GameCommand.ToString(records));
+            GiveItemCommands = records;
+            ListGiveItemLogs.BeginUpdate();
+            try
+            {
+                ListGiveItemLogs.Items.Clear();
+                ListGiveItemLogs.Items.AddRange(records.Select(record => record.Name).ToArray());
+            }
+            finally { ListGiveItemLogs.EndUpdate(); }
         }
 
         /// <summary>
@@ -217,9 +235,7 @@ namespace GrasscutterTools.Pages
         private void BtnSaveGiveItemLog_Click(object sender, EventArgs e)
         {
             var cmd = new GameCommand($"{ListGameItems.SelectedItem} x{NUDGameItemAmout.Value}", GetCommand());
-            GiveItemCommands.Add(cmd);
-            ListGiveItemLogs.Items.Add(cmd.Name);
-            SaveGiveItemRecord();
+            SaveItemRecords(new List<GameCommand>(GiveItemCommands) { cmd });
         }
 
         /// <summary>
@@ -229,9 +245,9 @@ namespace GrasscutterTools.Pages
         {
             if (ListGiveItemLogs.SelectedIndex >= 0)
             {
-                GiveItemCommands.RemoveAt(ListGiveItemLogs.SelectedIndex);
-                ListGiveItemLogs.Items.RemoveAt(ListGiveItemLogs.SelectedIndex);
-                SaveGiveItemRecord();
+                var next = GiveItemCommands.ToList();
+                next.RemoveAt(ListGiveItemLogs.SelectedIndex);
+                SaveItemRecords(next);
             }
         }
 
@@ -242,9 +258,7 @@ namespace GrasscutterTools.Pages
         {
             if (MessageBox.Show(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                GiveItemCommands.Clear();
-                ListGiveItemLogs.Items.Clear();
-                SaveGiveItemRecord();
+                SaveItemRecords(new List<GameCommand>());
             }
         }
 

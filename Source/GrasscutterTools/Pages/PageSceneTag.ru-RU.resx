@@ -118,7 +118,7 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <data name="GrpOnSelectedCheck.Text" xml:space="preserve">
-    <value>Нажимаем на тег:</value>
+    <value>При выборе тега</value>
   </data>
   <assembly alias="System.Drawing" name="System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a" />
   <data name="RbOnSelectedUncheck.Size" type="System.Drawing.Size, System.Drawing">
@@ -134,7 +134,7 @@
     <value>Добавить тег</value>
   </data>
   <data name="GrpOnDefaultSelectedCheck.Text" xml:space="preserve">
-    <value>Нажимаем на тег(Default):</value>
+    <value>При выборе тега по умолчанию</value>
   </data>
   <data name="RbOnDefaultSelectedCheck.Size" type="System.Drawing.Size, System.Drawing">
     <value>106, 21</value>
@@ -152,13 +152,13 @@
     <value>168, 17</value>
   </data>
   <data name="LblTitle.Text" xml:space="preserve">
-    <value>Тег сцены (since GC v1.7.2)</value>
+    <value>Теги сцены (с GC 1.7.2)</value>
   </data>
   <data name="LblDefaultTagTip.Size" type="System.Drawing.Size, System.Drawing">
     <value>329, 17</value>
   </data>
   <data name="LblDefaultTagTip.Text" xml:space="preserve">
-    <value>The default tag is usually the "before" or "locked" state</value>
+    <value>Тег по умолчанию обычно означает исходное или заблокированное состояние.</value>
   </data>
   <data name="BtnUnlockAll.Text" xml:space="preserve">
     <value>Разблокировать все</value>
@@ -167,15 +167,15 @@
     <value>229, 21</value>
   </data>
   <data name="ChkOnSceneSelectedEnter.Text" xml:space="preserve">
-    <value>Передача при нажатии на сцену</value>
+    <value>Телепортироваться при выборе сцены</value>
   </data>
   <data name="LblRightButtonClickTip.Size" type="System.Drawing.Size, System.Drawing">
     <value>114, 17</value>
   </data>
   <data name="LblRightButtonClickTip.Text" xml:space="preserve">
-    <value>Right click reverse</value>
+    <value>Правая кнопка мыши выполняет обратное действие.</value>
   </data>
   <data name="BtnResetAll.Text" xml:space="preserve">
-    <value>Восстановление</value>
+    <value>Сбросить всё</value>
   </data>
 </root>

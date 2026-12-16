@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AllBanners" xml:space="preserve"><value>全部卡池</value></data>
+  <data name="BackToEditor" xml:space="preserve"><value>返回编辑器</value></data>
+  <data name="BannersSaved" xml:space="preserve"><value>已保存 {0} 个卡池</value></data>
+  <data name="BuiltInSample" xml:space="preserve"><value>内置示例</value></data>
+  <data name="CharacterEvent" xml:space="preserve"><value>角色活动祈愿</value></data>
+  <data name="Characters" xml:space="preserve"><value>角色</value></data>
+  <data name="CheckTheseIDsAgainstTheServerData" xml:space="preserve"><value>请与服务端数据核对。保存时保留这些编号。</value></data>
+  <data name="Clone" xml:space="preserve"><value>复制</value></data>
+  <data name="Comment" xml:space="preserve"><value>备注</value></data>
+  <data name="CreateBanner" xml:space="preserve"><value>新建卡池</value></data>
+  <data name="CurrentBanner" xml:space="preserve"><value>当前卡池</value></data>
+  <data name="FeaturedChanceOnAPull" xml:space="preserve"><value>抽到 {0}★ 后的 UP 概率 · %</value></data>
+  <data name="Heroes" xml:space="preserve"><value>角色</value></data>
+  <data name="IncludesLocalDefaults" xml:space="preserve"><value>含本地默认值</value></data>
+  <data name="NewBannerArtwork" xml:space="preserve"><value>新建卡面</value></data>
+  <data name="NewBannersUseSampleRulesCheckDates" xml:space="preserve"><value>新建使用示例规则，保存前请核对开放时间。</value></data>
+  <data name="NewEventBanner" xml:space="preserve"><value>新建同类型活动卡池</value></data>
+  <data name="NoFeaturedItemsGrasscutterNormallyDrawsFrom" xml:space="preserve"><value>{0} 未设 UP，Grasscutter 通常从基础池抽取。</value></data>
+  <data name="NoMatchingBanners" xml:space="preserve"><value>没有匹配的卡池</value></data>
+  <data name="NoMatchingCandidates" xml:space="preserve"><value>没有匹配的候选项</value></data>
+  <data name="NoMatchingWishes" xml:space="preserve"><value>没有匹配的祈愿</value></data>
+  <data name="OneWish" xml:space="preserve"><value>单抽费用</value></data>
+  <data name="OnlyThe5And4FeaturedItems" xml:space="preserve"><value>替换仅改动五星和四星 UP，保留原卡面和规则。</value></data>
+  <data name="Open" xml:space="preserve"><value>打开…</value></data>
+  <data name="OverwriteDifferentContentOnDisk" xml:space="preserve"><value>覆盖磁盘上的其他内容吗？</value></data>
+  <data name="Phase1" xml:space="preserve"><value>上半</value></data>
+  <data name="Phase2" xml:space="preserve"><value>下半</value></data>
+  <data name="PullWeight" xml:space="preserve"><value>第 {0} 抽，权重 {1}</value></data>
+  <data name="RarityWeights10000Units" xml:space="preserve"><value>星级权重（万分制）</value></data>
+  <data name="RemoveYouCannotAddItBackFrom" xml:space="preserve"><value>移除 #{0}？本地列表没有此项，移除后无法从列表加回。</value></data>
+  <data name="ReplaceFeaturedItemsOnly" xml:space="preserve"><value>只替换当前卡池的 UP</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>另存为…</value></data>
+  <data name="SaveChangesToTheBanners" xml:space="preserve"><value>保存对卡池的修改吗？</value></data>
+  <data name="SearchBanners" xml:space="preserve"><value>搜索卡池</value></data>
+  <data name="SearchCandidates" xml:space="preserve"><value>搜索候选项</value></data>
+  <data name="SelectABanner" xml:space="preserve"><value>请选择一个卡池</value></data>
+  <data name="TenWishes" xml:space="preserve"><value>十连费用</value></data>
+  <data name="The3PoolIsEmptyA3" xml:space="preserve"><value>3★ 基础池为空，抽到 3★ 时可能出错。</value></data>
+  <data name="TheArtworkIsUnverifiedNewBannersUse" xml:space="preserve"><value>该期卡面尚未核实，新建时沿用示例卡面。</value></data>
+  <data name="TheXAxisCountsPullsSinceThe" xml:space="preserve"><value>横轴从上次抽到同星级后重新计数。先分配 5★ 权重，再从剩余额度中分配 4★。</value></data>
+  <data name="TwoPricesFoundKeepTheStandardValue" xml:space="preserve"><value>同一项有两个价格。要保留标准字段的 {0} 吗？&#10;是 · {0}（标准）&#10;否 · {1}（旧版工具）&#10;取消 · 放弃打开。保存时只写入选定的价格。</value></data>
+  <data name="UnlistedLocally" xml:space="preserve"><value>本地未收录</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>尚未保存</value></data>
+  <data name="VersionCharacterWeaponOrID" xml:space="preserve"><value>搜索版本、角色、武器或编号</value></data>
+  <data name="WeaponEvent" xml:space="preserve"><value>武器活动祈愿</value></data>
+  <data name="Weapons" xml:space="preserve"><value>武器</value></data>
+  <data name="WeightsPity" xml:space="preserve"><value>权重与保底</value></data>
+  <data name="WishHistory" xml:space="preserve"><value>历期祈愿</value></data>
+  <data name="WishLimit" xml:space="preserve"><value>抽卡上限</value></data>
+</root>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AddEntry" xml:space="preserve"><value>＋ 新增一条</value></data>
+  <data name="AddOrUpdateDrop" xml:space="preserve"><value>添加或更新掉落</value></data>
+  <data name="AlwaysNotify" xml:space="preserve"><value>总是提示</value></data>
+  <data name="AppliesUntilTheNextLevelThresholdEnter" xml:space="preserve"><value>从起始等级生效，直到下一档。填写掉落表编号，物品和权重在对应的掉落表里设置。</value></data>
+  <data name="ApplyChanges" xml:space="preserve"><value>应用修改</value></data>
+  <data name="ApplyTheValuesInTheEditor" xml:space="preserve"><value>应用输入框中的修改？</value></data>
+  <data name="AutoPickup" xml:space="preserve"><value>自动拾取</value></data>
+  <data name="CheckItemIDQuantity11000000And" xml:space="preserve"><value>请检查物品 ID、数量（1–1000000）和权重（0–10000）。</value></data>
+  <data name="CheckThisField" xml:space="preserve"><value>请检查此字段</value></data>
+  <data name="ChestLevels" xml:space="preserve"><value>宝箱分级</value></data>
+  <data name="ChestType" xml:space="preserve"><value>宝箱类型</value></data>
+  <data name="ChooseAMonsterOnTheLeft" xml:space="preserve"><value>请先选择左侧怪物</value></data>
+  <data name="ChooseAnItemToAdjustPickupAnd" xml:space="preserve"><value>选择物品后设置自动拾取及获得提示。</value></data>
+  <data name="Copy" xml:space="preserve"><value>复制</value></data>
+  <data name="CopyAll" xml:space="preserve"><value>复制全部</value></data>
+  <data name="CtrlOrShiftToSelectSeveral" xml:space="preserve"><value>按住 Ctrl 或 Shift 多选</value></data>
+  <data name="DeleteTheSelectedRule" xml:space="preserve"><value>删除所选规则？</value></data>
+  <data name="DiscardPendingEditsAndSwitchDrops" xml:space="preserve"><value>切换掉落项并放弃未应用的修改？</value></data>
+  <data name="Domains" xml:space="preserve"><value>秘境奖励</value></data>
+  <data name="DoubleInCoOp" xml:space="preserve"><value>联机双倍</value></data>
+  <data name="DrawMode" xml:space="preserve"><value>抽取方式</value></data>
+  <data name="DropCount" xml:space="preserve"><value>掉落次数</value></data>
+  <data name="DropLevel" xml:space="preserve"><value>掉落等级</value></data>
+  <data name="DropOnGround" xml:space="preserve"><value>掉到地面</value></data>
+  <data name="DropSeparately" xml:space="preserve"><value>分开掉落</value></data>
+  <data name="DropTable" xml:space="preserve"><value>掉落表</value></data>
+  <data name="DropsTitle" xml:space="preserve"><value>掉落列表</value></data>
+  <data name="DuplicateIDOrLevel" xml:space="preserve"><value>编号或同名等级已存在</value></data>
+  <data name="Energy" xml:space="preserve"><value>元素微粒</value></data>
+  <data name="FromLevel" xml:space="preserve"><value>起始等级</value></data>
+  <data name="GroupID" xml:space="preserve"><value>分组 ID</value></data>
+  <data name="HideFirstPickupHint" xml:space="preserve"><value>关闭首次获得提示</value></data>
+  <data name="Items" xml:space="preserve"><value>物品</value></data>
+  <data name="LevelLimit" xml:space="preserve"><value>等级限制</value></data>
+  <data name="LevelMapping" xml:space="preserve"><value>等级映射</value></data>
+  <data name="LevelRanges" xml:space="preserve"><value>等级区间</value></data>
+  <data name="Loading" xml:space="preserve"><value>正在读取…</value></data>
+  <data name="LookupName" xml:space="preserve"><value>匹配名称</value></data>
+  <data name="Maximum" xml:space="preserve"><value>最大值</value></data>
+  <data name="Minimum" xml:space="preserve"><value>最小值</value></data>
+  <data name="MonsterLevels" xml:space="preserve"><value>怪物分级</value></data>
+  <data name="Monsters" xml:space="preserve"><value>怪物</value></data>
+  <data name="NameOrID" xml:space="preserve"><value>搜索名称或 ID</value></data>
+  <data name="NoResults" xml:space="preserve"><value>没有匹配的结果</value></data>
+  <data name="Note" xml:space="preserve"><value>备注</value></data>
+  <data name="OnlyMatchingItemsQuantitiesAndWeightsAre" xml:space="preserve"><value>仅显示物品、数量和权重完全相同的掉落。</value></data>
+  <data name="OnlyWithDrops" xml:space="preserve"><value>仅显示有掉落的怪物</value></data>
+  <data name="Open" xml:space="preserve"><value>打开文件</value></data>
+  <data name="ParticleOrOrbID" xml:space="preserve"><value>微粒或晶球 ID</value></data>
+  <data name="Paste" xml:space="preserve"><value>粘贴</value></data>
+  <data name="PickAnItemOrEnterItsID" xml:space="preserve"><value>选择物品或在中间输入 ID</value></data>
+  <data name="PickAnItemSetQuantityAndWeight" xml:space="preserve"><value>从右侧选择物品，设置数量和权重后添加</value></data>
+  <data name="PickOneByWeight" xml:space="preserve"><value>按权重抽一项</value></data>
+  <data name="PickupRules" xml:space="preserve"><value>拾取规则</value></data>
+  <data name="Probabilities" xml:space="preserve"><value>概率分布</value></data>
+  <data name="ProvideOneProbabilityForEachCountIn" xml:space="preserve"><value>数量范围内每个数值都要有对应的概率。</value></data>
+  <data name="Quantity" xml:space="preserve"><value>掉落数量</value></data>
+  <data name="RemoveTheVisibleDropsFromAllSelected" xml:space="preserve"><value>从所选怪物中移除当前显示的掉落？</value></data>
+  <data name="Reset" xml:space="preserve"><value>还原</value></data>
+  <data name="RollIndependently" xml:space="preserve"><value>各项独立判定</value></data>
+  <data name="SaveChangesToTheDropList" xml:space="preserve"><value>保存对掉落列表的修改？</value></data>
+  <data name="SendToBag" xml:space="preserve"><value>直接进背包</value></data>
+  <data name="SetTheLevelLimitAndItemFor" xml:space="preserve"><value>调整此掉落编号关联的等级限制和物品。</value></data>
+  <data name="SetTheParticleOrOrbIDAnd" xml:space="preserve"><value>选择元素微粒或晶球，设置单次掉落的数量。</value></data>
+  <data name="Shared" xml:space="preserve"><value>多人共享</value></data>
+  <data name="SharedDrops" xml:space="preserve"><value>共同掉落</value></data>
+  <data name="SourceType" xml:space="preserve"><value>来源类型</value></data>
+  <data name="TargetAnItemOrSubtableSelectAn" xml:space="preserve"><value>目标可指向物品或子表。选择一项查看数量格式和抽取概率。</value></data>
+  <data name="TargetID" xml:space="preserve"><value>目标 ID</value></data>
+  <data name="TheFileChangedOutsideTheEditorOverwrite" xml:space="preserve"><value>原文件已在外部更改。仍要覆盖吗？</value></data>
+  <data name="ThisTargetLinksBackToTheCurrent" xml:space="preserve"><value>此目标会循环引用当前掉落表，请更换编号。</value></data>
+  <data name="Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="UnrecognizedDropFormat" xml:space="preserve"><value>未识别的掉落表结构</value></data>
+  <data name="Unsaved" xml:space="preserve"><value>未保存</value></data>
+  <data name="UseCommasBetweenValuesEnterAFixed" xml:space="preserve"><value>多个编号或数值用逗号分隔。数量可填固定值或最小值、最大值。</value></data>
+  <data name="UseOnPickup" xml:space="preserve"><value>获得时使用</value></data>
+  <data name="Weight" xml:space="preserve"><value>权重</value></data>
+  <data name="Weight010000" xml:space="preserve"><value>权重 · 0–10000</value></data>
+</root>

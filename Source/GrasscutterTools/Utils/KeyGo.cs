@@ -35,6 +35,37 @@ namespace GrasscutterTools.Utils
             FormHandle = formHandle;
         }
 
+        // Older files may use another modifier order or omit spaces around "+".
+        internal static bool ReadShortcut(string text, out (Keys Keys, bool Windows) combination)
+        {
+            combination = default;
+            var parts = (text ?? "").Split('+');
+            foreach (var part in parts.Take(parts.Length - 1))
+            {
+                if (string.Equals(part.Trim(), "win", StringComparison.OrdinalIgnoreCase) && !combination.Windows)
+                {
+                    combination.Windows = true;
+                    continue;
+                }
+                Keys modifier = part.Trim().ToLowerInvariant() switch
+                {
+                    "alt" => Keys.Alt, "ctrl" => Keys.Control, "shift" => Keys.Shift, _ => Keys.None
+                };
+                if (modifier == Keys.None || (combination.Keys & modifier) != 0) return false;
+                combination.Keys |= modifier;
+            }
+            if (!Enum.TryParse(parts.Last().Trim(), out Keys code) || !Enum.IsDefined(typeof(Keys), code) ||
+                (code & Keys.Modifiers) != 0 || code is Keys.None or Keys.ControlKey or Keys.ShiftKey or Keys.Menu
+                or Keys.LWin or Keys.RWin or Keys.LControlKey or Keys.RControlKey or Keys.LShiftKey or Keys.RShiftKey
+                or Keys.LMenu or Keys.RMenu) return false;
+            combination.Keys |= code;
+            return true;
+        }
+
+        internal HotKeyItem MatchLocal(Keys keys, bool windows) =>
+            IsEnabled ? null : Items.Find(item => item.IsEnabled && ReadShortcut(item.HotKey, out var combo)
+                && combo == (keys, windows));
+
         #region Member
         
         private static int _regMaxId;
@@ -129,42 +160,13 @@ namespace GrasscutterTools.Utils
 
             var id = Interlocked.Increment(ref _regMaxId);
 
-            var keys = item.HotKey.Split('+');
-            var keyCode = Keys.None;
-            var keyModifiers = AppHotKey.KeyModifiers.None;
-            foreach (var key in keys)
-            {
-                switch (key.Trim().ToLower())
-                {
-                    case "ctrl":
-                        keyModifiers |= AppHotKey.KeyModifiers.Ctrl;
-                        break;
-
-                    case "shift":
-                        keyModifiers |= AppHotKey.KeyModifiers.Shift;
-                        break;
-
-                    case "alt":
-                        keyModifiers |= AppHotKey.KeyModifiers.Alt;
-                        break;
-
-                    case "win":
-                        keyModifiers |= AppHotKey.KeyModifiers.WindowsKey;
-                        break;
-
-                    default:
-                        keyCode = (Keys)Enum.Parse(typeof(Keys), key);
-                        break;
-                }
-            }
-
-            // 允许功能键为空
-            //if (keyModifiers == AppHotKey.KeyModifiers.None)
-            //    throw new InvalidOperationException("功能键不能为空！");
-            if (keyCode == Keys.None)
-                throw new InvalidOperationException("快捷键不能为空！");
-
-            AppHotKey.RegKey(FormHandle, id, keyModifiers, keyCode);
+            if (!ReadShortcut(item.HotKey, out var shortcut))
+                throw new InvalidOperationException("无效的快捷键");
+            var modifiers = shortcut.Windows ? AppHotKey.KeyModifiers.WindowsKey : AppHotKey.KeyModifiers.None;
+            if ((shortcut.Keys & Keys.Control) != 0) modifiers |= AppHotKey.KeyModifiers.Ctrl;
+            if ((shortcut.Keys & Keys.Shift) != 0) modifiers |= AppHotKey.KeyModifiers.Shift;
+            if ((shortcut.Keys & Keys.Alt) != 0) modifiers |= AppHotKey.KeyModifiers.Alt;
+            AppHotKey.RegKey(FormHandle, id, modifiers, shortcut.Keys & Keys.KeyCode);
             item.HotKeyId = id;
         }
 
@@ -206,7 +208,8 @@ namespace GrasscutterTools.Utils
         /// <param name="hotKey_id">The hot key identifier.</param>
         public void ProcessHotKey(int hotKeyId)
         {
-            var hotKey = Items.Find(k => k.HotKeyId == hotKeyId);
+            if (!IsEnabled || hotKeyId <= 0) return;
+            var hotKey = Items.Find(k => k.IsEnabled && k.HotKeyId == hotKeyId);
             if (hotKey != null)
             {
                 //Console.WriteLine($"ID:{hotKey.HotKeyId} Keys:{hotKey.HotKey} ProcessName:{hotKey.ProcessName}\nStartupPath:{hotKey.StartupPath}");

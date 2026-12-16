@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CheckInput" xml:space="preserve"><value>请检查输入</value></data>
+  <data name="CheckPlayerAvailabilityAndGameNode" xml:space="preserve"><value>查询玩家是否在线及所在游戏节点。</value></data>
+  <data name="CheckTheHTTPSEndpointAndPEMCertificate" xml:space="preserve"><value>请检查 HTTPS 地址和 PEM 证书文件。</value></data>
+  <data name="ChooseAnActionAndReviewTheParameters" xml:space="preserve"><value>选择操作，检查参数后发送请求。</value></data>
+  <data name="CommandFailed" xml:space="preserve"><value>命令失败</value></data>
+  <data name="ConnectedNoServerNodes" xml:space="preserve"><value>已连接，暂无服务节点。</value></data>
+  <data name="Default" xml:space="preserve"><value>默认 </value></data>
+  <data name="EnterASingleOpenShenCommand" xml:space="preserve"><value>请填写一行 Open-Shen 原生命令。</value></data>
+  <data name="EnterAbsoluteCoordinatesWithADecimalPoint" xml:space="preserve"><value>请填写目的地的绝对坐标，小数用点。远程管理没有起点，无法使用 ~ 相对移动。</value></data>
+  <data name="EnterAnAdminTokenOfAtLeast" xml:space="preserve"><value>请填写至少 32 位的管理令牌，不含 Bearer 前缀或空格。</value></data>
+  <data name="EnterAnHTTPOrHTTPSEndpointWithout" xml:space="preserve"><value>请输入完整的 HTTP 或 HTTPS 地址和端口，不含路径或账号。</value></data>
+  <data name="Heal" xml:space="preserve"><value>恢复生命</value></data>
+  <data name="HealTheSpecifiedPlayer" xml:space="preserve"><value>恢复目标玩家的生命值。</value></data>
+  <data name="InvalidToken" xml:space="preserve"><value>令牌无效</value></data>
+  <data name="ItemID" xml:space="preserve"><value>物品 ID</value></data>
+  <data name="ListThisRegionSNodesLoadAnd" xml:space="preserve"><value>查询当前区域服务节点、负载和状态。</value></data>
+  <data name="NativeCommand" xml:space="preserve"><value>原生命令</value></data>
+  <data name="NativeCommandLabel" xml:space="preserve"><value>原生命令</value></data>
+  <data name="NoDefaultUID" xml:space="preserve"><value>未指定默认 UID</value></data>
+  <data name="Offline" xml:space="preserve"><value>离线</value></data>
+  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>仅发送一条 Open-Shen 命令。命令内的目标优先于下方 UID。留空则不提供默认 UID。</value></data>
+  <data name="Online" xml:space="preserve"><value>在线</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>权限不足</value></data>
+  <data name="PlayerStatus" xml:space="preserve"><value>玩家状态</value></data>
+  <data name="Query" xml:space="preserve"><value>查询</value></data>
+  <data name="RegionMustStartWithALowercaseLetter" xml:space="preserve"><value>区域名需以小写字母开头，只能包含小写字母、数字及下划线。</value></data>
+  <data name="RemoteAdministrationRequiresHTTPS" xml:space="preserve"><value>远程管理必须使用 HTTPS。</value></data>
+  <data name="RequestTimedOut" xml:space="preserve"><value>请求超时</value></data>
+  <data name="Review" xml:space="preserve"><value>确认执行…</value></data>
+  <data name="SendThisCommand" xml:space="preserve"><value>向服务端发送此命令？</value></data>
+  <data name="ServerResponse" xml:space="preserve"><value>服务端回复</value></data>
+  <data name="ServerReturnedNoText" xml:space="preserve"><value>服务端未返回文本。</value></data>
+  <data name="Servers" xml:space="preserve"><value>服务节点</value></data>
+  <data name="StoppedWaiting" xml:space="preserve"><value>已取消等待。</value></data>
+  <data name="Teleport" xml:space="preserve"><value>坐标传送</value></data>
+  <data name="UnavailableCheckTheAddressAndCertificate" xml:space="preserve"><value>无法连接，请检查地址和证书</value></data>
+  <data name="Unknown" xml:space="preserve"><value>未知</value></data>
+  <data name="UnsupportedServerMethod" xml:space="preserve"><value>服务版本不支持此操作</value></data>
+  <data name="UseAnItemIDFromTheOpen" xml:space="preserve"><value>使用 Open-Shen 服务端的物品编号。</value></data>
+  <data name="VerifyTheResultBeforeRetrying" xml:space="preserve"><value>重试前请核实服务端执行结果。</value></data>
+  <data name="WaitingForReply" xml:space="preserve"><value>等待回复…</value></data>
+  <data name="WaitingForSave" xml:space="preserve"><value>等待保存</value></data>
+  <data name="Warning" xml:space="preserve"><value>警告</value></data>
+</root>

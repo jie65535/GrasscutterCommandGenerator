@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AcceptAndFinishImmediately" xml:space="preserve"><value>接取后立即完成</value></data>
+  <data name="AcceptAndFinishOnlyThisMaySkip" xml:space="preserve"><value>只对 {0} 先接取再完成，可能跳过这段剧情。</value></data>
+  <data name="AcceptQuest" xml:space="preserve"><value>接取任务</value></data>
+  <data name="AcceptToPlayPrerequisitesMayApply" xml:space="preserve"><value>想自己玩？只接取 {0}，剧情仍可能需要前置任务。</value></data>
+  <data name="AddedToQueue" xml:space="preserve"><value>已加入队列</value></data>
+  <data name="AllAchievements" xml:space="preserve"><value>全部成就操作</value></data>
+  <data name="AllMatchingItemsMayBeRemoved" xml:space="preserve"><value>所有符合条件的物品都可能被移除。</value></data>
+  <data name="AllRanks" xml:space="preserve"><value>全部星级</value></data>
+  <data name="AppliesToEveryAchievementForThisPlayer" xml:space="preserve"><value>将影响该玩家的全部成就，包括筛选外的成就。</value></data>
+  <data name="Bow" xml:space="preserve"><value>弓</value></data>
+  <data name="BuiltIntoLunaGCRenewed70Changing" xml:space="preserve"><value>LunaGC-Renewed 7.0 内置此操作。切换元素可能重置旅行者的命座，请先核对。</value></data>
+  <data name="BulkGrantsIgnoreTheCurrentSearchAnd" xml:space="preserve"><value>选择发放全部时，当前搜索和筛选不会限制发放范围。</value></data>
+  <data name="Catalyst" xml:space="preserve"><value>法器</value></data>
+  <data name="CharacterLoadouts" xml:space="preserve"><value>角色配装方案</value></data>
+  <data name="CheckTarget" xml:space="preserve"><value>请核对目标</value></data>
+  <data name="CheckTheCustomClearCommand" xml:space="preserve"><value>检查自定义清理范围</value></data>
+  <data name="CheckToSelectShiftSelectsARange" xml:space="preserve"><value>勾选成就可批量操作，Shift 可连续勾选</value></data>
+  <data name="Checked" xml:space="preserve"><value>已勾选</value></data>
+  <data name="CheckedOnly" xml:space="preserve"><value>只看已选</value></data>
+  <data name="ChooseAnAchievement" xml:space="preserve"><value>请重新选择成就</value></data>
+  <data name="Claymore" xml:space="preserve"><value>双手剑</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>清空搜索</value></data>
+  <data name="ClearSelection" xml:space="preserve"><value>清空勾选</value></data>
+  <data name="ClickToPrepareThenPressF5" xml:space="preserve"><value>点击准备，再点击底部「执行」。按住 Ctrl 点击可直接执行。</value></data>
+  <data name="ClipboardBusy" xml:space="preserve"><value>剪贴板被占用</value></data>
+  <data name="ConfirmBulkGrants" xml:space="preserve"><value>确认批量发放</value></data>
+  <data name="ConfirmGrantsAndCleanup" xml:space="preserve"><value>确认发放与清理</value></data>
+  <data name="ConfirmInventoryCleanup" xml:space="preserve"><value>确认清理背包</value></data>
+  <data name="Const" xml:space="preserve"><value>命座</value></data>
+  <data name="CopiedID" xml:space="preserve"><value>已复制 ID</value></data>
+  <data name="CopyID" xml:space="preserve"><value>复制 ID</value></data>
+  <data name="Creature" xml:space="preserve"><value>生物</value></data>
+  <data name="Drop" xml:space="preserve"><value>掉落</value></data>
+  <data name="DropItem" xml:space="preserve"><value>掉落物品</value></data>
+  <data name="Element" xml:space="preserve"><value>切换元素</value></data>
+  <data name="EnterASingleCommandLineFirst" xml:space="preserve"><value>请先输入一行命令</value></data>
+  <data name="EntranceStageOrDomainID" xml:space="preserve"><value>秘境入口、关卡名或秘境 ID</value></data>
+  <data name="Give" xml:space="preserve"><value>获取角色</value></data>
+  <data name="GiveAll" xml:space="preserve"><value>获取全部</value></data>
+  <data name="GiveAllCharactersWeaponsAndMaterials" xml:space="preserve"><value>发放全部角色、武器和材料</value></data>
+  <data name="GiveArtifact" xml:space="preserve"><value>发放圣遗物</value></data>
+  <data name="GiveCharacter" xml:space="preserve"><value>获取角色</value></data>
+  <data name="GiveItem" xml:space="preserve"><value>给予</value></data>
+  <data name="GiveWeapon" xml:space="preserve"><value>发放武器</value></data>
+  <data name="GrantAchievement" xml:space="preserve"><value>达成成就</value></data>
+  <data name="Grid" xml:space="preserve"><value>网格</value></data>
+  <data name="Hidden" xml:space="preserve"><value>筛选外</value></data>
+  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>按初始等级和精炼发放</value></data>
+  <data name="ItemSaved" xml:space="preserve"><value>物品记录已保存</value></data>
+  <data name="KeepQueryAndSearchAll" xml:space="preserve"><value>保留关键词，搜索全部分类</value></data>
+  <data name="KeepSearchAndClearFilters" xml:space="preserve"><value>保留关键词，取消筛选</value></data>
+  <data name="List" xml:space="preserve"><value>列表</value></data>
+  <data name="LocalEditingOnlyUseTheAdminPanel" xml:space="preserve"><value>这里只能在本地编辑。要执行 Open-Shen 原生命令，请打开连接页的管理工具。</value></data>
+  <data name="Lock" xml:space="preserve"><value>锁定</value></data>
+  <data name="MarkOnlyAsCompleteThisMaySkip" xml:space="preserve"><value>仅标记 {0} 完成，可能跳过这段剧情。</value></data>
+  <data name="MarkQuestAsComplete" xml:space="preserve"><value>标记任务完成</value></data>
+  <data name="NameIDPinyinOrTool" xml:space="preserve"><value>名称、ID、拼音或功能</value></data>
+  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>仅新增角色。已拥有时停止，等级与命座分步设置。</value></data>
+  <data name="NoCreaturesOrSceneObjectsFoundTry" xml:space="preserve"><value>没有匹配的生物或场景物件。试试部分名称或完整编号。</value></data>
+  <data name="Object" xml:space="preserve"><value>场景物件</value></data>
+  <data name="OneOfEachItemWillNotBe" xml:space="preserve"><value>不会自动为每种物品保留一件。</value></data>
+  <data name="OpenSpawnSelectTheEntryThereTo" xml:space="preserve"><value>打开生成页，点选目标后才会更新命令。</value></data>
+  <data name="PickUpTheItemsNearYourCharacter" xml:space="preserve"><value>物品掉落在角色附近，需要拾取。</value></data>
+  <data name="Polearm" xml:space="preserve"><value>长柄武器</value></data>
+  <data name="PrepareHereThenClickRunBelow" xml:space="preserve"><value>先点下方按钮准备，再到底部执行</value></data>
+  <data name="ReadyForReview" xml:space="preserve"><value>已准备，请核对后执行</value></data>
+  <data name="Recent" xml:space="preserve"><value>最近</value></data>
+  <data name="RemoveAllMatchingInventoryItems" xml:space="preserve"><value>清理背包内所有符合条件的物品</value></data>
+  <data name="RemoveMatchingArtifacts" xml:space="preserve"><value>清理符合条件的圣遗物</value></data>
+  <data name="RemoveMatchingMaterials" xml:space="preserve"><value>清理符合条件的材料</value></data>
+  <data name="RemoveMatchingWeapons" xml:space="preserve"><value>清理符合条件的武器</value></data>
+  <data name="RequiresSwitchElement" xml:space="preserve"><value>需要切换元素插件 ↗</value></data>
+  <data name="Reset" xml:space="preserve"><value>重置</value></data>
+  <data name="ResetConst" xml:space="preserve"><value>重置命座</value></data>
+  <data name="ReviewActions" xml:space="preserve"><value>本批共 {0} 条，以下 {1} 条需确认</value></data>
+  <data name="RevokeAchievement" xml:space="preserve"><value>撤销成就</value></data>
+  <data name="SameQuestTitle" xml:space="preserve"><value>同名任务</value></data>
+  <data name="Save" xml:space="preserve"><value>收藏</value></data>
+  <data name="SaveAction" xml:space="preserve"><value>保存底部操作</value></data>
+  <data name="SaveAndReuse" xml:space="preserve"><value>保存与复用</value></data>
+  <data name="SavePreset" xml:space="preserve"><value>保存配置</value></data>
+  <data name="SaveTheExactTextInTheCommand" xml:space="preserve"><value>原样保存底部命令栏中的内容</value></data>
+  <data name="Saved" xml:space="preserve"><value>收藏</value></data>
+  <data name="SavedItems" xml:space="preserve"><value>物品记录</value></data>
+  <data name="ScenesDomainsAndCutscenesHaveSeparateLists" xml:space="preserve"><value>地点、秘境和过场分开搜索。试试切换左侧的类型。</value></data>
+  <data name="SearchAllCategories" xml:space="preserve"><value>在全局搜索中查找</value></data>
+  <data name="SearchByQuestNameObjectiveOrID" xml:space="preserve"><value>可以搜任务名、目标或 ID。隐藏、未发布和测试任务需在左侧勾选后才会显示。</value></data>
+  <data name="SearchTips" xml:space="preserve"><value>搜索提示</value></data>
+  <data name="SelectOnAnEntryToSaveIt" xml:space="preserve"><value>点亮条目旁的 ☆ 即可收藏</value></data>
+  <data name="SelectOneOrCheckSeveral" xml:space="preserve"><value>点击一项，或勾选多项。</value></data>
+  <data name="SelectTheEntryAboveToUpdateThe" xml:space="preserve"><value>点选上方条目后才会更新命令。</value></data>
+  <data name="SendBatch" xml:space="preserve"><value>确认发送</value></data>
+  <data name="ServerDefaultTarget" xml:space="preserve"><value>服务器默认目标</value></data>
+  <data name="Set" xml:space="preserve"><value>设置</value></data>
+  <data name="SetConst" xml:space="preserve"><value>设置命座</value></data>
+  <data name="SetProgress" xml:space="preserve"><value>设置进度</value></data>
+  <data name="SetTalent" xml:space="preserve"><value>设置天赋</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>查看全部</value></data>
+  <data name="Stats" xml:space="preserve"><value>属性</value></data>
+  <data name="Sword" xml:space="preserve"><value>单手剑</value></data>
+  <data name="TargetActiveCharacter" xml:space="preserve"><value>目标 · 当前出战角色</value></data>
+  <data name="TargetAllCharacters" xml:space="preserve"><value>目标 · 所有角色</value></data>
+  <data name="TargetSelectedCharacter" xml:space="preserve"><value>目标 · 所选角色</value></data>
+  <data name="TargetTraveler" xml:space="preserve"><value>目标 · 旅行者</value></data>
+  <data name="Teleport" xml:space="preserve"><value>传送</value></data>
+  <data name="TheCurrentCommandIsUnchanged" xml:space="preserve"><value> 当前命令未改变。</value></data>
+  <data name="ThePlayerGetsTheItemsDirectly" xml:space="preserve"><value>物品直接发给玩家，无需拾取。</value></data>
+  <data name="TheServerDeterminesTheFinalScopeCancel" xml:space="preserve"><value>具体范围由服务器决定。取消后整批都不会发送。</value></data>
+  <data name="ThisActionIsUnavailableOnTheCurrent" xml:space="preserve"><value>当前服务器暂不支持此操作。</value></data>
+  <data name="ThisIDAppearsInTheItemList" xml:space="preserve"><value>在物品列表中找到了这个编号。生成场景物件时，请试试部分名称或模型编号。</value></data>
+  <data name="ThisIDHasNoMatchHereInventory" xml:space="preserve"><value>这个 ID 在当前列表里没有匹配项。物品和场景物件的编号可能不同，服务器版本也会影响可用内容。</value></data>
+  <data name="TryAShorterNameOrAnID" xml:space="preserve"><value>试试更短的名称、拼音或 ID。也可以输入「秘境」查看秘境列表。</value></data>
+  <data name="TryPartOfTheNameOrThe" xml:space="preserve"><value>试试名称中的几个字或完整 ID。也可以到全局搜索里查找其他类型。</value></data>
+  <data name="Type" xml:space="preserve"><value>分类</value></data>
+  <data name="Unlock" xml:space="preserve"><value>解锁</value></data>
+  <data name="Unsave" xml:space="preserve"><value>取消收藏</value></data>
+  <data name="UseAgain" xml:space="preserve"><value>再次准备</value></data>
+  <data name="UseTheOpenShenPanelForNative" xml:space="preserve"><value>请在 Open-Shen 操作台执行原生命令，或在支持的页面重新选择操作。</value></data>
+  <data name="YouCanBrowseOrEditHereThis" xml:space="preserve"><value>本页可查看或编辑，暂不支持向 Open-Shen 发送操作。</value></data>
+  <data name="YourRecentlyUsedEntriesWillAppearHere" xml:space="preserve"><value>最近使用过的条目会显示在这里</value></data>
+  <data name="FullAvatarID" xml:space="preserve"><value>完整角色编号</value></data>
+  <data name="NoExactID" xml:space="preserve"><value>没有完全相同的编号</value></data>
+  <data name="SelectPartialID" xml:space="preserve"><value>这些结果只匹配了部分数字。请选中想要的条目，或继续输入编号。</value></data>
+</root>

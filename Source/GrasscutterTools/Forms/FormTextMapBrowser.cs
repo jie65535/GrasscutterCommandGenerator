@@ -98,14 +98,14 @@ namespace GrasscutterTools.Forms
 
         private void BtnSelectRecoursePath_Click(object sender, EventArgs e)
         {
-            var dir = new FolderBrowserDialog()
+            try
             {
-                ShowNewFolderButton = false,
-                Description = "./Gasscutter/resources",
-            };
-            if (dir.ShowDialog() == DialogResult.OK)
+                var path = Utils.FolderPicker.Pick(Handle, BtnSelectRecoursePath.Text, Settings.Default.ResourcesDirPath);
+                if (path != null) LoadResources(path);
+            }
+            catch (System.Runtime.InteropServices.COMException ex)
             {
-                LoadResources(dir.SelectedPath);
+                MessageBox.Show(this, ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

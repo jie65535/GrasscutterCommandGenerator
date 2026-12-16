@@ -92,7 +92,6 @@ namespace GrasscutterTools.Forms
             this.LblPoolWeight5 = new System.Windows.Forms.Label();
             this.ChartWeights = new System.Windows.Forms.DataVisualization.Charting.Chart();
             this.GrpBanners = new System.Windows.Forms.GroupBox();
-            this.LnkCheckLatestBanners = new System.Windows.Forms.LinkLabel();
             this.ListBanners = new System.Windows.Forms.ListBox();
             this.FLPBannersControl = new System.Windows.Forms.FlowLayoutPanel();
             this.BtnDelete = new System.Windows.Forms.Button();
@@ -596,18 +595,10 @@ namespace GrasscutterTools.Forms
             // GrpBanners
             // 
             resources.ApplyResources(this.GrpBanners, "GrpBanners");
-            this.GrpBanners.Controls.Add(this.LnkCheckLatestBanners);
             this.GrpBanners.Controls.Add(this.ListBanners);
             this.GrpBanners.Controls.Add(this.FLPBannersControl);
             this.GrpBanners.Name = "GrpBanners";
             this.GrpBanners.TabStop = false;
-            // 
-            // LnkCheckLatestBanners
-            // 
-            resources.ApplyResources(this.LnkCheckLatestBanners, "LnkCheckLatestBanners");
-            this.LnkCheckLatestBanners.Name = "LnkCheckLatestBanners";
-            this.LnkCheckLatestBanners.TabStop = true;
-            this.LnkCheckLatestBanners.LinkClicked += new System.Windows.Forms.LinkLabelLinkClickedEventHandler(this.LnkCheckLatestBanners_LinkClicked);
             // 
             // ListBanners
             // 
@@ -769,6 +760,5 @@ namespace GrasscutterTools.Forms
         private System.Windows.Forms.ComboBox CmbTitlePath;
         private System.Windows.Forms.Label LblTitlePath;
         private System.Windows.Forms.Button BtnClear;
-        private System.Windows.Forms.LinkLabel LnkCheckLatestBanners;
     }
 }

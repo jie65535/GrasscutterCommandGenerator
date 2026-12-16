@@ -37,7 +37,7 @@
             this.BtnAddQuest = new System.Windows.Forms.Button();
             this.LblQuestDescription = new System.Windows.Forms.Label();
             this.TxtQuestFilter = new System.Windows.Forms.TextBox();
-            this.ListQuest = new System.Windows.Forms.ListBox();
+            this.ListQuest = new ResourceListBox();
             this.LblClearFilter = new System.Windows.Forms.Label();
             this.ChkAddAndFinishQuest = new System.Windows.Forms.CheckBox();
             this.GrpQuestFilters.SuspendLayout();
@@ -155,7 +155,7 @@
         private System.Windows.Forms.Button BtnAddQuest;
         private System.Windows.Forms.Label LblQuestDescription;
         private System.Windows.Forms.TextBox TxtQuestFilter;
-        private System.Windows.Forms.ListBox ListQuest;
+        private ResourceListBox ListQuest;
         private System.Windows.Forms.Label LblClearFilter;
         private System.Windows.Forms.CheckBox ChkAddAndFinishQuest;
     }

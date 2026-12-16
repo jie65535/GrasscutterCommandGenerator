@@ -18,7 +18,9 @@
  **/
 
 using System;
+using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Text;
 using System.Windows.Forms;
 using GrasscutterTools.Forms;
@@ -52,6 +54,8 @@ namespace GrasscutterTools.Pages
         /// </summary>
         public override void OnLoad()
         {
+            // A language switch reloads every page. Keep unsaved command edits intact.
+            if (CustomCommandsChanged) return;
             if (File.Exists(CustomCommandsFilePath))
                 LoadCustomCommandControls(File.ReadAllText(CustomCommandsFilePath));
             else
@@ -77,8 +81,46 @@ namespace GrasscutterTools.Pages
         public override void OnClosed()
         {
             if (CustomCommandsChanged)
-                File.WriteAllText(CustomCommandsFilePath, SaveCustomCommandControls());
+                Core.Storage.AtomicFile.WriteText(CustomCommandsFilePath, SaveCustomCommandControls());
         }
+
+        internal (string Name, string Command)[] LibraryEntries =>
+            FLPCustomCommands.Controls.OfType<LinkLabel>().Select(link => (link.Text, (string)link.Tag)).ToArray();
+
+        internal void SaveEntry(string original, string name, string command)
+        {
+            var link = FLPCustomCommands.Controls.OfType<LinkLabel>().FirstOrDefault(item => item.Text == original);
+            if (link == null) AddCustomCommand(name, command);
+            else
+            {
+                link.Text = name;
+                link.Tag = command;
+            }
+            TxtCustomName.Text = name;
+            CustomCommandsChanged = true;
+        }
+
+        internal bool RemoveEntry(string name)
+        {
+            var link = FLPCustomCommands.Controls.OfType<LinkLabel>().FirstOrDefault(item => item.Text == name);
+            if (link == null)
+            {
+                MessageBox.Show(Resources.CommandNotFound, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return false;
+            }
+            if (MessageBox.Show(Resources.AskConfirmDeletion + Environment.NewLine + name, Resources.Tips,
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                return false;
+            FLPCustomCommands.Controls.Remove(link);
+            link.Dispose();
+            if (TxtCustomName.Text == name) TxtCustomName.Clear();
+            CustomCommandsChanged = true;
+            return true;
+        }
+
+        internal void ImportCommands() => BtnImport_Click(null, EventArgs.Empty);
+        internal void ExportCommands() => BtnExport_Click(null, EventArgs.Empty);
+        internal void RestoreCommands() => LnkResetCustomCommands_LinkClicked(null, null);
 
         /// <summary>
         /// 保存自定义命令控件列表
@@ -135,19 +177,7 @@ namespace GrasscutterTools.Pages
                 return;
             }
 
-            foreach (LinkLabel lnk in FLPCustomCommands.Controls)
-            {
-                if (lnk.Text == name)
-                {
-                    lnk.Tag = command;
-                    CustomCommandsChanged = true;
-                    await UIUtil.ButtonComplete(BtnSaveCustomCommand);
-                    return;
-                }
-            }
-
-            CustomCommandsChanged = true;
-            AddCustomCommand(name, command);
+            SaveEntry(name, name, command);
             await UIUtil.ButtonComplete(BtnSaveCustomCommand);
         }
 
@@ -180,39 +210,52 @@ namespace GrasscutterTools.Pages
             }
             var name = TxtCustomName.Text.Trim();
 
-            foreach (LinkLabel lnk in FLPCustomCommands.Controls)
-            {
-                if (lnk.Text == name && MessageBox.Show(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
-                {
-                    FLPCustomCommands.Controls.Remove(lnk);
-                    CustomCommandsChanged = true;
-                    //TxtCustomName.Text = "";
-                    //TxtCommand.Text = "";
-                    await UIUtil.ButtonComplete(BtnRemoveCustomCommand);
-                    return;
-                }
-            }
-
-            MessageBox.Show(Resources.CommandNotFound, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            if (RemoveEntry(name))
+                await UIUtil.ButtonComplete(BtnRemoveCustomCommand);
         }
 
         /// <summary>
         /// 点击导入自定义命令时触发
         /// </summary>
+        internal static List<(string Name, string Command)> ReadImport(string text)
+        {
+            var rows = new List<(string, string)>();
+            var names = new HashSet<string>(StringComparer.Ordinal);
+            using var input = new StringReader(text.TrimEnd('\r', '\n'));
+            while (input.ReadLine() is string row)
+            {
+                string name = row.Trim();
+                string command = input.ReadLine()?.Trim();
+                if (name.Length == 0) throw new InvalidDataException(Resources.CommandTagCannotBeEmpty);
+                if (string.IsNullOrEmpty(command)) throw new InvalidDataException(Resources.CommandContentCannotBeEmpty);
+                if (!names.Add(name)) throw new InvalidDataException(UiText.Commands.ThisNameIsAlreadyInUse);
+                rows.Add((name, command));
+            }
+            if (rows.Count == 0) throw new InvalidDataException(Resources.CommandContentCannotBeEmpty);
+            return rows;
+        }
+
         private void BtnImport_Click(object sender, EventArgs e)
         {
-            var dialog = new OpenFileDialog
+            using var dialog = new OpenFileDialog
             {
                 Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*"
             };
-            if (dialog.ShowDialog() == DialogResult.OK)
+            if (dialog.ShowDialog() != DialogResult.OK) return;
+            try
             {
-                using (var stream = dialog.OpenFile())
-                using (var reader = new StreamReader(stream))
-                {
-                    LoadCustomCommandControls(reader.ReadToEnd());
-                    CustomCommandsChanged = true;
-                }
+                var rows = ReadImport(File.ReadAllText(dialog.FileName, new UTF8Encoding(false, true)));
+                if (MessageBox.Show(UiText.Commands.ImportingWillReplaceYourCurrentCommandsContinue,
+                    UiText.Common.Import, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
+                    MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+                FLPCustomCommands.Controls.Clear();
+                foreach (var (name, command) in rows) AddCustomCommand(name, command);
+                TxtCustomName.Clear();
+                CustomCommandsChanged = true;
+            }
+            catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException or DecoderFallbackException)
+            {
+                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -223,19 +266,13 @@ namespace GrasscutterTools.Pages
         /// <param name="e"></param>
         private void BtnExport_Click(object sender, EventArgs e)
         {
-            var dialog = new SaveFileDialog
+            using var dialog = new SaveFileDialog
             {
                 FileName = "Commands.txt",
                 Filter = "txt files (*.txt)|*.txt|All files (*.*)|*.*"
             };
             if (dialog.ShowDialog() == DialogResult.OK)
-            {
-                using (var stream = dialog.OpenFile())
-                using (var writer = new StreamWriter(stream))
-                {
-                    writer.Write(SaveCustomCommandControls());
-                }
-            }
+                Core.Storage.AtomicFile.WriteText(dialog.FileName, SaveCustomCommandControls());
         }
 
         /// <summary>
@@ -248,6 +285,7 @@ namespace GrasscutterTools.Pages
                 if (File.Exists(CustomCommandsFilePath))
                     File.Delete(CustomCommandsFilePath);
                 LoadCustomCommandControls(Resources.CustomCommands);
+                CustomCommandsChanged = false;
             }
         }
 

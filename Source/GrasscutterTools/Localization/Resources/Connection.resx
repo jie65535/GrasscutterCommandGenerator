@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionKeptReviewAfterSignIn" xml:space="preserve"><value>操作已保留，连接后再确认</value></data>
+  <data name="ActionsDefaultToYourAccountNoTarget" xml:space="preserve"><value>默认操作自己的账号，不用再填目标 UID。</value></data>
+  <data name="AdminConnection" xml:space="preserve"><value>连接管理服务</value></data>
+  <data name="AdminEndpoint" xml:space="preserve"><value>管理服务地址</value></data>
+  <data name="AdminToken" xml:space="preserve"><value>管理令牌</value></data>
+  <data name="AdminTools" xml:space="preserve"><value>管理工具</value></data>
+  <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>已收到验证码？可直接验证并连接。</value></data>
+  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>先向管理员要 Open-Shen 的 gRPC 地址和管理令牌。</value></data>
+  <data name="Back" xml:space="preserve"><value>返回</value></data>
+  <data name="BottomRightOfTheGameScreen" xml:space="preserve"><value>游戏画面右下角</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>已取消</value></data>
+  <data name="CertificateCheckFailedAskTheHostFor" xml:space="preserve"><value>证书验证失败，请核对网址或向服主索取可信地址。</value></data>
+  <data name="CheckPlayerStatusAndCodeCooldown" xml:space="preserve"><value>请确认角色还在游戏里。刚发过验证码的话，等一会儿再试。</value></data>
+  <data name="CheckTheAddressForExampleHttp127" xml:space="preserve"><value>地址格式不对。请粘贴完整地址，例如 http://127.0.0.1:443</value></data>
+  <data name="CheckTheFourDigitCodeInGame" xml:space="preserve"><value>验证码不对，请核对游戏消息里的 4 位数字。</value></data>
+  <data name="CheckTheServerAddressPortAndHTTP" xml:space="preserve"><value>连不上服务器。确认服务已启动，再核对地址、端口和开头的 http:// 或 https://。</value></data>
+  <data name="CheckTheTargetPlayerBeforeRunningActions" xml:space="preserve"><value>连上后，执行前先看清目标 UID，免得发错人。</value></data>
+  <data name="ClipboardBusyTryAgain" xml:space="preserve"><value>剪贴板正忙，请重试。</value></data>
+  <data name="CodeFromTheGame" xml:space="preserve"><value>游戏内验证码</value></data>
+  <data name="CodeSentCheckYourInGameMessages" xml:space="preserve"><value>验证码已发送，请查看游戏内消息。</value></data>
+  <data name="ConnectToAServer" xml:space="preserve"><value>连接服务器</value></data>
+  <data name="ConnectWithYourGameAccount" xml:space="preserve"><value>用游戏账号连接</value></data>
+  <data name="Connected" xml:space="preserve"><value>已连接</value></data>
+  <data name="ConnectedNoNeedToSignInAgain" xml:space="preserve"><value>已经连上了，不用重新登录。</value></data>
+  <data name="ConnectedNothingSent" xml:space="preserve"><value>已连接，尚未发送</value></data>
+  <data name="Connecting" xml:space="preserve"><value>正在连接…</value></data>
+  <data name="ConnectionTitle" xml:space="preserve"><value>‹  连接设置</value></data>
+  <data name="Console" xml:space="preserve"><value>控制台</value></data>
+  <data name="ConsoleSignInFailedCheckTheToken" xml:space="preserve"><value>控制台登录失败。先检查 consoleToken 有没有复制完整，再找服主确认权限。</value></data>
+  <data name="ConsoleToken" xml:space="preserve"><value>控制台令牌</value></data>
+  <data name="CopyCommand" xml:space="preserve"><value>复制命令</value></data>
+  <data name="CouldNotSaveOnThisPCYou" xml:space="preserve"><value>没能保存这次的设置，仍然可以连接。</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>断开连接</value></data>
+  <data name="EnterTheFourDigitCodeFromThe" xml:space="preserve"><value>请输入游戏内的四位验证码。</value></data>
+  <data name="EnterTheFourDigitsFromYourIn" xml:space="preserve"><value>看看游戏里的消息，填入收到的 4 位数字。</value></data>
+  <data name="EnterTheGameWorldThenChooseSend" xml:space="preserve"><value>先进入游戏，等角色能走动了，再点「发送验证码」。</value></data>
+  <data name="EnterTheTargetPlayerSUIDAnd" xml:space="preserve"><value>填好目标玩家的 UID，点「连接」。</value></data>
+  <data name="EnterTheTokenProvidedByTheServer" xml:space="preserve"><value>请填写服主提供的令牌。</value></data>
+  <data name="EnterTheUIDAtTheBottomRight" xml:space="preserve"><value>填游戏右下角的 UID，不用填令牌。「检测地址」只检查连接，不会发验证码。</value></data>
+  <data name="EnterTheUIDShownInTheGame" xml:space="preserve"><value>请输入游戏中显示的玩家 UID。</value></data>
+  <data name="FindConsole" xml:space="preserve"><value>1. 自己开的服？找到开服时显示日志的窗口，那就是服务器控制台。</value></data>
+  <data name="FourDigits" xml:space="preserve"><value>4 位数字</value></data>
+  <data name="GivingItemsOrCharactersRequiresPermission" xml:space="preserve"><value>这个账号还没有发放物品或角色的权限</value></data>
+  <data name="HTTPIsUnencryptedAskTheHostFor" xml:space="preserve"><value>这个 HTTP 地址不加密，建议向服主要 HTTPS 地址。</value></data>
+  <data name="HostingByDefaultConsoleTokenIsInPlugins" xml:space="preserve"><value>自己开服的话，打开服务器目录下的 plugins/opencommand-plugin/config.json，找 consoleToken。</value></data>
+  <data name="HostingOpenSetupGuide" xml:space="preserve"><value>自己开服？查看安装助手</value></data>
+  <data name="HowToGrantAccess" xml:space="preserve"><value>查看授权方法</value></data>
+  <data name="ImportInventoryGOOD" xml:space="preserve"><value>导入背包与存档  ·  GOOD</value></data>
+  <data name="InGameCode" xml:space="preserve"><value>游戏内验证码</value></data>
+  <data name="KeepThisFormAndYourSavedServers" xml:space="preserve"><value>断开后，填好的内容和保存过的服务器都会保留。</value></data>
+  <data name="MyInGameUID" xml:space="preserve"><value>我的游戏 UID</value></data>
+  <data name="NoOpenCommandResponseCheckThePluginAddress" xml:space="preserve"><value>没收到 OpenCommand 的正常回复。请核对插件地址、端口和版本。</value></data>
+  <data name="OnSomeoneElseSServerTellThe" xml:space="preserve"><value>玩别人的服？把游戏 UID 和想做的操作告诉服主，请对方确认权限。</value></data>
+  <data name="Online" xml:space="preserve"><value>在线 </value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>权限不足</value></data>
+  <data name="PlayerOfflineSignInToTheGame" xml:space="preserve"><value>没有找到在线玩家。请先登录游戏，再核对 UID 和服务器。</value></data>
+  <data name="PlayerVerificationFailedRequestANewCode" xml:space="preserve"><value>这次验证没通过，请重新获取游戏验证码。</value></data>
+  <data name="PluginAvailable" xml:space="preserve"><value>插件可用</value></data>
+  <data name="ReadyChooseSendCodeToContinue" xml:space="preserve"><value>地址可用，点击「发送验证码」继续</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>重新连接</value></data>
+  <data name="ReconnectDirectlyOrChooseUseANew" xml:space="preserve"><value>用这个账号可以直接点「重新连接」。想收新验证码，点「改用验证码」。</value></data>
+  <data name="Region" xml:space="preserve"><value>区服</value></data>
+  <data name="RegionAndCertificate" xml:space="preserve"><value>区服与证书（可选）</value></data>
+  <data name="RequestDeclinedUnsent" xml:space="preserve"><value>第 {0} 条被拒绝，{1} 条未发送</value></data>
+  <data name="Resend" xml:space="preserve"><value>重新发送</value></data>
+  <data name="ResendInS" xml:space="preserve"><value>{0} 秒后重发</value></data>
+  <data name="Review" xml:space="preserve"><value>返回核对</value></data>
+  <data name="RunPermissionCommand" xml:space="preserve"><value>2. 核对 UID，把上面的命令粘到控制台，按回车。账号会保留这项权限。授权成功后，只重试没完成的操作。</value></data>
+  <data name="SavedServers" xml:space="preserve"><value>已保存的服务器</value></data>
+  <data name="SecureConnectionFailedCheckTheCertificateHost" xml:space="preserve"><value>无法建立安全连接。请检查服务器证书、主机名和 HTTP/2 支持。</value></data>
+  <data name="SendCode" xml:space="preserve"><value>发送验证码</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>服务器地址</value></data>
+  <data name="ServerType" xml:space="preserve"><value>选择服务器类型</value></data>
+  <data name="SessionExpiredSignInAgain" xml:space="preserve"><value>连接已过期，请重新验证。</value></data>
+  <data name="SessionRestoredTheNextActionChecksExpiry" xml:space="preserve"><value>已恢复玩家连接。首次操作时将检查是否过期。</value></data>
+  <data name="SignInWith" xml:space="preserve"><value>登录方式</value></data>
+  <data name="TargetUID" xml:space="preserve"><value>目标玩家 UID</value></data>
+  <data name="TargetUidShort" xml:space="preserve"><value>目标 UID</value></data>
+  <data name="TeleportingRequiresPermission" xml:space="preserve"><value>这个账号还没有传送权限</value></data>
+  <data name="Test" xml:space="preserve"><value>检测</value></data>
+  <data name="TestAddress" xml:space="preserve"><value>检测地址</value></data>
+  <data name="TheMissingPermissionIsUnclearCheckThe" xml:space="preserve"><value>还不确定缺哪项权限。先核对目标 UID，再点「查看回复」看服务器怎么说。</value></data>
+  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>先确认服务器装了 OpenCommand 插件。在这台电脑上开服，先试默认地址。玩别人的服，问服主要插件地址。</value></data>
+  <data name="TimedOutCheckTheServerAddressAnd" xml:space="preserve"><value>连接超时了。先确认服务器开着，再核对地址和端口。</value></data>
+  <data name="TrustedCAFile" xml:space="preserve"><value>信任的 CA 证书文件</value></data>
+  <data name="TryAgainInS" xml:space="preserve"><value>{0} 秒后可重新发送</value></data>
+  <data name="UseANewCode" xml:space="preserve"><value>改用验证码</value></data>
+  <data name="UseConsoleTokenFromThePluginConfigKeep" xml:space="preserve"><value>填插件配置里的 consoleToken。别把令牌发到聊天里，截图时也记得遮住。</value></data>
+  <data name="UseHTTPSRemotelyAddTheCAFor" xml:space="preserve"><value>远程连接用 HTTPS。服务器用自签名证书时，展开「区服与证书」选择 CA 证书。</value></data>
+  <data name="UseThisIfYourHostGaveYou" xml:space="preserve"><value>拿到 consoleToken 后选这里。</value></data>
+  <data name="UsingAConsoleToken" xml:space="preserve"><value>使用控制台令牌</value></data>
+  <data name="VerifyAndConnect" xml:space="preserve"><value>验证并连接</value></data>
+  <data name="VerifyAndConnectHelp" xml:space="preserve"><value>收到游戏里的 4 位验证码后，填好并点「验证并连接」。连上后默认操作自己的账号。</value></data>
+  <data name="ViewReply" xml:space="preserve"><value>查看回复</value></data>
+  <data name="WaitBeforeRequestingAnotherCodeCheckThe" xml:space="preserve"><value>发送过于频繁，稍后再试或查看游戏里的上一个验证码。</value></data>
+  <data name="YourAccountLacksPermissionForThisAction" xml:space="preserve"><value>这个账号还没有这项权限</value></data>
+</root>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AFreeOpenSourceGMToolkitFor" xml:space="preserve"><value>GcTools，一款免費開源的 GM 工具。</value></data>
+  <data name="Acknowledgements" xml:space="preserve"><value>致謝</value></data>
+  <data name="Advanced" xml:space="preserve"><value>進階設定</value></data>
+  <data name="AlwaysOnTop" xml:space="preserve"><value>視窗置頂</value></data>
+  <data name="AnnouncementFromTheGiteeMirrorVisitReleases" xml:space="preserve"><value>公告來自 Gitee 鏡像。請前往發行頁查看，或稍後重試以從 GitHub 下載更新。</value></data>
+  <data name="BuiltInIconsWorkOfflineClearingThe" xml:space="preserve"><value>內建圖示離線也能用。清除快取只會移除下載的圖示。</value></data>
+  <data name="CancelDownload" xml:space="preserve"><value>取消下載</value></data>
+  <data name="CancelUpdate" xml:space="preserve"><value>取消更新</value></data>
+  <data name="CharactersAndLoadouts" xml:space="preserve"><value>角色與角色配裝</value></data>
+  <data name="CheckPagesToShowAndDragNames" xml:space="preserve"><value>勾選要顯示的頁面，拖曳名稱在群組內排序。首頁和設定一律顯示。</value></data>
+  <data name="CheckingForUpdates" xml:space="preserve"><value>正在檢查更新…</value></data>
+  <data name="ClearIconCache" xml:space="preserve"><value>清除線上圖示快取</value></data>
+  <data name="CollapseSidebar" xml:space="preserve"><value>收合側邊欄</value></data>
+  <data name="Contributors" xml:space="preserve"><value>專案貢獻者</value></data>
+  <data name="CouldNotCheckForUpdates" xml:space="preserve"><value>暫時無法檢查更新</value></data>
+  <data name="DownloadOrVerificationFailedYourCurrentVersion" xml:space="preserve"><value>下載或驗證失敗，目前程式未變更。</value></data>
+  <data name="DownloadTimedOut" xml:space="preserve"><value>下載逾時</value></data>
+  <data name="DownloadUpdate" xml:space="preserve"><value>下載並更新</value></data>
+  <data name="Downloading" xml:space="preserve"><value>正在下載</value></data>
+  <data name="DragToReorder" xml:space="preserve"><value>拖曳排序</value></data>
+  <data name="EditHomeShortcuts" xml:space="preserve"><value>編輯首頁常用功能…</value></data>
+  <data name="FindItemsCharactersPlacesOrTools" xml:space="preserve"><value>搜尋角色、物品、地點或功能</value></data>
+  <data name="GitHubWasUnavailableTheMirrorMayBe" xml:space="preserve"><value>未能連線至 GitHub，鏡像版本可能較舊。</value></data>
+  <data name="IconCacheCleared" xml:space="preserve"><value>已清除圖示快取</value></data>
+  <data name="InstallOnExit" xml:space="preserve"><value>結束時安裝</value></data>
+  <data name="IssuesAndIdeas" xml:space="preserve"><value>回饋與建議</value></data>
+  <data name="Language" xml:space="preserve"><value>語言</value></data>
+  <data name="Later" xml:space="preserve"><value>稍後</value></data>
+  <data name="LatestStableRelease" xml:space="preserve"><value>最新正式版</value></data>
+  <data name="LoadOnlineIconsOnDemand" xml:space="preserve"><value>依需要載入線上圖示</value></data>
+  <data name="Motion" xml:space="preserve"><value>介面動效</value></data>
+  <data name="NoUpdateOnMirror" xml:space="preserve"><value>鏡像暫無更新</value></data>
+  <data name="QuickStart" xml:space="preserve"><value>入門指南</value></data>
+  <data name="RestartNow" xml:space="preserve"><value>立即重新啟動</value></data>
+  <data name="RestoreDefaultPagesAndOrder" xml:space="preserve"><value>還原預設頁面與順序</value></data>
+  <data name="Retry" xml:space="preserve"><value>重試</value></data>
+  <data name="ServerChatPlugin" xml:space="preserve"><value>伺服器聊天外掛</value></data>
+  <data name="SidebarFooter" xml:space="preserve"><value>側邊欄底部</value></data>
+  <data name="SkipVersion" xml:space="preserve"><value>略過此版</value></data>
+  <data name="SoftwareUpdate" xml:space="preserve"><value>軟體更新</value></data>
+  <data name="StarOnGitHub" xml:space="preserve"><value>在 GitHub 給星</value></data>
+  <data name="StartProxyOnLaunch" xml:space="preserve"><value>開啟工具時啟動代理</value></data>
+  <data name="SwitchToClassic" xml:space="preserve"><value>切換至經典版</value></data>
+  <data name="System" xml:space="preserve"><value>跟隨系統</value></data>
+  <data name="ThankYouToEveryoneWhoContributedCode" xml:space="preserve"><value>感謝所有參與開發、翻譯、整理資料和回報問題的旅行者。</value></data>
+  <data name="TheUpdateWillInstallOnExitA" xml:space="preserve"><value>結束工具時會自動安裝，舊版會備份在同一資料夾。也可以儲存工作後立即重新啟動。</value></data>
+  <data name="Theme" xml:space="preserve"><value>介面主題</value></data>
+  <data name="ThisFolderIsnTWritableDownloadThe" xml:space="preserve"><value>目前目錄無法寫入，請從發行頁下載並手動替換。</value></data>
+  <data name="ThisVersionCannotBeVerifiedInThe" xml:space="preserve"><value>此版本無法在應用程式內驗證，請前往發行頁查看。</value></data>
+  <data name="TryAgainLaterOrVisitGitHubOr" xml:space="preserve"><value>請稍後重試，或直接查看 GitHub 或 Gitee 發行頁。</value></data>
+  <data name="Unpin" xml:space="preserve"><value>取消置頂</value></data>
+  <data name="UpdateAvailable" xml:space="preserve"><value>發現新版本</value></data>
+  <data name="UpdateCheckTimedOut" xml:space="preserve"><value>檢查更新逾時</value></data>
+  <data name="UpdateDidNotCompleteCheckFolderPermissions" xml:space="preserve"><value>更新未完成。請檢查資料夾權限和其他執行中的實例，或從發行頁手動下載。</value></data>
+  <data name="UpdateNotCompleted" xml:space="preserve"><value>更新未完成</value></data>
+  <data name="Verified" xml:space="preserve"><value>驗證通過</value></data>
+  <data name="VersionOrChecksumMismatch" xml:space="preserve"><value>版本或校驗值不符</value></data>
+  <data name="YouReUpToDate" xml:space="preserve"><value>已是最新版本</value></data>
+  <data name="LanguageBusy" xml:space="preserve"><value>等這次操作結束後再切換語言。</value></data>
+  <data name="DamagedPreferences" xml:space="preserve"><value>設定檔損壞了。要先保留一份原檔，再用預設值開啟嗎？&#10;&#10;{0}</value></data>
+  <data name="SettingsBackup" xml:space="preserve"><value>原設定已備份到以下位置。&#10;&#10;{0}</value></data>
+  <data name="AutomaticUpdate" xml:space="preserve"><value>背景下載，結束時安裝</value></data>
+  <data name="NotifyUpdate" xml:space="preserve"><value>有新版本時提醒</value></data>
+  <data name="ManualUpdate" xml:space="preserve"><value>僅手動檢查</value></data>
+  <data name="ContinueInBackground" xml:space="preserve"><value>背景下載</value></data>
+  <data name="UpdatedTo" xml:space="preserve"><value>已更新至</value></data>
+</root>

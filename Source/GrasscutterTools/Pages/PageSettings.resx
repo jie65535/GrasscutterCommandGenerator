@@ -144,10 +144,10 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;LblPageTitle.ZOrder" xml:space="preserve">
-    <value>10</value>
+    <value>7</value>
   </data>
   <data name="NUDUid.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 39</value>
+    <value>138, 39</value>
   </data>
   <data name="NUDUid.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 23</value>
@@ -165,7 +165,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;NUDUid.ZOrder" xml:space="preserve">
-    <value>8</value>
+    <value>5</value>
   </data>
   <data name="ChkIncludeUID.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
@@ -175,7 +175,7 @@
     <value>NoControl</value>
   </data>
   <data name="ChkIncludeUID.Location" type="System.Drawing.Point, System.Drawing">
-    <value>28, 40</value>
+    <value>14, 40</value>
   </data>
   <data name="ChkIncludeUID.Size" type="System.Drawing.Size, System.Drawing">
     <value>65, 21</value>
@@ -196,13 +196,13 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;ChkIncludeUID.ZOrder" xml:space="preserve">
-    <value>9</value>
+    <value>6</value>
   </data>
   <data name="LblIncludeUidTip.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
   <data name="LblIncludeUidTip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>193, 41</value>
+    <value>248, 41</value>
   </data>
   <data name="LblIncludeUidTip.Size" type="System.Drawing.Size, System.Drawing">
     <value>104, 17</value>
@@ -223,7 +223,7 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;LblIncludeUidTip.ZOrder" xml:space="preserve">
-    <value>7</value>
+    <value>4</value>
   </data>
   <data name="GrpPageList.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Right</value>
@@ -355,84 +355,6 @@
     <value>$this</value>
   </data>
   <data name="&gt;&gt;GrpPageList.ZOrder" xml:space="preserve">
-    <value>6</value>
-  </data>
-  <data name="LblGCVersion.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblGCVersion.ImeMode" type="System.Windows.Forms.ImeMode, System.Windows.Forms">
-    <value>NoControl</value>
-  </data>
-  <data name="LblGCVersion.Location" type="System.Drawing.Point, System.Drawing">
-    <value>53, 70</value>
-  </data>
-  <data name="LblGCVersion.Size" type="System.Drawing.Size, System.Drawing">
-    <value>25, 17</value>
-  </data>
-  <data name="LblGCVersion.TabIndex" type="System.Int32, mscorlib">
-    <value>6</value>
-  </data>
-  <data name="LblGCVersion.Text" xml:space="preserve">
-    <value>GC</value>
-  </data>
-  <data name="&gt;&gt;LblGCVersion.Name" xml:space="preserve">
-    <value>LblGCVersion</value>
-  </data>
-  <data name="&gt;&gt;LblGCVersion.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;LblGCVersion.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;LblGCVersion.ZOrder" xml:space="preserve">
-    <value>4</value>
-  </data>
-  <data name="CmbGcVersions.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 67</value>
-  </data>
-  <data name="CmbGcVersions.Size" type="System.Drawing.Size, System.Drawing">
-    <value>100, 25</value>
-  </data>
-  <data name="CmbGcVersions.TabIndex" type="System.Int32, mscorlib">
-    <value>7</value>
-  </data>
-  <data name="&gt;&gt;CmbGcVersions.Name" xml:space="preserve">
-    <value>CmbGcVersions</value>
-  </data>
-  <data name="&gt;&gt;CmbGcVersions.Type" xml:space="preserve">
-    <value>System.Windows.Forms.ComboBox, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;CmbGcVersions.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;CmbGcVersions.ZOrder" xml:space="preserve">
-    <value>5</value>
-  </data>
-  <data name="LblGcVersionTip.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
-  </data>
-  <data name="LblGcVersionTip.Location" type="System.Drawing.Point, System.Drawing">
-    <value>193, 70</value>
-  </data>
-  <data name="LblGcVersionTip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>104, 17</value>
-  </data>
-  <data name="LblGcVersionTip.TabIndex" type="System.Int32, mscorlib">
-    <value>8</value>
-  </data>
-  <data name="LblGcVersionTip.Text" xml:space="preserve">
-    <value>用于区分命令版本</value>
-  </data>
-  <data name="&gt;&gt;LblGcVersionTip.Name" xml:space="preserve">
-    <value>LblGcVersionTip</value>
-  </data>
-  <data name="&gt;&gt;LblGcVersionTip.Type" xml:space="preserve">
-    <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;LblGcVersionTip.Parent" xml:space="preserve">
-    <value>$this</value>
-  </data>
-  <data name="&gt;&gt;LblGcVersionTip.ZOrder" xml:space="preserve">
     <value>3</value>
   </data>
   <data name="ChkTopMost.AutoSize" type="System.Boolean, mscorlib">
@@ -442,13 +364,13 @@
     <value>NoControl</value>
   </data>
   <data name="ChkTopMost.Location" type="System.Drawing.Point, System.Drawing">
-    <value>197, 98</value>
+    <value>248, 70</value>
   </data>
   <data name="ChkTopMost.Size" type="System.Drawing.Size, System.Drawing">
     <value>75, 21</value>
   </data>
   <data name="ChkTopMost.TabIndex" type="System.Int32, mscorlib">
-    <value>10</value>
+    <value>6</value>
   </data>
   <data name="ChkTopMost.Text" xml:space="preserve">
     <value>窗口置顶</value>
@@ -469,13 +391,13 @@
     <value>True</value>
   </data>
   <data name="LblWindowOpacity.Location" type="System.Drawing.Point, System.Drawing">
-    <value>25, 99</value>
+    <value>14, 72</value>
   </data>
   <data name="LblWindowOpacity.Size" type="System.Drawing.Size, System.Drawing">
     <value>56, 17</value>
   </data>
   <data name="LblWindowOpacity.TabIndex" type="System.Int32, mscorlib">
-    <value>11</value>
+    <value>4</value>
   </data>
   <data name="LblWindowOpacity.Text" xml:space="preserve">
     <value>不透明度</value>
@@ -493,13 +415,13 @@
     <value>1</value>
   </data>
   <data name="TbWindowOpacity.Location" type="System.Drawing.Point, System.Drawing">
-    <value>87, 98</value>
+    <value>138, 70</value>
   </data>
   <data name="TbWindowOpacity.Size" type="System.Drawing.Size, System.Drawing">
     <value>104, 45</value>
   </data>
   <data name="TbWindowOpacity.TabIndex" type="System.Int32, mscorlib">
-    <value>12</value>
+    <value>5</value>
   </data>
   <data name="&gt;&gt;TbWindowOpacity.Name" xml:space="preserve">
     <value>TbWindowOpacity</value>

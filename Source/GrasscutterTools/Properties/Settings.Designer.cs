@@ -85,7 +85,7 @@ namespace GrasscutterTools.Properties {
         
         [global::System.Configuration.UserScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("10001")]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
         public decimal RemoteUid {
             get {
                 return ((decimal)(this["RemoteUid"]));
@@ -128,18 +128,6 @@ namespace GrasscutterTools.Properties {
             }
             set {
                 this["TokenCache"] = value;
-            }
-        }
-        
-        [global::System.Configuration.UserScopedSettingAttribute()]
-        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
-        [global::System.Configuration.DefaultSettingValueAttribute("")]
-        public string CommandVersion {
-            get {
-                return ((string)(this["CommandVersion"]));
-            }
-            set {
-                this["CommandVersion"] = value;
             }
         }
         
@@ -380,6 +368,77 @@ namespace GrasscutterTools.Properties {
             set {
                 this["WindowOpacity"] = value;
             }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public global::System.Boolean UseClassicUI {
+            get { return (global::System.Boolean)this["UseClassicUI"]; }
+            set { this["UseClassicUI"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("System")]
+        public global::System.String ThemeMode {
+            get { return (global::System.String)this["ThemeMode"]; }
+            set { this["ThemeMode"] = value; }
+        }
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("System")]
+        public global::System.String MotionMode {
+            get { return (global::System.String)this["MotionMode"]; }
+            set { this["MotionMode"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("")]
+        public global::System.String CoverPath {
+            get { return (global::System.String)this["CoverPath"]; }
+            set { this["CoverPath"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0, 0")]
+        public global::System.Drawing.Size ModernSize {
+            get { return (global::System.Drawing.Size)this["ModernSize"]; }
+            set { this["ModernSize"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("0")]
+        public global::System.Int32 JournalScene {
+            get { return (global::System.Int32)this["JournalScene"]; }
+            set { this["JournalScene"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("PageGiveItem,PageAvatar,PageGiveArtifact,PageGiveWeapon")]
+        public global::System.String JournalPins {
+            get { return (global::System.String)this["JournalPins"]; }
+            set { this["JournalPins"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("False")]
+        public global::System.Boolean CompactRail {
+            get { return (global::System.Boolean)this["CompactRail"]; }
+            set { this["CompactRail"] = value; }
+        }
+
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("3,4")]
+        public global::System.String FoldedGroups {
+            get { return (global::System.String)this["FoldedGroups"]; }
+            set { this["FoldedGroups"] = value; }
         }
     }
 }

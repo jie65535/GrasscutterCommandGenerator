@@ -18,6 +18,7 @@
  **/
 
 using System;
+using System.Configuration;
 using System.Linq;
 using System.Reflection;
 using System.Text;
@@ -67,7 +68,9 @@ namespace GrasscutterTools
         [STAThread]
         private static int Main(string[] args)
         {
-            var result = HandleCommandLine(args);
+            var layout = args.Length == 1 ? args[0].ToLowerInvariant() : "";
+            bool? modern = layout == "-modern" ? true : layout == "-classic" ? false : null;
+            var result = modern.HasValue ? -1 : HandleCommandLine(args);
             if (result != -1)
                 return result;
 
@@ -91,17 +94,38 @@ namespace GrasscutterTools
 
             try
             {
-                // 初始化语言环境
-                if (!string.IsNullOrEmpty(Settings.Default.DefaultLanguage))
-                    MultiLanguage.SetDefaultLanguage(Settings.Default.DefaultLanguage);
+                if (!initialized)
+                {
+                    var backup = Core.Storage.SettingsRecovery.Probe(
+                        () => ConfigurationManager.OpenExeConfiguration(ConfigurationUserLevel.PerUserRoamingAndLocal),
+                        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                        file => MessageBox.Show(UiText.Settings.DamagedPreferences(file), "Grasscutter Tools",
+                            MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes);
+                    if (backup != null)
+                    {
+                        // Do not re-import an old connection or enable a proxy during recovery.
+                        Settings.Default.IsUpgraded = true;
+                        MessageBox.Show(UiText.Settings.SettingsBackup(backup), "Grasscutter Tools",
+                            MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    }
+                }
+                InitializePreferences();
             }
+            catch (OperationCanceledException) { return 1; }
             catch (Exception ex)
             {
-                Logger.W(TAG, "Loading language error", ex);
-                MessageBox.Show(Resources.SettingLoadError + ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Logger.W(TAG, "Loading settings failed", ex);
+                MessageBox.Show(Resources.SettingLoadError + Environment.NewLine + ex.Message, Resources.Error,
+                    MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return 1;
             }
 
-            Application.Run(new Forms.FormMain());
+            var main = new Forms.FormMain { StartupLayout = modern };
+#if !DEBUG
+            main.Shown += async (_, _) => await main.Home.Updates.Start();
+#endif
+            Application.Run(main);
+            Modern.UpdateInstall.Finish();
             Logger.I(TAG, "Program end.");
             return 0;
         }
@@ -115,11 +139,12 @@ namespace GrasscutterTools
         /// <returns>返回-1表示继续启动应用程序。返回其它值表示退出应用并将该值作为返回结果。</returns>
         private static int HandleCommandLine(string[] args)
         {
-            var parser = new ToggleParser(args);
-            if (parser.IsEmpty) return -1;
+            if (args.Length == 0) return -1;
             try
             {
                 GuiRedirect.Redirect();
+                var parser = new ToggleParser(args);
+                if (parser.IsEmpty) return -1;
 
                 // 是否启动日志
                 if (parser.HasToggle("debug") || parser.HasToggle("log"))
@@ -142,10 +167,32 @@ namespace GrasscutterTools
                     return 0;
                 }
 
-                // 服务器地址
+                InitializePreferences();
                 var host = parser.GetToggleValueOrDefault("host", Settings.Default.Host);
-                // 服务器令牌
-                var token = parser.GetToggleValueOrDefault("token", Settings.Default.TokenCache);
+                var token = parser.GetToggleValueOrDefault("token", null);
+                if (parser.HasToggle("host") && string.IsNullOrWhiteSpace(host) ||
+                    parser.HasToggle("token") && string.IsNullOrWhiteSpace(token))
+                {
+                    Console.Error.WriteLine("Missing -host or -token value. See -help.");
+                    return 1;
+                }
+                if (parser.HasToggle("host"))
+                {
+                    host = Modern.ServerProfile.Normalize(host, false);
+                    if (token == null && !CanReuseToken(Settings.Default.Host, host))
+                    {
+                        Console.Error.WriteLine("For a different server, specify its -token with -host.");
+                        return 1;
+                    }
+                }
+                token ??= Settings.Default.TokenCache;
+                var cmd = parser.GetToggleValueOrDefault("c", string.Empty);
+                if (string.IsNullOrEmpty(cmd)) cmd = parser.GetToggleValueOrDefault("command", string.Empty);
+                if ((parser.HasToggle("c") || parser.HasToggle("command")) && string.IsNullOrWhiteSpace(cmd))
+                {
+                    Console.Error.WriteLine("Missing command. See -help.");
+                    return 1;
+                }
 
                 if (Settings.Default.Host != host || Settings.Default.TokenCache != token)
                 {
@@ -154,20 +201,12 @@ namespace GrasscutterTools
                     Settings.Default.Save();
                 }
 
-#if DEBUG
-                Logger.I(TAG, $"Host: {Settings.Default.Host}  Token: {Settings.Default.TokenCache}");
-#endif
-                // UID
-                //Settings.Default.RemoteUid = decimal.Parse(parser.GetToggleValueOrDefault("uid", Settings.Default.RemoteUid.ToString()));
-
                 if (!string.IsNullOrEmpty(Settings.Default.Host) && !string.IsNullOrEmpty(Settings.Default.TokenCache))
                 {
                     Common.OC = new OpenCommandAPI(Settings.Default.Host, Settings.Default.TokenCache);
                 }
 
                 // 解析并执行命令
-                var cmd = parser.GetToggleValueOrDefault("c", string.Empty);
-                if (string.IsNullOrEmpty(cmd)) cmd = parser.GetToggleValueOrDefault("command", string.Empty);
                 if (!string.IsNullOrEmpty(cmd))
                 {
                     return RunCommand(cmd) ? 0 : 1;
@@ -175,9 +214,41 @@ namespace GrasscutterTools
             }
             catch (Exception ex)
             {
-                Logger.E(TAG, "Parse command failed!", ex);
+                Console.Error.WriteLine("Could not read command-line arguments or settings. See -help.");
+                Logger.E(TAG, "Command line initialization failed: " + ex.GetType().Name);
+                return 1;
             }
             return -1;
+        }
+
+        private static bool initialized;
+
+        private static void InitializePreferences()
+        {
+            if (initialized) return;
+            var settings = Settings.Default;
+            // The first window and its game data must already use the upgraded language.
+            if (!settings.IsUpgraded)
+            {
+                try
+                {
+                    settings.Upgrade();
+                    settings.IsUpgraded = true;
+                }
+                catch (Exception error) { Logger.W(TAG, "Upgrade Settings failed.", error); }
+            }
+            Localization.LocalizationService.Apply(Localization.LocalizationService.Resolve(
+                settings.DefaultLanguage, System.Globalization.CultureInfo.CurrentUICulture));
+            initialized = true;
+        }
+
+        internal static bool CanReuseToken(string previous, string next)
+        {
+            try
+            {
+                return Modern.ServerProfile.Normalize(previous, false) == Modern.ServerProfile.Normalize(next, false);
+            }
+            catch (FormatException) { return false; }
         }
 
         /// <summary>

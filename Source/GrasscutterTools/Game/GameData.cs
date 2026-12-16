@@ -26,26 +26,27 @@ namespace GrasscutterTools.Game
     {
         public static void LoadResources()
         {
-            Achievements = new ItemMap(Resources.Achievement);
-            Activity = new ItemMapGroup(Resources.Activity);
-            Artifacts = new ItemMap(Resources.Artifact);
+            using var tables = new GameText();
+            Achievements = new ItemMap(tables.Read("Achievement"));
+            Activity = new ItemMapGroup(tables.Read("Activity"));
+            Artifacts = new ItemMap(tables.Read("Artifact"));
             ArtifactCats = new ItemMap(Resources.ArtifactCat);
             ArtifactMainAttribution = new ItemMap(Resources.ArtifactMainAttribution);
-            ArtifactSubAttribution = new ItemMap(Resources.ArtifactSubAttribution);
+            ArtifactSubAttribution = new ItemMap(tables.Read("ArtifactSubAttribution"));
             Avatars = new ItemMap(Resources.Avatar);
             AvatarColors = new ItemMap(Resources.AvatarColor);
-            CutScenes = new ItemMap(Resources.Cutscene);
-            Items = new ItemMapGroup(Resources.Item);
-            Monsters = new ItemMapGroup(Resources.Monsters);
-            Gadgets = new ItemMapGroup(Resources.Gadget);
-            Scenes = new ItemMap(Resources.Scene);
+            CutScenes = new ItemMap(tables.Read("Cutscene"));
+            Items = new ItemMapGroup(tables.Read("Item"));
+            Monsters = new ItemMapGroup(tables.Read("Monsters"));
+            Gadgets = new ItemMapGroup(tables.Read("Gadget"));
+            Scenes = new ItemMap(tables.Read("Scene"));
             SceneTags = new ItemMapGroup(Resources.SceneTag);
-            Dungeons = new ItemMap(Resources.Dungeon);
+            Dungeons = new ItemMap(tables.Read("Dungeon"));
             Weapons = new ItemMap(Resources.Weapon);
             WeaponColors = new ItemMap(Resources.WeaponColor);
             GachaBannerPrefabs = ToDictionary(Resources.GachaBannerPrefab);
             GachaBannerTitles = ToDictionary(Resources.GachaBannerTitle);
-            Quests = new ItemMap(Resources.Quest);
+            Quests = new ItemMap(tables.Read("Quest"));
             ShopType = new ItemMap(Resources.ShopType);
             Weathers = new ItemMapGroup(Resources.Weather);
         }

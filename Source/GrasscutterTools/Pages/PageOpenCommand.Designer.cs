@@ -197,11 +197,6 @@
             0,
             0});
             this.NUDRemotePlayerId.Name = "NUDRemotePlayerId";
-            this.NUDRemotePlayerId.Value = new decimal(new int[] {
-            10001,
-            0,
-            0,
-            0});
             this.NUDRemotePlayerId.KeyDown += new System.Windows.Forms.KeyEventHandler(this.NUDRemotePlayerId_KeyDown);
             // 
             // BtnConnectOpenCommand

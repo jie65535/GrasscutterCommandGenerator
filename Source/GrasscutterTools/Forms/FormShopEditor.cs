@@ -60,6 +60,8 @@ namespace GrasscutterTools.Forms
             ListItems.Items.AddRange(GameData.Items.Lines);
         }
 
+        private readonly Core.Storage.EditorFile document = new();
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
@@ -67,19 +69,19 @@ namespace GrasscutterTools.Forms
             {
                 // 加载文件路径
                 var path = Settings.Default.ShopJsonPath;
-                TxtShopJsonPath.Text = path;
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     LoadShops(path);
             }
             catch (Exception ex)
             {
+                TxtShopJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            Settings.Default.ShopJsonPath = TxtShopJsonPath.Text;
+            Settings.Default.ShopJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -105,7 +107,7 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = TxtShopJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
@@ -116,6 +118,7 @@ namespace GrasscutterTools.Forms
             }
             catch (Exception ex)
             {
+                TxtShopJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -126,131 +129,11 @@ namespace GrasscutterTools.Forms
         /// <param name="path">文件路径</param>
         private void LoadShops(string path)
         {
-            var name = Path.GetFileName(path);
             var content = File.ReadAllText(path);
-            var funs = new Action<string>[3]
-            {
-                LoadShopsFromShopJson,
-                LoadShopsFromShopGoodsExcelConfigData,
-                LoadShopsFromTsv
-            };
-            if (name == "ShopGoodsExcelConfigData.json")
-            {
-                funs[0] = LoadShopsFromShopGoodsExcelConfigData;
-                funs[1] = LoadShopsFromShopJson;
-            }
-            else if (name == "ShopGoodsData.txt")
-            {
-                funs[0] = LoadShopsFromTsv;
-                funs[1] = LoadShopsFromShopJson;
-                funs[2] = LoadShopsFromShopGoodsExcelConfigData;
-            }
-
-            Exception firstEx = null;
-
-            foreach (var fun in funs)
-            {
-                try
-                {
-                    fun(content);
-                    return;
-                }
-                catch (Exception ex)
-                {
-                    if (firstEx == null)
-                        firstEx = ex;
-                }
-            }
-            throw firstEx;
-
-            //{
-            //    try
-            //    {
-            //        // 尝试当作Shop.json解析
-            //        LoadShopsFromShopJson(content);
-            //    }
-            //    catch (Exception ex)
-            //    {
-            //        try
-            //        {
-            //            // 尝试当作ShopGoodsExcelConfigData.json解析
-            //            LoadShopsFromShopGoodsExcelConfigData(path);
-            //        }
-            //        catch
-            //        {
-            //            try
-            //            {
-            //                // 当Json解析失败时尝试以tsv方式解析
-            //                LoadShopsFromTsv(content);
-            //            }
-            //            catch
-            //            {
-            //                throw ex;
-            //            }
-            //        }
-            //    }
-            //}
+            Shops = Core.Storage.ShopImport.Parse(path, content).Stores;
+            document.Accept(path, content);
+            TxtShopJsonPath.Text = document.FileName;
         }
-
-        private void LoadShopsFromShopJson(string content)
-        {
-            var banners = JsonConvert.DeserializeObject<List<ShopTable>>(content);
-            Shops = new Dictionary<int, List<ShopInfo>>(banners.Count);
-            foreach (var item in banners)
-                Shops.Add(item.ShopType, item.Items);
-        }
-
-        private void LoadShopsFromShopGoodsExcelConfigData(string content)
-        {
-            var banners = JsonConvert.DeserializeObject<List<ShopGoodsData>>(content);
-            Shops = new Dictionary<int, List<ShopInfo>>();
-            foreach (var kv in banners.GroupBy(it => it.ShopType))
-                Shops.Add(kv.Key, kv.Select(it => new ShopInfo(it)).ToList());
-        }
-
-        /// <summary>
-        /// 从TSV加载商店
-        /// </summary>
-        /// <param name="content">文件内容</param>
-        private void LoadShopsFromTsv(string content)
-        {
-            var lines = content.Split('\n');
-            Shops = new Dictionary<int, List<ShopInfo>>();
-            for (int i = 1; i < lines.Length; i++)
-            {
-                var cells = lines[i].Split('\t');
-                if (cells.Length < 31) continue;
-                var goods = new ShopInfo
-                {
-                    GoodsId = int.Parse(cells[0]),
-                    GoodsItem = new ItemParamData(int.Parse(cells[2]), int.Parse(cells[4])),
-                    BuyLimit = TryParse(cells[16]),
-                    MinLevel = TryParse(cells[29]),
-                    MaxLevel = TryParse(cells[30]),
-                    BeginTime = (int)new DateTimeOffset(DateTime.Parse(cells[20])).ToUnixTimeSeconds(),
-                    EndTime = (int)new DateTimeOffset(DateTime.Parse(cells[21])).ToUnixTimeSeconds(),
-                    RefreshType = (ShopRefreshType)TryParse(cells[17]),
-                    ShopRefreshParam = TryParse(cells[18]),
-                    HCoin = TryParse(cells[5]),
-                    SCoin = TryParse(cells[6]),
-                    MCoin = TryParse(cells[7]),
-                    CostItemList = new List<ItemParamData>
-                    {
-                        new ItemParamData(TryParse(cells[8]), TryParse(cells[9])),
-                        new ItemParamData(TryParse(cells[10]), TryParse(cells[11])),
-                        new ItemParamData(TryParse(cells[12]), TryParse(cells[13])),
-                        new ItemParamData(TryParse(cells[14]), TryParse(cells[15])),
-                    }
-                };
-
-                var shopType = int.Parse(cells[1]);
-                if (!Shops.TryGetValue(shopType, out List<ShopInfo> shops))
-                    Shops.Add(shopType, shops = new List<ShopInfo>());
-                shops.Add(goods);
-            }
-        }
-
-        private static int TryParse(string value) => int.TryParse(value, out int n) ? n : 0;
 
         /// <summary>
         /// 点击保存Shop.json按钮时触发
@@ -260,7 +143,8 @@ namespace GrasscutterTools.Forms
             try
             {
                 var path = TxtShopJsonPath.Text.Trim();
-                if (path == string.Empty)
+                bool chooseFile = path == string.Empty;
+                if (chooseFile)
                 {
                     var dialog = new SaveFileDialog
                     {
@@ -269,17 +153,21 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = TxtShopJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
 
                 if (Path.GetFileName(path) != "Shop.json")
                 {
-                    var ret = MessageBox.Show(Resources.ShopJsonOverrideWarning + '\n' + path, Resources.Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                    var ret = MessageBox.Show(Resources.ShopJsonOverrideWarning + '\n' + path, Resources.Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2);
                     if (ret != DialogResult.Yes)
                         return;
                 }
+
+                if (!chooseFile && Path.GetFileName(path) == "Shop.json" && document.Conflicts(path) && MessageBox.Show(UiText.Wishes.OverwriteDifferentContentOnDisk + Environment.NewLine + path,
+                    Resources.Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
 
                 // 序列化
                 var banners = new List<ShopTable>(Shops.Count);
@@ -294,15 +182,17 @@ namespace GrasscutterTools.Forms
                         });
                     }
                 }
-                File.WriteAllText(path, JsonConvert.SerializeObject(banners, new JsonSerializerSettings
+                document.Save(path, JsonConvert.SerializeObject(banners, new JsonSerializerSettings
                 {
                     Formatting = Formatting.Indented,
                     DefaultValueHandling = DefaultValueHandling.Ignore,
                 }));
+                TxtShopJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }
             catch (Exception ex)
             {
+                TxtShopJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

@@ -35,5 +35,22 @@ namespace GrasscutterTools.Game.Data.Excels
 
         [JsonProperty("isDefaultValid")]
         public bool IsDefaultValid { get; set; }
+
+        // SceneTag.txt stores the default flag as a suffix on the resource name.
+        private const string DefaultSuffix = " (Default)";
+
+        internal string ResourceLabel() => IsDefaultValid ? SceneTagName + DefaultSuffix : SceneTagName;
+
+        internal static SceneTagData FromResource(int sceneId, int tagId, string label)
+        {
+            bool marked = label.EndsWith(DefaultSuffix, System.StringComparison.Ordinal);
+            return new SceneTagData
+            {
+                SceneId = sceneId,
+                Id = tagId,
+                SceneTagName = marked ? label.Substring(0, label.Length - DefaultSuffix.Length) : label,
+                IsDefaultValid = marked
+            };
+        }
     }
 }

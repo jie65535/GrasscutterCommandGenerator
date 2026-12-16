@@ -29,7 +29,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LnkGrantAll_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            SetCommand("/achievement grantall");
+            GenerateAll(true);
         }
 
         /// <summary>
@@ -37,8 +37,10 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LnkRevokeAll_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            SetCommand("/achievement revokeall");
+            GenerateAll(false);
         }
+
+        internal void GenerateAll(bool grant) => SetCommand(grant ? "/achievement grantall" : "/achievement revokeall");
 
         /// <summary>
         /// 更新列表显示内容
@@ -89,10 +91,13 @@ namespace GrasscutterTools.Pages
                 return;
             }
 
-            if (selectedIds.Length == 1)
-                SetCommand(args == "" ? $"{command} {selectedIds[0]}" : $"{command} {selectedIds[0]} {args}");
-            else
-                SetCommand(string.Join(" | ", selectedIds.Select(it => args == "" ? $"{command} {it}" : $"{command} {it} {args}")));
+            GenerateAchievement(selectedIds, command, args);
+        }
+
+        internal void GenerateAchievement(int[] selectedIds, string command, string args = "")
+        {
+            if (selectedIds.Length == 0) return;
+            SetCommandBatch(selectedIds.Select(id => $"{command} {id} {args}".TrimEnd()).ToArray());
         }
 
         private void BtnGrant_Click(object sender, EventArgs e)

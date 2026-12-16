@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Active" xml:space="preserve"><value>Активно</value></data>
+  <data name="Activities" xml:space="preserve"><value>События</value></data>
+  <data name="ActivityID" xml:space="preserve"><value>ID события</value></data>
+  <data name="ActivityType" xml:space="preserve"><value>Тип события</value></data>
+  <data name="AddToSchedule" xml:space="preserve"><value>Добавить</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>Все категории</value></data>
+  <data name="ApplyProduct" xml:space="preserve"><value>Применить</value></data>
+  <data name="ApplyProductChanges" xml:space="preserve"><value>Применить изменения товара?</value></data>
+  <data name="ApplyThisDraftToTheSchedule" xml:space="preserve"><value>Применить изменения к расписанию?</value></data>
+  <data name="Auto" xml:space="preserve"><value>Авто</value></data>
+  <data name="Browse" xml:space="preserve"><value>Обзор…</value></data>
+  <data name="BuyLimit" xml:space="preserve"><value>Лимит покупок</value></data>
+  <data name="CheckActivityIDTypeAndScheduleID" xml:space="preserve"><value>Проверьте ID события, тип и ID расписания</value></data>
+  <data name="CheckDates" xml:space="preserve"><value>Проверьте даты</value></data>
+  <data name="ChooseAnItem" xml:space="preserve"><value>Выберите предмет</value></data>
+  <data name="ChooseAnItemThenApply" xml:space="preserve"><value>Выберите предмет и примените</value></data>
+  <data name="ChooseDate" xml:space="preserve"><value>Выбрать дату</value></data>
+  <data name="ChooseTheResourcesFolderContainingTextMap" xml:space="preserve"><value>Укажите папку ресурсов, содержащую TextMap</value></data>
+  <data name="ChooseTheResourcesFolderContainingTextMapAnd" xml:space="preserve"><value>Выберите папку resources с подпапкой TextMap и нажмите Enter.</value></data>
+  <data name="ClearInput" xml:space="preserve"><value>Очистить поле</value></data>
+  <data name="ClearShop" xml:space="preserve"><value>Очистить</value></data>
+  <data name="ConditionIDsCommaSeparated" xml:space="preserve"><value>ID условий через запятую</value></data>
+  <data name="Copied" xml:space="preserve"><value>Скопировано</value></data>
+  <data name="CopyHash" xml:space="preserve"><value>Копировать хеш</value></data>
+  <data name="CopyID" xml:space="preserve"><value>Копировать ID</value></data>
+  <data name="CopyText" xml:space="preserve"><value>Копировать текст</value></data>
+  <data name="CostItem" xml:space="preserve"><value>Расход</value></data>
+  <data name="CouldnTOpenTheFolderPickerPaste" xml:space="preserve"><value>Не удалось открыть выбор папки. Вставьте путь в поле ввода.</value></data>
+  <data name="CreateAShopOrOpenAnExisting" xml:space="preserve"><value>Создайте магазин или откройте файл</value></data>
+  <data name="CustomShop" xml:space="preserve"><value>Свой магазин</value></data>
+  <data name="Daily" xml:space="preserve"><value>Ежедневно</value></data>
+  <data name="Days" xml:space="preserve"><value> дн.</value></data>
+  <data name="DiscardChangesToThisProduct" xml:space="preserve"><value>Отменить изменения товара?</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Копировать</value></data>
+  <data name="Ended" xml:space="preserve"><value>Завершено</value></data>
+  <data name="Ends" xml:space="preserve"><value>Конец</value></data>
+  <data name="EndsLocalTime" xml:space="preserve"><value>Конец · местное время</value></data>
+  <data name="FileChangedOnDiskSaveAsA" xml:space="preserve"><value>Файл изменён. Сохраните под другим именем.</value></data>
+  <data name="Goods" xml:space="preserve"><value>Товары</value></data>
+  <data name="Item" xml:space="preserve"><value>Предмет</value></data>
+  <data name="Load" xml:space="preserve"><value>Загрузить</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="MaxLevel" xml:space="preserve"><value>Макс. уровень</value></data>
+  <data name="MinLevel" xml:space="preserve"><value>Мин. уровень</value></data>
+  <data name="Monthly" xml:space="preserve"><value>Ежемесячно</value></data>
+  <data name="NameOrID" xml:space="preserve"><value>Название или ID</value></data>
+  <data name="Never" xml:space="preserve"><value>Никогда</value></data>
+  <data name="New" xml:space="preserve"><value>＋ Создать</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>Ничего не найдено</value></data>
+  <data name="NoMatchingActivities" xml:space="preserve"><value>События не найдены</value></data>
+  <data name="NoMatchingProducts" xml:space="preserve"><value>Подходящих товаров нет</value></data>
+  <data name="NoMatchingShops" xml:space="preserve"><value>Подходящих магазинов нет</value></data>
+  <data name="NoMatchingText" xml:space="preserve"><value>Совпадений нет</value></data>
+  <data name="NoTextForThisLanguageTryAnother" xml:space="preserve"><value>Для этого языка нет текста. Смените язык.</value></data>
+  <data name="OpenAFileOrSelectAnActivity" xml:space="preserve"><value>Откройте файл или выберите событие слева.</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Открыть</value></data>
+  <data name="PasteAFolderPathAndPressEnter" xml:space="preserve"><value>Вставьте путь и нажмите Enter</value></data>
+  <data name="ProductID" xml:space="preserve"><value>ID товара</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Обновление</value></data>
+  <data name="RefreshParameter" xml:space="preserve"><value>Параметр обновления</value></data>
+  <data name="Regex" xml:space="preserve"><value>Рег. выражение</value></data>
+  <data name="Reset" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="ResourcesFolder" xml:space="preserve"><value>Папка ресурсов</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Сохранить как</value></data>
+  <data name="SaveChangesToTheFile" xml:space="preserve"><value>Сохранить изменения в файле?</value></data>
+  <data name="SaveChangesToThisFile" xml:space="preserve"><value>Сохранить изменения в файле?</value></data>
+  <data name="SaveFile" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Расписание</value></data>
+  <data name="ScheduleID" xml:space="preserve"><value>ID расписания</value></data>
+  <data name="FileLoaded" xml:space="preserve"><value>Файл загружен</value></data>
+  <data name="FileUnchanged" xml:space="preserve"><value>Изменений нет. Файл не перезаписан.</value></data>
+  <data name="FileSavedLocally" xml:space="preserve"><value>Файл сохранён. Серверу нужно загрузить его заново.</value></data>
+  <data name="ShopImported" xml:space="preserve"><value>Импортировано. Сохраните как Shop.json.</value></data>
+  <data name="ScheduleUpdatedSaveTheFileToKeep" xml:space="preserve"><value>Расписание обновлено. Сохраните файл.</value></data>
+  <data name="Search" xml:space="preserve"><value>Поиск</value></data>
+  <data name="SearchByNameOrId" xml:space="preserve"><value>Название или ID</value></data>
+  <data name="SearchTextHashOrID" xml:space="preserve"><value>Текст, хеш или ID</value></data>
+  <data name="Searching" xml:space="preserve"><value>Поиск…</value></data>
+  <data name="SelectAProduct" xml:space="preserve"><value>Выберите товар</value></data>
+  <data name="SelectAShop" xml:space="preserve"><value>Выберите магазин</value></data>
+  <data name="SelectTheExistingActivityInTheSchedule" xml:space="preserve"><value>Выберите существующее событие в расписании.</value></data>
+  <data name="Shops" xml:space="preserve"><value>Магазины</value></data>
+  <data name="Starts" xml:space="preserve"><value>Начало</value></data>
+  <data name="StartsLocalTime" xml:space="preserve"><value>Начало · местное время</value></data>
+  <data name="Text" xml:space="preserve"><value>Текст</value></data>
+  <data name="TextMapNotFoundIfYouOpenedTextMap" xml:space="preserve"><value>Нет папки TextMap. Если вы уже в ней, поднимитесь на уровень выше и выберите resources.</value></data>
+  <data name="ThatProductIDIsInUseChoose" xml:space="preserve"><value>Этот ID товара уже занят. Выберите другой ID.</value></data>
+  <data name="TheSourceIsImportedOrChangedOn" xml:space="preserve"><value>Файл импортирован или изменён. Сохраните в другой файл.</value></data>
+  <data name="UnappliedProductChanges" xml:space="preserve"><value>Изменения товара не применены</value></data>
+  <data name="UnsavedFileChanges" xml:space="preserve"><value>Несохранённые изменения</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>Скоро</value></data>
+  <data name="Update" xml:space="preserve"><value>Обновить</value></data>
+  <data name="Weekly" xml:space="preserve"><value>Еженедельно</value></data>
+</root>

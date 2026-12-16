@@ -84,7 +84,12 @@ namespace GrasscutterTools.Pages
                 return;
             var item = ListQuest.SelectedItem as string;
             var id = ItemMap.ToId(item);
-            SetCommand("/quest", $"{(sender == BtnAddQuest ? "add" : "finish")} {id}");
+            GenerateQuest(id, sender == BtnAddQuest);
+        }
+
+        internal void GenerateQuest(int id, bool add)
+        {
+            SetCommand("/quest", $"{(add ? "add" : "finish")} {id}");
         }
 
         /// <summary>
@@ -96,7 +101,12 @@ namespace GrasscutterTools.Pages
 
             var item = ListQuest.SelectedItem as string;
             var id = ItemMap.ToId(item);
-            SetCommand($"/quest add {id} | /quest finish {id}");
+            AddAndFinish(id);
+        }
+
+        internal void AddAndFinish(int id)
+        {
+            SetCommandBatch(new[] { $"/quest add {id}", $"/quest finish {id}" });
         }
 
         private void ListQuest_MeasureItem(object sender, MeasureItemEventArgs e)

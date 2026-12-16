@@ -1,0 +1,102 @@
+<UserControl x:Class="GrasscutterTools.Modern.CommandLibrary" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="clr-namespace:GrasscutterTools.Modern"
+    xmlns:loc="clr-namespace:GrasscutterTools.Localization"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{DynamicResource Ink}" FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14">
+    <Grid>
+        <DockPanel x:Name="Browser">
+            <DockPanel DockPanel.Dock="Top" Height="40" Margin="0,0,0,12">
+                <Button DockPanel.Dock="Right" x:Name="Create" Content="{Binding Create}" FontWeight="SemiBold"
+                        Background="{DynamicResource Selection}" Padding="16,5" Margin="9,0,0,0"/>
+                <Button DockPanel.Dock="Right" x:Name="Stars" Background="{DynamicResource Card}" Padding="15,4"
+                        Content="{Binding Stars}" Margin="9,0,0,0"/>
+                <Grid>
+                    <TextBox x:Name="Search" local:TextField.Clearable="True" local:TextField.Hint="{Binding Find}" Padding="35,4,7,4" AutomationProperties.Name="{Binding Find}"/>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Margin="12,0,0,0" VerticalAlignment="Center"
+                               Foreground="{DynamicResource Subtle}" IsHitTestVisible="False"/>
+                </Grid>
+            </DockPanel>
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="Import" Content="{Binding Import}"/>
+                    <Button x:Name="Export" Content="{Binding Export}"/>
+                    <Button x:Name="Reset" Content="{loc:Text Commands.RestoreDefaults}"/>
+                </StackPanel>
+                <TextBlock x:Name="Status" VerticalAlignment="Center" Margin="4,0,0,0"
+                           TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Subtle}"/>
+            </DockPanel>
+            <Grid>
+                <ListBox x:Name="Cards" BorderThickness="0" Background="Transparent"
+                         VirtualizingPanel.VirtualizationMode="Recycling" ScrollViewer.CanContentScroll="True"
+                         ScrollViewer.HorizontalScrollBarVisibility="Disabled" Foreground="{DynamicResource Ink}">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border CornerRadius="13" Background="{DynamicResource Card}"
+                                                BorderBrush="{DynamicResource Line}" BorderThickness="1" Margin="0,0,0,8">
+                                            <ContentPresenter Margin="8,7"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <DockPanel>
+                                <Button Click="ToggleStar" Content="{Binding Star}" FontSize="20" Foreground="#C19344"
+                                        ToolTip="{Binding Labels.Stars}" AutomationProperties.Name="{Binding Labels.Stars}" Padding="8,3"/>
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <Button Click="Copy" Content="&#xE8C8;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.Copy}" AutomationProperties.Name="{Binding Labels.Copy}" Height="38"/>
+                                    <Button Click="Enqueue" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.Add}" AutomationProperties.Name="{Binding Labels.Add}" Height="38"/>
+                                    <Button Click="HotKey" Content="&#xE765;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.HotKey}" AutomationProperties.Name="{Binding Labels.HotKey}" Height="38"/>
+                                    <Button Click="Edit" Content="&#xE70F;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.Edit}" AutomationProperties.Name="{Binding Labels.Edit}" Height="38"/>
+                                    <Button Click="Generate" Content="{Binding Labels.Generate}" Margin="8,0,5,0" Padding="13,6" Background="{DynamicResource Selection}" Height="36"/>
+                                </StackPanel>
+                                <Button Click="Generate" HorizontalContentAlignment="Stretch" ToolTip="{Binding Command}" Margin="3,0,6,0">
+                                    <StackPanel>
+                                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock Text="{Binding Command}" Margin="0,4,0,0" Foreground="{DynamicResource Subtle}" FontFamily="Consolas, Microsoft YaHei UI"
+                                                   TextTrimming="CharacterEllipsis" FontSize="13"/>
+                                    </StackPanel>
+                                </Button>
+                            </DockPanel>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <Border x:Name="Empty" Visibility="Collapsed" CornerRadius="13" Padding="18,16,18,14"
+                        Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+                    <ScrollViewer x:Name="EmptyArea" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                  VerticalContentAlignment="Center"/>
+                </Border>
+            </Grid>
+        </DockPanel>
+        <Border x:Name="Editor" Visibility="Collapsed" Padding="18,16,18,14" CornerRadius="13" VerticalAlignment="Top"
+                Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <Border x:Name="EditorTitle" Margin="2,0,0,10"/>
+                    <TextBlock Text="{Binding Tag}" Foreground="{DynamicResource Subtle}" FontSize="13"/>
+                    <TextBox x:Name="Label" local:TextField.Clearable="True" Margin="0,4,0,9" MinHeight="36" AutomationProperties.Name="{Binding Tag}"/>
+                    <DockPanel>
+                        <Button DockPanel.Dock="Right" x:Name="Pull" Content="{Binding Pull}" Background="{DynamicResource Paper}"/>
+                        <TextBlock Text="{Binding Command}" Foreground="{DynamicResource Subtle}" FontSize="13" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <TextBox x:Name="Draft" VerticalContentAlignment="Top" Height="110" TextWrapping="Wrap" AutomationProperties.Name="{Binding Command}"
+                             VerticalScrollBarVisibility="Auto" Margin="0,4,0,0" FontFamily="Consolas, Microsoft YaHei UI"/>
+                    <TextBlock x:Name="Issue" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" FontSize="13" Margin="0,8,0,12"/>
+                    <DockPanel MinHeight="36">
+                        <Button x:Name="Delete" Content="{Binding Delete}" Foreground="{DynamicResource WarningText}"/>
+                        <Button DockPanel.Dock="Right" x:Name="Save" Content="{loc:Text Common.Save}" Background="{DynamicResource Selection}" Padding="22,6"/>
+                        <Button DockPanel.Dock="Right" x:Name="Cancel" Content="{loc:Text Common.Cancel}" Margin="0,0,10,0" Background="{DynamicResource Paper}"/>
+                        <Border/>
+                    </DockPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

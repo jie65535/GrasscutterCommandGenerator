@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AddEntry" xml:space="preserve"><value>＋ Добавить</value></data>
+  <data name="AddOrUpdateDrop" xml:space="preserve"><value>Добавить или обновить</value></data>
+  <data name="AlwaysNotify" xml:space="preserve"><value>Всегда уведомлять</value></data>
+  <data name="AppliesUntilTheNextLevelThresholdEnter" xml:space="preserve"><value>Действует до следующего порога. Здесь нужен ID таблицы. Предметы и веса задаются в ней.</value></data>
+  <data name="ApplyChanges" xml:space="preserve"><value>Применить</value></data>
+  <data name="ApplyTheValuesInTheEditor" xml:space="preserve"><value>Применить значения из редактора?</value></data>
+  <data name="AutoPickup" xml:space="preserve"><value>Автосбор</value></data>
+  <data name="CheckItemIDQuantity11000000And" xml:space="preserve"><value>Проверьте ID, количество (1–1000000) и вес (0–10000).</value></data>
+  <data name="CheckThisField" xml:space="preserve"><value>Проверьте поле</value></data>
+  <data name="ChestLevels" xml:space="preserve"><value>Уровни сундуков</value></data>
+  <data name="ChestType" xml:space="preserve"><value>Тип сундука</value></data>
+  <data name="ChooseAMonsterOnTheLeft" xml:space="preserve"><value>Выберите монстра слева</value></data>
+  <data name="ChooseAnItemToAdjustPickupAnd" xml:space="preserve"><value>Выберите предмет и настройте сбор и уведомления.</value></data>
+  <data name="Copy" xml:space="preserve"><value>Копия</value></data>
+  <data name="CopyAll" xml:space="preserve"><value>Копировать всё</value></data>
+  <data name="CtrlOrShiftToSelectSeveral" xml:space="preserve"><value>Выбор нескольких с Ctrl или Shift</value></data>
+  <data name="DeleteTheSelectedRule" xml:space="preserve"><value>Удалить выбранное правило?</value></data>
+  <data name="DiscardPendingEditsAndSwitchDrops" xml:space="preserve"><value>Отменить правки и выбрать другой предмет?</value></data>
+  <data name="Domains" xml:space="preserve"><value>Подземелья</value></data>
+  <data name="DoubleInCoOp" xml:space="preserve"><value>Вдвое в группе</value></data>
+  <data name="DrawMode" xml:space="preserve"><value>Режим выбора</value></data>
+  <data name="DropCount" xml:space="preserve"><value>Число выпадений</value></data>
+  <data name="DropLevel" xml:space="preserve"><value>Уровень добычи</value></data>
+  <data name="DropOnGround" xml:space="preserve"><value>Бросить на землю</value></data>
+  <data name="DropSeparately" xml:space="preserve"><value>Раздельное выпадение</value></data>
+  <data name="DropTable" xml:space="preserve"><value>Таблица</value></data>
+  <data name="DropsTitle" xml:space="preserve"><value>Добыча</value></data>
+  <data name="DuplicateIDOrLevel" xml:space="preserve"><value>Повтор ID или уровня</value></data>
+  <data name="Energy" xml:space="preserve"><value>Энергия</value></data>
+  <data name="FromLevel" xml:space="preserve"><value>С уровня</value></data>
+  <data name="GroupID" xml:space="preserve"><value>ID группы</value></data>
+  <data name="HideFirstPickupHint" xml:space="preserve"><value>Скрыть первое уведомление</value></data>
+  <data name="Items" xml:space="preserve"><value>Предметы</value></data>
+  <data name="LevelLimit" xml:space="preserve"><value>Лимит уровня</value></data>
+  <data name="LevelMapping" xml:space="preserve"><value>Привязка уровней</value></data>
+  <data name="LevelRanges" xml:space="preserve"><value>Уровни</value></data>
+  <data name="Loading" xml:space="preserve"><value>Загрузка…</value></data>
+  <data name="LookupName" xml:space="preserve"><value>Имя для поиска</value></data>
+  <data name="Maximum" xml:space="preserve"><value>Максимум</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Минимум</value></data>
+  <data name="MonsterLevels" xml:space="preserve"><value>Уровни монстров</value></data>
+  <data name="Monsters" xml:space="preserve"><value>Монстры</value></data>
+  <data name="NameOrID" xml:space="preserve"><value>Имя или ID</value></data>
+  <data name="NoResults" xml:space="preserve"><value>Нет совпадений</value></data>
+  <data name="Note" xml:space="preserve"><value>Заметка</value></data>
+  <data name="OnlyMatchingItemsQuantitiesAndWeightsAre" xml:space="preserve"><value>Показаны совпадения по предмету, количеству и весу.</value></data>
+  <data name="OnlyWithDrops" xml:space="preserve"><value>Только с добычей</value></data>
+  <data name="Open" xml:space="preserve"><value>Открыть</value></data>
+  <data name="ParticleOrOrbID" xml:space="preserve"><value>ID частицы или сферы</value></data>
+  <data name="Paste" xml:space="preserve"><value>Вставить</value></data>
+  <data name="PickAnItemOrEnterItsID" xml:space="preserve"><value>Выберите предмет или введите ID в центре</value></data>
+  <data name="PickAnItemSetQuantityAndWeight" xml:space="preserve"><value>Выберите предмет, задайте количество и вес</value></data>
+  <data name="PickOneByWeight" xml:space="preserve"><value>Один по весу</value></data>
+  <data name="PickupRules" xml:space="preserve"><value>Правила сбора</value></data>
+  <data name="Probabilities" xml:space="preserve"><value>Вероятности</value></data>
+  <data name="ProvideOneProbabilityForEachCountIn" xml:space="preserve"><value>Укажите вероятность для каждого количества в диапазоне.</value></data>
+  <data name="Quantity" xml:space="preserve"><value>Количество</value></data>
+  <data name="RemoveTheVisibleDropsFromAllSelected" xml:space="preserve"><value>Удалить показанную добычу у выбранных монстров?</value></data>
+  <data name="Reset" xml:space="preserve"><value>Сброс</value></data>
+  <data name="RollIndependently" xml:space="preserve"><value>Независимые броски</value></data>
+  <data name="SaveChangesToTheDropList" xml:space="preserve"><value>Сохранить изменения добычи?</value></data>
+  <data name="SendToBag" xml:space="preserve"><value>В инвентарь</value></data>
+  <data name="SetTheLevelLimitAndItemFor" xml:space="preserve"><value>Задайте ограничение уровня и предмет для ID добычи.</value></data>
+  <data name="SetTheParticleOrOrbIDAnd" xml:space="preserve"><value>Укажите ID частицы или сферы и количество.</value></data>
+  <data name="Shared" xml:space="preserve"><value>Общая добыча</value></data>
+  <data name="SharedDrops" xml:space="preserve"><value>Общая добыча</value></data>
+  <data name="SourceType" xml:space="preserve"><value>Тип источника</value></data>
+  <data name="TargetAnItemOrSubtableSelectAn" xml:space="preserve"><value>Цель — предмет или подтаблица. Выберите запись для просмотра формата количества и шанса.</value></data>
+  <data name="TargetID" xml:space="preserve"><value>ID цели</value></data>
+  <data name="TheFileChangedOutsideTheEditorOverwrite" xml:space="preserve"><value>Файл изменён другой программой. Перезаписать?</value></data>
+  <data name="ThisTargetLinksBackToTheCurrent" xml:space="preserve"><value>Цель ссылается на текущую таблицу. Выберите другой ID.</value></data>
+  <data name="Undo" xml:space="preserve"><value>Отменить</value></data>
+  <data name="UnrecognizedDropFormat" xml:space="preserve"><value>Неизвестный формат добычи</value></data>
+  <data name="Unsaved" xml:space="preserve"><value>Не сохранено</value></data>
+  <data name="UseCommasBetweenValuesEnterAFixed" xml:space="preserve"><value>Разделяйте значения запятыми. Укажите количество либо минимум и максимум.</value></data>
+  <data name="UseOnPickup" xml:space="preserve"><value>Использовать при сборе</value></data>
+  <data name="Weight" xml:space="preserve"><value>Вес</value></data>
+  <data name="Weight010000" xml:space="preserve"><value>Вес · 0–10000</value></data>
+</root>

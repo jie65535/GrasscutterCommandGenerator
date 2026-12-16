@@ -1,0 +1,178 @@
+// Grasscutter Tools
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Windows;
+using GrasscutterTools.Game;
+using GrasscutterTools.Forms;
+using GrasscutterTools.Pages;
+using GrasscutterTools.Servers;
+using GrasscutterTools.Utils;
+
+namespace GrasscutterTools.Modern
+{
+    internal enum OperationKind
+    {
+        Item, Weapon, Avatar, Scene, Teleport, Dungeon, Cutscene, QuestAdd, QuestFinish, QuestBoth, Heal, Weather
+    }
+
+    /// <summary>
+    /// Represents a player action selected in the shared UI. Only typed actions can
+    /// generate native Open-Shen previews here. Pasted commands and history stay separate.
+    /// </summary>
+    internal sealed class GameOperation
+    {
+        internal OperationKind Kind;
+        internal int Id, Count = 1, Level = 1, Refinement = 1, Constellation, Skill;
+        internal string[] Coordinates;
+        internal int? Map;
+
+        /// <summary>Builds the ordered command lines for the selected server and recipient.</summary>
+        /// <returns>An empty array when the target cannot represent the requested action.</returns>
+        internal string[] Build(OperationTarget target)
+        {
+            if (target.Family == ServerFamily.OpenShen) return ShenActions.Build(this, target.PlayerUid);
+            if (!target.UsesOpenCommand) return Array.Empty<string>();
+            var lines = new List<string>();
+            void Emit(string command, string args = "") => lines.Add(target.WithTarget($"{command} {args}"));
+            switch (Kind)
+            {
+                case OperationKind.Item:
+                    QuickCommands.Item(Emit, Id, Count, Level);
+                    break;
+                case OperationKind.Weapon:
+                    QuickCommands.Weapon(Emit, Id, Count, Level, Refinement);
+                    break;
+                case OperationKind.Avatar:
+                    QuickCommands.Avatar(Emit, Id, Level, Constellation, Skill);
+                    break;
+                case OperationKind.Scene:
+                    if (target.HasSceneCommand) Emit("/scene", Id.ToString());
+                    else QuickCommands.Scene(Emit, Id);
+                    break;
+                case OperationKind.Teleport when Coordinates?.Length == 3:
+                    Emit("/tp", string.Join(" ", Coordinates) + (Map.HasValue ? " " + Map : ""));
+                    break;
+                case OperationKind.Dungeon: Emit("/dungeon", Id.ToString()); break;
+                case OperationKind.Cutscene: Emit("/cutscene", Id.ToString()); break;
+                case OperationKind.QuestAdd:
+                case OperationKind.QuestFinish:
+                case OperationKind.QuestBoth:
+                    if (Kind != OperationKind.QuestFinish) Emit("/quest", $"add {Id}");
+                    if (Kind != OperationKind.QuestAdd) Emit("/quest", $"finish {Id}");
+                    break;
+                case OperationKind.Heal: Emit("/heal"); break;
+            }
+            return lines.ToArray();
+        }
+    }
+
+    internal partial class ConnectionCenter
+    {
+        internal ShenClient ActiveShen => Connected && Active?.Family == ServerFamily.OpenShen ? shen : null;
+    }
+
+    internal partial class Workbench
+    {
+        internal ServerFamily Family => connections?.Connected == true && connections.Active != null
+            ? connections.Active.Family : form.ConnectedHttpFamily;
+        internal bool IsShen => Family == ServerFamily.OpenShen;
+        internal uint ShenUid => IsShen ? connections.Active.Uid : 0;
+        internal ShenClient ActiveShen => connections?.ActiveShen;
+        internal object CurrentSession => (object)ActiveShen ?? (Common.OC?.CanInvoke == true ? Common.OC : null);
+
+        internal void PrepareAction(GameOperation action)
+        {
+            var target = IsShen ? new OperationTarget(Family, ShenUid) : FormMain.OpenCommandTarget(Family);
+            var lines = action.Build(target);
+            if (lines.Length == 0)
+            {
+                Notify(UnsupportedAction);
+                return;
+            }
+            form.PrepareLines(lines, CurrentSession);
+        }
+
+        private void UpdateServerHint()
+        {
+            string hint = !IsShen ? null : current switch
+            {
+                PageHotKey or PageTasks or PageCustomCommands =>
+                    UiText.Catalog.LocalEditingOnlyUseTheAdminPanel,
+                PageGiveArtifact or PageManagement or PageSetProp or PageSpawn or PageSceneTag or PageMail =>
+                    UiText.Catalog.YouCanBrowseOrEditHereThis,
+                _ => null
+            };
+            ServerHint.Text = hint;
+            ServerHint.Visibility = VisibleIf(hint != null && CatalogView.Visibility != Visibility.Visible && !OnConnectionPage);
+        }
+
+        internal static string UnsupportedAction => UiText.Catalog.ThisActionIsUnavailableOnTheCurrent;
+        internal static string NativeOnly => UiText.Catalog.UseTheOpenShenPanelForNative;
+    }
+
+    /// <summary>
+    /// Binds a preview to its original login or offline recipient. A weak reference
+    /// lets the connection expire without retaining its credentials.
+    /// </summary>
+    internal sealed class CommandOrigin
+    {
+        private readonly WeakReference<object> session;
+        private readonly object login;
+        private readonly uint playerUid;
+        private readonly decimal? offlineUid;
+        private CommandOrigin(object value, decimal? offlineUid = null)
+        {
+            if (value != null) session = new WeakReference<object>(value);
+            if (value is OpenCommand.OpenCommandAPI api)
+            {
+                login = api.Login;
+                playerUid = api.PlayerUid;
+            }
+            this.offlineUid = offlineUid;
+            Native = value is ShenClient;
+        }
+        internal bool Native { get; }
+        internal ServerFamily Syntax => Native ? ServerFamily.OpenShen : ServerFamily.Grasscutter;
+        /// <summary>Marks incompatible origins so the combined preview cannot run on any session.</summary>
+        internal static readonly CommandOrigin Invalid = new(null);
+        internal static CommandOrigin Bind(object target) => target == null ? null : new CommandOrigin(target);
+        /// <summary>
+        /// Records the current login or the saved UID appended to an offline command.
+        /// Offline drafts without that suffix have no binding and return <see langword="null"/>.
+        /// </summary>
+        internal static CommandOrigin Generated(object endpoint, string[] commands)
+        {
+            if (endpoint != null) return Bind(endpoint);
+            var saved = Properties.Settings.Default;
+            if (!saved.IsIncludeUID) return null;
+            var suffix = " @" + saved.Uid;
+            return commands.Any(c => c.EndsWith(suffix, StringComparison.Ordinal))
+                ? new CommandOrigin(null, saved.Uid) : null;
+        }
+        /// <summary>
+        /// Checks whether the original login still owns the preview. An offline UID
+        /// permits a console session or a player signed in with that same UID.
+        /// </summary>
+        internal bool Matches(object target) => offlineUid.HasValue
+            ? target is OpenCommand.OpenCommandAPI api && (api.PlayerUid == 0 || api.PlayerUid == offlineUid)
+            : session != null && session.TryGetTarget(out var value) && value == target &&
+              (target is not OpenCommand.OpenCommandAPI http || http.Login == login && http.PlayerUid == playerUid);
+        /// <summary>Combines queue bindings and returns <see cref="Invalid"/> for conflicting targets.</summary>
+        internal static CommandOrigin Combine(IEnumerable<CommandOrigin> values)
+        {
+            var origins = values.Distinct().ToArray();
+            if (origins.Length <= 1) return origins.FirstOrDefault();
+            var first = origins.FirstOrDefault(o => o != null && !o.offlineUid.HasValue);
+            if (first == null)
+            {
+                var offline = origins.First(o => o != null);
+                return origins.All(o => o == null || o.offlineUid == offline.offlineUid) ? offline : Invalid;
+            }
+            if (first?.session == null || !first.session.TryGetTarget(out var session)) return Invalid;
+            return origins.All(o => o == null ? !first.Native : o.Matches(session)) ? first : Invalid;
+        }
+    }
+}

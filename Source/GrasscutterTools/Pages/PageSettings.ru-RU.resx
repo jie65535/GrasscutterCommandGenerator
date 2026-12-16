@@ -125,10 +125,10 @@
     <value>Настройка</value>
   </data>
   <data name="LblIncludeUidTip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>217, 17</value>
+    <value>172, 17</value>
   </data>
   <data name="LblIncludeUidTip.Text" xml:space="preserve">
-    <value>Требуется только режим консоли</value>
+    <value>Только в режиме консоли</value>
   </data>
   <data name="GrpPageList.Text" xml:space="preserve">
     <value>Список страниц</value>
@@ -136,23 +136,16 @@
   <data name="BtnResetPageList.Text" xml:space="preserve">
     <value>Восстановление</value>
   </data>
-  <data name="LblGcVersionTip.Size" type="System.Drawing.Size, System.Drawing">
-    <value>167, 17</value>
-  </data>
-  <data name="LblGcVersionTip.Text" xml:space="preserve">
-    <value>Различие версий команд </value>
-  </data>
   <data name="ChkTopMost.Size" type="System.Drawing.Size, System.Drawing">
-    <value>140, 21</value>
+    <value>136, 21</value>
   </data>
   <data name="ChkTopMost.Text" xml:space="preserve">
-    <value>Последняя версия</value>
+    <value>Поверх всех окон</value>
   </data>
   <data name="LblWindowOpacity.Size" type="System.Drawing.Size, System.Drawing">
-    <value>67, 34</value>
+    <value>110, 17</value>
   </data>
   <data name="LblWindowOpacity.Text" xml:space="preserve">
-    <value>Непрозр-
-ачность</value>
+    <value>Непрозрачность</value>
   </data>
 </root>

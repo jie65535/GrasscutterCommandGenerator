@@ -41,28 +41,36 @@ namespace GrasscutterTools.Utils
                 if (string.IsNullOrEmpty(filter))
                     listBox.Items.AddRange(source);
                 else
-                    listBox.Items.AddRange(source.Where(n => Contains(n, filter)).ToArray());
+                {
+                    bool useInitials = Encoding.Default.CodePage == 936 && filter.Any(c => c >= 'a' && c <= 'z');
+                    listBox.Items.AddRange(source.Where(n => Contains(n, filter, useInitials)).ToArray());
+                }
             }
             listBox.EndUpdate();
         }
 
-        private static bool Contains(string source, string filter)
+        internal static bool Contains(string source, string filter, bool useInitials)
         {
             source = source.ToLower();
-            return source.Contains(filter) || (Encoding.Default.CodePage == 936 && ContainsPY(source, filter));
+            return source.Contains(filter) || (useInitials && ContainsPY(source, filter));
         }
+
+        // Each character has a fixed initial under code page 936. Avoid encoding
+        // it again for every row and keystroke. Accessed on the UI thread.
+        private static readonly char[] Initials = new char[char.MaxValue + 1];
 
         private static bool ContainsPY(string source, string filter)
         {
             int i = 0;
             foreach (var ch in source)
             {
-                var py = ch;
-                var bytes = Encoding.Default.GetBytes(new char[] { ch });
-                if (bytes.Length == 2)
+                var py = Initials[ch];
+                if (py == '\0')
                 {
-                    py = GetPinYing((bytes[0] << 8) + bytes[1]);
-                    py = py == '\0' ? ch : py;
+                    var bytes = Encoding.Default.GetBytes(new[] { ch });
+                    if (bytes.Length == 2) py = GetPinYing((bytes[0] << 8) + bytes[1]);
+                    if (py == '\0') py = ch;
+                    Initials[ch] = py;
                 }
                 if (filter[i] == py)
                     i++;

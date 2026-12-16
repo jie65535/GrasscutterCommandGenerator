@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionKeptRetryAfterAuthorization" xml:space="preserve"><value>Действие сохранено. Повторите после выдачи прав.</value></data>
+  <data name="ActiveCharacter" xml:space="preserve"><value>Активный персонаж</value></data>
+  <data name="AddToTeam" xml:space="preserve"><value>Добавить в отряд</value></data>
+  <data name="AffectsAllPlayersInTheArea" xml:space="preserve"><value>Влияет на всех игроков в области</value></data>
+  <data name="AllCharacters" xml:space="preserve"><value>Все персонажи</value></data>
+  <data name="AllTalents" xml:space="preserve"><value>Все таланты</value></data>
+  <data name="Anemo" xml:space="preserve"><value>Анемо</value></data>
+  <data name="BatchSummary" xml:space="preserve"><value>Ответов {0} · Не отправлено {1}</value></data>
+  <data name="Character" xml:space="preserve"><value>Персонаж</value></data>
+  <data name="CharacterRetained" xml:space="preserve"><value>Персонаж остаётся у вас</value></data>
+  <data name="CheckActionsAndEditOrRemoveBlank" xml:space="preserve"><value>Выберите действия и заполните или удалите пустые строки</value></data>
+  <data name="CheckRemovingACharacterRequiresATeam" xml:space="preserve"><value>Проверьте {0}. Нужен номер позиции в отряде, начиная с 1.</value></data>
+  <data name="CheckWeather" xml:space="preserve"><value>Узнать погоду</value></data>
+  <data name="ChooseAnActionToReview" xml:space="preserve"><value>Выберите действие для проверки</value></data>
+  <data name="ClearInput" xml:space="preserve"><value>Очистить ввод</value></data>
+  <data name="ClearQueue" xml:space="preserve"><value>Очистить очередь</value></data>
+  <data name="Cloudy" xml:space="preserve"><value>Облачно</value></data>
+  <data name="CombineSelected" xml:space="preserve"><value>Объединить</value></data>
+  <data name="Command" xml:space="preserve"><value>Команда</value></data>
+  <data name="CommandCount" xml:space="preserve"><value>Команд · {0}</value></data>
+  <data name="CommandPreview" xml:space="preserve"><value>Команда</value></data>
+  <data name="ConnectToReviewThisActionNothingSent" xml:space="preserve"><value>Подключитесь для проверки. Действие сохранено.</value></data>
+  <data name="ConnectionChangedCheckTheTargetAndSelect" xml:space="preserve"><value>Подключение изменилось. Проверьте цель и заново выберите действия.</value></data>
+  <data name="Constellation" xml:space="preserve"><value>Созвездие {0}</value></data>
+  <data name="Copy" xml:space="preserve"><value>Копировать</value></data>
+  <data name="CountInParentheses" xml:space="preserve"><value>({0})</value></data>
+  <data name="Cryo" xml:space="preserve"><value>Крио</value></data>
+  <data name="CtrlKToSearchGameDataAnd" xml:space="preserve"><value>Ctrl + K для поиска данных и инструментов</value></data>
+  <data name="CurrentScene" xml:space="preserve"><value>Текущая сцена</value></data>
+  <data name="CustomCommandCheckTheOriginalBeforeRunning" xml:space="preserve"><value>Своя команда. Проверьте текст перед запуском</value></data>
+  <data name="DefaultTarget" xml:space="preserve"><value>Получатель по умолчанию</value></data>
+  <data name="DeleteCommand" xml:space="preserve"><value>Удалить команду</value></data>
+  <data name="Dendro" xml:space="preserve"><value>Дендро</value></data>
+  <data name="EarlierUnsent" xml:space="preserve"><value>Ранее не отправлено · {0}</value></data>
+  <data name="EditCommand" xml:space="preserve"><value>Изменить команду</value></data>
+  <data name="EditCommands" xml:space="preserve"><value>Команды</value></data>
+  <data name="Electro" xml:space="preserve"><value>Электро</value></data>
+  <data name="ElementalBurst" xml:space="preserve"><value>Взрыв стихии</value></data>
+  <data name="ElementalSkill" xml:space="preserve"><value>Элементальный навык</value></data>
+  <data name="Favorites" xml:space="preserve"><value>★ Избранное</value></data>
+  <data name="FinishOrClearTheNewActionFirst" xml:space="preserve"><value>Сначала завершите или очистите новое действие.</value></data>
+  <data name="Finishing" xml:space="preserve"><value>Завершение…</value></data>
+  <data name="FirstSlot" xml:space="preserve"><value>первая позиция</value></data>
+  <data name="FreezeGameTime" xml:space="preserve"><value>Остановить время</value></data>
+  <data name="Generate" xml:space="preserve"><value>Создать</value></data>
+  <data name="Geo" xml:space="preserve"><value>Гео</value></data>
+  <data name="GiveAllCharacters" xml:space="preserve"><value>Выдать всех персонажей</value></data>
+  <data name="GiveAllWeapons" xml:space="preserve"><value>Выдать всё оружие</value></data>
+  <data name="GrantAllAchievements" xml:space="preserve"><value>Открыть все достижения</value></data>
+  <data name="GroupReply" xml:space="preserve"><value>Общий ответ</value></data>
+  <data name="History" xml:space="preserve"><value>История</value></data>
+  <data name="Hydro" xml:space="preserve"><value>Гидро</value></data>
+  <data name="ImportingWillReplaceYourCurrentCommandsContinue" xml:space="preserve"><value>Импорт заменит текущие команды. Продолжить?</value></data>
+  <data name="IncludeAction" xml:space="preserve"><value>Включить действие</value></data>
+  <data name="InputIsOutdatedFillInTheBlank" xml:space="preserve"><value>Ввод устарел. Заполните пустые команды.</value></data>
+  <data name="KeepInput" xml:space="preserve"><value>Оставить ввод</value></data>
+  <data name="LastSlot" xml:space="preserve"><value>последняя позиция</value></data>
+  <data name="Lock" xml:space="preserve"><value>Зафиксировать</value></data>
+  <data name="LockWeather" xml:space="preserve"><value>Зафиксировать погоду</value></data>
+  <data name="Log" xml:space="preserve"><value>Журнал</value></data>
+  <data name="Mist" xml:space="preserve"><value>Туман</value></data>
+  <data name="MixedCoordinatesForOffsets" xml:space="preserve"><value>Смешанные координаты (~ для сдвига)</value></data>
+  <data name="MixedTargetUIDs" xml:space="preserve"><value>Разные UID получателей</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Вниз</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Вверх</value></data>
+  <data name="Name" xml:space="preserve"><value>Метка</value></data>
+  <data name="NewCommand" xml:space="preserve"><value>Новая команда</value></data>
+  <data name="NoCustomCommandsYet" xml:space="preserve"><value>Пока нет своих команд</value></data>
+  <data name="NoDetails" xml:space="preserve"><value>Нет сведений</value></data>
+  <data name="NoDetailsReturnedCheckInGame" xml:space="preserve"><value>Сервер не сообщил подробностей. Проверьте в игре.</value></data>
+  <data name="NoFavoriteCommandsYet" xml:space="preserve"><value>В избранном пока нет команд</value></data>
+  <data name="NoValue" xml:space="preserve"><value>Нет</value></data>
+  <data name="None" xml:space="preserve"><value>Нет</value></data>
+  <data name="NormalAttack" xml:space="preserve"><value>Обычная атака</value></data>
+  <data name="NothingSelectedTheInputStillContainsThe" xml:space="preserve"><value>Нет выбранных команд. В строке остались прежние команды.</value></data>
+  <data name="PrepareAnActionThenClickAddTo" xml:space="preserve"><value>Подготовьте действие и нажмите «В очередь»</value></data>
+  <data name="PrepareUnsent" xml:space="preserve"><value>Подготовить неотправленные ({0})</value></data>
+  <data name="Preview" xml:space="preserve"><value>Действия</value></data>
+  <data name="PreviewOnlyUnconfirmedRequestsAreExcluded" xml:space="preserve"><value>Только предпросмотр. Без запросов с неизвестным результатом.</value></data>
+  <data name="Pyro" xml:space="preserve"><value>Пиро</value></data>
+  <data name="Queue" xml:space="preserve"><value>Очередь</value></data>
+  <data name="QueueChangedTheInputStillContainsThe" xml:space="preserve"><value>Очередь изменилась. В строке остались прежние команды.</value></data>
+  <data name="Rain" xml:space="preserve"><value>Дождь</value></data>
+  <data name="RawLog" xml:space="preserve"><value>Журнал</value></data>
+  <data name="Ready" xml:space="preserve"><value>Подготовлено</value></data>
+  <data name="Refinement" xml:space="preserve"><value>Пробуждение</value></data>
+  <data name="RelativeCoordinates" xml:space="preserve"><value>Относительные координаты</value></data>
+  <data name="RemoveAllCommandsFromTheQueue" xml:space="preserve"><value>Удалить все команды из очереди?</value></data>
+  <data name="RemoveFromTeam" xml:space="preserve"><value>Убрать из отряда</value></data>
+  <data name="ReplaceThePreviewWithoutRunningAnything" xml:space="preserve"><value>Заменить действия без запуска</value></data>
+  <data name="Replied" xml:space="preserve"><value>Есть ответ</value></data>
+  <data name="ResetConstellations" xml:space="preserve"><value>Сбросить созвездия</value></data>
+  <data name="RestoreDefaults" xml:space="preserve"><value>Сбросить</value></data>
+  <data name="RestoreLocalWeather" xml:space="preserve"><value>Восстановить погоду в области</value></data>
+  <data name="Results" xml:space="preserve"><value>Итоги</value></data>
+  <data name="ReviewDetails" xml:space="preserve"><value>Подробнее</value></data>
+  <data name="ReviewThenClickRunOrPressF" xml:space="preserve"><value>Проверьте действие и нажмите F5 для запуска</value></data>
+  <data name="ReviveAndHealTheParty" xml:space="preserve"><value>Воскресить и исцелить отряд</value></data>
+  <data name="RevokeAllAchievements" xml:space="preserve"><value>Отменить все достижения</value></data>
+  <data name="Running" xml:space="preserve"><value>Выполнение</value></data>
+  <data name="Scene" xml:space="preserve"><value>Сцена</value></data>
+  <data name="SearchNamesOrCommands" xml:space="preserve"><value>Поиск метки или команды</value></data>
+  <data name="SelectAndOrderActionsThenCombine" xml:space="preserve"><value>Отметьте и упорядочьте действия</value></data>
+  <data name="Sending" xml:space="preserve"><value>Отправка</value></data>
+  <data name="ServerReply" xml:space="preserve"><value>Ответ сервера</value></data>
+  <data name="SetLevel" xml:space="preserve"><value>Установить уровень</value></data>
+  <data name="Slot" xml:space="preserve"><value>позиция {0}</value></data>
+  <data name="Snow" xml:space="preserve"><value>Снег</value></data>
+  <data name="SomeActionsMayAlreadyHaveTakenEffect" xml:space="preserve"><value>Некоторые действия могли выполниться. Повторить всю серию?</value></data>
+  <data name="SpawnPoint" xml:space="preserve"><value>Точка появления</value></data>
+  <data name="StopAfterThis" xml:space="preserve"><value>Остановить</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Прервано</value></data>
+  <data name="Sunny" xml:space="preserve"><value>Ясно</value></data>
+  <data name="SyncInput" xml:space="preserve"><value>Обновить ввод</value></data>
+  <data name="ThisNameIsAlreadyInUse" xml:space="preserve"><value>Такая метка уже есть.</value></data>
+  <data name="Thunderstorm" xml:space="preserve"><value>Гроза</value></data>
+  <data name="TravelerElement" xml:space="preserve"><value>Стихия Путешественника</value></data>
+  <data name="Unconfirmed" xml:space="preserve"><value>Нет подтверждения</value></data>
+  <data name="UnconfirmedAction" xml:space="preserve"><value>Нет подтверждения №{0}</value></data>
+  <data name="UndoRemoval" xml:space="preserve"><value>Вернуть команду</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Разблокировать</value></data>
+  <data name="UnlockAll" xml:space="preserve"><value>Открыть всё</value></data>
+  <data name="UnlockConstellations" xml:space="preserve"><value>Открыть созвездия</value></data>
+  <data name="UnlockWeather" xml:space="preserve"><value>Разблокировать погоду</value></data>
+  <data name="Unsent" xml:space="preserve"><value>Не отправлено</value></data>
+  <data name="UseCommandBar" xml:space="preserve"><value>Взять из строки команд</value></data>
+  <data name="UseOneLineSeparateCommandsWith" xml:space="preserve"><value>Вводите команды в одну строку через |.</value></data>
+  <data name="Weather" xml:space="preserve"><value>Погода</value></data>
+  <data name="FinishBeforeSwitching" xml:space="preserve"><value>Дождитесь завершения операции перед сменой интерфейса.</value></data>
+  <data name="CheckBeforeRetry" xml:space="preserve"><value>Результат не подтверждён. Сначала проверьте его в игре.</value></data>
+  <data name="RepeatUnconfirmedAction" xml:space="preserve"><value>Предыдущее действие могло выполниться. Повторить его?</value></data>
+</root>

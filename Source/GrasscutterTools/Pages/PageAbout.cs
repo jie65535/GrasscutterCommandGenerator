@@ -30,6 +30,15 @@ namespace GrasscutterTools.Pages
         public PageAbout()
         {
             InitializeComponent();
+            GrasscutterToolsSupport.Visible = ShowWeChatSupport;
+        }
+
+        private static bool ShowWeChatSupport => System.Globalization.CultureInfo.CurrentUICulture.Name == "zh-CN";
+
+        public override void OnEnter()
+        {
+            base.OnEnter();
+            GrasscutterToolsSupport.Visible = ShowWeChatSupport;
         }
 
         /// <summary>

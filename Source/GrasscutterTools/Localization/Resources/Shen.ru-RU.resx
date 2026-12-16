@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CheckInput" xml:space="preserve"><value>Проверьте ввод</value></data>
+  <data name="CheckPlayerAvailabilityAndGameNode" xml:space="preserve"><value>Проверить статус игрока и игровой узел.</value></data>
+  <data name="CheckTheHTTPSEndpointAndPEMCertificate" xml:space="preserve"><value>Проверьте адрес HTTPS и файл сертификата PEM.</value></data>
+  <data name="ChooseAnActionAndReviewTheParameters" xml:space="preserve"><value>Выберите действие и проверьте параметры.</value></data>
+  <data name="CommandFailed" xml:space="preserve"><value>Ошибка команды</value></data>
+  <data name="ConnectedNoServerNodes" xml:space="preserve"><value>Подключено. Нет узлов сервера.</value></data>
+  <data name="Default" xml:space="preserve"><value>По умолчанию </value></data>
+  <data name="EnterASingleOpenShenCommand" xml:space="preserve"><value>Введите одну команду Open-Shen.</value></data>
+  <data name="EnterAbsoluteCoordinatesWithADecimalPoint" xml:space="preserve"><value>Введите абсолютные координаты с точкой. У администратора нет позиции для смещения через ~.</value></data>
+  <data name="EnterAnAdminTokenOfAtLeast" xml:space="preserve"><value>Введите токен администратора от 32 символов ASCII без Bearer и пробелов.</value></data>
+  <data name="EnterAnHTTPOrHTTPSEndpointWithout" xml:space="preserve"><value>Укажите адрес HTTP или HTTPS без пути и учётных данных.</value></data>
+  <data name="Heal" xml:space="preserve"><value>Лечение</value></data>
+  <data name="HealTheSpecifiedPlayer" xml:space="preserve"><value>Восстановить здоровье игрока.</value></data>
+  <data name="InvalidToken" xml:space="preserve"><value>Неверный токен</value></data>
+  <data name="ItemID" xml:space="preserve"><value>ID предмета</value></data>
+  <data name="ListThisRegionSNodesLoadAnd" xml:space="preserve"><value>Узлы, нагрузка и состояние региона.</value></data>
+  <data name="NativeCommand" xml:space="preserve"><value>Команда Open-Shen</value></data>
+  <data name="NativeCommandLabel" xml:space="preserve"><value>Своя команда</value></data>
+  <data name="NoDefaultUID" xml:space="preserve"><value>UID не указан</value></data>
+  <data name="Offline" xml:space="preserve"><value>Не в сети</value></data>
+  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>Одна команда Open-Shen. Цель в команде важнее указанного ниже необязательного UID.</value></data>
+  <data name="Online" xml:space="preserve"><value>В сети</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>Недостаточно прав</value></data>
+  <data name="PlayerStatus" xml:space="preserve"><value>Статус игрока</value></data>
+  <data name="Query" xml:space="preserve"><value>Запрос</value></data>
+  <data name="RegionMustStartWithALowercaseLetter" xml:space="preserve"><value>Начните регион со строчной латинской буквы. Допустимы строчные буквы, цифры и подчёркивания.</value></data>
+  <data name="RemoteAdministrationRequiresHTTPS" xml:space="preserve"><value>Для удалённого подключения нужен HTTPS.</value></data>
+  <data name="RequestTimedOut" xml:space="preserve"><value>Время ожидания истекло</value></data>
+  <data name="Review" xml:space="preserve"><value>Проверить…</value></data>
+  <data name="SendThisCommand" xml:space="preserve"><value>Отправить команду?</value></data>
+  <data name="ServerResponse" xml:space="preserve"><value>Ответ сервера</value></data>
+  <data name="ServerReturnedNoText" xml:space="preserve"><value>Сервер не вернул текст.</value></data>
+  <data name="Servers" xml:space="preserve"><value>Серверы</value></data>
+  <data name="StoppedWaiting" xml:space="preserve"><value>Ожидание отменено.</value></data>
+  <data name="Teleport" xml:space="preserve"><value>Телепортация</value></data>
+  <data name="UnavailableCheckTheAddressAndCertificate" xml:space="preserve"><value>Проверьте адрес и сертификат</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Неизвестно</value></data>
+  <data name="UnsupportedServerMethod" xml:space="preserve"><value>Метод не поддерживается сервером</value></data>
+  <data name="UseAnItemIDFromTheOpen" xml:space="preserve"><value>Введите ID предмета из Open-Shen.</value></data>
+  <data name="VerifyTheResultBeforeRetrying" xml:space="preserve"><value>Перед повтором проверьте результат на сервере.</value></data>
+  <data name="WaitingForReply" xml:space="preserve"><value>Ожидание ответа…</value></data>
+  <data name="WaitingForSave" xml:space="preserve"><value>Ожидание сохранения</value></data>
+  <data name="Warning" xml:space="preserve"><value>Предупреждение</value></data>
+</root>

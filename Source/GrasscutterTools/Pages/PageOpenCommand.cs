@@ -54,9 +54,19 @@ namespace GrasscutterTools.Pages
 
             NUDRemotePlayerId.Value = Settings.Default.RemoteUid;
             TxtHost.Text = Settings.Default.Host;
+            TxtHost.TextUpdate += (_, _) =>
+            {
+                TxtToken.Clear();
+                GrpRemoteCommand.Enabled = false;
+            };
             if (!string.IsNullOrEmpty(Settings.Default.Host) && !string.IsNullOrEmpty(Settings.Default.TokenCache))
             {
-                Common.OC = new OpenCommandAPI(Settings.Default.Host, Settings.Default.TokenCache);
+                // Only a restored login needs the classic history to identify its owner.
+                // Switching layouts must never reinterpret a live console session.
+                var session = new OpenCommandAPI(Settings.Default.Host, Settings.Default.TokenCache);
+                var saved = ServerRecords.Find(r => r.Host.Trim().TrimEnd('/') == session.Host && r.Token == session.Token);
+                if (saved?.Uid > 0) session.RestorePlayerIdentity((uint)saved.Uid);
+                Common.OC = session;
                 TxtToken.Text = Settings.Default.TokenCache;
                 Task.Delay(1000).ContinueWith(_ => ShowTipInRunButton?.Invoke(Resources.TokenRestoredFromCache));
             }
@@ -98,7 +108,8 @@ namespace GrasscutterTools.Pages
             try
             {
                 Logger.I(TAG, "Loading ServerRecords json file from: " + ServerRecordsFilePath);
-                ServerRecords = JsonConvert.DeserializeObject<List<ServerRecord>>(File.ReadAllText(ServerRecordsFilePath));
+                ServerRecords = JsonConvert.DeserializeObject<List<ServerRecord>>(File.ReadAllText(ServerRecordsFilePath)) ?? new List<ServerRecord>();
+                ServerRecords.RemoveAll(r => string.IsNullOrWhiteSpace(r?.Host));
             }
             catch (Exception ex)
             {
@@ -112,7 +123,7 @@ namespace GrasscutterTools.Pages
             {
                 if (ServerRecords.Count == 0)
                     return;
-                File.WriteAllText(ServerRecordsFilePath, JsonConvert.SerializeObject(ServerRecords));
+                Core.Storage.AtomicFile.WriteText(ServerRecordsFilePath, JsonConvert.SerializeObject(ServerRecords));
             }
             catch (Exception ex)
             {
@@ -169,7 +180,9 @@ namespace GrasscutterTools.Pages
         {
             Settings.Default.RemoteUid = NUDRemotePlayerId.Value;
             Settings.Default.Host = TxtHost.Text;
-            Settings.Default.TokenCache = Common.OC?.Token;
+            if (!modernOwnsSession || Common.OC != modernSession)
+                Settings.Default.TokenCache = Common.OC?.CanInvoke == true && Common.OC.Host == TxtHost.Text.Trim().TrimEnd('/')
+                    ? Common.OC.Token : "";
         }
 
         /// <summary>
@@ -204,10 +217,12 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void TxtHost_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (TxtHost.SelectedIndex >= 0 && TxtHost.SelectedIndex < ServerRecords.Count)
+            GrpRemoteCommand.Enabled = false;
+            TxtToken.Clear();
+            var record = ServerRecords.Find(it => it.Host == TxtHost.Text);
+            if (record != null)
             {
                 // 还原记录
-                var record = ServerRecords[TxtHost.SelectedIndex];
                 TxtToken.Text = record.Token;
                 NUDRemotePlayerId.Value = record.Uid;
             }
@@ -289,6 +304,15 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private async void BtnSendVerificationCode_Click(object sender, EventArgs e)
         {
+            if (!BtnSendVerificationCode.Enabled) return;
+            if (NUDRemotePlayerId.Value <= 0)
+            {
+                MessageBox.Show(UiText.Connection.EnterTheUIDShownInTheGame, Resources.Error,
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                NUDRemotePlayerId.Focus();
+                NUDRemotePlayerId.Select(0, NUDRemotePlayerId.Text.Length);
+                return;
+            }
             var btn = sender as Button;
             var t = btn.Text;
             btn.Enabled = false;
@@ -296,11 +320,13 @@ namespace GrasscutterTools.Pages
             try
             {
                 btn.Text = Resources.CodeSending;
-                await Common.OC.SendCode((int)NUDRemotePlayerId.Value);
+                var session = Common.OC;
+                if (session == null || session.Host != TxtHost.Text.Trim().TrimEnd('/')) return;
+                await session.SendCode((int)NUDRemotePlayerId.Value);
                 BtnConnectOpenCommand.Enabled = true;
                 NUDVerificationCode.Enabled = true;
                 NUDVerificationCode.Focus();
-                for (int i = 60; i > 0 && !Common.OC.CanInvoke; i--)
+                for (int i = 60; i > 0 && session == Common.OC && !session.CanInvoke; i--)
                 {
                     btn.Text = string.Format(Resources.CodeResendTip, i);
                     await Task.Delay(1000);
@@ -331,34 +357,35 @@ namespace GrasscutterTools.Pages
         /// </summary>
         /// <param name="sender"></param>
         /// <param name="e"></param>
-        private async void BtnConnectOpenCommand_Click(object sender, EventArgs e)
+        private async void BtnConnectOpenCommand_Click(object sender, EventArgs e) =>
+            await VerifyLogin(BtnConnectOpenCommand);
+
+        private async Task VerifyLogin(Button btn, string consoleToken = null)
         {
-            var btn = sender as Button;
             btn.Enabled = false;
             try
             {
-                await Common.OC.Verify((int)NUDVerificationCode.Value);
+                var session = Common.OC;
+                if (session == null || session.Host != TxtHost.Text.Trim().TrimEnd('/')) return;
+                bool console = consoleToken != null;
+                if (console) session.Token = consoleToken;
+                await session.Verify(console ? 0 : (int)NUDVerificationCode.Value);
+                if (session != Common.OC || session.Host != TxtHost.Text.Trim().TrimEnd('/')) return;
+                if (console) session.RestorePlayerIdentity(0);
                 GrpRemoteCommand.Enabled = false;
                 ShowTipInRunButton?.Invoke(Resources.ConnectedTip);
                 ButtonOpenGOODImport.Enabled = true;
 
-                var r = ServerRecords.Find(it => it.Host == TxtHost.Text);
-                if (r != null)
+                var record = ServerRecords.Find(it => it.Host.Trim().TrimEnd('/') == session.Host);
+                if (record == null)
                 {
-                    r.Token = Common.OC.Token;
-                    r.Uid = (int)NUDRemotePlayerId.Value;
+                    record = new ServerRecord { Host = session.Host };
+                    ServerRecords.Add(record);
+                    TxtHost.Items.Add(session.Host);
                 }
-                else
-                {
-                    ServerRecords.Add(new ServerRecord
-                    {
-                        Host = Common.OC.Host,
-                        Tag = "TODO",
-                        Token = Common.OC.Token,
-                        Uid = (int)NUDRemotePlayerId.Value
-                    });
-                    TxtHost.Items.Add(Common.OC.Host);
-                }
+                // SendCode bound the UID before verification. The input may have changed since.
+                record.Uid = (int)session.PlayerUid;
+                record.Token = session.Token;
                 SaveServerRecords();
             }
             catch (Exception ex)
@@ -383,15 +410,14 @@ namespace GrasscutterTools.Pages
         /// <summary>
         /// 点击控制台连接按钮时触发
         /// </summary>
-        private void BtnConsoleConnect_Click(object sender, EventArgs e)
+        private async void BtnConsoleConnect_Click(object sender, EventArgs e)
         {
             if (string.IsNullOrEmpty(TxtToken.Text))
             {
                 MessageBox.Show(Resources.TokenCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            Common.OC.Token = TxtToken.Text;
-            BtnConnectOpenCommand_Click(sender, e);
+            await VerifyLogin(BtnConsoleConnect, TxtToken.Text);
         }
 
         /// <summary>
@@ -481,18 +507,13 @@ namespace GrasscutterTools.Pages
                             {
                                 if (GOODData.Avatars.TryGetValue(character.Name, out var character_id))
                                 {
-                                    if (CommandVersion.Check(CommandVersion.V1_4_1))
-                                    {
-                                        // 取最低的技能等级
-                                        var skillLevel = Math.Min(Math.Min(character.Talents.Auto, character.Talents.Skill), character.Talents.Burst);
-                                        commands_list.Add($"/give {character_id} lv{character.Level} c{character.Constellation} sl{skillLevel}");
-                                    }
-                                    else
-                                        commands_list.Add($"/give {character_id} lv{character.Level} c{character.Constellation}");
+                                    // /give 接受一个统一的技能等级，取三项中的最低值。
+                                    var skillLevel = Math.Min(Math.Min(character.Talents.Auto, character.Talents.Skill), character.Talents.Burst);
+                                    QuickCommands.Avatar((command, args) => commands_list.Add($"{command} {args}"),
+                                        character_id, character.Level, character.Constellation, skillLevel);
                                 }
                                 else
                                     missingItems.Add(character.Name);
-                                // TODO: Implement command to set talent level when giving character in Grasscutter
                             }
                         }
                     }

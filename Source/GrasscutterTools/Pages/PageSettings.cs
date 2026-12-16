@@ -18,10 +18,8 @@
  **/
 
 using System;
-using System.Linq;
 using System.Windows.Forms;
 using GrasscutterTools.Forms;
-using GrasscutterTools.Game;
 using GrasscutterTools.Properties;
 
 namespace GrasscutterTools.Pages
@@ -29,6 +27,9 @@ namespace GrasscutterTools.Pages
     internal partial class PageSettings : BasePage
     {
         public override string Text => Resources.PageSettingsTitle;
+
+        private const int MinimumWindowOpacity = 30;
+        internal static int WindowOpacityPercent => Math.Max(MinimumWindowOpacity, Math.Min(100, Settings.Default.WindowOpacity));
 
         public PageSettings()
         {
@@ -44,20 +45,12 @@ namespace GrasscutterTools.Pages
             ChkIncludeUID.CheckedChanged += (o, e) => Settings.Default.IsIncludeUID = ChkIncludeUID.Checked;
 
             // 窗口透明度
-            TbWindowOpacity.Value = Settings.Default.WindowOpacity;
+            TbWindowOpacity.Value = WindowOpacityPercent;
             TbWindowOpacity.Scroll += TbWindowOpacity_Scroll;
 
             // 置顶
             ChkTopMost.Checked = FormMain.Instance.TopMost = Settings.Default.IsTopMost;
             ChkTopMost.CheckedChanged += (o, e) => Settings.Default.IsTopMost = FormMain.Instance.TopMost = ChkTopMost.Checked;
-
-            // 命令版本初始化
-            if (Version.TryParse(Settings.Default.CommandVersion, out Version current))
-                CommandVersion.Current = current;
-            CmbGcVersions.DataSource = CommandVersion.List.Select(it => it.ToString(3)).ToList();
-            CmbGcVersions.SelectedIndex = Array.IndexOf(CommandVersion.List, CommandVersion.Current);
-            CmbGcVersions.SelectedIndexChanged += (o, e) => CommandVersion.Current = CommandVersion.List[CmbGcVersions.SelectedIndex];
-            CommandVersion.VersionChanged += (o, e) => Settings.Default.CommandVersion = CommandVersion.Current.ToString(3);
 
             ChkListPages.ItemHeight = ChkListPages.Font.Height * 3 / 2;
         }
@@ -113,14 +106,19 @@ namespace GrasscutterTools.Pages
             var tab = FormMain.Instance.PageTabOrders[e.Index];
             // 不允许修改首页和设置页的可见性
             if (tab.Item1 is nameof(PageHome) or nameof(PageSettings))
+            {
+                e.NewValue = e.CurrentValue;
                 return;
+            }
             FormMain.Instance.PageTabOrders[e.Index] =
                 new Tuple<string, bool>(tab.Item1, e.NewValue == CheckState.Checked);
             FormMain.Instance.UpdatePagesNav();
             isChanged = true;
         }
 
-        private void MovePageOrder(int from, int to)
+        internal void SetPageVisible(int index, bool visible) => ChkListPages.SetItemChecked(index, visible);
+
+        internal void MovePageOrder(int from, int to)
         {
             // 交换记录保存顺序
             var temp = FormMain.Instance.PageTabOrders[from];
@@ -128,7 +126,7 @@ namespace GrasscutterTools.Pages
             FormMain.Instance.PageTabOrders.Insert(to, temp);
 
             // 交换控件选项顺序
-            var selectedItem = ChkListPages.SelectedItem;
+            var selectedItem = ChkListPages.Items[from];
             ChkListPages.ItemCheck -= ChkListPages_ItemCheck;
             ChkListPages.BeginUpdate();
             ChkListPages.Items.RemoveAt(from);
@@ -177,7 +175,9 @@ namespace GrasscutterTools.Pages
         /// <summary>
         /// 点击重置页面列表时触发
         /// </summary>
-        private void BtnResetPageList_Click(object sender, EventArgs e)
+        private void BtnResetPageList_Click(object sender, EventArgs e) => ResetPageList();
+
+        internal void ResetPageList()
         {
             FormMain.Instance.ResetPageTabOrders();
             FormMain.Instance.UpdatePagesNav();

@@ -27,10 +27,12 @@ using System.Windows.Forms;
 
 using GrasscutterTools.Game;
 using GrasscutterTools.Game.Gacha;
+using GrasscutterTools.Modern;
 using GrasscutterTools.Properties;
 using GrasscutterTools.Utils;
 
 using Newtonsoft.Json;
+using Newtonsoft.Json.Linq;
 
 namespace GrasscutterTools.Forms
 {
@@ -41,7 +43,9 @@ namespace GrasscutterTools.Forms
     {
         #region - 成员 -
 
-        private List<GachaBanner3> Banners;
+        private JArray Banners;
+        private JObject displayedFields;
+        private readonly Core.Storage.EditorFile document = new();
 
         #endregion - 成员 -
 
@@ -74,11 +78,9 @@ namespace GrasscutterTools.Forms
             {
                 // 加载文件路径
                 var path = Settings.Default.BannersJsonPath;
-                TxtBannersJsonPath.Text = path;
-                if (!string.IsNullOrEmpty(path) && File.Exists(path))
-                    LoadBanners(File.ReadAllText(path));
-                else
-                    LoadBanners(Encoding.UTF8.GetString(Resources.Banners));
+                if (File.Exists(path) && ReadBanners(path))
+                    TxtBannersJsonPath.Text = document.FileName;
+                else LoadBanners(Encoding.UTF8.GetString(Resources.Banners));
             }
             catch (Exception ex)
             {
@@ -90,7 +92,7 @@ namespace GrasscutterTools.Forms
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             // 保存文件路径
-            Settings.Default.BannersJsonPath = TxtBannersJsonPath.Text;
+            Settings.Default.BannersJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -112,6 +114,14 @@ namespace GrasscutterTools.Forms
         /// <summary>
         /// 加载按钮点击时触发
         /// </summary>
+        private bool ReadBanners(string path)
+        {
+            string text = File.ReadAllText(path);
+            if (!LoadBanners(text)) return false;
+            document.Accept(path, text);
+            return true;
+        }
+
         private void BtnLoad_Click(object sender, EventArgs e)
         {
             try
@@ -126,7 +136,7 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = TxtBannersJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
@@ -134,11 +144,18 @@ namespace GrasscutterTools.Forms
                 var content = File.ReadAllText(path);
                 if (string.IsNullOrEmpty(content))
                     content = Encoding.UTF8.GetString(Resources.Banners);
-                LoadBanners(content);
+                if (!LoadBanners(content))
+                {
+                    TxtBannersJsonPath.Text = document.FileName;
+                    return;
+                }
+                document.Accept(path, content);
+                TxtBannersJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }
             catch (Exception ex)
             {
+                TxtBannersJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -160,14 +177,16 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = TxtBannersJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
 
-                var json = JsonConvert.SerializeObject(Banners, new JsonSerializerSettings { DefaultValueHandling = DefaultValueHandling.Ignore })
-                    .Replace(",\"", ",\r\n  \"").Replace("{\"", "{\r\n  \"").Replace("\"}", "\"\r\n}");
-                File.WriteAllText(path, json);
+                else if (document.Conflicts(path) && MessageBox.Show(UiText.Wishes.OverwriteDifferentContentOnDisk + Environment.NewLine + path,
+                    Resources.Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
+                document.Save(path, Banners.ToString(Formatting.Indented));
+                TxtBannersJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }
             catch (Exception ex)
@@ -180,26 +199,31 @@ namespace GrasscutterTools.Forms
 
         #region - 卡池列表 -
 
-        /// <summary>
-        /// 从指定Json中加载卡池
-        /// </summary>
-        /// <param name="bannersJson">Banner.json 内容</param>
-        private void LoadBanners(string bannersJson)
+        private bool? ConfirmPrice(string question) => MessageBox.Show(this, question, Resources.Tips,
+            MessageBoxButtons.YesNoCancel, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button3) switch
         {
-            // 反序列化
-            Banners = JsonConvert.DeserializeObject<List<GachaBanner3>>(bannersJson);
-            ShowBanners();
-        }
+            DialogResult.Yes => true,
+            DialogResult.No => false,
+            _ => null
+        };
 
-        /// <summary>
-        /// 显示当前卡池列表
-        /// </summary>
-        private void ShowBanners()
+        private bool LoadBanners(string bannersJson, Func<string, bool?> useServerPrice = null)
         {
+            var rows = GachaDocument.Read(bannersJson, useServerPrice ?? ConfirmPrice);
+            if (rows == null) return false;
+            var loaded = rows.ToObject<GachaBanner3[]>();
+            Banners = rows;
+            displayedFields = null;
             ListBanners.BeginUpdate();
-            ListBanners.Items.Clear();
-            ListBanners.Items.AddRange(Banners.ToArray());
-            ListBanners.EndUpdate();
+            try
+            {
+                ListBanners.Items.Clear();
+                ListBanners.Items.AddRange(loaded);
+                if (loaded.Length > 0) ListBanners.SelectedIndex = 0;
+                else ShowBanner(new GachaBanner3());
+            }
+            finally { ListBanners.EndUpdate(); }
+            return true;
         }
 
         /// <summary>
@@ -217,15 +241,29 @@ namespace GrasscutterTools.Forms
         private void BtnAddOrUpdate_Click(object sender, EventArgs e)
         {
             var banner = ParseBanner();
-            var i = Banners.FindIndex(it => it.GachaType == banner.GachaType && it.ScheduleId == banner.ScheduleId);
+            if (banner == null) return;
+            bool Matches(GachaBanner3 item) => item.GachaType == banner.GachaType && item.ScheduleId == banner.ScheduleId;
+            var i = ListBanners.SelectedItem is GachaBanner3 selected && Matches(selected)
+                ? ListBanners.SelectedIndex
+                : ListBanners.Items.Cast<GachaBanner3>().ToList().FindIndex(Matches);
+            var fields = JObject.FromObject(banner);
             if (i >= 0)
             {
-                Banners[i] = banner;
-                ListBanners.Items[i] = banner;
+                // Merge only changes to fields represented in the classic UI. Its
+                // controls cannot express separate currencies or every pool ID.
+                var before = i == ListBanners.SelectedIndex ? displayedFields : null;
+                fields.Remove("comment");
+                fields.Remove("gachaTimesLimit");
+                var row = (JObject)Banners[i];
+                foreach (var field in fields.Properties())
+                    if (!JToken.DeepEquals(before?[field.Name], field.Value))
+                        row[field.Name] = field.Value;
+                if (i == ListBanners.SelectedIndex) displayedFields = fields;
+                ListBanners.Items[i] = row.ToObject<GachaBanner3>();
             }
             else
             {
-                Banners.Add(banner);
+                Banners.Add(fields);
                 ListBanners.Items.Add(banner);
             }
         }
@@ -259,11 +297,6 @@ namespace GrasscutterTools.Forms
         #endregion - 卡池列表 -
 
         #region - 卡池 -
-
-        private void LnkCheckLatestBanners_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
-        {
-            UIUtil.OpenURL("https://github.com/Zhaokugua/Grasscutter_Banners");
-        }
 
         private void InitCheckedListBoxs()
         {
@@ -417,6 +450,7 @@ namespace GrasscutterTools.Forms
         /// <param name="banner">卡池对象</param>
         private void ShowBanner(GachaBanner3 banner)
         {
+            displayedFields = null;
             try
             {
                 NUDGachaType.Value = banner.GachaType;
@@ -446,8 +480,8 @@ namespace GrasscutterTools.Forms
                 }
                 RbCostItem224.Checked = banner.CostItemId == 224;
                 RbCostItem223.Checked = banner.CostItemId == 223;
-                NUDCostItemAmount1.Value = banner.CoseItemAmount;
-                NUDCostItemAmount10.Value = banner.CoseItemAmount10;
+                NUDCostItemAmount1.Value = banner.CostItemAmount;
+                NUDCostItemAmount10.Value = banner.CostItemAmount10;
                 DTPBeginTime.Value = DateTimeOffset.FromUnixTimeSeconds(banner.BeginTime).DateTime;
                 DTPEndTime.Value = DateTimeOffset.FromUnixTimeSeconds(banner.EndTime).DateTime;
                 NUDSortId.Value = banner.SortId;
@@ -457,6 +491,7 @@ namespace GrasscutterTools.Forms
                 ChkAutoStripRateUpFromFallback.Checked = banner.AutoStripRateUpFromFallback;
                 InitItems(banner);
                 InitWeights(banner);
+                if (ListBanners.SelectedItem == banner) displayedFields = JObject.FromObject(ParseBanner());
             }
             catch (Exception ex)
             {
@@ -472,26 +507,28 @@ namespace GrasscutterTools.Forms
                 return null;
             }
 
-            if (CmbPrefab.SelectedIndex < 0 || CmbTitlePath.SelectedIndex < 0)
+            // A custom server may use a prefab or currency absent from our catalog.
+            // Editing just the price must not require replacing those values.
+            var previous = ListBanners.SelectedItem as GachaBanner3;
+            if (previous == null && (CmbPrefab.SelectedIndex < 0 || CmbTitlePath.SelectedIndex < 0))
             {
                 MessageBox.Show("请选择奖池预制", Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return null;
             }
 
-            var prefabId = GameData.GachaBannerPrefabs[CmbPrefab.SelectedIndex].Key;
-            var titleId = GameData.GachaBannerTitles[CmbTitlePath.SelectedIndex].Key;
+            var prefabId = CmbPrefab.SelectedIndex < 0 ? null : GameData.GachaBannerPrefabs[CmbPrefab.SelectedIndex].Key;
+            var titleId = CmbTitlePath.SelectedIndex < 0 ? null : GameData.GachaBannerTitles[CmbTitlePath.SelectedIndex].Key;
             var banner = new GachaBanner3
             {
                 GachaType = (int)NUDGachaType.Value,
                 ScheduleId = (int)NUDScheduleId.Value,
                 BannerType = (BannerType)CmbBannerType.SelectedIndex,
-                PrefabPath = $"GachaShowPanel_{prefabId}",
-                PreviewPrefabPath = $"UI_Tab_GachaShowPanel_{prefabId}",
-                TitlePath = $"UI_GACHA_SHOW_PANEL_{titleId}_TITLE",
-                CostItemId = RbCostItem224.Checked ? 224 : 223,
-                CoseItemAmount = (int)NUDCostItemAmount1.Value,
-                CostItemId10 = RbCostItem224.Checked ? 224 : 223,
-                CoseItemAmount10 = (int)NUDCostItemAmount10.Value,
+                PrefabPath = prefabId == null ? previous.PrefabPath : $"GachaShowPanel_{prefabId}",
+                TitlePath = titleId == null ? previous.TitlePath : $"UI_GACHA_SHOW_PANEL_{titleId}_TITLE",
+                CostItemId = RbCostItem224.Checked ? 224 : RbCostItem223.Checked ? 223 : previous?.CostItemId ?? 223,
+                CostItemAmount = (int)NUDCostItemAmount1.Value,
+                CostItemId10 = RbCostItem224.Checked ? 224 : RbCostItem223.Checked ? 223 : previous?.CostItemId10 ?? 223,
+                CostItemAmount10 = (int)NUDCostItemAmount10.Value,
                 BeginTime = (int)new DateTimeOffset(DTPBeginTime.Value, TimeSpan.Zero).ToUnixTimeSeconds(),
                 EndTime = (int)new DateTimeOffset(DTPEndTime.Value, TimeSpan.Zero).ToUnixTimeSeconds(),
                 SortId = (int)NUDSortId.Value,

@@ -1,0 +1,259 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="clr-namespace:GrasscutterTools.Modern">
+    <ResourceDictionary.MergedDictionaries>
+        <ResourceDictionary Source="DateControls.xaml"/>
+    </ResourceDictionary.MergedDictionaries>
+    <!-- Keep the native toggle controls, including their automation peers and key handling. -->
+    <Style x:Key="Choice" TargetType="ToggleButton">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border Background="Transparent" Padding="{TemplateBinding Padding}">
+                        <DockPanel>
+                            <Grid Width="23" Height="23" VerticalAlignment="Center" IsHitTestVisible="False">
+                                <Border x:Name="Ring" BorderThickness="1" CornerRadius="{DynamicResource ChoiceRadius}"/>
+                                <Grid x:Name="Indicator" RenderTransformOrigin=".5,.5" local:Motion.Pressed="{TemplateBinding IsPressed}">
+                                    <Border x:Name="Box" Margin="3" CornerRadius="{DynamicResource ChoiceRadius}"
+                                            Background="{DynamicResource Paper}" BorderThickness="1" BorderBrush="{DynamicResource Subtle}"/>
+                                    <Path x:Name="Mark" Visibility="Collapsed" Fill="{DynamicResource Card}"
+                                          Data="{DynamicResource ChoiceShape}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                    <Border x:Name="Dash" Visibility="Collapsed" Background="{DynamicResource Card}"
+                                            Width="9" Height="2" CornerRadius="1"/>
+                                </Grid>
+                            </Grid>
+                            <ContentPresenter x:Name="Caption" VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                              Margin="5,0,0,0" RecognizesAccessKey="True"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="HasContent" Value="False">
+                            <Setter TargetName="Caption" Property="Visibility" Value="Collapsed"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource Selection}"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Line}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="{x:Null}">
+                            <Setter TargetName="Box" Property="Background" Value="{DynamicResource Accent}"/>
+                            <Setter TargetName="Dash" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Ring" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True"><Setter TargetName="Box" Property="Opacity" Value=".72"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="CheckBox" BasedOn="{StaticResource Choice}">
+        <Style.Resources>
+            <CornerRadius x:Key="ChoiceRadius">4</CornerRadius>
+            <PathGeometry x:Key="ChoiceShape" Figures="M0,4 L1.5,2.5 4.5,5.5 10,0 11.5,1.5 4.5,8.5 Z"/>
+        </Style.Resources>
+    </Style>
+    <Style TargetType="RadioButton" BasedOn="{StaticResource Choice}">
+        <Style.Resources>
+            <CornerRadius x:Key="ChoiceRadius">12</CornerRadius>
+            <EllipseGeometry x:Key="ChoiceShape" Center="4,4" RadiusX="4" RadiusY="4"/>
+        </Style.Resources>
+    </Style>
+
+    <Style TargetType="Expander">
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Expander">
+                    <StackPanel>
+                        <ToggleButton x:Name="HeaderToggle" Cursor="Hand" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}"
+                                      Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="Stretch"
+                                      IsChecked="{Binding IsExpanded,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border x:Name="Edge" BorderThickness="1" Background="Transparent" Padding="6,3" CornerRadius="7">
+                                        <DockPanel>
+                                            <Path x:Name="Chevron" Data="M1,1 L5,5 9,1" Width="10" Height="6" StrokeThickness="1.6" StrokeLineJoin="Round"
+                                                  RenderTransformOrigin=".5,.5" local:ChoiceMotion.Open="{TemplateBinding IsChecked}"
+                                                  Margin="0,0,9,0" VerticalAlignment="Center" Stroke="{DynamicResource Accent}"/>
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </DockPanel>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Edge" Property="Background" Value="{DynamicResource Selection}"/></Trigger>
+                                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Edge" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="Body" Visibility="Collapsed" Margin="0,4,0,0"/>
+                    </StackPanel>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsExpanded" Value="True"><Setter TargetName="Body" Property="Visibility" Value="Visible"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style TargetType="ComboBoxItem">
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBoxItem">
+                    <Border x:Name="Row" Background="Transparent" CornerRadius="5" BorderThickness="1" Margin="0,1">
+                        <Grid>
+                            <Border Background="{DynamicResource Line}" CornerRadius="5" IsHitTestVisible="False"
+                                    Opacity="0" local:Motion.Hot="{TemplateBinding IsHighlighted}"/>
+                            <DockPanel Margin="7,5">
+                                <Path x:Name="Check" DockPanel.Dock="Right" Data="M0 5 L4 9 11 1" Margin="10,0,0,0" StrokeThickness="1.7"
+                                      VerticalAlignment="Center" Stroke="{DynamicResource Accent}" Visibility="Hidden"/>
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True"><Setter TargetName="Row" Property="Background" Value="{DynamicResource Selection}"/>
+                            <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Row" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="ComboBox">
+        <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+        <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+        <Setter Property="MinHeight" Value="32"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Background" Value="{DynamicResource Card}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+        <Setter Property="MaxDropDownHeight" Value="300"/>
+        <Setter Property="ItemsPanel"><Setter.Value><ItemsPanelTemplate><VirtualizingStackPanel/></ItemsPanelTemplate></Setter.Value></Setter>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ComboBox">
+                    <Grid>
+                        <ToggleButton x:Name="Toggle" Cursor="Hand" Focusable="False" IsTabStop="False" ClickMode="Press" Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}" IsChecked="{Binding IsDropDownOpen,RelativeSource={RelativeSource TemplatedParent},Mode=TwoWay}">
+                            <ToggleButton.Template>
+                                <ControlTemplate TargetType="ToggleButton">
+                                    <Border Background="{TemplateBinding Background}" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}" CornerRadius="7">
+                                        <Path x:Name="Chevron" Data="M1,1 L5,5 9,1" Width="10" Height="6" StrokeLineJoin="Round"
+                                              RenderTransformOrigin=".5,.5" local:ChoiceMotion.Open="{TemplateBinding IsChecked}"
+                                              HorizontalAlignment="Right" Margin="0,0,10,0" VerticalAlignment="Center"
+                                              Stroke="{DynamicResource Subtle}" StrokeThickness="1.5"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsChecked" Value="True">
+                                            <Setter TargetName="Chevron" Property="Stroke" Value="{DynamicResource Accent}"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+                        <ContentPresenter x:Name="Face" IsHitTestVisible="False" Margin="10,4,26,4" VerticalAlignment="Center"
+                                          Content="{TemplateBinding SelectionBoxItem}" ContentTemplate="{TemplateBinding SelectionBoxItemTemplate}"
+                                          ContentTemplateSelector="{TemplateBinding ItemTemplateSelector}"/>
+                        <TextBox x:Name="PART_EditableTextBox" Visibility="Collapsed" Margin="2,2,25,2" IsReadOnly="{TemplateBinding IsReadOnly}" BorderThickness="0"/>
+                        <Popup x:Name="PART_Popup" Placement="Bottom" AllowsTransparency="True" Focusable="False" SnapsToDevicePixels="True"
+                               IsOpen="{Binding IsDropDownOpen,Mode=TwoWay,RelativeSource={RelativeSource TemplatedParent}}">
+                            <Border MinWidth="{Binding ActualWidth,RelativeSource={RelativeSource TemplatedParent}}" MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                                    Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="8" Padding="4">
+                                <DockPanel>
+                                    <ContentPresenter x:Name="SearchHeader" DockPanel.Dock="Top" Content="{x:Null}"/>
+                                    <ScrollViewer x:Name="DropDownScrollViewer" HorizontalScrollBarVisibility="Disabled"
+                                                  CanContentScroll="True" PanningMode="VerticalOnly" VerticalScrollBarVisibility="Auto">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
+                                    </ScrollViewer>
+                                </DockPanel>
+                            </Border>
+                        </Popup>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsEditable" Value="True">
+                            <Setter Property="IsTabStop" Value="False"/>
+                            <Setter TargetName="Face" Property="Visibility" Value="Collapsed"/>
+                            <Setter TargetName="PART_EditableTextBox" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Toggle" Property="BorderBrush" Value="{DynamicResource Subtle}"/></Trigger>
+                        <Trigger Property="IsDropDownOpen" Value="True"><Setter TargetName="Toggle" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter TargetName="Toggle" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style TargetType="Slider">
+        <Setter Property="MinHeight" Value="28"/>
+        <Setter Property="IsMoveToPointEnabled" Value="True"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Slider">
+                    <Grid Background="Transparent" Cursor="Hand">
+                        <Border x:Name="Rail" Height="5" Background="{DynamicResource Line}" CornerRadius="3"/>
+                        <local:ScrollTrack x:Name="PART_Track" Height="22" Orientation="{TemplateBinding Orientation}"
+                               IsDirectionReversed="{TemplateBinding IsDirectionReversed}">
+                            <Track.DecreaseRepeatButton>
+                                <RepeatButton Command="Slider.DecreaseLarge" Focusable="False">
+                                    <RepeatButton.Template>
+                                        <ControlTemplate TargetType="RepeatButton">
+                                            <Grid Background="Transparent">
+                                                <Border x:Name="Fill" Height="5" CornerRadius="3" Background="{DynamicResource Accent}"/>
+                                            </Grid>
+                                            <ControlTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Orientation,RelativeSource={RelativeSource AncestorType=Slider}}" Value="Vertical">
+                                                    <Setter TargetName="Fill" Property="Height" Value="Auto"/>
+                                                    <Setter TargetName="Fill" Property="Width" Value="5"/>
+                                                </DataTrigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </RepeatButton.Template>
+                                </RepeatButton>
+                            </Track.DecreaseRepeatButton>
+                            <Track.Thumb>
+                                <Thumb x:Name="Knob" Width="18" Height="18" Background="{DynamicResource Accent}">
+                                    <Thumb.Template>
+                                        <ControlTemplate TargetType="Thumb">
+                                            <Ellipse Fill="{DynamicResource Card}" Stroke="{TemplateBinding Background}" StrokeThickness="5" Height="18"/>
+                                        </ControlTemplate>
+                                    </Thumb.Template>
+                                </Thumb>
+                            </Track.Thumb>
+                            <Track.IncreaseRepeatButton>
+                                <RepeatButton Command="Slider.IncreaseLarge" Opacity="0" Focusable="False"/>
+                            </Track.IncreaseRepeatButton>
+                        </local:ScrollTrack>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Orientation" Value="Vertical">
+                            <Setter TargetName="Rail" Property="Height" Value="Auto"/>
+                            <Setter TargetName="Rail" Property="Width" Value="5"/>
+                            <Setter TargetName="PART_Track" Property="Height" Value="Auto"/>
+                            <Setter TargetName="PART_Track" Property="Width" Value="22"/>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Knob" Property="Background" Value="{DynamicResource Ink}"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Knob" Property="Background" Value="{DynamicResource Ink}"/></Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+</ResourceDictionary>

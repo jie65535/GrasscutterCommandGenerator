@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="CheckInput" xml:space="preserve"><value>Check input</value></data>
+  <data name="CheckPlayerAvailabilityAndGameNode" xml:space="preserve"><value>Check player availability and game node.</value></data>
+  <data name="CheckTheHTTPSEndpointAndPEMCertificate" xml:space="preserve"><value>Check the HTTPS endpoint and PEM certificate file.</value></data>
+  <data name="ChooseAnActionAndReviewTheParameters" xml:space="preserve"><value>Choose an action and review the parameters.</value></data>
+  <data name="CommandFailed" xml:space="preserve"><value>Command failed</value></data>
+  <data name="ConnectedNoServerNodes" xml:space="preserve"><value>Connected. No server nodes.</value></data>
+  <data name="Default" xml:space="preserve"><value>Default </value></data>
+  <data name="EnterASingleOpenShenCommand" xml:space="preserve"><value>Enter a single Open-Shen command.</value></data>
+  <data name="EnterAbsoluteCoordinatesWithADecimalPoint" xml:space="preserve"><value>Enter absolute coordinates with a decimal point. Remote admins have no position for ~ offsets.</value></data>
+  <data name="EnterAnAdminTokenOfAtLeast" xml:space="preserve"><value>Enter an admin token of at least 32 printable ASCII characters, without Bearer or spaces.</value></data>
+  <data name="EnterAnHTTPOrHTTPSEndpointWithout" xml:space="preserve"><value>Enter an HTTP or HTTPS endpoint without a path or user information.</value></data>
+  <data name="Heal" xml:space="preserve"><value>Heal</value></data>
+  <data name="HealTheSpecifiedPlayer" xml:space="preserve"><value>Heal the specified player.</value></data>
+  <data name="InvalidToken" xml:space="preserve"><value>Invalid token</value></data>
+  <data name="ItemID" xml:space="preserve"><value>Item ID</value></data>
+  <data name="ListThisRegionSNodesLoadAnd" xml:space="preserve"><value>List this region’s nodes, load and status.</value></data>
+  <data name="NativeCommand" xml:space="preserve"><value>Native command</value></data>
+  <data name="NativeCommandLabel" xml:space="preserve"><value>Native command</value></data>
+  <data name="NoDefaultUID" xml:space="preserve"><value>No default UID</value></data>
+  <data name="Offline" xml:space="preserve"><value>Offline</value></data>
+  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>One Open-Shen command. An explicit target overrides the optional default UID below.</value></data>
+  <data name="Online" xml:space="preserve"><value>Online</value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>Permission denied</value></data>
+  <data name="PlayerStatus" xml:space="preserve"><value>Player status</value></data>
+  <data name="Query" xml:space="preserve"><value>Query</value></data>
+  <data name="RegionMustStartWithALowercaseLetter" xml:space="preserve"><value>Region must start with a lowercase letter. Use lowercase letters, digits and underscores.</value></data>
+  <data name="RemoteAdministrationRequiresHTTPS" xml:space="preserve"><value>Remote administration requires HTTPS.</value></data>
+  <data name="RequestTimedOut" xml:space="preserve"><value>Request timed out</value></data>
+  <data name="Review" xml:space="preserve"><value>Review…</value></data>
+  <data name="SendThisCommand" xml:space="preserve"><value>Send this command?</value></data>
+  <data name="ServerResponse" xml:space="preserve"><value>Server response</value></data>
+  <data name="ServerReturnedNoText" xml:space="preserve"><value>Server returned no text.</value></data>
+  <data name="Servers" xml:space="preserve"><value>Servers</value></data>
+  <data name="StoppedWaiting" xml:space="preserve"><value>Stopped waiting.</value></data>
+  <data name="Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="UnavailableCheckTheAddressAndCertificate" xml:space="preserve"><value>Unavailable. Check the address and certificate</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unknown</value></data>
+  <data name="UnsupportedServerMethod" xml:space="preserve"><value>Unsupported server method</value></data>
+  <data name="UseAnItemIDFromTheOpen" xml:space="preserve"><value>Use an item ID from the Open-Shen server.</value></data>
+  <data name="VerifyTheResultBeforeRetrying" xml:space="preserve"><value>Verify the result before retrying.</value></data>
+  <data name="WaitingForReply" xml:space="preserve"><value>Waiting for reply…</value></data>
+  <data name="WaitingForSave" xml:space="preserve"><value>Waiting for save</value></data>
+  <data name="Warning" xml:space="preserve"><value>Warning</value></data>
+</root>

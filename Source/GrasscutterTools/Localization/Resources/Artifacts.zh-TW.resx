@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AddSubstat" xml:space="preserve"><value>＋ 新增副屬性</value></data>
+  <data name="AddTheseRolls" xml:space="preserve"><value>新增這組詞條</value></data>
+  <data name="Added" xml:space="preserve"><value>已新增</value></data>
+  <data name="ApplyTheCombinationOrReturnToManual" xml:space="preserve"><value>先套用組合或切回手動選檔。</value></data>
+  <data name="ChooseASetAndSlot" xml:space="preserve"><value>選擇套裝和部位</value></data>
+  <data name="Closest" xml:space="preserve"><value>最接近</value></data>
+  <data name="ContinueAsIsOrAddSubstatsOn" xml:space="preserve"><value>可直接發放，也可在右側新增副屬性。</value></data>
+  <data name="Delete" xml:space="preserve"><value>刪除方案</value></data>
+  <data name="EnterANameAndSaveThisBuild" xml:space="preserve"><value>輸入方案名稱並儲存。</value></data>
+  <data name="EnterANameToSaveThisPiece" xml:space="preserve"><value>輸入名稱儲存目前的聖遺物，或點選已有方案載入。</value></data>
+  <data name="EnterAWholeNumberFrom1To" xml:space="preserve"><value>請輸入 1 到 1000 的整數。</value></data>
+  <data name="EnterTheFinalSubstatValueEG" xml:space="preserve"><value>輸入想要的最終副屬性數值，例如 </value></data>
+  <data name="ExactSum" xml:space="preserve"><value>表值相同</value></data>
+  <data name="Level" xml:space="preserve"><value>強化等級</value></data>
+  <data name="Loaded" xml:space="preserve"><value>已載入</value></data>
+  <data name="MainStat" xml:space="preserve"><value>主屬性</value></data>
+  <data name="ManualRolls" xml:space="preserve"><value>手動選檔</value></data>
+  <data name="MatchATotal" xml:space="preserve"><value>按目標值搭配</value></data>
+  <data name="NameOrSearch" xml:space="preserve"><value>方案名稱 / 搜尋</value></data>
+  <data name="OneRollAddsTheValueOnceRaise" xml:space="preserve"><value>次數為 1 時只加一次。調高次數可疊加同一屬性。</value></data>
+  <data name="Overwrite" xml:space="preserve"><value>覆蓋方案</value></data>
+  <data name="PrepareArtifact" xml:space="preserve"><value>準備發放聖遺物</value></data>
+  <data name="RandomMainStat" xml:space="preserve"><value>隨機主屬性</value></data>
+  <data name="RandomizeTheMainStatAndClearSubstats" xml:space="preserve"><value>恢復隨機主屬性並清空副屬性</value></data>
+  <data name="Rarity" xml:space="preserve"><value>星級</value></data>
+  <data name="ReadyReviewTheActionBelowThenPress" xml:space="preserve"><value>已準備好。請核對下方內容，按 F5 執行。</value></data>
+  <data name="ReplaceMatchingRows" xml:space="preserve"><value>替換同類詞條（{0} 條）</value></data>
+  <data name="ResetStats" xml:space="preserve"><value>重設屬性</value></data>
+  <data name="ReviewTheArtifactThenPrepareItBelow" xml:space="preserve"><value>核對預覽後，點下方按鈕準備發放。</value></data>
+  <data name="Rolls" xml:space="preserve"><value>疊加次數</value></data>
+  <data name="RoundedMatch" xml:space="preserve"><value>四捨五入後相同</value></data>
+  <data name="SaveCurrent" xml:space="preserve"><value>儲存目前</value></data>
+  <data name="SaveLoad" xml:space="preserve"><value>儲存 / 載入方案</value></data>
+  <data name="SearchBySetPieceOrIDPiece" xml:space="preserve"><value>可搜尋套裝、單件名稱或編號。單件結果顯示將使用的物品 ID。</value></data>
+  <data name="SelectASubstatToEditItUse" xml:space="preserve"><value>點選副屬性編輯，點 × 移除。</value></data>
+  <data name="Set" xml:space="preserve"><value>套裝</value></data>
+  <data name="SomeIDsAreMissingInTheCurrent" xml:space="preserve"><value>目前資源中找不到此方案的物品或詞條。</value></data>
+  <data name="SpecialSet" xml:space="preserve"><value>特殊套裝</value></data>
+  <data name="StatsForThisSlotComeFirstRandom" xml:space="preserve"><value>優先列出目前部位的屬性。選擇隨機時，副屬性也由遊戲決定。</value></data>
+  <data name="SubstatRemoved" xml:space="preserve"><value>已移除副屬性</value></data>
+  <data name="SubstatsBelowAreInactiveUntilYouPick" xml:space="preserve"><value>下方副屬性已暫停。選定主屬性後恢復。</value></data>
+  <data name="SubstatsOptional" xml:space="preserve"><value>副屬性（選填）</value></data>
+  <data name="TargetTotal" xml:space="preserve"><value>目標總值</value></data>
+  <data name="TheGameWillRollAllStats" xml:space="preserve"><value>主屬性和副屬性都由遊戲隨機產生。</value></data>
+  <data name="TheLocalListExcludesThisIDTry" xml:space="preserve"><value>此編號已被本機資源排除，請改搜尋可用的套裝或部件。</value></data>
+  <data name="ToAddYourOwnSubstatsOpenRandom" xml:space="preserve"><value>想自行搭配副屬性？先點上方的「隨機主屬性」，選擇固定主屬性。</value></data>
+  <data name="UpToRollsForThisStatOther" xml:space="preserve"><value>此屬性最多計算 {0} 次。未核驗整件能否透過常規強化取得。</value></data>
+  <data name="UpdateOrCancelYourEditFirst" xml:space="preserve"><value>編輯中，請更新或取消修改。</value></data>
+  <data name="UpdateSubstat" xml:space="preserve"><value>更新副屬性</value></data>
+  <data name="Updated" xml:space="preserve"><value>已更新</value></data>
+  <data name="ValuePerRoll" xml:space="preserve"><value>每次數值</value></data>
+</root>

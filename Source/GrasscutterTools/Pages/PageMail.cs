@@ -183,13 +183,20 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LoadMailSelectableItems()
         {
-            MailSelectableItems = new string[GameData.Items.Lines.Length + GameData.Weapons.Count + GameData.Artifacts.Count];
-            int i = 0;
-            GameData.Items.Lines.CopyTo(MailSelectableItems, i); i += GameData.Items.Lines.Length;
-            GameData.Weapons.Lines.CopyTo(MailSelectableItems, i); i += GameData.Weapons.Count;
-            GameData.Artifacts.Lines.CopyTo(MailSelectableItems, i); i += GameData.Artifacts.Count;
-
-            Array.Sort(MailSelectableItems, (a, b) => ItemMap.ToId(a) - ItemMap.ToId(b));
+            // Sort by the IDs already parsed by ItemMap, keeping each localized label with its ID.
+            var ids = new int[GameData.Items.Lines.Length + GameData.Weapons.Count + GameData.Artifacts.Count];
+            MailSelectableItems = new string[ids.Length];
+            int offset = 0;
+            void Append(ItemMap map)
+            {
+                map.Ids.CopyTo(ids, offset);
+                map.Lines.CopyTo(MailSelectableItems, offset);
+                offset += map.Count;
+            }
+            foreach (var map in GameData.Items.Values) Append(map);
+            Append(GameData.Weapons);
+            Append(GameData.Artifacts);
+            Array.Sort(ids, MailSelectableItems);
 
             ListMailSelectableItems.Items.Clear();
             ListMailSelectableItems.Items.AddRange(MailSelectableItems);
@@ -247,7 +254,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void SaveMailList()
         {
-            File.WriteAllText(MailListPath, JsonConvert.SerializeObject(MailList));
+            Core.Storage.AtomicFile.WriteText(MailListPath, JsonConvert.SerializeObject(MailList));
         }
 
         /// <summary>

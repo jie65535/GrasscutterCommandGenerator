@@ -62,11 +62,16 @@ namespace GrasscutterTools.Pages
         /// 任务集合
         /// </summary>
         private List<LoopTask> Tasks;
+        private string initialTasks;
+        private bool loadFailed;
 
         /// <summary>
         /// 运行中的任务集合
         /// </summary>
         private readonly ConcurrentDictionary<string, CancellationTokenSource> RunningTasks = new ConcurrentDictionary<string, CancellationTokenSource>();
+
+        // Capture on the UI thread when the user ticks the row, before the first delay.
+        internal Func<Func<bool>> BindTarget { get; set; }
 
         /// <summary>
         /// 初始化任务集合
@@ -82,6 +87,7 @@ namespace GrasscutterTools.Pages
                 }
                 catch (Exception ex)
                 {
+                    loadFailed = true;
                     Tasks = new List<LoopTask>();
                     Logger.W(Name, "Parsing Tasks json failed", ex);
                 }
@@ -90,6 +96,7 @@ namespace GrasscutterTools.Pages
             {
                 Tasks = new List<LoopTask>();
             }
+            initialTasks = JsonConvert.SerializeObject(Tasks);
         }
 
         /// <summary>
@@ -104,7 +111,12 @@ namespace GrasscutterTools.Pages
             RunningTasks.Clear();
 
             // 保存任务列表
-            File.WriteAllText(TasksJsonPath, JsonConvert.SerializeObject(Tasks));
+            var json = JsonConvert.SerializeObject(Tasks);
+            if (json == initialTasks) return;
+            Core.Storage.AtomicFile.WriteText(TasksJsonPath, json,
+                backup: loadFailed ? TasksJsonPath + "." + Guid.NewGuid().ToString("N") + ".bak" : null);
+            initialTasks = json;
+            loadFailed = false;
         }
 
         /// <summary>
@@ -144,7 +156,7 @@ namespace GrasscutterTools.Pages
             var commands = GetCommand();
             var delay = DTPDelay.Value.TimeOfDay;
             var count = (int)NUDTriggerCount.Value;
-            if (string.IsNullOrEmpty(tag) || string.IsNullOrEmpty(commands) || delay.Ticks == 0)
+            if (string.IsNullOrEmpty(tag) || string.IsNullOrWhiteSpace(commands) || delay.TotalSeconds < 1)
             {
                 MessageBox.Show(Resources.EmptyInputTip, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -215,15 +227,27 @@ namespace GrasscutterTools.Pages
                 if (item.Index < 0 || item.Index >= Tasks.Count)
                     return;
                 var task = Tasks[item.Index];
+                if (string.IsNullOrWhiteSpace(task.Tag))
+                {
+                    if (item.Checked) item.Checked = false;
+                    return;
+                }
                 // 先将旧的任务取消
                 if (RunningTasks.TryRemove(task.Tag, out var source))
                     source.Cancel();
 
                 if (item.Checked)
                 {
+                    if (string.IsNullOrWhiteSpace(task.Content) || task.DelayS <= 0 || task.DelayS > int.MaxValue / 1000)
+                    {
+                        item.Checked = false;
+                        return;
+                    }
                     var cancelSource = new CancellationTokenSource();
                     RunningTasks.TryAdd(task.Tag, cancelSource);
                     var token = cancelSource.Token;
+                    var sameTarget = BindTarget?.Invoke();
+                    string content = task.Content;
                     Task.Run(async () =>
                     {
                         try
@@ -238,18 +262,21 @@ namespace GrasscutterTools.Pages
                                 // 延迟
                                 await Task.Delay(task.DelayS * 1000, token);
                                 // 使用UI线程执行
-                                var ret = Invoke(new Func<string, Task<bool>>(RunRawCommands), task.Content);
-                                if (ret is Task<bool> b && b.Result == false)
-                                    break;
-                                // 执行
-                                //if (!await RunRawCommands(task.Content))
-                                //    break;
+                                var ret = Invoke(new Func<Task<bool>>(() => token.IsCancellationRequested || sameTarget?.Invoke() == false
+                                    ? Task.FromResult(false) : RunRawCommands(content)));
+                                if (ret is Task<bool> b && !await b) break;
                             }
                         }
                         finally
                         {
                             // 任务结束后取消勾选状态
-                            BeginInvoke(new Action(() => item.Checked = false));
+                            // A stopped task may already have been restarted while its old delay was unwinding.
+                            if (!token.IsCancellationRequested && IsHandleCreated)
+                                BeginInvoke(new Action(() =>
+                                {
+                                    if (RunningTasks.TryGetValue(task.Tag, out var active) && active == cancelSource)
+                                        item.Checked = false;
+                                }));
                             Logger.I(Name, $"Task \"{task.Tag}\" stoped");
                         }
                     }, token);

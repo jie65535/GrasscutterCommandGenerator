@@ -21,6 +21,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Threading;
 
 using Newtonsoft.Json;
 
@@ -40,13 +41,15 @@ namespace GrasscutterTools.Game
 
         private string _textMapDirPath;
 
-        public TextMapData(string resourcesDirPath)
+        public TextMapData(string resourcesDirPath) : this(resourcesDirPath, "zh-cn", default) { }
+
+        internal TextMapData(string resourcesDirPath, string language, CancellationToken token)
         {
             ManualTextMap = new Dictionary<string, string>();
-            LoadManualTextMap(Path.Combine(resourcesDirPath, "ExcelBinOutput", "ManualTextMapConfigData.json"));
+            LoadManualTextMap(Path.Combine(resourcesDirPath, "ExcelBinOutput", "ManualTextMapConfigData.json"), token);
             _textMapDirPath = Path.Combine(resourcesDirPath, "TextMap");
             LoadTextMaps(_textMapDirPath);
-            LoadTextMapByLanguage("zh-cn");
+            LoadTextMapByLanguage(language, token);
             DefaultTextMap = TextMap;
         }
 
@@ -56,7 +59,7 @@ namespace GrasscutterTools.Game
         public string[] TextMapFilePaths;
         public string[] TextMapFiles;
 
-        private void LoadManualTextMap(string manualTextMapPath)
+        private void LoadManualTextMap(string manualTextMapPath, CancellationToken token)
         {
             if (!File.Exists(manualTextMapPath)) return;
 
@@ -68,6 +71,7 @@ namespace GrasscutterTools.Game
                 string textMapId = null, textMapContextHash = null;
                 while (reader.Read())
                 {
+                    token.ThrowIfCancellationRequested();
 
 
                     if (reader.TokenType == JsonToken.PropertyName && ((string)reader.Value == "textMapId" || (string)reader.Value == "TextMapId"))
@@ -82,7 +86,7 @@ namespace GrasscutterTools.Game
 
                     if (textMapId != null && textMapContextHash != null)
                     {
-                        ManualTextMap.Add(textMapContextHash, textMapId);
+                        ManualTextMap[textMapContextHash] = textMapId;
                         textMapId = null;
                         textMapContextHash = null;
                     }
@@ -104,7 +108,7 @@ namespace GrasscutterTools.Game
         /// 例如：TextMapCHS.json, TextMap_MediumCHS.json, TextMapRU_0.json, TextMapRU_1.json
         /// </summary>
         /// <param name="languageCode">语言代码，如 "zh-cn", "en-us", "ru-ru"</param>
-        public void LoadTextMapByLanguage(string languageCode)
+        public void LoadTextMapByLanguage(string languageCode, CancellationToken token = default)
         {
             TextMap = new Dictionary<string, string>();
 
@@ -136,7 +140,7 @@ namespace GrasscutterTools.Game
                     if (loadedFiles.Contains(file))
                         continue;
 
-                    LoadTextMapFile(file, TextMap);
+                    LoadTextMapFile(file, TextMap, token);
                     loadedFiles.Add(file);
                 }
             }
@@ -154,7 +158,7 @@ namespace GrasscutterTools.Game
         /// <summary>
         /// 从单个文件加载TextMap并合并到目标字典
         /// </summary>
-        private void LoadTextMapFile(string filePath, Dictionary<string, string> targetDict)
+        private void LoadTextMapFile(string filePath, Dictionary<string, string> targetDict, CancellationToken token)
         {
             try
             {
@@ -164,6 +168,7 @@ namespace GrasscutterTools.Game
                 {
                     while (reader.Read())
                     {
+                        token.ThrowIfCancellationRequested();
                         if (reader.TokenType == JsonToken.PropertyName)
                         {
                             var key = (string)reader.Value;
@@ -175,7 +180,7 @@ namespace GrasscutterTools.Game
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception ex) when (!token.CanBeCanceled)
             {
                 Console.WriteLine($"Error loading TextMap file '{filePath}': {ex.Message}");
             }

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AccountToDelete" xml:space="preserve"><value>要删除的账号名</value></data>
+  <data name="ArtifactEnhancement" xml:space="preserve"><value>圣遗物强化</value></data>
+  <data name="AttachItem" xml:space="preserve"><value>添加附件</value></data>
+  <data name="AttachmentsAndMail" xml:space="preserve"><value>附件与邮件</value></data>
+  <data name="BanEndsOn" xml:space="preserve"><value>解封日期</value></data>
+  <data name="BattlePassLevel" xml:space="preserve"><value>纪行等级</value></data>
+  <data name="CertificateAndProxyDetails" xml:space="preserve"><value>证书与代理说明</value></data>
+  <data name="CharacterAscension" xml:space="preserve"><value>角色突破</value></data>
+  <data name="CharacterTalents" xml:space="preserve"><value>角色天赋</value></data>
+  <data name="ChooseADateAndTimeInThe" xml:space="preserve"><value>请选择未来的日期和时间。</value></data>
+  <data name="ChooseAFeatureToEnableOrDisable" xml:space="preserve"><value>先选择要开启或关闭的功能</value></data>
+  <data name="ChooseFunction" xml:space="preserve"><value>选择功能</value></data>
+  <data name="ChoosePosition" xml:space="preserve"><value>指定位置</value></data>
+  <data name="ClearAllPermissions" xml:space="preserve"><value>清空全部权限</value></data>
+  <data name="CombatStats" xml:space="preserve"><value>战斗属性</value></data>
+  <data name="ComposeMail" xml:space="preserve"><value>写邮件</value></data>
+  <data name="ConsoleAndOfflineCommands" xml:space="preserve"><value>控制台与离线命令</value></data>
+  <data name="Cooking" xml:space="preserve"><value>烹饪</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>创建账号</value></data>
+  <data name="CustomStateID" xml:space="preserve"><value>自定义功能编号</value></data>
+  <data name="DefaultTags" xml:space="preserve"><value>默认标签</value></data>
+  <data name="DeleteAccount" xml:space="preserve"><value>删除账号</value></data>
+  <data name="Disable" xml:space="preserve"><value>关闭</value></data>
+  <data name="DisableFeature" xml:space="preserve"><value>关闭功能</value></data>
+  <data name="Diving" xml:space="preserve"><value>潜水能力</value></data>
+  <data name="Enable" xml:space="preserve"><value>开启</value></data>
+  <data name="EnableFeature" xml:space="preserve"><value>开启功能</value></data>
+  <data name="EnterAStateID" xml:space="preserve"><value>输入功能编号</value></data>
+  <data name="EnterAValidPlayerUID" xml:space="preserve"><value>请输入有效的玩家 UID</value></data>
+  <data name="EnterAWholeNumber" xml:space="preserve"><value>请输入整数</value></data>
+  <data name="EnterAWholeNumberFrom0To" xml:space="preserve"><value>请输入 0 到 2147483647 之间的整数。</value></data>
+  <data name="Expeditions" xml:space="preserve"><value>探索派遣</value></data>
+  <data name="FindEntitiesByNameOrID" xml:space="preserve"><value>按名称或 ID 查找要生成的对象</value></data>
+  <data name="Flight" xml:space="preserve"><value>飞行能力</value></data>
+  <data name="GameProxyIsOff" xml:space="preserve"><value>游戏代理未开启</value></data>
+  <data name="GameProxyIsOn" xml:space="preserve"><value>游戏代理运行中</value></data>
+  <data name="GameServerAddress" xml:space="preserve"><value>游戏服务器地址</value></data>
+  <data name="Grant" xml:space="preserve"><value>添加权限</value></data>
+  <data name="IfYouCanAlreadyEnterTheGame" xml:space="preserve"><value>能正常进服的话，保持关闭就好。</value></data>
+  <data name="InfiniteHP" xml:space="preserve"><value>无限血量</value></data>
+  <data name="LeftClickUsesYourChoiceAboveRight" xml:space="preserve"><value>左键按上面的选项操作，右键刚好相反。比如左键添加，右键就能移除。</value></data>
+  <data name="ListPermissions" xml:space="preserve"><value>查看权限</value></data>
+  <data name="LocalTime" xml:space="preserve"><value>本地时间</value></data>
+  <data name="NewAccountName" xml:space="preserve"><value>新账号名</value></data>
+  <data name="OpenState" xml:space="preserve"><value>开放状态</value></data>
+  <data name="PaimonMenu" xml:space="preserve"><value>派蒙菜单</value></data>
+  <data name="Permission" xml:space="preserve"><value>权限</value></data>
+  <data name="Position" xml:space="preserve"><value>位置</value></data>
+  <data name="PrepareMail" xml:space="preserve"><value>准备邮件</value></data>
+  <data name="PrepareMailForEveryone" xml:space="preserve"><value>准备全服邮件</value></data>
+  <data name="ReasonOptional" xml:space="preserve"><value>封禁原因（选填）</value></data>
+  <data name="RecipientUID" xml:space="preserve"><value>收件人 UID</value></data>
+  <data name="RegularTags" xml:space="preserve"><value>普通标签</value></data>
+  <data name="RemoveSelectedItem" xml:space="preserve"><value>移除所选附件</value></data>
+  <data name="Resin" xml:space="preserve"><value>树脂</value></data>
+  <data name="RevealMap" xml:space="preserve"><value>点亮地图</value></data>
+  <data name="Revoke" xml:space="preserve"><value>移除权限</value></data>
+  <data name="Rotation" xml:space="preserve"><value>旋转</value></data>
+  <data name="ScenesAndTags" xml:space="preserve"><value>场景与标签</value></data>
+  <data name="SearchOrEnterAName" xml:space="preserve"><value>搜索或输入名称</value></data>
+  <data name="SpiralAbyss" xml:space="preserve"><value>深境螺旋</value></data>
+  <data name="SpiralAbyssFloor" xml:space="preserve"><value>深境螺旋层数</value></data>
+  <data name="StartTheProxyWhenTheToolOpens" xml:space="preserve"><value>打开工具时自动开启代理</value></data>
+  <data name="StartingAreaBoundary" xml:space="preserve"><value>新手区域边界</value></data>
+  <data name="StopTheProxyToChangeTheAddress" xml:space="preserve"><value>要换地址，先停掉代理。退出工具时代理也会停止。</value></data>
+  <data name="Target" xml:space="preserve"><value>目标值</value></data>
+  <data name="TargetPlayerUID" xml:space="preserve"><value>指定玩家 UID</value></data>
+  <data name="TaskNameEGDailySupplies" xml:space="preserve"><value>任务名称，例如每日补给</value></data>
+  <data name="TheProxyUsesEavesdropToForwardGame" xml:space="preserve"><value>游戏代理使用 Eavesdrop 转发游戏请求。临时根证书的有效期为一个月。以后不用了，可以先停掉代理，再卸载证书。</value></data>
+  <data name="TheseAreTargetValuesClickOrChange" xml:space="preserve"><value>这里显示要设置的值。点击或调整数字后，在底部执行。</value></data>
+  <data name="TheseChoicesApplyToTagsMarkedDefault" xml:space="preserve"><value>名字里带 (Default) 的标签用这组选项。它们通常对应解锁前的场景。</value></data>
+  <data name="ThisChangesTheWindowsSystemProxyOn" xml:space="preserve"><value>开启后会更改 Windows 系统代理。第一次用时，Windows 会询问是否信任本工具的证书。</value></data>
+  <data name="WeaponAscension" xml:space="preserve"><value>武器突破</value></data>
+  <data name="WeaponEnhancement" xml:space="preserve"><value>武器强化</value></data>
+  <data name="WeaponRefinement" xml:space="preserve"><value>武器精炼</value></data>
+  <data name="WholeNumber" xml:space="preserve"><value>整数</value></data>
+  <data name="WithAGameCodeActionsDefaultTo" xml:space="preserve"><value>验证码连接默认操作自己的账号，无需在这里填写 UID。</value></data>
+  <data name="WorldBoundary" xml:space="preserve"><value>世界边界</value></data>
+</root>

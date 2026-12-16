@@ -118,9 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="Artifact" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Artifact.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="ArtifactCat" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\zh-tw\ArtifactCat.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
@@ -129,9 +126,6 @@
   </data>
   <data name="ArtifactPartLabels" xml:space="preserve">
     <value>空之杯,死之羽,理之冠,生之花,時之沙</value>
-  </data>
-  <data name="ArtifactSubAttribution" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\ArtifactSubAttribution.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="AskConfirmDeletion" xml:space="preserve">
     <value>確認刪除？</value>
@@ -184,12 +178,6 @@
   <data name="Help" xml:space="preserve">
     <value>幫助</value>
   </data>
-  <data name="Item" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Item.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
-  <data name="Monsters" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Monsters.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="NewVersionInfo" xml:space="preserve">
     <value>版本名：{0}
 更新時間：{1}
@@ -214,17 +202,11 @@
   <data name="QueryServerStatusFailed" xml:space="preserve">
     <value>查詢伺服器狀態失敗：</value>
   </data>
-  <data name="Quest" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Quest.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="RequireOpenCommandTip" xml:space="preserve">
     <value>請先連接到支持[OpenCommand]的伺服器</value>
   </data>
   <data name="RestoreCustomCommands" xml:space="preserve">
     <value>確認將自定義命令恢復到默認值？</value>
-  </data>
-  <data name="Scene" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Scene.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="SettingLoadError" xml:space="preserve">
     <value>加載設置時異常：</value>
@@ -282,9 +264,6 @@
   <data name="GachaBannerTitle" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\zh-tw\GachaBannerTitle.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
-  <data name="Dungeon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Dungeon.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="All" xml:space="preserve">
     <value>全部</value>
   </data>
@@ -333,9 +312,6 @@
   <data name="PageTasksTitle" xml:space="preserve">
     <value>循環</value>
   </data>
-  <data name="Achievement" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Achievement.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="SelectAnyItem" xml:space="preserve">
     <value>請先選中任意項！</value>
   </data>
@@ -348,17 +324,8 @@
   <data name="PageSetPropTitle" xml:space="preserve">
     <value>屬性</value>
   </data>
-  <data name="Cutscene" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Cutscene.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
-  <data name="Activity" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Activity.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="PageHotKey" xml:space="preserve">
     <value>快捷鍵</value>
-  </data>
-  <data name="Gadget" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-tw\Gadget.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="StartProxy" xml:space="preserve">
     <value>啟動代理</value>
@@ -383,5 +350,221 @@
   </data>
   <data name="Weather" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\zh-cn\Weather.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="WorkbenchModern" xml:space="preserve">
+    <value>新版介面</value>
+  </data>
+  <data name="WorkbenchClassic" xml:space="preserve">
+    <value>經典版</value>
+  </data>
+  <data name="WorkbenchWelcome" xml:space="preserve">
+    <value>歡迎回來，旅行者</value>
+  </data>
+  <data name="WorkbenchLaunch" xml:space="preserve">
+    <value>常用命令</value>
+  </data>
+  <data name="WorkbenchEditors" xml:space="preserve">
+    <value>資料工具</value>
+  </data>
+  <data name="WorkbenchSearch" xml:space="preserve">
+    <value>按名稱或 ID 搜尋六類遊戲資料</value>
+  </data>
+  <data name="WorkbenchFilter" xml:space="preserve">
+    <value>按名稱或 ID 搜尋</value>
+  </data>
+  <data name="WorkbenchQuick" xml:space="preserve">
+    <value>全域搜尋</value>
+  </data>
+  <data name="WorkbenchMake" xml:space="preserve">
+    <value>產生命令</value>
+  </data>
+  <data name="WorkbenchBuilt" xml:space="preserve">
+    <value>命令已產生</value>
+  </data>
+  <data name="WorkbenchAmount" xml:space="preserve">
+    <value>數量</value>
+  </data>
+  <data name="WorkbenchLevel" xml:space="preserve">
+    <value>等級</value>
+  </data>
+  <data name="WorkbenchSkill" xml:space="preserve">
+    <value>天賦</value>
+  </data>
+  <data name="WorkbenchConstellation" xml:space="preserve">
+    <value>命座</value>
+  </data>
+  <data name="WorkbenchRefine" xml:space="preserve">
+    <value>精煉</value>
+  </data>
+  <data name="WorkbenchNoResults" xml:space="preserve">
+    <value>沒有符合的結果</value>
+  </data>
+  <data name="WorkbenchLocal" xml:space="preserve">
+    <value>離線模式</value>
+  </data>
+  <data name="WorkbenchOnline" xml:space="preserve">
+    <value>遠端模式</value>
+  </data>
+  <data name="WorkbenchHistory" xml:space="preserve">
+    <value>命令歷史</value>
+  </data>
+  <data name="WorkbenchCommand" xml:space="preserve">
+    <value>輸入命令，或從上方產生</value>
+  </data>
+  <data name="WorkbenchClear" xml:space="preserve">
+    <value>清空</value>
+  </data>
+  <data name="WorkbenchCopied" xml:space="preserve">
+    <value>已複製</value>
+  </data>
+  <data name="WorkbenchAuto" xml:space="preserve">
+    <value>自動複製</value>
+  </data>
+  <data name="WorkbenchLog" xml:space="preserve">
+    <value>執行日誌</value>
+  </data>
+  <data name="WorkbenchThemeSystem" xml:space="preserve">
+    <value>跟隨系統</value>
+  </data>
+  <data name="WorkbenchThemeLight" xml:space="preserve">
+    <value>淺色</value>
+  </data>
+  <data name="WorkbenchThemeDark" xml:space="preserve">
+    <value>深色</value>
+  </data>
+  <data name="WorkbenchTheme" xml:space="preserve">
+    <value>切換明暗主題</value>
+  </data>
+  <data name="WorkbenchImage" xml:space="preserve">
+    <value>首頁背景</value>
+  </data>
+  <data name="WorkbenchReset" xml:space="preserve">
+    <value>恢復預設背景</value>
+  </data>
+  <data name="WorkbenchBoth" xml:space="preserve">
+    <value>新增並完成</value>
+  </data>
+  <data name="WorkbenchLimits" xml:space="preserve">
+    <value>請輸入範圍內的整數</value>
+  </data>
+  <data name="WorkbenchGear" xml:space="preserve">
+    <value>角色與物品</value>
+  </data>
+  <data name="WorkbenchWorld" xml:space="preserve">
+    <value>世界探索</value>
+  </data>
+  <data name="WorkbenchConnect" xml:space="preserve">
+    <value>連線與服務</value>
+  </data>
+  <data name="WorkbenchMacros" xml:space="preserve">
+    <value>自動化</value>
+  </data>
+  <data name="WorkbenchAdmin" xml:space="preserve">
+    <value>伺服器管理</value>
+  </data>
+  <data name="WorkbenchRail" xml:space="preserve">
+    <value>收合或展開導覽</value>
+  </data>
+  <data name="WorkbenchFlat" xml:space="preserve">
+    <value>依設定中的順序排列</value>
+  </data>
+  <data name="WorkbenchPin" xml:space="preserve">
+    <value>固定到首頁</value>
+  </data>
+  <data name="WorkbenchUnpin" xml:space="preserve">
+    <value>從首頁移除</value>
+  </data>
+  <data name="WorkbenchEditHome" xml:space="preserve">
+    <value>自訂</value>
+  </data>
+  <data name="WorkbenchPins" xml:space="preserve">
+    <value>常用功能</value>
+  </data>
+  <data name="WorkbenchBack" xml:space="preserve">
+    <value>返回上一頁</value>
+  </data>
+  <data name="WorkbenchStyle" xml:space="preserve">
+    <value>外觀</value>
+  </data>
+  <data name="WorkbenchStars" xml:space="preserve">
+    <value>星海</value>
+  </data>
+  <data name="WorkbenchDawn" xml:space="preserve">
+    <value>晨曦城</value>
+  </data>
+  <data name="WorkbenchEmber" xml:space="preserve">
+    <value>晚霞港</value>
+  </data>
+  <data name="WorkbenchRestorePins" xml:space="preserve">
+    <value>恢復預設捷徑</value>
+  </data>
+  <data name="WorkbenchResetBg" xml:space="preserve">
+    <value>使用主題背景</value>
+  </data>
+  <data name="WorkbenchPickBg" xml:space="preserve">
+    <value>自訂背景</value>
+  </data>
+  <data name="WorkbenchShortcuts" xml:space="preserve">
+    <value>勾選常用頁面，依選取順序顯示</value>
+  </data>
+  <data name="DropRangeTip" xml:space="preserve">
+    <value>數量可填固定值 1、平均值 1.5 或範圍 2;3。</value>
+  </data>
+  <data name="DropWholeCountTip" xml:space="preserve">
+    <value>本行數量只接受非負整數，如 1 或 3。</value>
+  </data>
+  <data name="DropDecimalCountTip" xml:space="preserve">
+    <value>本行數量可填固定值 1 或平均值 1.5，小數用點分隔。</value>
+  </data>
+  <data name="DropUnknownCount" xml:space="preserve">
+    <value>無法辨識本行的數量格式。</value>
+  </data>
+  <data name="DropMissingTarget" xml:space="preserve">
+    <value>請填寫目標 ID。</value>
+  </data>
+  <data name="DropSubtableTarget" xml:space="preserve">
+    <value>目標是子表，實際掉落取決於子表規則。</value>
+  </data>
+  <data name="DropUnknownDraw" xml:space="preserve">
+    <value>抽取方式未知，無法估算機率。</value>
+  </data>
+  <data name="DropInvalidWeight" xml:space="preserve">
+    <value>請檢查權重，應為非負整數。</value>
+  </data>
+  <data name="DropZeroWeight" xml:space="preserve">
+    <value>總權重為 0，至少一項需要正權重。</value>
+  </data>
+  <data name="DropWeightOverflow" xml:space="preserve">
+    <value>總權重超過上限。</value>
+  </data>
+  <data name="DropFullWeight" xml:space="preserve">
+    <value>獨立判定的權重達到 10000 就會必選，請核對數值。</value>
+  </data>
+  <data name="DropSelectionChance" xml:space="preserve">
+    <value>單次選中率</value>
+  </data>
+  <data name="DropIndependentRoll" xml:space="preserve">
+    <value>獨立判定</value>
+  </data>
+  <data name="DropInvalidCount" xml:space="preserve">
+    <value>請檢查數量格式。</value>
+  </data>
+  <data name="DropSelectedCount" xml:space="preserve">
+    <value>選中後</value>
+  </data>
+  <data name="DropAverage" xml:space="preserve">
+    <value>平均 </value>
+  </data>
+  <data name="DropWeightBounds" xml:space="preserve">
+    <value>權重範圍為 0–10000。</value>
+  </data>
+  <data name="DropEmptyWeightInterval" xml:space="preserve">
+    <value>權重區間為空。完整區間為 0–10000。</value>
+  </data>
+  <data name="DropCountBounds" xml:space="preserve">
+    <value>數量範圍為 1–1000000。</value>
+  </data>
+  <data name="DropIntervalShare" xml:space="preserve">
+    <value>權重區間占比</value>
   </data>
 </root>

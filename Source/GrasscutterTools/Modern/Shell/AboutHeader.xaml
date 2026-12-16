@@ -1,0 +1,53 @@
+<UserControl x:Class="GrasscutterTools.Modern.AboutHeader" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{DynamicResource Ink}" Margin="0,0,0,14" AutomationProperties.AutomationId="AboutProject">
+    <Border CornerRadius="14" Background="{DynamicResource Card}" BorderThickness="1" BorderBrush="{DynamicResource Line}">
+        <StackPanel>
+            <Grid MinHeight="160">
+                <Border x:Name="Banner" CornerRadius="13,13,0,0"/>
+                <Border CornerRadius="13,13,0,0">
+                    <Border.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#F2142543" Offset="0"/>
+                            <GradientStop Color="#D5142543" Offset=".43"/>
+                            <GradientStop Color="#17142543" Offset=".92"/>
+                        </LinearGradientBrush>
+                    </Border.Background>
+                </Border>
+                <StackPanel Margin="23,20" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <StackPanel Orientation="Horizontal">
+                        <Control Width="37" Height="37" Focusable="False" Template="{DynamicResource CompassEmblem}"/>
+                        <TextBlock Margin="12,0,12,0" Text="Grasscutter Tools" FontFamily="Georgia"
+                                   Foreground="#FFFFF3" FontSize="30" VerticalAlignment="Center"/>
+                        <Border Background="#C02C3C56" CornerRadius="7" Padding="8,3" VerticalAlignment="Center">
+                            <TextBlock x:Name="Version" Foreground="#F8DA9E" FontWeight="SemiBold" FontSize="13"/>
+                        </Border>
+                    </StackPanel>
+                    <TextBlock x:Name="Summary" Margin="1,7,0,15" Foreground="#F5F7FC" FontSize="14"
+                               MaxWidth="440" TextWrapping="Wrap" HorizontalAlignment="Left"/>
+                    <Button x:Name="Check" HorizontalAlignment="Left" AutomationProperties.AutomationId="AboutCheckUpdates"
+                            Padding="13,6" Background="#F7DEAC" Foreground="#18263E" FontWeight="SemiBold">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock Text="&#xE72C;" FontFamily="Segoe MDL2 Assets" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="CheckLabel"/>
+                        </StackPanel>
+                    </Button>
+                </StackPanel>
+            </Grid>
+            <StackPanel Margin="17,11,17,12">
+                <WrapPanel x:Name="Actions" Margin="-6,0,0,0"/>
+                <WrapPanel x:Name="Community" Visibility="Collapsed" Margin="1,4,0,0">
+                    <TextBlock Text="内测 QQ 群" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center"/>
+                    <Button x:Name="GroupNumber" Padding="7,3" ToolTip="复制群号" Foreground="{DynamicResource Accent}">
+                        <StackPanel Orientation="Horizontal">
+                            <TextBlock x:Name="Number" Text="835489603" FontWeight="SemiBold"/>
+                            <TextBlock Text="&#xE8C8;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="7,0,0,0" FontSize="12"/>
+                        </StackPanel>
+                    </Button>
+                    <TextBlock x:Name="GroupHint" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center" FontSize="13"/>
+                </WrapPanel>
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>

@@ -18,7 +18,6 @@
  **/
 
 using System;
-using System.Net;
 using System.Net.Http;
 using System.Text;
 using System.Threading.Tasks;
@@ -33,11 +32,6 @@ namespace GrasscutterTools.Utils
         {
             Timeout = TimeSpan.FromSeconds(10),
         };
-
-        static HttpHelper()
-        {
-            ServicePointManager.ServerCertificateValidationCallback = (_, _1, _2, _3) => true;
-        }
 
         public static async Task<T> GetAsync<T>(string url)
         {

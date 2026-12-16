@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionToAssign" xml:space="preserve"><value>要綁定的操作</value></data>
+  <data name="Add" xml:space="preserve"><value>新增</value></data>
+  <data name="AddTask" xml:space="preserve"><value>新增任務</value></data>
+  <data name="AfterAddingATaskClickStartThe" xml:space="preserve"><value>點「啟動」後，等一個間隔才執行。</value></data>
+  <data name="AlreadyAssignedToChooseAnother" xml:space="preserve"><value>「{0}」已使用此組合，請換鍵。</value></data>
+  <data name="AssignAShortcut" xml:space="preserve"><value>綁定快速鍵</value></data>
+  <data name="AssignedAction" xml:space="preserve"><value>已綁定的操作</value></data>
+  <data name="ChooseAnAction" xml:space="preserve"><value>先選一個操作</value></data>
+  <data name="ChooseAnotherKey" xml:space="preserve"><value>請換一個按鍵。</value></data>
+  <data name="ChooseEditCommandsBelowAndEnterA" xml:space="preserve"><value>請先點下方的「編輯命令」填寫命令。</value></data>
+  <data name="ClickAndPressKeysEGCtrl" xml:space="preserve"><value>點擊並按鍵，如 Ctrl + J</value></data>
+  <data name="CouldNotAssignTheShortcutCheckWhether" xml:space="preserve"><value>綁定失敗，檢查按鍵是否已被佔用。</value></data>
+  <data name="Duration" xml:space="preserve"><value>{0} 時 {1} 分 {2} 秒</value></data>
+  <data name="EGReminder" xml:space="preserve"><value>例如，定時提醒</value></data>
+  <data name="EGReturnToTown" xml:space="preserve"><value>例如，返回城鎮</value></data>
+  <data name="Enter11000Runs" xml:space="preserve"><value>請輸入 1–1000 次。</value></data>
+  <data name="EnterAShortcutName" xml:space="preserve"><value>請填寫快速鍵名稱。</value></data>
+  <data name="EnterATaskName" xml:space="preserve"><value>請填寫任務名稱。</value></data>
+  <data name="IntervalHHMmSsOrSeconds" xml:space="preserve"><value>執行間隔（時:分:秒或秒數）</value></data>
+  <data name="ListeningPressNewKeysToReplaceEsc" xml:space="preserve"><value>正在錄入，按新鍵替換，Esc 取消。</value></data>
+  <data name="Name" xml:space="preserve"><value>名稱</value></data>
+  <data name="NoRepeatingTasksYet" xml:space="preserve"><value>還沒有循環任務</value></data>
+  <data name="NoShortcutsYet" xml:space="preserve"><value>還沒有快速鍵</value></data>
+  <data name="NowPressTheMainKey" xml:space="preserve"><value>繼續按一個主鍵。</value></data>
+  <data name="PrepareAnActionOnItsPageThen" xml:space="preserve"><value>選好操作再回來，或在底部編輯命令。</value></data>
+  <data name="PressAKeyOptionallyWithCtrlAlt" xml:space="preserve"><value>請按一個主鍵，可搭配 Ctrl、Alt 或 Shift。</value></data>
+  <data name="RecordingCancelled" xml:space="preserve"><value>已取消錄入。</value></data>
+  <data name="Remove" xml:space="preserve"><value>刪除</value></data>
+  <data name="RepeatingTasks" xml:space="preserve"><value>循環任務</value></data>
+  <data name="Runs" xml:space="preserve"><value>次數</value></data>
+  <data name="SavedStartTheTaskOnTheLeft" xml:space="preserve"><value>任務已儲存，可在左側啟動。</value></data>
+  <data name="SearchTools" xml:space="preserve"><value>搜尋功能</value></data>
+  <data name="SelectANameToEditCheckThe" xml:space="preserve"><value>點名稱編輯，勾選後啟用。</value></data>
+  <data name="SelectANameToEditTheFirst" xml:space="preserve"><value>點名稱編輯。啟動後先等待一個間隔。</value></data>
+  <data name="Shortcut" xml:space="preserve"><value>按鍵</value></data>
+  <data name="ShortcutAssigned" xml:space="preserve"><value>已綁定目前命令。</value></data>
+  <data name="ShortcutRemoved" xml:space="preserve"><value>快速鍵已刪除。</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>快速鍵清單</value></data>
+  <data name="Start" xml:space="preserve"><value>啟動</value></data>
+  <data name="Stop" xml:space="preserve"><value>停止</value></data>
+  <data name="StopTheTaskBeforeEditing" xml:space="preserve"><value>請先停止任務再修改。</value></data>
+  <data name="TaskName" xml:space="preserve"><value>任務名稱</value></data>
+  <data name="TaskSettings" xml:space="preserve"><value>任務設定</value></data>
+  <data name="UntilStopped" xml:space="preserve"><value>持續執行</value></data>
+  <data name="UpdateTask" xml:space="preserve"><value>更新任務</value></data>
+  <data name="UpdateThisTaskBeforeStarting" xml:space="preserve"><value>請先更新任務再啟動。</value></data>
+  <data name="Use186399WholeSecondsEG" xml:space="preserve"><value>請輸入 1–86399 整秒，如 15 或 00:00:15。</value></data>
+  <data name="VisitAFavoriteSpotOftenAssignA" xml:space="preserve"><value>試試為常用的傳送地點綁定快速鍵。</value></data>
+</root>

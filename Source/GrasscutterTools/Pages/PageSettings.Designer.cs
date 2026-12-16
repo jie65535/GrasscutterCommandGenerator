@@ -38,9 +38,6 @@
             this.BtnMoveDown = new System.Windows.Forms.Button();
             this.BtnMoveUp = new System.Windows.Forms.Button();
             this.ChkListPages = new System.Windows.Forms.CheckedListBox();
-            this.LblGCVersion = new System.Windows.Forms.Label();
-            this.CmbGcVersions = new System.Windows.Forms.ComboBox();
-            this.LblGcVersionTip = new System.Windows.Forms.Label();
             this.ChkTopMost = new System.Windows.Forms.CheckBox();
             this.LblWindowOpacity = new System.Windows.Forms.Label();
             this.TbWindowOpacity = new System.Windows.Forms.TrackBar();
@@ -119,24 +116,6 @@
             this.ChkListPages.Name = "ChkListPages";
             this.ChkListPages.ItemCheck += new System.Windows.Forms.ItemCheckEventHandler(this.ChkListPages_ItemCheck);
             // 
-            // LblGCVersion
-            // 
-            resources.ApplyResources(this.LblGCVersion, "LblGCVersion");
-            this.LblGCVersion.Name = "LblGCVersion";
-            // 
-            // CmbGcVersions
-            // 
-            this.CmbGcVersions.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.CmbGcVersions.FormattingEnabled = true;
-            resources.ApplyResources(this.CmbGcVersions, "CmbGcVersions");
-            this.CmbGcVersions.Name = "CmbGcVersions";
-            // 
-            // LblGcVersionTip
-            // 
-            resources.ApplyResources(this.LblGcVersionTip, "LblGcVersionTip");
-            this.LblGcVersionTip.ForeColor = System.Drawing.SystemColors.GrayText;
-            this.LblGcVersionTip.Name = "LblGcVersionTip";
-            // 
             // ChkTopMost
             // 
             resources.ApplyResources(this.ChkTopMost, "ChkTopMost");
@@ -152,7 +131,7 @@
             // 
             resources.ApplyResources(this.TbWindowOpacity, "TbWindowOpacity");
             this.TbWindowOpacity.Maximum = 100;
-            this.TbWindowOpacity.Minimum = 5;
+            this.TbWindowOpacity.Minimum = MinimumWindowOpacity;
             this.TbWindowOpacity.Name = "TbWindowOpacity";
             this.TbWindowOpacity.TickFrequency = 20;
             this.TbWindowOpacity.Value = 100;
@@ -164,9 +143,6 @@
             this.Controls.Add(this.TbWindowOpacity);
             this.Controls.Add(this.LblWindowOpacity);
             this.Controls.Add(this.ChkTopMost);
-            this.Controls.Add(this.LblGcVersionTip);
-            this.Controls.Add(this.LblGCVersion);
-            this.Controls.Add(this.CmbGcVersions);
             this.Controls.Add(this.GrpPageList);
             this.Controls.Add(this.LblIncludeUidTip);
             this.Controls.Add(this.NUDUid);
@@ -191,9 +167,6 @@
         private System.Windows.Forms.Button BtnMoveDown;
         private System.Windows.Forms.Button BtnMoveUp;
         private System.Windows.Forms.CheckedListBox ChkListPages;
-        private System.Windows.Forms.Label LblGCVersion;
-        private System.Windows.Forms.ComboBox CmbGcVersions;
-        private System.Windows.Forms.Label LblGcVersionTip;
         private System.Windows.Forms.CheckBox ChkTopMost;
         private System.Windows.Forms.Label LblWindowOpacity;
         private System.Windows.Forms.TrackBar TbWindowOpacity;

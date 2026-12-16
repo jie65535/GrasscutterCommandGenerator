@@ -1,0 +1,84 @@
+<UserControl x:Class="GrasscutterTools.Modern.ProxyPanel" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{DynamicResource Ink}" UseLayoutRounding="True">
+    <StackPanel Margin="0,0,0,8">
+        <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}" BorderThickness="1" CornerRadius="14">
+            <StackPanel>
+                <Grid MinHeight="110" Background="Transparent">
+                    <Border x:Name="Banner" CornerRadius="13,13,0,0"/>
+                    <Border CornerRadius="13,13,0,0">
+                        <Border.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="#F7162740" Offset="0"/>
+                                <GradientStop Color="#DB172E4D" Offset="0.52"/>
+                                <GradientStop Color="#301C3859" Offset="1"/>
+                            </LinearGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Grid Margin="22,17">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="0.5*"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <DockPanel>
+                                <Ellipse x:Name="Dot" Width="8" Height="8" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="State" FontSize="21" Foreground="#FFFFF5" FontWeight="SemiBold"
+                                           TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite"/>
+                            </DockPanel>
+                            <TextBlock x:Name="StateHint" Foreground="#F0F5FF" FontSize="13" TextWrapping="Wrap" Margin="0,7,0,0"/>
+                        </StackPanel>
+                        <Viewbox Grid.Column="1" Stretch="Uniform" MaxHeight="76" MaxWidth="205" HorizontalAlignment="Right"
+                                 IsHitTestVisible="False" Opacity=".90">
+                            <Canvas Width="205" Height="76">
+                                <Path x:Name="Trail" Data="M15,54 L73,33 106,50 167,18 193,38" Stroke="#FFF1CF" StrokeThickness="1.2"/>
+                                <Path Data="M73,33 L76,10 167,18 M106,50 L146,64 193,38" Stroke="#77E5E8FF" StrokeThickness="1"/>
+                                <Path Data="M15,46 Q16,53 23,54 Q16,55 15,62 Q14,55 7,54 Q14,53 15,46
+                                            M73,22 Q74,32 84,33 Q74,34 73,44 Q72,34 62,33 Q72,32 73,22
+                                            M106,43 Q107,49 113,50 Q107,51 106,57 Q105,51 99,50 Q105,49 106,43
+                                            M167,4 Q169,16 181,18 Q169,20 167,32 Q165,20 153,18 Q165,16 167,4
+                                            M193,32 L199,38 193,44 187,38Z" Fill="#FFF3C6"/>
+                                <Ellipse Canvas.Left="152" Canvas.Top="3" Width="30" Height="30" Stroke="#BBFFE4AA"/>
+                                <Ellipse Canvas.Left="74" Canvas.Top="8" Width="4" Height="4" Fill="White"/>
+                                <Ellipse Canvas.Left="144" Canvas.Top="62" Width="4" Height="4" Fill="White"/>
+                            </Canvas>
+                        </Viewbox>
+                    </Grid>
+                </Grid>
+                <StackPanel Margin="20,16,20,12">
+                    <TextBlock x:Name="AddressTitle" FontSize="15" FontWeight="SemiBold"/>
+                    <DockPanel Margin="0,8,0,8">
+                        <Button x:Name="Toggle" AutomationProperties.AutomationId="BtnStartProxy" DockPanel.Dock="Right"
+                                Style="{DynamicResource PrimaryAction}" MinWidth="126" Padding="16,8" Margin="10,0,0,0">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE7E8;" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="ActionText" FontWeight="SemiBold"/>
+                            </StackPanel>
+                        </Button>
+                        <ContentControl x:Name="HostBox" HorizontalContentAlignment="Stretch"/>
+                    </DockPanel>
+                    <DockPanel>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE946;" Foreground="{DynamicResource Subtle}" Margin="1,3,7,0"/>
+                        <TextBlock x:Name="SystemHint" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" FontSize="13"/>
+                    </DockPanel>
+                    <ContentControl x:Name="AutoBox" Margin="0,11,0,0"/>
+                </StackPanel>
+            </StackPanel>
+        </Border>
+        <Border BorderBrush="{DynamicResource Line}" BorderThickness="1" Background="{DynamicResource Card}"
+                CornerRadius="13" Padding="13,9" Margin="0,12,0,0">
+            <Expander x:Name="More">
+                <StackPanel Margin="8,7,8,5">
+                    <TextBlock x:Name="CertificateHint" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" LineHeight="21"/>
+                    <WrapPanel Margin="0,10,0,0">
+                        <Button x:Name="Remove" AutomationProperties.AutomationId="BtnDestroyCert"
+                                BorderBrush="{DynamicResource Line}" Margin="0,2,12,2"/>
+                        <Button x:Name="Project" AutomationProperties.AutomationId="LnkEavesdrop" Foreground="{DynamicResource Accent}"/>
+                        <Button x:Name="About" AutomationProperties.AutomationId="LnkAbout" Foreground="{DynamicResource Accent}"/>
+                    </WrapPanel>
+                </StackPanel>
+            </Expander>
+        </Border>
+    </StackPanel>
+</UserControl>

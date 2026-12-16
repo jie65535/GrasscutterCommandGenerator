@@ -34,12 +34,9 @@ namespace GrasscutterTools.Pages
             InitializeComponent();
         }
 
-        protected override void OnLoad(EventArgs e)
+        public override void OnLoad()
         {
-            base.OnLoad(e);
-            if (DesignMode) return;
-            ListWeapons.Items.Clear();
-            ListWeapons.Items.AddRange(GameData.Weapons.Lines);
+            UIUtil.ListBoxFilter(ListWeapons, GameData.Weapons.Lines, TxtWeaponFilter.Text);
         }
 
         /// <summary>
@@ -68,10 +65,8 @@ namespace GrasscutterTools.Pages
             if (!string.IsNullOrEmpty(name))
             {
                 var id = ItemMap.ToId(name);
-                if (CommandVersion.Check(CommandVersion.V1_2_2))
-                    SetCommand("/give", $"{id} x{NUDWeaponAmout.Value} lv{NUDWeaponLevel.Value} r{NUDWeaponRefinement.Value}");
-                else
-                    SetCommand("/give", $"{id} {NUDWeaponAmout.Value} {NUDWeaponLevel.Value} {NUDWeaponRefinement.Value}");
+                QuickCommands.Weapon(SetCommand, id, (int)NUDWeaponAmout.Value,
+                    (int)NUDWeaponLevel.Value, (int)NUDWeaponRefinement.Value);
             }
         }
 
@@ -80,7 +75,12 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void BtnGiveAllWeapons_Click(object sender, EventArgs e)
         {
-            SetCommand("/give", $"weapons x{NUDWeaponAmout.Value} lv{NUDWeaponLevel.Value} r{NUDWeaponRefinement.Value}");
+            GiveAll((int)NUDWeaponAmout.Value, (int)NUDWeaponLevel.Value, (int)NUDWeaponRefinement.Value);
+        }
+
+        internal void GiveAll(int amount, int level, int refinement)
+        {
+            SetCommand("/give", $"weapons x{amount} lv{level} r{refinement}");
         }
 
         private void ListWeapons_MeasureItem(object sender, System.Windows.Forms.MeasureItemEventArgs e)

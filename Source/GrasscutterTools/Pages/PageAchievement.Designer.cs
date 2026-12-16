@@ -29,7 +29,7 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(PageAchievement));
-            this.ListAchievements = new System.Windows.Forms.ListBox();
+            this.ListAchievements = new ResourceListBox();
             this.GrpAchievements = new System.Windows.Forms.GroupBox();
             this.LblClearFilter = new System.Windows.Forms.Label();
             this.TxtAchievementFilter = new System.Windows.Forms.TextBox();
@@ -155,7 +155,7 @@
 
         #endregion
 
-        private System.Windows.Forms.ListBox ListAchievements;
+        private ResourceListBox ListAchievements;
         private System.Windows.Forms.GroupBox GrpAchievements;
         private System.Windows.Forms.GroupBox GrpAchievementCommands;
         private System.Windows.Forms.Button BtnProgress;

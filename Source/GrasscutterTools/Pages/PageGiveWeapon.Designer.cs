@@ -38,7 +38,7 @@
             this.NUDWeaponRefinement = new System.Windows.Forms.NumericUpDown();
             this.NUDWeaponAmout = new System.Windows.Forms.NumericUpDown();
             this.NUDWeaponLevel = new System.Windows.Forms.NumericUpDown();
-            this.ListWeapons = new System.Windows.Forms.ListBox();
+            this.ListWeapons = new ResourceListBox();
             this.LblClearFilter = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.NUDWeaponRefinement)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.NUDWeaponAmout)).BeginInit();
@@ -187,7 +187,7 @@
         private System.Windows.Forms.NumericUpDown NUDWeaponRefinement;
         private System.Windows.Forms.NumericUpDown NUDWeaponAmout;
         private System.Windows.Forms.NumericUpDown NUDWeaponLevel;
-        private System.Windows.Forms.ListBox ListWeapons;
+        private ResourceListBox ListWeapons;
         private System.Windows.Forms.Label LblClearFilter;
     }
 }

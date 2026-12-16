@@ -180,9 +180,6 @@
   <data name="&gt;&gt;LblSortIdTip.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
-  <data name="&gt;&gt;LnkCheckLatestBanners.Parent" xml:space="preserve">
-    <value>GrpBanners</value>
-  </data>
   <data name="LblCostItem.Size" type="System.Drawing.Size, System.Drawing">
     <value>56, 17</value>
   </data>
@@ -225,9 +222,6 @@
   <data name="&gt;&gt;LblBeginTime.Name" xml:space="preserve">
     <value>LblBeginTime</value>
   </data>
-  <data name="LnkCheckLatestBanners.TabIndex" type="System.Int32, mscorlib">
-    <value>3</value>
-  </data>
   <data name="ListBanners.Size" type="System.Drawing.Size, System.Drawing">
     <value>270, 512</value>
   </data>
@@ -248,9 +242,6 @@
   </data>
   <data name="LblCostItem.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
-  </data>
-  <data name="&gt;&gt;LnkCheckLatestBanners.Type" xml:space="preserve">
-    <value>System.Windows.Forms.LinkLabel, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </data>
   <data name="ListFallbackItems.Dock" type="System.Windows.Forms.DockStyle, System.Windows.Forms">
     <value>Fill</value>
@@ -387,9 +378,6 @@
   </data>
   <data name="&gt;&gt;LblBannersJson.Parent" xml:space="preserve">
     <value>$this</value>
-  </data>
-  <data name="&gt;&gt;LnkCheckLatestBanners.ZOrder" xml:space="preserve">
-    <value>0</value>
   </data>
   <data name="&gt;&gt;BtnClear.Name" xml:space="preserve">
     <value>BtnClear</value>
@@ -886,9 +874,6 @@
   <data name="LblEventChance5.AutoSize" type="System.Boolean, mscorlib">
     <value>True</value>
   </data>
-  <data name="LnkCheckLatestBanners.Size" type="System.Drawing.Size, System.Drawing">
-    <value>80, 17</value>
-  </data>
   <data name="GrpFallbackPool.Size" type="System.Drawing.Size, System.Drawing">
     <value>210, 351</value>
   </data>
@@ -1118,9 +1103,6 @@
   <data name="BtnLoad.Text" xml:space="preserve">
     <value>加载</value>
   </data>
-  <data name="LnkCheckLatestBanners.Text" xml:space="preserve">
-    <value>查看最新卡池</value>
-  </data>
   <data name="NUDSortId.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 23</value>
   </data>
@@ -1141,9 +1123,6 @@
   </data>
   <data name="&gt;&gt;LblEventChance4.Type" xml:space="preserve">
     <value>System.Windows.Forms.Label, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="LnkCheckLatestBanners.Location" type="System.Drawing.Point, System.Drawing">
-    <value>190, 0</value>
   </data>
   <data name="&gt;&gt;LblPoolWeight5.Parent" xml:space="preserve">
     <value>GrpBalance</value>
@@ -1372,9 +1351,6 @@
   </data>
   <data name="GrpUpPool.Anchor" type="System.Windows.Forms.AnchorStyles, System.Windows.Forms">
     <value>Top, Bottom, Right</value>
-  </data>
-  <data name="LnkCheckLatestBanners.AutoSize" type="System.Boolean, mscorlib">
-    <value>True</value>
   </data>
   <data name="BtnLoad.Size" type="System.Drawing.Size, System.Drawing">
     <value>100, 23</value>
@@ -1816,9 +1792,6 @@
   </data>
   <data name="&gt;&gt;NUDCostItemAmount10.Type" xml:space="preserve">
     <value>System.Windows.Forms.NumericUpDown, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
-  <data name="&gt;&gt;LnkCheckLatestBanners.Name" xml:space="preserve">
-    <value>LnkCheckLatestBanners</value>
   </data>
   <data name="NUDEventChance4.Size" type="System.Drawing.Size, System.Drawing">
     <value>63, 23</value>

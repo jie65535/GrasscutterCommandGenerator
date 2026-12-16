@@ -1,0 +1,256 @@
+<UserControl x:Class="GrasscutterTools.Modern.DropStudio" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="clr-namespace:GrasscutterTools.Modern"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{DynamicResource Ink}" PreviewKeyDown="HandleKeys">
+    <UserControl.Resources>
+        <Style x:Key="Title" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="12"/>
+            <Setter Property="Foreground" Value="{DynamicResource Subtle}"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+        </Style>
+        <DataTemplate x:Key="Entry">
+            <DockPanel ToolTip="{Binding Line}">
+                <local:StudioIcon IconKey="{Binding IconKey}" Width="32" Height="32" Margin="0,0,8,0"/>
+                <Border DockPanel.Dock="Right" CornerRadius="7" Background="{DynamicResource Selection}"
+                        Padding="7,2" Margin="5,0,0,0" VerticalAlignment="Center" Visibility="{Binding Badge}">
+                    <TextBlock Foreground="{DynamicResource Accent}" FontSize="12" Text="{Binding Count}"/>
+                </Border>
+                <StackPanel>
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Style="{StaticResource Note}" Text="{Binding Id}" Margin="0,2,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+        <DataTemplate x:Key="RuleEntry">
+            <DockPanel ToolTip="{Binding Title}">
+                <local:StudioIcon IconKey="{Binding IconKey}" Visibility="{Binding IconVisibility}" Height="34" Width="34" Margin="0,0,8,0"/>
+                <StackPanel Margin="2,3">
+                <TextBlock Text="{Binding Title}" TextTrimming="CharacterEllipsis" FontWeight="SemiBold"/>
+                <TextBlock Style="{StaticResource Note}" Text="{Binding Subtitle}" Margin="0,3,0,0"/>
+                </StackPanel>
+            </DockPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{DynamicResource StudioTools}">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                    <Button x:Name="Undo" Content="{Binding Undo}" Margin="0,0,8,0" ToolTip="Ctrl + Z"/>
+                    <Button x:Name="Open" Content="{Binding Open}" Background="{DynamicResource Paper}" MinWidth="75" ToolTip="Ctrl + O"/>
+                    <Button x:Name="SaveAs" Content="{Binding SaveAs}" Margin="6,0" ToolTip="Ctrl + Shift + S"/>
+                    <Button x:Name="Save" Style="{DynamicResource PrimaryAction}" Content="{Binding Save}" MinWidth="86" ToolTip="Ctrl + S"/>
+                </StackPanel>
+                <Border Style="{DynamicResource StudioFileIcon}">
+                    <TextBlock Text="&#xE943;" FontFamily="Segoe MDL2 Assets" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="18"/>
+                </Border>
+                <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                    <TextBlock x:Name="PathLabel" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock x:Name="Status" Style="{StaticResource Note}" Foreground="{DynamicResource Accent}"
+                               ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <Grid>
+        <Grid x:Name="RulesView" Visibility="Collapsed">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="31*"/>
+                <ColumnDefinition x:Name="DetailsColumn" Width="29*"/>
+                <ColumnDefinition Width="40*" MinWidth="338"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{DynamicResource Sheet}" Margin="0,0,6,0" Padding="13">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock x:Name="RulesCount" DockPanel.Dock="Right" Style="{StaticResource Note}"/>
+                        <TextBlock x:Name="FormatTitle" Style="{StaticResource Title}" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <TextBox x:Name="RuleSearch" DockPanel.Dock="Top" Margin="0,10,0,8" Height="34" Padding="9,5" ToolTip="{Binding Search}"
+                             local:TextField.Clearable="True" local:TextField.Hint="{Binding Search}" AutomationProperties.Name="{Binding Search}"/>
+                    <Grid>
+                        <TextBlock x:Name="NoRules" Style="{StaticResource Note}" Text="{Binding NoMatches}" TextAlignment="Center"/>
+                        <ListBox x:Name="RuleGroups" ItemTemplate="{StaticResource RuleEntry}" VirtualizingPanel.VirtualizationMode="Recycling"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border x:Name="DetailsPanel" Grid.Column="1" Style="{DynamicResource Sheet}" Margin="6,0" Padding="13">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBlock x:Name="DetailsCount" DockPanel.Dock="Right" Style="{StaticResource Note}"/>
+                        <TextBlock x:Name="DetailsTitle" Style="{StaticResource Title}" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <DockPanel DockPanel.Dock="Bottom" Margin="0,8,0,0">
+                        <Button x:Name="DeleteRule" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" FontSize="15" Content="&#xE74D;" ToolTip="{Binding Delete}"/>
+                        <Button x:Name="NewRule" BorderBrush="{DynamicResource Line}" Background="{DynamicResource Card}"/>
+                    </DockPanel>
+                    <ListBox x:Name="RuleDetails" ItemTemplate="{StaticResource RuleEntry}" VirtualizingPanel.VirtualizationMode="Recycling"/>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="2" Style="{DynamicResource Sheet}" Margin="6,0,0,0" Padding="16">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <Button DockPanel.Dock="Right" x:Name="RevertRule" Padding="6,3" ToolTip="Esc" Content="{Binding Revert}"/>
+                        <TextBlock x:Name="RuleTitle" Style="{StaticResource Title}" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                    <Button DockPanel.Dock="Bottom" x:Name="ApplyRule" Background="{DynamicResource Selection}" FontWeight="SemiBold"
+                            MinHeight="36" Margin="0,10,0,0" ToolTip="Ctrl + Enter"/>
+                    <TextBlock x:Name="RollPreview" DockPanel.Dock="Bottom" Visibility="Collapsed" TextWrapping="Wrap"
+                               Margin="0,8,0,0" FontSize="13" FontWeight="SemiBold"/>
+                    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="RuleScroller">
+                        <StackPanel>
+                            <Border Background="{DynamicResource Selection}" CornerRadius="8" Padding="11,9" Margin="0,10,0,12">
+                                <TextBlock x:Name="RuleTip" TextWrapping="Wrap" FontSize="13"/>
+                            </Border>
+                            <StackPanel x:Name="RuleFields"/>
+                        </StackPanel>
+                    </ScrollViewer>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Grid x:Name="LegacyView">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="28*"/>
+                <ColumnDefinition Width="44*" MinWidth="387"/>
+                <ColumnDefinition Width="28*"/>
+            </Grid.ColumnDefinitions>
+            <Border Style="{DynamicResource Sheet}" Margin="0,0,6,0" Padding="12">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock x:Name="MonsterCount" DockPanel.Dock="Right" Style="{StaticResource Note}"/>
+                        <TextBlock Text="{Binding Monsters}" Style="{StaticResource Title}"/>
+                    </DockPanel>
+                    <TextBox x:Name="MonsterSearch" DockPanel.Dock="Top" Margin="0,10,0,8" Height="34" Padding="9,5" ToolTip="{Binding Search}"
+                             local:TextField.Clearable="True" local:TextField.Hint="{Binding Search}" AutomationProperties.Name="{Binding Monsters}"/>
+                    <CheckBox DockPanel.Dock="Top" x:Name="Configured" Margin="4,0,0,8" Content="{Binding Configured}"/>
+                    <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Note}" Text="{Binding Multiple}" Margin="2,6,0,0" TextWrapping="Wrap"/>
+                    <Grid>
+                        <TextBlock x:Name="NoTargets" Style="{StaticResource Note}" Text="{Binding NoMatches}" TextAlignment="Center"/>
+                        <ListBox x:Name="Targets" SelectionMode="Extended" ItemTemplate="{StaticResource Entry}" VirtualizingPanel.CacheLength="0"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="1" Style="{DynamicResource Sheet}" Margin="6,0" Padding="13">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock x:Name="DropCount" DockPanel.Dock="Right" Style="{StaticResource Note}" Margin="8,0,0,0"/>
+                        <TextBlock x:Name="Heading" Style="{StaticResource Title}" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}"/>
+                    </DockPanel>
+                    <TextBlock x:Name="Subheading" DockPanel.Dock="Top" Style="{StaticResource Note}" Margin="0,4,0,6" TextWrapping="Wrap"/>
+                    <Button DockPanel.Dock="Bottom" x:Name="Apply" Background="{DynamicResource Selection}" FontWeight="SemiBold"
+                            MinHeight="35" ToolTip="Ctrl + Enter"/>
+                    <DockPanel x:Name="DropWorkspace">
+                        <ScrollViewer DockPanel.Dock="Bottom" x:Name="DropInputScroll"
+                                      HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <DockPanel Margin="0,4" LastChildFill="False" TextElement.FontSize="13">
+                                    <Button x:Name="Copy" Content="{Binding Copy}" Padding="5,5" ToolTip="Ctrl + C"/>
+                                    <Button x:Name="CopyAll" Content="{Binding CopyAll}" Padding="5,5"/>
+                                    <Button x:Name="Paste" Padding="5,5" ToolTip="Ctrl + V"/>
+                                    <Button DockPanel.Dock="Right" x:Name="Clear" Content="{Binding Clear}" Padding="5,5"/>
+                                    <Button DockPanel.Dock="Right" x:Name="Delete" FontFamily="Segoe MDL2 Assets" FontSize="15" Content="&#xE74D;" Padding="6,5" ToolTip="{Binding Delete}"/>
+                                </DockPanel>
+                                <Border BorderThickness="0,1,0,0" BorderBrush="{DynamicResource Line}" Padding="0,10,0,0">
+                                    <DockPanel>
+                                        <Button DockPanel.Dock="Right" x:Name="Revert" Padding="6,3" ToolTip="Esc" Content="{Binding Revert}"/>
+                                        <TextBlock Style="{StaticResource Note}" Text="ID" Margin="0,0,9,0"/>
+                                        <TextBox x:Name="ItemId" Width="110" Height="32" ToolTip="{Binding IdTip}"/>
+                                        <local:StudioIcon x:Name="ItemPreview" Width="28" Height="28" Margin="8,0,0,0"/>
+                                        <TextBlock x:Name="ItemName" TextTrimming="CharacterEllipsis" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                    </DockPanel>
+                                </Border>
+                                <Grid Margin="0,8,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="1.55*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="34"/>
+                                        <RowDefinition Height="5"/>
+                                        <RowDefinition Height="34"/>
+                                    </Grid.RowDefinitions>
+                                    <TextBlock Text="{Binding Quantity}" Style="{StaticResource Note}"/>
+                                    <DockPanel Grid.Column="1">
+                                        <TextBox x:Name="MinCount" Width="91" Text="1" ToolTip="{Binding Minimum}"/>
+                                        <TextBlock Style="{StaticResource Note}" Margin="6,0" Text="–"/>
+                                        <TextBox x:Name="MaxCount" Text="1" ToolTip="{Binding Maximum}"/>
+                                    </DockPanel>
+                                    <TextBlock Grid.Row="2" Text="{Binding Weight}" Style="{StaticResource Note}"/>
+                                    <DockPanel Grid.Row="2" Grid.Column="1">
+                                        <TextBox x:Name="MinWeight" Width="91" Text="0" ToolTip="{Binding Minimum}"/>
+                                        <TextBlock Style="{StaticResource Note}" Margin="6,0" Text="–"/>
+                                        <TextBox x:Name="MaxWeight" Text="10000" ToolTip="{Binding Maximum}"/>
+                                    </DockPanel>
+                                </Grid>
+                                <WrapPanel Margin="0,0,0,7">
+                                    <CheckBox x:Name="GiveItem" Content="{Binding Give}" Margin="0,0,14,0" ToolTip="give"/>
+                                    <CheckBox x:Name="ShareItem" Content="{Binding Share}" ToolTip="share"/>
+                                </WrapPanel>
+                                <TextBlock x:Name="IntervalPreview" Visibility="Collapsed" TextWrapping="Wrap" FontSize="13"
+                                           FontWeight="SemiBold" Margin="0,0,0,7"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                        <Grid>
+                            <StackPanel VerticalAlignment="Center" x:Name="Empty">
+                                <Image Height="58" Source="/GrasscutterTools;component/Resources/Images/Catalog/Loot.png" Margin="0,0,0,5"/>
+                                <TextBlock x:Name="EmptyText" Style="{StaticResource Note}" TextAlignment="Center" TextWrapping="Wrap"/>
+                            </StackPanel>
+                            <ListBox x:Name="Drops" VirtualizingPanel.CacheLength="0">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel ToolTip="{Binding Description}">
+                                          <local:StudioIcon IconKey="{Binding IconKey}" Width="38" Height="38" Margin="0,0,9,0"/>
+                                          <StackPanel>
+                                            <DockPanel>
+                                                <TextBlock DockPanel.Dock="Right" Text="{Binding Amount}" Margin="6,0,0,0" Foreground="{DynamicResource Accent}" FontWeight="SemiBold"/>
+                                                <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                            </DockPanel>
+                                            <DockPanel Margin="0,4,0,0">
+                                                <TextBlock Text="{Binding ItemId}" Style="{StaticResource Note}"/>
+                                                <TextBlock DockPanel.Dock="Right" Style="{StaticResource Note}" Text="{Binding Range}"/>
+                                                <Border Margin="12,0" Height="5" CornerRadius="3" Background="{DynamicResource Line}" VerticalAlignment="Center">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="{Binding Start}"/>
+                                                            <ColumnDefinition Width="{Binding Span}"/>
+                                                            <ColumnDefinition Width="{Binding End}"/>
+                                                        </Grid.ColumnDefinitions>
+                                                        <Border Grid.Column="1" CornerRadius="3" Background="{DynamicResource Accent}"/>
+                                                    </Grid>
+                                                </Border>
+                                            </DockPanel>
+                                          </StackPanel>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </Grid>
+                    </DockPanel>
+                </DockPanel>
+            </Border>
+
+            <Border Grid.Column="2" Style="{DynamicResource Sheet}" Margin="6,0,0,0" Padding="12">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top">
+                        <TextBlock x:Name="ItemCount" DockPanel.Dock="Right" Style="{StaticResource Note}"/>
+                        <TextBlock Text="{Binding Items}" Style="{StaticResource Title}"/>
+                    </DockPanel>
+                    <TextBox x:Name="ItemSearch" DockPanel.Dock="Top" Margin="0,10,0,8" Height="34" Padding="9,5" ToolTip="{Binding Search}"
+                             local:TextField.Clearable="True" local:TextField.Hint="{Binding Search}" AutomationProperties.Name="{Binding Items}"/>
+                    <TextBlock DockPanel.Dock="Bottom" Style="{StaticResource Note}" Text="{Binding IdTip}" Margin="2,6,0,0" TextWrapping="Wrap"/>
+                    <Grid>
+                        <TextBlock x:Name="NoItems" Style="{StaticResource Note}" Text="{Binding NoMatches}" TextAlignment="Center" Visibility="Collapsed"/>
+                        <ListBox x:Name="Inventory" ItemTemplate="{StaticResource Entry}" VirtualizingPanel.CacheLength="0"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+        </Grid>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AdvancedSettings" xml:space="preserve"><value>進階設定</value></data>
+  <data name="AllThreeTalents" xml:space="preserve"><value>普攻、戰技和爆發</value></data>
+  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>向服主要 gRPC 管理位址和靜態管理權杖，填入要操作的玩家 UID。點「檢測」需要 admin.server.list 權限。&#10;遠端連線用 HTTPS。若使用私有憑證，請核對位址中的主機名稱和服主提供的 CA 憑證。</value></data>
+  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>玩別人的伺服器，先向服主詢問 OpenCommand 位址。自己架服可以看安裝助手。</value></data>
+  <data name="AutomaticallyCopyGeneratedCommandsToTheClipboard" xml:space="preserve"><value>產生命令後自動複製到剪貼簿</value></data>
+  <data name="Back" xml:space="preserve"><value>返回連線</value></data>
+  <data name="BackToConnection" xml:space="preserve"><value>回到連線設定</value></data>
+  <data name="BrowseBySceneRegionOrType" xml:space="preserve"><value>依場景、地區或類型找地點。</value></data>
+  <data name="BrowseOnly" xml:space="preserve"><value>僅查看成就</value></data>
+  <data name="BuildACharacter" xml:space="preserve"><value>給喜歡的角色配裝</value></data>
+  <data name="BuildArtifacts" xml:space="preserve"><value>搭配聖遺物</value></data>
+  <data name="CanTConnectMissingACodeStuck" xml:space="preserve"><value>連不上、收不到驗證碼、任務卡住了，或打完沒掉東西？</value></data>
+  <data name="CannotOpenCheckThePathOrDefault" xml:space="preserve"><value>無法開啟，請檢查路徑或預設瀏覽器。</value></data>
+  <data name="Check" xml:space="preserve"><value>檢查</value></data>
+  <data name="CheckAgain" xml:space="preserve"><value>重新檢查</value></data>
+  <data name="CheckAndCopyLocalJAR" xml:space="preserve"><value>檢查並複製本機 JAR…</value></data>
+  <data name="CheckIncompleteChooseALocalFolderWith" xml:space="preserve"><value>讀不到設定。先看看路徑有沒有寫錯，直接選本機硬碟上的伺服器資料夾。</value></data>
+  <data name="CheckServerAddress" xml:space="preserve"><value>問服主要 OpenCommand 位址，連同連接埠一起填好，點「檢測位址」。看結果裡有沒有 OpenCommand 和版本號。&#10;只有線上人數，表示查得到伺服器。請服主再看一下啟動日誌，確認 OpenCommand 外掛已載入。</value></data>
+  <data name="CheckServerFolder" xml:space="preserve"><value>檢查伺服器目錄</value></data>
+  <data name="CheckTheAdminEndpointAndEnterYour" xml:space="preserve"><value>在連線頁核對管理位址，填寫授權權杖。啟用 TLS 時請使用與憑證相符的位址，按需選擇 CA 憑證。</value></data>
+  <data name="CheckTheUIDInTheBottomRight" xml:space="preserve"><value>對一下遊戲右下角的 UID，別填成登入名稱。再問服主，工具裡的位址和你玩的伺服器是不是同一個。&#10;自己架了幾個服？看你進遊戲時，哪個伺服器視窗出現了登入紀錄。工具也要連到那一個。</value></data>
+  <data name="CheckWhichFileYourServerReadsSome" xml:space="preserve"><value>先確認伺服器讀的是哪份檔案。LunaGC-Renewed 有些版本會用另一套掉落表。&#10;按 Ctrl + K 搜「掉落編輯器」。怪物依等級查 MonsterDrop.json，寶箱查 ChestDrop.json。記下掉落表 ID，再到對應表裡改物品和權重。替換前先備份原檔。</value></data>
+  <data name="Checking" xml:space="preserve"><value>正在檢查…</value></data>
+  <data name="ChooseACharacterThenAWeaponAnd" xml:space="preserve"><value>已經有這個角色了？選好角色，只領武器和聖遺物就好。</value></data>
+  <data name="ChooseServerFolder" xml:space="preserve"><value>選擇伺服器目錄</value></data>
+  <data name="ChooseTheFolderWhereYouSeeConfig" xml:space="preserve"><value>已經能連上 OpenCommand 就不用重裝。首次安裝，請選伺服器中能看到 config.json 和 plugins 的那一層。</value></data>
+  <data name="ChooseTheFolderWithOpenShenToml" xml:space="preserve"><value>選擇包含 open-shen.toml 的資料夾。助手只檢查管理連接埠和加密方式，不會修改設定。</value></data>
+  <data name="ConnectToAServer" xml:space="preserve"><value>連線遊戲伺服器</value></data>
+  <data name="ConstellationLimit" xml:space="preserve"><value>滿命選 6</value></data>
+  <data name="CustomPluginPathCheckFolderStructurePluginsAnd" xml:space="preserve"><value>已自訂外掛目錄。請依 folderStructure.plugins 手動檢查和安裝。</value></data>
+  <data name="DoINeedAConsoleTokenTo" xml:space="preserve"><value>只發東西給自己，也要主控台權杖嗎？</value></data>
+  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>啟用內建的管理服務</value></data>
+  <data name="ExamplesOpenAPageWithoutSendingAn" xml:space="preserve"><value>點下方的範例只會開啟頁面。選好後，確認底部的操作，再點「執行」。</value></data>
+  <data name="ExploreANewArea" xml:space="preserve"><value>換個地方探索</value></data>
+  <data name="FileFoundRestartAndCheckTheConnection" xml:space="preserve"><value>檔案已就位，重新啟動後檢查連線。</value></data>
+  <data name="FillsTheAddressOnly" xml:space="preserve"><value> · 只填寫位址，不會發起連線</value></data>
+  <data name="FindScenicSpotsFromTheArchive" xml:space="preserve"><value>尋找觀景圖鑑中的地點。</value></data>
+  <data name="ForOpenShenEnterTheAdminEndpoint" xml:space="preserve"><value>Open-Shen 要填管理服務位址、管理權杖和目標玩家 UID。</value></data>
+  <data name="GemsAndMora" xml:space="preserve"><value>原石、摩拉和材料</value></data>
+  <data name="GetPrimogemsFor10Wishes" xml:space="preserve"><value>領十連所需的原石</value></data>
+  <data name="GoUpOneLevelAndSelectThe" xml:space="preserve"><value>多進了一層。回上一層，選看得到 config.json 的資料夾。</value></data>
+  <data name="ICanSeeThePlayerCountWhy" xml:space="preserve"><value>看得到線上人數，怎麼還連不上？</value></data>
+  <data name="IMConnectedWhyDoIGet" xml:space="preserve"><value>連上了，發東西卻顯示「權限不足」？</value></data>
+  <data name="IMInGameWhyDoesIt" xml:space="preserve"><value>我明明在線，怎麼說找不到玩家？</value></data>
+  <data name="IUnlockedEverythingWhyIsMyQuest" xml:space="preserve"><value>都解鎖了，任務怎麼還卡著？</value></data>
+  <data name="InGameMail" xml:space="preserve"><value>遊戲郵件</value></data>
+  <data name="InterfaceAnimations" xml:space="preserve"><value>介面動效</value></data>
+  <data name="Level1Refinement1" xml:space="preserve"><value>1 級、精煉 1 階</value></data>
+  <data name="LevelAndConstellations" xml:space="preserve"><value>新角色等級與命座</value></data>
+  <data name="LevelAndRefinement" xml:space="preserve"><value>等級和精煉</value></data>
+  <data name="LocalDefault" xml:space="preserve"><value>本機預設值</value></data>
+  <data name="LocalSettings" xml:space="preserve"><value>本機設定</value></data>
+  <data name="MapAndTeleport" xml:space="preserve"><value>地圖與傳送</value></data>
+  <data name="MultipleOpenCommandJARsStopTheServerAnd" xml:space="preserve"><value>發現多個 OpenCommand 外掛。請停服並僅保留一個相容版本。</value></data>
+  <data name="MyServerWonTStartWhichError" xml:space="preserve"><value>第一次架服，跳出一堆錯誤，先看哪一條？</value></data>
+  <data name="NetworkProxy" xml:space="preserve"><value>網路代理</value></data>
+  <data name="NoChooseInGameCodeActionsApply" xml:space="preserve"><value>不用。選「遊戲內驗證碼」，連上後預設發給你登入的角色，不用再填目標 UID。登入過期了，就點「改用驗證碼」。&#10;只有用主控台身分連線才需要 consoleToken。別把權杖或設定截圖傳出去。</value></data>
+  <data name="NoHereOnANewServerStart" xml:space="preserve"><value>這裡找不到 {0}。第一次架服的話，先啟動一次伺服器再來檢查。</value></data>
+  <data name="NoJARNeededFollowTheExampleTo" xml:space="preserve"><value>無需安裝 JAR。對照官方範例，在設定中啟用 [admin] 並設定存取權杖和權限。僅本機可用明文連線，遠端管理需要 TLS。</value></data>
+  <data name="NoLocalAdminListenerRecognizedCheckThe" xml:space="preserve"><value>未找到可用的本機 [admin] listen，請對照範例檢查。</value></data>
+  <data name="NoLocalHTTPPortRecognizedCheckServer" xml:space="preserve"><value>未識別本機 HTTP 連接埠。請檢查伺服器種類和監聽位址。</value></data>
+  <data name="NoPluginsFolderStartTheServerOnce" xml:space="preserve"><value>尚無 plugins 資料夾，請啟動一次伺服器後再檢查。</value></data>
+  <data name="NotInstalledCheckCompatibilityExistingFilesAnd" xml:space="preserve"><value>未安裝。請檢查外掛是否相符、檔案是否已存在，以及目錄寫入權限。</value></data>
+  <data name="OfficialExample" xml:space="preserve"><value>檢視官方範例</value></data>
+  <data name="OneWish" xml:space="preserve"><value>1 抽</value></data>
+  <data name="OpenCommandMissingChooseATrustedLocalJAR" xml:space="preserve"><value>未發現 OpenCommand。可選擇可信的本機 JAR。</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>開啟目錄</value></data>
+  <data name="OpenPlugins" xml:space="preserve"><value>開啟 plugins</value></data>
+  <data name="OpenShenUsesTheConnectedUIDReconnect" xml:space="preserve"><value>Open-Shen 使用目前連線的 UID。更換玩家後需要重新連線。</value></data>
+  <data name="OpenStates" xml:space="preserve"><value>開放狀態</value></data>
+  <data name="OpenStatesUnlockFeaturesLikeSpiralAbyss" xml:space="preserve"><value>「開放狀態」能開啟深境螺旋等功能，任務進度要另外看。先核對角色 UID 和前置任務，改進度前記得備份。&#10;劇情沒觸發、進不了秘境或打怪沒傷害，先問服主這個版本支援到哪一步。</value></data>
+  <data name="Optional" xml:space="preserve"><value>通常用預設值就好</value></data>
+  <data name="PlacesAndDomains" xml:space="preserve"><value>地點和秘境</value></data>
+  <data name="PlayerAccess" xml:space="preserve"><value>帳號與權限</value></data>
+  <data name="PlayerSettings" xml:space="preserve"><value>帳號屬性</value></data>
+  <data name="PluginReleases" xml:space="preserve"><value>開啟外掛下載頁</value></data>
+  <data name="PressEnterToCheckTheFolder" xml:space="preserve"><value>按 Enter 檢查這個目錄</value></data>
+  <data name="PreviewAWaypointInMondstadtConfirmingOnly" xml:space="preserve"><value>先核對蒙德城的落點，確認後只請求傳送。</value></data>
+  <data name="RefinementLimit" xml:space="preserve"><value>滿精選 5</value></data>
+  <data name="RepeatActions" xml:space="preserve"><value>循環執行</value></data>
+  <data name="ReturnToEnterTheAddressManually" xml:space="preserve"><value>沒讀到位址，也可以回連線頁自己填。</value></data>
+  <data name="ReturnToTeyvat" xml:space="preserve"><value>回到提瓦特</value></data>
+  <data name="RunTheToolFromAnyFolderIf" xml:space="preserve"><value>GM 工具放哪裡都行。能連上 OpenCommand 就不用重裝。&#10;自己架服的話，Grasscutter、LunaGC 和 LunaGC-Renewed 都可以先試同一份 OpenCommand 外掛。停服後把 .jar 放進伺服器 config.json 旁的 plugins 資料夾。重新啟動後點「檢測位址」，確認外掛版本。</value></data>
+  <data name="SavedCommands" xml:space="preserve"><value>自訂命令</value></data>
+  <data name="SceneFlags" xml:space="preserve"><value>場景開關</value></data>
+  <data name="ScrollUpToTheFirstStartupError" xml:space="preserve"><value>往上捲，找啟動日誌裡第一條錯誤。MongoDB 逾時就查資料庫有沒有啟動、位址對不對。缺 resources 就看資源包放在哪，和伺服器、遊戲版本能不能對上。&#10;安裝助手能查連線設定。缺少的遊戲資源需要另外準備。</value></data>
+  <data name="SearchForAMapOrDomainFor" xml:space="preserve"><value>搜尋地圖或秘境名稱。手動填座標時，Open-Shen 需要完整的 X、Y、Z。</value></data>
+  <data name="SearchForAMapOrDomainTo" xml:space="preserve"><value>搜尋地圖或秘境名稱。想從原地往上移？選「相對移動」，調高 Y。</value></data>
+  <data name="SearchForCodePermissionOrErrorNumber" xml:space="preserve"><value>搜驗證碼、權限或錯誤碼</value></data>
+  <data name="SearchForTokenCertificateOrErrorCode" xml:space="preserve"><value>搜權杖、憑證或錯誤碼</value></data>
+  <data name="ServerSetup" xml:space="preserve"><value>安裝助手</value></data>
+  <data name="SetProgressTo" xml:space="preserve"><value>將進度設為</value></data>
+  <data name="SetUpTheOpenCommandPlugin" xml:space="preserve"><value>準備 OpenCommand 外掛</value></data>
+  <data name="SetsAndStats" xml:space="preserve"><value>套裝和主副詞條</value></data>
+  <data name="Spawn" xml:space="preserve"><value>生成實體</value></data>
+  <data name="StartInTeyvatChooseASceneA" xml:space="preserve"><value>從提瓦特開始，選擇場景、旅行地點或輸入座標。</value></data>
+  <data name="StartOrFinish" xml:space="preserve"><value>接取或完成任務</value></data>
+  <data name="StartTheServerAndReturn" xml:space="preserve"><value>啟動伺服器，返回連線頁</value></data>
+  <data name="StartTheServerAndUseTestAddress" xml:space="preserve"><value>各分支支援的功能有差異。啟動伺服器，回去點「檢測位址」。看到 OpenCommand 版本號後，進遊戲收驗證碼，試試能否連上。</value></data>
+  <data name="StartWith1600PrimogemsCheckTheAmount" xml:space="preserve"><value>十連要 1600 原石。點進去就會填好數量，再點「發放物品」。</value></data>
+  <data name="StartWith1600PrimogemsYouCanAdjust" xml:space="preserve"><value>選取原石並填入 1600，開啟後可調整數量。</value></data>
+  <data name="StaySignedInTheCodeConfirmsWho" xml:space="preserve"><value>不用重新登入。帳號已經連上了，發東西還需要個別的權限。在別人的服玩，告訴服主你的 UID 和想做的操作。&#10;自己架服？如果提示裡有「查看授權方法」，點開照著做。主控台就是啟動伺服器後一直顯示日誌的視窗。授權後再執行。</value></data>
+  <data name="StopTheServerUnderAssetsDownloadThe" xml:space="preserve"><value>Grasscutter、LunaGC 和 LunaGC-Renewed 都可以先試同一份官方外掛。在下載頁的 Assets 裡下載 .jar，停服後放進 plugins，只留一份。</value></data>
+  <data name="SummonCreatures" xml:space="preserve"><value>召喚怪物和生物</value></data>
+  <data name="TalentsAndStats" xml:space="preserve"><value>命座、天賦和屬性</value></data>
+  <data name="TheTestPassesWhyDoesTheGame" xml:space="preserve"><value>檢測通過了，遊戲怎麼還出現 4201 或 502？</value></data>
+  <data name="ThemeAndBackground" xml:space="preserve"><value>主題與背景</value></data>
+  <data name="ThisTestChecksTheGMConnectionConfirm" xml:space="preserve"><value>工具檢測的是 GM 連線。進不了遊戲，先跟服主核對遊戲版本和登入位址。用另一台裝置玩時，127.0.0.1 指向那台裝置自己。&#10;再登入一次，請服主看看同一時間有沒有收到登入請求。</value></data>
+  <data name="Tool" xml:space="preserve"><value>功能</value></data>
+  <data name="Troubleshooting" xml:space="preserve"><value>遇到問題？</value></data>
+  <data name="TryASingleKeywordOrErrorCode" xml:space="preserve"><value>找不到？試試只搜一個詞或錯誤碼。</value></data>
+  <data name="TypeCheckedOriginCannotBeVerifiedConfirm" xml:space="preserve"><value>已檢查外掛類型，無法驗證來源。請確認伺服器已停止，且檔案來自可信來源。複製到下列位置？</value></data>
+  <data name="UnlockOrEdit" xml:space="preserve"><value>達成或調整進度</value></data>
+  <data name="UnrecognizedOrIncompatibleJARCheckTheGame" xml:space="preserve"><value>發現不相符或無法辨識的 JAR。請檢查遊戲、版本和重複檔案，暫不複製。</value></data>
+  <data name="UseAddress" xml:space="preserve"><value>用這個位址</value></data>
+  <data name="Viewpoints" xml:space="preserve"><value>觀景點</value></data>
+  <data name="WaypointsAndStatues" xml:space="preserve"><value>錨點、神像和秘境</value></data>
+  <data name="WeatherAndClock" xml:space="preserve"><value>切換天氣、凍結時間</value></data>
+  <data name="WhatWouldYouLikeToDo" xml:space="preserve"><value>想先做什麼？</value></data>
+  <data name="WhereDoIGetTheCodeDo" xml:space="preserve"><value>驗證碼去哪裡收？要先進遊戲嗎？</value></data>
+  <data name="WhereDoIPutOpenCommandAndThe" xml:space="preserve"><value>OpenCommand 放哪裡？GM 工具也要一起放嗎？</value></data>
+  <data name="WhereDoITypeTheCommandTo" xml:space="preserve"><value>想發原石給自己，GM 指令要在哪裡輸入？</value></data>
+  <data name="WhereIsYourServerFolder" xml:space="preserve"><value>伺服器放在哪裡？</value></data>
+  <data name="WhichAddressAndTokenDoesOpenShen" xml:space="preserve"><value>Open-Shen 的位址和權杖要填什麼？</value></data>
+  <data name="WhyAreDropsUnchangedAfterEditingDrop" xml:space="preserve"><value>改了 Drop.json，怎麼還是掉原本的東西？</value></data>
+  <data name="WishCount" xml:space="preserve"><value>{0} 抽</value></data>
+  <data name="WorldLevelAndStamina" xml:space="preserve"><value>世界等級和無限體力</value></data>
+  <data name="YesOnceYouCanMoveEnterThe" xml:space="preserve"><value>要。等角色能走動了，把畫面右下角的 UID 填進工具，點「傳送驗證碼」。只點「檢測位址」不會收到驗證碼。&#10;切回遊戲，找有 [Open Command] 的訊息。回來填入裡面的 4 位數字，點「驗證並連線」。沒看到就等倒數結束再重傳。</value></data>
+  <data name="YouCanUseTheControlsConnectPress" xml:space="preserve"><value>直接在工具裡選就行。連上伺服器，按 Ctrl + K 搜「發物品」，選「原石」，填數量，點「發放物品」。&#10;看一下底部的數量和對象，點「執行」或按 F5。</value></data>
+</root>

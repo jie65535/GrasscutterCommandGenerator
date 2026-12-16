@@ -26,6 +26,7 @@ namespace GrasscutterTools.Utils
     internal static class Logger
     {
         public static bool IsSaveLogs = false;
+        private static readonly object LogLock = new();
 
         private static readonly string LogPath = Path.Combine(Path.GetDirectoryName(Application.ExecutablePath), $"GcTools-{DateTime.Now:MMdd}.log");
 
@@ -37,19 +38,21 @@ namespace GrasscutterTools.Utils
             if (IsSaveLogs)
             {
                 Console.WriteLine($"{DateTime.Now:mm:ss.fff} {message}");
-                File.AppendAllText(LogPath, $"{DateTime.Now:mm:ss.fff} {message}{Environment.NewLine}");
+                try
+                {
+                    lock (LogLock)
+                        File.AppendAllText(LogPath, $"{DateTime.Now:mm:ss.fff} {message}{Environment.NewLine}");
+                }
+                catch (Exception error) when (error is IOException or UnauthorizedAccessException)
+                {
+                    // Logging is optional, including when the portable exe is in a read-only directory.
+                    IsSaveLogs = false;
+                }
             }
 #endif
         }
 
         private static void Write(string level, string tag, string message) => Write($"<{level}:{tag}> {message}");
-
-        //public static void Debug(string message) => Write("DEBUG", "Proxy", message);
-
-        //public static void Info(string info) => Write("INFO", "Proxy", info);
-
-        //public static void Error(Exception ex) => Write("ERROR", "Proxy", ex.ToString());
-
 
         public static void I(string tag, string info) => Write("INFO", tag, info);
 

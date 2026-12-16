@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AcceptAndFinishImmediately" xml:space="preserve"><value>Принять и сразу завершить</value></data>
+  <data name="AcceptAndFinishOnlyThisMaySkip" xml:space="preserve"><value>Взять и завершить {0}. Возможен пропуск сюжета.</value></data>
+  <data name="AcceptQuest" xml:space="preserve"><value>Принять задание</value></data>
+  <data name="AcceptToPlayPrerequisitesMayApply" xml:space="preserve"><value>Взять только {0}. Возможны условия для старта.</value></data>
+  <data name="AddedToQueue" xml:space="preserve"><value>Добавлено в очередь</value></data>
+  <data name="AllAchievements" xml:space="preserve"><value>Все достижения</value></data>
+  <data name="AllMatchingItemsMayBeRemoved" xml:space="preserve"><value>Возможно удаление всех подходящих предметов. </value></data>
+  <data name="AllRanks" xml:space="preserve"><value>Все ранги</value></data>
+  <data name="AppliesToEveryAchievementForThisPlayer" xml:space="preserve"><value>Действие затронет все достижения игрока, включая скрытые фильтром.</value></data>
+  <data name="Bow" xml:space="preserve"><value>Лук</value></data>
+  <data name="BuiltIntoLunaGCRenewed70Changing" xml:space="preserve"><value>В LunaGC-Renewed 7.0 смена стихии может сбросить созвездие Путешественника.</value></data>
+  <data name="BulkGrantsIgnoreTheCurrentSearchAnd" xml:space="preserve"><value>Массовая выдача не зависит от поиска и фильтров.</value></data>
+  <data name="Catalyst" xml:space="preserve"><value>Катализатор</value></data>
+  <data name="CharacterLoadouts" xml:space="preserve"><value>Сборки персонажа</value></data>
+  <data name="CheckTarget" xml:space="preserve"><value>Проверьте цель</value></data>
+  <data name="CheckTheCustomClearCommand" xml:space="preserve"><value>Проверьте параметры очистки</value></data>
+  <data name="CheckToSelectShiftSelectsARange" xml:space="preserve"><value>Выберите несколько  ·  Shift для диапазона</value></data>
+  <data name="Checked" xml:space="preserve"><value>Выбрано</value></data>
+  <data name="CheckedOnly" xml:space="preserve"><value>Только выбранные</value></data>
+  <data name="ChooseAnAchievement" xml:space="preserve"><value>Выберите достижение</value></data>
+  <data name="Claymore" xml:space="preserve"><value>Двуручное</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>Очистить поиск</value></data>
+  <data name="ClearSelection" xml:space="preserve"><value>Снять выбор</value></data>
+  <data name="ClickToPrepareThenPressF5" xml:space="preserve"><value>Нажмите для подготовки, затем F5. Ctrl + щелчок для запуска сразу.</value></data>
+  <data name="ClipboardBusy" xml:space="preserve"><value>Буфер обмена занят</value></data>
+  <data name="ConfirmBulkGrants" xml:space="preserve"><value>Подтвердите массовую выдачу</value></data>
+  <data name="ConfirmGrantsAndCleanup" xml:space="preserve"><value>Подтвердите выдачу и очистку</value></data>
+  <data name="ConfirmInventoryCleanup" xml:space="preserve"><value>Подтвердите очистку инвентаря</value></data>
+  <data name="Const" xml:space="preserve"><value>Созвездия</value></data>
+  <data name="CopiedID" xml:space="preserve"><value>Скопирован ID</value></data>
+  <data name="CopyID" xml:space="preserve"><value>Скопировать ID</value></data>
+  <data name="Creature" xml:space="preserve"><value>Существо</value></data>
+  <data name="Drop" xml:space="preserve"><value>Выбросить</value></data>
+  <data name="DropItem" xml:space="preserve"><value>Выбросить предмет</value></data>
+  <data name="Element" xml:space="preserve"><value>Стихия</value></data>
+  <data name="EnterASingleCommandLineFirst" xml:space="preserve"><value>Введите одну строку команды</value></data>
+  <data name="EntranceStageOrDomainID" xml:space="preserve"><value>Вход, этап или ID подземелья</value></data>
+  <data name="Give" xml:space="preserve"><value>Выдать</value></data>
+  <data name="GiveAll" xml:space="preserve"><value>Выдать всех</value></data>
+  <data name="GiveAllCharactersWeaponsAndMaterials" xml:space="preserve"><value>Выдать всех персонажей, всё оружие и материалы</value></data>
+  <data name="GiveArtifact" xml:space="preserve"><value>Выдать артефакт</value></data>
+  <data name="GiveCharacter" xml:space="preserve"><value>Выдать персонажа</value></data>
+  <data name="GiveItem" xml:space="preserve"><value>Выдать</value></data>
+  <data name="GiveWeapon" xml:space="preserve"><value>Выдать оружие</value></data>
+  <data name="GrantAchievement" xml:space="preserve"><value>Открыть достижение</value></data>
+  <data name="Grid" xml:space="preserve"><value>Сетка</value></data>
+  <data name="Hidden" xml:space="preserve"><value>Скрыто</value></data>
+  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>Начальный уровень и пробуждение</value></data>
+  <data name="ItemSaved" xml:space="preserve"><value>Запись сохранена</value></data>
+  <data name="KeepQueryAndSearchAll" xml:space="preserve"><value>Искать во всех категориях</value></data>
+  <data name="KeepSearchAndClearFilters" xml:space="preserve"><value>Искать без фильтров</value></data>
+  <data name="List" xml:space="preserve"><value>Список</value></data>
+  <data name="LocalEditingOnlyUseTheAdminPanel" xml:space="preserve"><value>Только редактирование. Введите команду в панели управления на странице подключения.</value></data>
+  <data name="Lock" xml:space="preserve"><value>Закрепить</value></data>
+  <data name="MarkOnlyAsCompleteThisMaySkip" xml:space="preserve"><value>Завершить только {0}. Возможен пропуск сюжета.</value></data>
+  <data name="MarkQuestAsComplete" xml:space="preserve"><value>Отметить как выполненное</value></data>
+  <data name="NameIDPinyinOrTool" xml:space="preserve"><value>Название, ID или инструмент</value></data>
+  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>Только новые персонажи. Уровень и созвездия задаются отдельно.</value></data>
+  <data name="NoCreaturesOrSceneObjectsFoundTry" xml:space="preserve"><value>Существа или объекты не найдены. Введите часть названия или полный ID.</value></data>
+  <data name="Object" xml:space="preserve"><value>Объект</value></data>
+  <data name="OneOfEachItemWillNotBe" xml:space="preserve"><value>По одному предмету каждого вида автоматически не сохраняется.</value></data>
+  <data name="OpenSpawnSelectTheEntryThereTo" xml:space="preserve"><value>Откройте спавн и выберите строку, чтобы изменить команду.</value></data>
+  <data name="PickUpTheItemsNearYourCharacter" xml:space="preserve"><value>Подберите предметы рядом с персонажем.</value></data>
+  <data name="Polearm" xml:space="preserve"><value>Древковое</value></data>
+  <data name="PrepareHereThenClickRunBelow" xml:space="preserve"><value>Подготовьте здесь, затем нажмите F5</value></data>
+  <data name="ReadyForReview" xml:space="preserve"><value>Проверьте перед запуском</value></data>
+  <data name="Recent" xml:space="preserve"><value>Недавнее</value></data>
+  <data name="RemoveAllMatchingInventoryItems" xml:space="preserve"><value>Удалить все подходящие предметы из инвентаря</value></data>
+  <data name="RemoveMatchingArtifacts" xml:space="preserve"><value>Удалить подходящие артефакты</value></data>
+  <data name="RemoveMatchingMaterials" xml:space="preserve"><value>Удалить подходящие материалы</value></data>
+  <data name="RemoveMatchingWeapons" xml:space="preserve"><value>Удалить подходящее оружие</value></data>
+  <data name="RequiresSwitchElement" xml:space="preserve"><value>Нужен SwitchElement ↗</value></data>
+  <data name="Reset" xml:space="preserve"><value>Сброс</value></data>
+  <data name="ResetConst" xml:space="preserve"><value>Сброс созвездий</value></data>
+  <data name="ReviewActions" xml:space="preserve"><value>Требуют проверки {1} из {0} действий</value></data>
+  <data name="RevokeAchievement" xml:space="preserve"><value>Отменить достижение</value></data>
+  <data name="SameQuestTitle" xml:space="preserve"><value>То же название</value></data>
+  <data name="Save" xml:space="preserve"><value>В избранное</value></data>
+  <data name="SaveAction" xml:space="preserve"><value>Из строки</value></data>
+  <data name="SaveAndReuse" xml:space="preserve"><value>Сохранить и повторить</value></data>
+  <data name="SavePreset" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="SaveTheExactTextInTheCommand" xml:space="preserve"><value>Сохранить текст из командной строки</value></data>
+  <data name="Saved" xml:space="preserve"><value>Избранное</value></data>
+  <data name="SavedItems" xml:space="preserve"><value>Записи</value></data>
+  <data name="ScenesDomainsAndCutscenesHaveSeparateLists" xml:space="preserve"><value>Локации, подземелья и ролики ищутся отдельно. Выберите другую вкладку.</value></data>
+  <data name="SearchAllCategories" xml:space="preserve"><value>Искать во всех разделах</value></data>
+  <data name="SearchByQuestNameObjectiveOrID" xml:space="preserve"><value>Ищите по названию, цели или ID задания. Отметьте нужные флажки для скрытых, тестовых или ещё не вышедших заданий.</value></data>
+  <data name="SearchTips" xml:space="preserve"><value>Подсказки</value></data>
+  <data name="SelectOnAnEntryToSaveIt" xml:space="preserve"><value>Нажмите ☆, чтобы сохранить запись</value></data>
+  <data name="SelectOneOrCheckSeveral" xml:space="preserve"><value>Выберите одно или отметьте несколько.</value></data>
+  <data name="SelectTheEntryAboveToUpdateThe" xml:space="preserve"><value>Выберите строку выше, чтобы обновить команду.</value></data>
+  <data name="SendBatch" xml:space="preserve"><value>Отправить</value></data>
+  <data name="ServerDefaultTarget" xml:space="preserve"><value>Цель сервера по умолчанию</value></data>
+  <data name="Set" xml:space="preserve"><value>Задать</value></data>
+  <data name="SetConst" xml:space="preserve"><value>Созвездие</value></data>
+  <data name="SetProgress" xml:space="preserve"><value>Задать прогресс</value></data>
+  <data name="SetTalent" xml:space="preserve"><value>Изменить талант</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Показать все</value></data>
+  <data name="Stats" xml:space="preserve"><value>Параметры</value></data>
+  <data name="Sword" xml:space="preserve"><value>Одноручное</value></data>
+  <data name="TargetActiveCharacter" xml:space="preserve"><value>Цель · Активный персонаж</value></data>
+  <data name="TargetAllCharacters" xml:space="preserve"><value>Цель · Все персонажи</value></data>
+  <data name="TargetSelectedCharacter" xml:space="preserve"><value>Цель · Выбранный персонаж</value></data>
+  <data name="TargetTraveler" xml:space="preserve"><value>Цель · Путешественник</value></data>
+  <data name="Teleport" xml:space="preserve"><value>Телепортация</value></data>
+  <data name="TheCurrentCommandIsUnchanged" xml:space="preserve"><value> Текущая команда не изменилась.</value></data>
+  <data name="ThePlayerGetsTheItemsDirectly" xml:space="preserve"><value>Игрок получит предметы сразу.</value></data>
+  <data name="TheServerDeterminesTheFinalScopeCancel" xml:space="preserve"><value>Состав определяет сервер. При отмене ни одна команда не будет отправлена.</value></data>
+  <data name="ThisActionIsUnavailableOnTheCurrent" xml:space="preserve"><value>Действие недоступно на этом сервере.</value></data>
+  <data name="ThisIDAppearsInTheItemList" xml:space="preserve"><value>Этот ID есть в списке предметов. Для объекта на сцене введите часть названия или ID модели.</value></data>
+  <data name="ThisIDHasNoMatchHereInventory" xml:space="preserve"><value>Такого ID нет в этом списке. У предметов и объектов мира могут быть разные ID. Состав данных зависит от версии сервера.</value></data>
+  <data name="TryAShorterNameOrAnID" xml:space="preserve"><value>Попробуйте часть названия или ID. Введите «подземелье», чтобы увидеть список подземелий.</value></data>
+  <data name="TryPartOfTheNameOrThe" xml:space="preserve"><value>Введите часть названия или полный ID. Для поиска других типов откройте общий поиск.</value></data>
+  <data name="Type" xml:space="preserve"><value>Тип</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Снять</value></data>
+  <data name="Unsave" xml:space="preserve"><value>Убрать из избранного</value></data>
+  <data name="UseAgain" xml:space="preserve"><value>Повторить</value></data>
+  <data name="UseTheOpenShenPanelForNative" xml:space="preserve"><value>Используйте панель Open-Shen для своих команд или заново выберите действие.</value></data>
+  <data name="YouCanBrowseOrEditHereThis" xml:space="preserve"><value>Можно просматривать и редактировать. Отправка в Open-Shen здесь недоступна.</value></data>
+  <data name="YourRecentlyUsedEntriesWillAppearHere" xml:space="preserve"><value>Здесь появятся недавно использованные записи</value></data>
+  <data name="FullAvatarID" xml:space="preserve"><value>Полный ID персонажа</value></data>
+  <data name="NoExactID" xml:space="preserve"><value>Точного совпадения нет</value></data>
+  <data name="SelectPartialID" xml:space="preserve"><value>Совпадает лишь часть цифр. Выберите нужную запись или продолжите вводить ID.</value></data>
+</root>

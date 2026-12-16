@@ -10,10 +10,10 @@ IS_SPRING_AUTO_USE:是否靠近神像自动回血:[0, 1]
 SPRING_AUTO_USE_PERCENT:自动回血百分比:[0, 100]
 IS_FLYABLE:是否能飞:是否拥有飞行能力的状态，例如 新玩家没风之翼不能飞行[0，1]
 IS_WEATHER_LOCKED:是否锁定天气:
-IS_GAME_TIME_LOCKED:是否锁定游戏时间:
+IS_GAME_TIME_LOCKED:锁定游戏时间:控制昼夜变化，其他计时仍可继续。
 IS_TRANSFERABLE:是否允许传送:
-MAX_STAMINA:最大耐力:玩家的最大耐力[0, 24000]
-CUR_PERSIST_STAMINA:当前使用的耐力:[0, 最大耐力]
+MAX_STAMINA:体力上限:可填 0 到 24000。只想跑步不耗体力，请用「无限体力」。修改前请记下原值，工具无法读回。
+CUR_PERSIST_STAMINA:已消耗体力:可填 0 到当前体力上限。
 CUR_TEMPORARY_STAMINA:当前临时耐力:
 PLAYER_LEVEL:玩家等级:[1, 60]
 PLAYER_EXP:玩家经验值:

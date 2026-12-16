@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionKeptReviewAfterSignIn" xml:space="preserve"><value>Action kept. Review after sign-in.</value></data>
+  <data name="ActionsDefaultToYourAccountNoTarget" xml:space="preserve"><value>Actions default to your account. No target UID needed.</value></data>
+  <data name="AdminConnection" xml:space="preserve"><value>Admin connection</value></data>
+  <data name="AdminEndpoint" xml:space="preserve"><value>Admin endpoint</value></data>
+  <data name="AdminToken" xml:space="preserve"><value>Admin token</value></data>
+  <data name="AdminTools" xml:space="preserve"><value>Admin tools</value></data>
+  <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>Already have a code? Verify it now.</value></data>
+  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>Ask the admin for the gRPC endpoint and token.</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="BottomRightOfTheGameScreen" xml:space="preserve"><value>Bottom right of the game screen</value></data>
+  <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
+  <data name="CertificateCheckFailedAskTheHostFor" xml:space="preserve"><value>Certificate check failed. Ask the host for a trusted address.</value></data>
+  <data name="CheckPlayerStatusAndCodeCooldown" xml:space="preserve"><value>Check player status and code cooldown</value></data>
+  <data name="CheckTheAddressForExampleHttp127" xml:space="preserve"><value>Check the address, for example http://127.0.0.1:443</value></data>
+  <data name="CheckTheFourDigitCodeInGame" xml:space="preserve"><value>Check the four-digit code in game.</value></data>
+  <data name="CheckTheServerAddressPortAndHTTP" xml:space="preserve"><value>Check the server, address, port and HTTP/HTTPS.</value></data>
+  <data name="CheckTheTargetPlayerBeforeRunningActions" xml:space="preserve"><value>Check the target player before running actions.</value></data>
+  <data name="ClipboardBusyTryAgain" xml:space="preserve"><value>Clipboard busy. Try again.</value></data>
+  <data name="CodeFromTheGame" xml:space="preserve"><value>Code from the game</value></data>
+  <data name="CodeSentCheckYourInGameMessages" xml:space="preserve"><value>Code sent. Check your in-game messages.</value></data>
+  <data name="ConnectToAServer" xml:space="preserve"><value>Connect to a server</value></data>
+  <data name="ConnectWithYourGameAccount" xml:space="preserve"><value>Connect with your game account</value></data>
+  <data name="Connected" xml:space="preserve"><value>Connected</value></data>
+  <data name="ConnectedNoNeedToSignInAgain" xml:space="preserve"><value>Connected. No need to sign in again.</value></data>
+  <data name="ConnectedNothingSent" xml:space="preserve"><value>Connected. Nothing sent.</value></data>
+  <data name="Connecting" xml:space="preserve"><value>Connecting…</value></data>
+  <data name="ConnectionTitle" xml:space="preserve"><value>‹  Connection</value></data>
+  <data name="Console" xml:space="preserve"><value>Console</value></data>
+  <data name="ConsoleSignInFailedCheckTheToken" xml:space="preserve"><value>Console sign-in failed. Check the token and permissions with the host.</value></data>
+  <data name="ConsoleToken" xml:space="preserve"><value>Console token</value></data>
+  <data name="CopyCommand" xml:space="preserve"><value>Copy command</value></data>
+  <data name="CouldNotSaveOnThisPCYou" xml:space="preserve"><value>Could not save on this PC. You can still connect.</value></data>
+  <data name="Disconnect" xml:space="preserve"><value>Disconnect</value></data>
+  <data name="EnterTheFourDigitCodeFromThe" xml:space="preserve"><value>Enter the four-digit code from the game.</value></data>
+  <data name="EnterTheFourDigitsFromYourIn" xml:space="preserve"><value>Enter the four digits from your in-game messages.</value></data>
+  <data name="EnterTheGameWorldThenChooseSend" xml:space="preserve"><value>Enter the game world, then choose Send code. The code arrives in game.</value></data>
+  <data name="EnterTheTargetPlayerSUIDAnd" xml:space="preserve"><value>Enter the target player's UID and connect.</value></data>
+  <data name="EnterTheTokenProvidedByTheServer" xml:space="preserve"><value>Enter the token provided by the server owner.</value></data>
+  <data name="EnterTheUIDAtTheBottomRight" xml:space="preserve"><value>Enter the UID at the bottom right of the game. No console token is needed. Testing the address won’t send a code.</value></data>
+  <data name="EnterTheUIDShownInTheGame" xml:space="preserve"><value>Enter the UID shown in the game.</value></data>
+  <data name="FindConsole" xml:space="preserve"><value>1. Hosting the server? Find the console window showing the server log.</value></data>
+  <data name="FourDigits" xml:space="preserve"><value>4 digits</value></data>
+  <data name="GivingItemsOrCharactersRequiresPermission" xml:space="preserve"><value>Giving items or characters requires permission</value></data>
+  <data name="HTTPIsUnencryptedAskTheHostFor" xml:space="preserve"><value>HTTP is unencrypted. Ask the host for HTTPS.</value></data>
+  <data name="HostingByDefaultConsoleTokenIsInPlugins" xml:space="preserve"><value>Hosting? By default, consoleToken is in plugins/opencommand-plugin/config.json under the server folder.</value></data>
+  <data name="HostingOpenSetupGuide" xml:space="preserve"><value>Hosting? Open setup guide</value></data>
+  <data name="HowToGrantAccess" xml:space="preserve"><value>How to grant access</value></data>
+  <data name="ImportInventoryGOOD" xml:space="preserve"><value>Import inventory  ·  GOOD</value></data>
+  <data name="InGameCode" xml:space="preserve"><value>In-game code</value></data>
+  <data name="KeepThisFormAndYourSavedServers" xml:space="preserve"><value>Keep this form and your saved servers.</value></data>
+  <data name="MyInGameUID" xml:space="preserve"><value>My in-game UID</value></data>
+  <data name="NoOpenCommandResponseCheckThePluginAddress" xml:space="preserve"><value>No OpenCommand response. Check the plugin address, port and version.</value></data>
+  <data name="OnSomeoneElseSServerTellThe" xml:space="preserve"><value>On someone else's server? Tell the host your in-game UID and what you tried to do so they can check your permissions.</value></data>
+  <data name="Online" xml:space="preserve"><value>Online </value></data>
+  <data name="PermissionDenied" xml:space="preserve"><value>Permission denied</value></data>
+  <data name="PlayerOfflineSignInToTheGame" xml:space="preserve"><value>Player offline. Sign in to the game and check your UID and server.</value></data>
+  <data name="PlayerVerificationFailedRequestANewCode" xml:space="preserve"><value>Player verification failed. Request a new code.</value></data>
+  <data name="PluginAvailable" xml:space="preserve"><value>Plugin available</value></data>
+  <data name="ReadyChooseSendCodeToContinue" xml:space="preserve"><value>Ready. Choose Send code to continue.</value></data>
+  <data name="Reconnect" xml:space="preserve"><value>Reconnect</value></data>
+  <data name="ReconnectDirectlyOrChooseUseANew" xml:space="preserve"><value>Reconnect directly or choose Use a new code.</value></data>
+  <data name="Region" xml:space="preserve"><value>Region</value></data>
+  <data name="RegionAndCertificate" xml:space="preserve"><value>Region and certificate</value></data>
+  <data name="RequestDeclinedUnsent" xml:space="preserve"><value>Request {0} declined, {1} unsent</value></data>
+  <data name="Resend" xml:space="preserve"><value>Resend</value></data>
+  <data name="ResendInS" xml:space="preserve"><value>Resend in {0}s</value></data>
+  <data name="Review" xml:space="preserve"><value>Review</value></data>
+  <data name="RunPermissionCommand" xml:space="preserve"><value>2. Check the UID, paste the command into the console and press Enter. The account keeps this permission. Once granted, retry only unfinished actions.</value></data>
+  <data name="SavedServers" xml:space="preserve"><value>Saved servers</value></data>
+  <data name="SecureConnectionFailedCheckTheCertificateHost" xml:space="preserve"><value>Secure connection failed. Check the certificate, host name and HTTP/2 support.</value></data>
+  <data name="SendCode" xml:space="preserve"><value>Send code</value></data>
+  <data name="ServerAddress" xml:space="preserve"><value>Server address</value></data>
+  <data name="ServerType" xml:space="preserve"><value>Server type</value></data>
+  <data name="SessionExpiredSignInAgain" xml:space="preserve"><value>Session expired. Sign in again.</value></data>
+  <data name="SessionRestoredTheNextActionChecksExpiry" xml:space="preserve"><value>Session restored. The next action checks expiry.</value></data>
+  <data name="SignInWith" xml:space="preserve"><value>Sign in with</value></data>
+  <data name="TargetUID" xml:space="preserve"><value>Target UID</value></data>
+  <data name="TargetUidShort" xml:space="preserve"><value>Target UID</value></data>
+  <data name="TeleportingRequiresPermission" xml:space="preserve"><value>Teleporting requires permission</value></data>
+  <data name="Test" xml:space="preserve"><value>Test</value></data>
+  <data name="TestAddress" xml:space="preserve"><value>Test address</value></data>
+  <data name="TheMissingPermissionIsUnclearCheckThe" xml:space="preserve"><value>The missing permission is unclear. Check the target UID, then choose View reply.</value></data>
+  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>The server needs the OpenCommand plugin. Try the default address for a local server or ask the host for the plugin address.</value></data>
+  <data name="TimedOutCheckTheServerAddressAnd" xml:space="preserve"><value>Timed out. Check the server, address and port.</value></data>
+  <data name="TrustedCAFile" xml:space="preserve"><value>Trusted CA file</value></data>
+  <data name="TryAgainInS" xml:space="preserve"><value>Try again in {0} s</value></data>
+  <data name="UseANewCode" xml:space="preserve"><value>Use a new code</value></data>
+  <data name="UseConsoleTokenFromThePluginConfigKeep" xml:space="preserve"><value>Use consoleToken from the plugin config. Keep it out of chats and screenshots.</value></data>
+  <data name="UseHTTPSRemotelyAddTheCAFor" xml:space="preserve"><value>Use HTTPS remotely. Add the CA for a private certificate.</value></data>
+  <data name="UseThisIfYourHostGaveYou" xml:space="preserve"><value>Use this if your host gave you a consoleToken.</value></data>
+  <data name="UsingAConsoleToken" xml:space="preserve"><value>Using a console token</value></data>
+  <data name="VerifyAndConnect" xml:space="preserve"><value>Verify and connect</value></data>
+  <data name="VerifyAndConnectHelp" xml:space="preserve"><value>Enter the four-digit code from the game and choose Verify and connect. Actions default to your account.</value></data>
+  <data name="ViewReply" xml:space="preserve"><value>View reply</value></data>
+  <data name="WaitBeforeRequestingAnotherCodeCheckThe" xml:space="preserve"><value>Wait before requesting another code. Check the previous message in game.</value></data>
+  <data name="YourAccountLacksPermissionForThisAction" xml:space="preserve"><value>Your account lacks permission for this action</value></data>
+</root>

@@ -1,0 +1,93 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Keep the optional gRPC transport out of the executable's startup path. Restore
+       exact versions but suppress native copy targets and deployment sidecars. -->
+  <ItemGroup>
+    <EmbeddedResource Include="Resources\OpenShen.Notices.txt" LogicalName="GrasscutterTools.ShenNotices" />
+    <PackageReference Include="Google.Protobuf" Version="[3.33.5]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="Mono.Cecil" Version="[0.11.5]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="Http2DotNet" Version="[0.8.0]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="Http2DotNet.Hpack" Version="[0.8.0]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="[1.1.0]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="System.Threading.Tasks.Extensions" Version="[4.5.4]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Condition="'$(ShenTestServer)' == 'true'" Include="Grpc.Core" Version="[2.46.6]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Condition="'$(ShenTestServer)' == 'true'" Include="Grpc.Core.Api" Version="[2.46.6]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="System.Memory" Version="[4.5.5]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="System.Buffers" Version="[4.5.1]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="System.Numerics.Vectors" Version="[4.5.0]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+    <PackageReference Include="System.Runtime.CompilerServices.Unsafe" Version="[6.0.0]" GeneratePathProperty="true" PrivateAssets="all" ExcludeAssets="all" />
+  </ItemGroup>
+  <!-- WPF's temporary compilation already inherits resolved references from
+       the outer build. Its synthetic project has no NuGet-generated properties. -->
+  <ItemGroup Condition="'$(PkgHttp2DotNet)' != ''">
+    <ShenLibrary Include="$(PkgGoogle_Protobuf)\lib\net45\Google.Protobuf.dll" />
+    <ShenUnsigned Include="$(PkgHttp2DotNet)\lib\netstandard1.4\Http2.dll;$(PkgHttp2DotNet_Hpack)\lib\netstandard1.4\Hpack.dll" />
+    <ShenLibrary Include="$(PkgMicrosoft_Extensions_Logging_Abstractions)\lib\netstandard1.1\Microsoft.Extensions.Logging.Abstractions.dll;$(PkgSystem_Threading_Tasks_Extensions)\lib\net461\System.Threading.Tasks.Extensions.dll" />
+    <ShenLibrary Include="$(PkgSystem_Memory)\lib\net461\System.Memory.dll;$(PkgSystem_Buffers)\lib\net461\System.Buffers.dll" />
+    <ShenLibrary Include="$(PkgSystem_Numerics_Vectors)\lib\net46\System.Numerics.Vectors.dll;$(PkgSystem_Runtime_CompilerServices_Unsafe)\lib\net461\System.Runtime.CompilerServices.Unsafe.dll" />
+    <Reference Include="@(ShenLibrary)" Private="false" />
+    <Reference Include="System.Runtime;System.IO;System.Threading.Tasks" />
+  </ItemGroup>
+  <!-- Only the isolated integration tests host a reference gRPC server. -->
+  <ItemGroup Condition="'$(ShenTestServer)' == 'true' and '$(PkgGrpc_Core)' != ''">
+    <Reference Include="$(PkgGrpc_Core)\lib\net45\Grpc.Core.dll;$(PkgGrpc_Core_Api)\lib\net45\Grpc.Core.Api.dll" Private="true" />
+    <None Include="$(PkgGrpc_Core)\runtimes\win-x64\native\grpc_csharp_ext.x64.dll">
+      <Link>grpc_csharp_ext.x64.dll</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+  <!-- Our net48 executable is strong-named. Sign local copies of both upstream
+       assemblies together so Http2 references the signed Hpack as well. -->
+  <UsingTask TaskName="SignHttp2Dependencies" TaskFactory="RoslynCodeTaskFactory" AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Libraries ParameterType="Microsoft.Build.Framework.ITaskItem[]" Required="true" />
+      <KeyFile Required="true" />
+      <Destination Required="true" />
+    </ParameterGroup>
+    <Task>
+      <Reference Include="$(PkgMono_Cecil)\lib\net40\Mono.Cecil.dll" />
+      <Using Namespace="Mono.Cecil" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Linq" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        var key = new System.Reflection.StrongNameKeyPair(File.ReadAllBytes(KeyFile));
+        var names = Libraries.Select(x => Path.GetFileNameWithoutExtension(x.ItemSpec)).ToArray();
+        Directory.CreateDirectory(Destination);
+        foreach (var input in Libraries)
+        {
+            using (var assembly = AssemblyDefinition.ReadAssembly(input.ItemSpec))
+            {
+                foreach (var reference in assembly.MainModule.AssemblyReferences.Where(r => names.Contains(r.Name)))
+                    reference.PublicKey = key.PublicKey;
+                assembly.Write(Path.Combine(Destination, Path.GetFileName(input.ItemSpec)),
+                    new WriterParameters { StrongNameKeyPair = key });
+            }
+        }
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="SignShenLibraries" Inputs="$(MSBuildThisFileFullPath);$(AssemblyOriginatorKeyFile);@(ShenUnsigned)"
+          Outputs="@(ShenUnsigned->'$(IntermediateOutputPath)ShenSigned\%(Filename)%(Extension)')">
+    <SignHttp2Dependencies Libraries="@(ShenUnsigned)" KeyFile="$(AssemblyOriginatorKeyFile)" Destination="$(IntermediateOutputPath)ShenSigned" />
+  </Target>
+  <Target Name="ReferenceShenLibraries" DependsOnTargets="SignShenLibraries">
+    <ItemGroup>
+      <ShenSigned Include="@(ShenUnsigned->'$(IntermediateOutputPath)ShenSigned\%(Filename)%(Extension)')" />
+      <ShenLibrary Include="@(ShenSigned)" />
+      <Reference Include="@(ShenSigned)" Private="false" />
+      <FileWrites Include="@(ShenSigned)" />
+    </ItemGroup>
+  </Target>
+  <Target Name="PrepareShenLibrary" BeforeTargets="PrepareForBuild" Condition="'$(PkgHttp2DotNet)' != ''">
+    <ItemGroup>
+      <EmbeddedResource Include="$(IntermediateOutputPath)Shen.zip" LogicalName="GrasscutterTools.Shen" />
+    </ItemGroup>
+  </Target>
+  <Target Name="PackageShenLibrary" DependsOnTargets="ReferenceShenLibraries" BeforeTargets="PrepareShenLibrary" Condition="'$(PkgHttp2DotNet)' != ''" Inputs="$(MSBuildThisFileFullPath);@(ShenLibrary)" Outputs="$(IntermediateOutputPath)Shen.zip">
+    <RemoveDir Directories="$(IntermediateOutputPath)Shen" />
+    <Copy SourceFiles="@(ShenLibrary)" DestinationFolder="$(IntermediateOutputPath)Shen" />
+    <ZipDirectory SourceDirectory="$(IntermediateOutputPath)Shen" DestinationFile="$(IntermediateOutputPath)Shen.zip" Overwrite="true" />
+    <ItemGroup>
+      <FileWrites Include="$(IntermediateOutputPath)Shen.zip;@(ShenLibrary->'$(IntermediateOutputPath)Shen\%(Filename)%(Extension)')" />
+    </ItemGroup>
+  </Target>
+</Project>

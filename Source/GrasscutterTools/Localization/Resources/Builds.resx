@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AllTypes" xml:space="preserve"><value>全部类型</value></data>
+  <data name="Apply" xml:space="preserve"><value>套用</value></data>
+  <data name="ArtifactPresets" xml:space="preserve"><value>圣遗物方案</value></data>
+  <data name="BackToLoadoutEsc" xml:space="preserve"><value>返回当前配装  ·  Esc</value></data>
+  <data name="Change" xml:space="preserve"><value>更换</value></data>
+  <data name="ChangeCharacter" xml:space="preserve"><value>切换角色</value></data>
+  <data name="CharacterExcluded" xml:space="preserve"><value>不重复发放角色</value></data>
+  <data name="CharacterLoadout" xml:space="preserve"><value>角色配装</value></data>
+  <data name="CheckWhatYouWantPickABuild" xml:space="preserve"><value>勾选要获取的内容，点击右侧方案即可切换。</value></data>
+  <data name="CheckedItemsOnly" xml:space="preserve"><value>只发放勾选项</value></data>
+  <data name="ChooseABuild" xml:space="preserve"><value>选择搭配</value></data>
+  <data name="ChooseACharacter" xml:space="preserve"><value>给谁配装？</value></data>
+  <data name="ChooseArtifacts" xml:space="preserve"><value>手动选择圣遗物</value></data>
+  <data name="CommandPreview" xml:space="preserve"><value>命令预览</value></data>
+  <data name="Community" xml:space="preserve"><value>社区配装</value></data>
+  <data name="CopyTheCommandForTheActiveCharacter" xml:space="preserve"><value>复制插件命令。需要服务器安装 CharacterBuilder 并有同名方案，作用于当前出战角色。</value></data>
+  <data name="Current" xml:space="preserve"><value>当前</value></data>
+  <data name="Customize" xml:space="preserve"><value>自定义</value></data>
+  <data name="Draft" xml:space="preserve"><value>草稿</value></data>
+  <data name="DraftsOnlyAfterRunningTheCommandsEquip" xml:space="preserve"><value>仅加入队列。执行后发放物品，需在游戏中手动装备。</value></data>
+  <data name="EditLevelsAndGearImportSaveOr" xml:space="preserve"><value>调整等级和装备，或导入、保存与分享方案。</value></data>
+  <data name="EnterToChoose" xml:space="preserve"><value>回车选择</value></data>
+  <data name="ExportFive20ArtifactsWithMainStats" xml:space="preserve"><value>导出五件 +20 且含主词条的圣遗物，不含角色与武器设置</value></data>
+  <data name="ImportAndReplaceMatchingCommunityBuildsPersonal" xml:space="preserve"><value>导入并替换同角色的同名社区方案？个人方案不受影响。</value></data>
+  <data name="IncludeCharacter" xml:space="preserve"><value>发放角色</value></data>
+  <data name="InvalidFormat" xml:space="preserve"><value>格式不兼容</value></data>
+  <data name="LevelAbove20" xml:space="preserve"><value>强化超过 +20</value></data>
+  <data name="LoadingBuilds" xml:space="preserve"><value>正在准备配装…</value></data>
+  <data name="Loadouts" xml:space="preserve"><value>角色配装</value></data>
+  <data name="MainStat" xml:space="preserve"><value>主词条</value></data>
+  <data name="NewLoadout" xml:space="preserve"><value>新建方案</value></data>
+  <data name="NoAutoRunEquipItemsInGame" xml:space="preserve"><value>不会自动执行，装备需在游戏中穿戴。</value></data>
+  <data name="NoBuildsForThisCharacterYetGet" xml:space="preserve"><value>这个角色还没有现成的搭配。可以先获取角色和武器，也可以手动挑选圣遗物。</value></data>
+  <data name="NoBuildsYetImportBuildsJson" xml:space="preserve"><value>暂无方案，可导入 builds.json</value></data>
+  <data name="NoUIDSpecified" xml:space="preserve"><value>未指定 UID</value></data>
+  <data name="NoUsableFivePieceBuildsCheckCharacter" xml:space="preserve"><value>没有可用的五件套，请检查角色名、部位和词条。</value></data>
+  <data name="None" xml:space="preserve"><value>不添加</value></data>
+  <data name="OnlyCheckedItemsAreIncluded" xml:space="preserve"><value>只准备勾选的项目，可随时恢复。</value></data>
+  <data name="OverFourSubstats" xml:space="preserve"><value>超过四条副属性</value></data>
+  <data name="Prepare" xml:space="preserve"><value>准备发放</value></data>
+  <data name="QuickSetup" xml:space="preserve"><value>快速配装</value></data>
+  <data name="Random" xml:space="preserve"><value>随机</value></data>
+  <data name="RandomMainStatOmitsSubstatsFromThe" xml:space="preserve"><value>随机主词条时，命令不含副词条。</value></data>
+  <data name="RenameToSaveACopy" xml:space="preserve"><value>修改名称可另存一份</value></data>
+  <data name="ReplaceTheFiveArtifactsAndKeepCharacter" xml:space="preserve"><value>替换五件圣遗物，保留角色和武器设置</value></data>
+  <data name="ReplaceTheInputPressF5To" xml:space="preserve"><value>替换命令栏内容，按 F5 执行</value></data>
+  <data name="ReplaceThisLoadout" xml:space="preserve"><value>覆盖同名方案吗？</value></data>
+  <data name="Review" xml:space="preserve"><value>核对清单</value></data>
+  <data name="SaveLoadout" xml:space="preserve"><value>保存方案</value></data>
+  <data name="SavePresetsOnTheArtifactsPagePick" xml:space="preserve"><value>在圣遗物页保存预设，每个部位可选一件。</value></data>
+  <data name="SelectAtLeastOneItem" xml:space="preserve"><value>请至少选择一项。</value></data>
+  <data name="SomeItemsInThisLoadoutAreUnavailable" xml:space="preserve"><value>当前资源不支持此方案，请检查角色、武器和圣遗物。</value></data>
+  <data name="Substats" xml:space="preserve"><value>副词条</value></data>
+  <data name="TargetOrCommandsChangedReviewAgain" xml:space="preserve"><value>目标或命令已变化，请重新核对。</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>不可用</value></data>
+  <data name="UnknownCharacter" xml:space="preserve"><value>角色不明确</value></data>
+  <data name="UpdateCommunityBuildsImportsAndPersonalLoadouts" xml:space="preserve"><value>更新社区库？保留本地导入和个人方案。</value></data>
+  <data name="UsableBuildsSkipped" xml:space="preserve"><value>可用方案 {0} 套，跳过 {1} 套。</value></data>
+  <data name="WeaponMismatch" xml:space="preserve"><value>武器不匹配</value></data>
+</root>

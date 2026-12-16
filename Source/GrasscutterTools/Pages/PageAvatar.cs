@@ -68,21 +68,7 @@ namespace GrasscutterTools.Pages
         /// <param name="level">等级</param>
         private void GenAvatar(int level, int constellation, int skillLevel)
         {
-            if (CommandVersion.Check(CommandVersion.V1_4_1))
-            {
-                int avatarId = GameData.Avatars.Ids[CmbAvatar.SelectedIndex];
-                SetCommand("/give", $"{avatarId} lv{level} c{constellation} sl{skillLevel}");
-            }
-            else if (CommandVersion.Check(CommandVersion.V1_2_2))
-            {
-                int avatarId = GameData.Avatars.Ids[CmbAvatar.SelectedIndex];
-                SetCommand("/give", $"{avatarId} lv{level} c{constellation}");
-            }
-            else
-            {
-                int avatarId = GameData.Avatars.Ids[CmbAvatar.SelectedIndex] - 1000 + 10000000;
-                SetCommand("/givechar", $"{avatarId} {level}");
-            }
+            QuickCommands.Avatar(SetCommand, GameData.Avatars.Ids[CmbAvatar.SelectedIndex], level, constellation, skillLevel);
         }
 
         /// <summary>
@@ -92,13 +78,12 @@ namespace GrasscutterTools.Pages
         /// <param name="e"></param>
         private void BtnGiveAllChar_Click(object sender, EventArgs e)
         {
-            var level = NUDAvatarLevel.Value;
-            var constellation = NUDAvatarConstellation.Value;
-            var skillLevel = NUDAvatarSkillLevel.Value;
-            if (CommandVersion.Check(CommandVersion.V1_4_1))
-                SetCommand("/give avatars", $"lv{level} c{constellation} sl{skillLevel}");
-            else
-                SetCommand("/give avatars", $"lv{level} c{constellation}");
+            GiveAllCharacters((int)NUDAvatarLevel.Value, (int)NUDAvatarConstellation.Value, (int)NUDAvatarSkillLevel.Value);
+        }
+
+        internal void GiveAllCharacters(int level, int constellation, int skillLevel)
+        {
+            SetCommand("/give avatars", $"lv{level} c{constellation} sl{skillLevel}");
         }
 
         #endregion -- 获取角色 --
@@ -123,8 +108,13 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void CmbSwitchElement_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (CmbSwitchElement.SelectedIndex == -1 || CmbSwitchElement.SelectedIndex >= Elements.Length) return;
-            SetCommand("/se", Elements[CmbSwitchElement.SelectedIndex]);
+            SetTravellerElement(CmbSwitchElement.SelectedIndex);
+        }
+
+        internal void SetTravellerElement(int index)
+        {
+            if (index < 0 || index >= Elements.Length) return;
+            SetCommand("/se", Elements[index]);
         }
 
         #endregion -- 切换主角元素 --
@@ -156,7 +146,7 @@ namespace GrasscutterTools.Pages
             LblStatPercent.Visible = stat.Percent;
             LblStatTip.Text = stat.Tip;
 
-            SetCommand("/setstats", $"{stat.ArgName} {NUDStat.Value}{(stat.Percent ? "%" : "")}");
+            SetStat(stat, NUDStat.Value, StatAction.Set);
         }
 
         /// <summary>
@@ -165,7 +155,7 @@ namespace GrasscutterTools.Pages
         private void BtnLockStat_Click(object sender, EventArgs e)
         {
             var stat = SetStatsCommand.Stats[CmbStat.SelectedIndex];
-            SetCommand("/setstats", $"lock {stat.ArgName} {NUDStat.Value}{(stat.Percent ? "%" : "")}");
+            SetStat(stat, NUDStat.Value, StatAction.Lock);
         }
 
         /// <summary>
@@ -174,7 +164,20 @@ namespace GrasscutterTools.Pages
         private void BtnUnlockStat_Click(object sender, EventArgs e)
         {
             var stat = SetStatsCommand.Stats[CmbStat.SelectedIndex];
-            SetCommand("/setstats", $"unlock {stat.ArgName}");
+            SetStat(stat, NUDStat.Value, StatAction.Unlock);
+        }
+
+        internal enum StatAction { Set, Lock, Unlock }
+
+        internal void SetStat(SetStatsCommand.Stat stat, decimal value, StatAction action)
+        {
+            string args = $"{stat.ArgName} {value}{(stat.Percent ? "%" : "")}";
+            SetCommand("/setstats", action switch
+            {
+                StatAction.Lock => "lock " + args,
+                StatAction.Unlock => "unlock " + stat.ArgName,
+                _ => args
+            });
         }
 
         #endregion -- 设置角色属性 --
@@ -186,8 +189,10 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LnkSetTalentClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            SetCommand("/talent", $"{(sender as LinkLabel).Tag} {NUDTalentLevel.Value}");
+            SetTalent((string)((LinkLabel)sender).Tag, (int)NUDTalentLevel.Value);
         }
+
+        internal void SetTalent(string target, int level) => SetCommand("/talent", $"{target} {level}");
 
         #endregion -- 设置技能等级 --
 
@@ -198,10 +203,15 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LnkSetConst_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            if (NUDSetConstellation.Value >= 0)
-                SetCommand("/setConst", $"{NUDSetConstellation.Value}" + (sender == LnkSetAllConst ? " all" : string.Empty));
+            SetConstellation((int)NUDSetConstellation.Value, sender == LnkSetAllConst);
+        }
+
+        internal void SetConstellation(int value, bool all)
+        {
+            if (value >= 0)
+                SetCommand("/setConst", $"{value}" + (all ? " all" : string.Empty));
             else
-                SetCommand("/resetConst", (sender == LnkSetAllConst ? "all" : string.Empty));
+                SetCommand("/resetConst", all ? "all" : string.Empty);
         }
 
         #endregion -- 设置命座 --

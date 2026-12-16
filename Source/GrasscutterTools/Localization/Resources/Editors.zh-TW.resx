@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Active" xml:space="preserve"><value>進行中</value></data>
+  <data name="Activities" xml:space="preserve"><value>活動庫</value></data>
+  <data name="ActivityID" xml:space="preserve"><value>活動 ID</value></data>
+  <data name="ActivityType" xml:space="preserve"><value>活動類型</value></data>
+  <data name="AddToSchedule" xml:space="preserve"><value>加入排程</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>所有類型</value></data>
+  <data name="ApplyProduct" xml:space="preserve"><value>套用商品</value></data>
+  <data name="ApplyProductChanges" xml:space="preserve"><value>套用目前商品的變更嗎？</value></data>
+  <data name="ApplyThisDraftToTheSchedule" xml:space="preserve"><value>先套用編輯內容到排程？</value></data>
+  <data name="Auto" xml:space="preserve"><value>產生</value></data>
+  <data name="Browse" xml:space="preserve"><value>瀏覽…</value></data>
+  <data name="BuyLimit" xml:space="preserve"><value>限購</value></data>
+  <data name="CheckActivityIDTypeAndScheduleID" xml:space="preserve"><value>請檢查活動 ID、類型和排程 ID</value></data>
+  <data name="CheckDates" xml:space="preserve"><value>請檢查起訖日期</value></data>
+  <data name="ChooseAnItem" xml:space="preserve"><value>選擇物品</value></data>
+  <data name="ChooseAnItemThenApply" xml:space="preserve"><value>選擇物品後套用商品</value></data>
+  <data name="ChooseDate" xml:space="preserve"><value>選擇日期</value></data>
+  <data name="ChooseTheResourcesFolderContainingTextMap" xml:space="preserve"><value>請先選擇 resources 資料夾，裡面應該看得到 TextMap。</value></data>
+  <data name="ChooseTheResourcesFolderContainingTextMapAnd" xml:space="preserve"><value>選擇看得到 TextMap 的 resources 資料夾，按 Enter 載入。</value></data>
+  <data name="ClearInput" xml:space="preserve"><value>清除輸入</value></data>
+  <data name="ClearShop" xml:space="preserve"><value>清空商店</value></data>
+  <data name="ConditionIDsCommaSeparated" xml:space="preserve"><value>條件 ID（以逗號分隔）</value></data>
+  <data name="Copied" xml:space="preserve"><value>已複製</value></data>
+  <data name="CopyHash" xml:space="preserve"><value>複製 Hash</value></data>
+  <data name="CopyID" xml:space="preserve"><value>複製 ID</value></data>
+  <data name="CopyText" xml:space="preserve"><value>複製文字</value></data>
+  <data name="CostItem" xml:space="preserve"><value>消耗物品</value></data>
+  <data name="CouldnTOpenTheFolderPickerPaste" xml:space="preserve"><value>無法開啟資料夾視窗。可以直接把路徑貼到輸入框裡。</value></data>
+  <data name="CreateAShopOrOpenAnExisting" xml:space="preserve"><value>建立商店設定，或開啟現有檔案</value></data>
+  <data name="CustomShop" xml:space="preserve"><value>自訂商店</value></data>
+  <data name="Daily" xml:space="preserve"><value>每天</value></data>
+  <data name="Days" xml:space="preserve"><value> 天</value></data>
+  <data name="DiscardChangesToThisProduct" xml:space="preserve"><value>放棄目前商品的變更嗎？</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>建立副本</value></data>
+  <data name="Ended" xml:space="preserve"><value>已結束</value></data>
+  <data name="Ends" xml:space="preserve"><value>結束日期</value></data>
+  <data name="EndsLocalTime" xml:space="preserve"><value>結束時間 · 本機</value></data>
+  <data name="FileChangedOnDiskSaveAsA" xml:space="preserve"><value>原始檔案已變更，請另存新檔。</value></data>
+  <data name="Goods" xml:space="preserve"><value>商品</value></data>
+  <data name="Item" xml:space="preserve"><value>販售物品</value></data>
+  <data name="Load" xml:space="preserve"><value>載入</value></data>
+  <data name="Loading" xml:space="preserve"><value>讀取中…</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>讀取文字中…</value></data>
+  <data name="MaxLevel" xml:space="preserve"><value>最高等級</value></data>
+  <data name="MinLevel" xml:space="preserve"><value>最低等級</value></data>
+  <data name="Monthly" xml:space="preserve"><value>每月</value></data>
+  <data name="NameOrID" xml:space="preserve"><value>活動名稱或 ID</value></data>
+  <data name="Never" xml:space="preserve"><value>不重新整理</value></data>
+  <data name="New" xml:space="preserve"><value>＋ 新增</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>無符合的商品</value></data>
+  <data name="NoMatchingActivities" xml:space="preserve"><value>沒有符合的活動</value></data>
+  <data name="NoMatchingProducts" xml:space="preserve"><value>沒有符合的商品</value></data>
+  <data name="NoMatchingShops" xml:space="preserve"><value>沒有符合的商店</value></data>
+  <data name="NoMatchingText" xml:space="preserve"><value>沒有符合的文字</value></data>
+  <data name="NoTextForThisLanguageTryAnother" xml:space="preserve"><value>找不到此語言的文字，請切換語言</value></data>
+  <data name="OpenAFileOrSelectAnActivity" xml:space="preserve"><value>開啟設定檔，或選擇左側活動加入排程。</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>開啟設定</value></data>
+  <data name="PasteAFolderPathAndPressEnter" xml:space="preserve"><value>貼上資料夾路徑，按 Enter</value></data>
+  <data name="ProductID" xml:space="preserve"><value>商品 ID</value></data>
+  <data name="Refresh" xml:space="preserve"><value>重新整理週期</value></data>
+  <data name="RefreshParameter" xml:space="preserve"><value>重新整理參數</value></data>
+  <data name="Regex" xml:space="preserve"><value>正規表示式</value></data>
+  <data name="Reset" xml:space="preserve"><value>重設</value></data>
+  <data name="ResourcesFolder" xml:space="preserve"><value>選擇資源目錄</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>另存新檔</value></data>
+  <data name="SaveChangesToTheFile" xml:space="preserve"><value>要儲存檔案和商品變更嗎？</value></data>
+  <data name="SaveChangesToThisFile" xml:space="preserve"><value>儲存目前檔案的變更？</value></data>
+  <data name="SaveFile" xml:space="preserve"><value>儲存檔案</value></data>
+  <data name="Schedule" xml:space="preserve"><value>活動排程</value></data>
+  <data name="ScheduleID" xml:space="preserve"><value>排程 ID</value></data>
+  <data name="FileLoaded" xml:space="preserve"><value>已載入檔案</value></data>
+  <data name="FileUnchanged" xml:space="preserve"><value>沒有變更，檔案維持原樣。</value></data>
+  <data name="FileSavedLocally" xml:space="preserve"><value>檔案已儲存，請讓伺服器重新讀取。</value></data>
+  <data name="ShopImported" xml:space="preserve"><value>已匯入，請另存為 Shop.json 後再使用。</value></data>
+  <data name="ScheduleUpdatedSaveTheFileToKeep" xml:space="preserve"><value>排程已更新，尚未儲存至檔案。</value></data>
+  <data name="Search" xml:space="preserve"><value>搜尋</value></data>
+  <data name="SearchByNameOrId" xml:space="preserve"><value>依名稱或 ID 搜尋</value></data>
+  <data name="SearchTextHashOrID" xml:space="preserve"><value>搜尋文字、Hash 或 ID</value></data>
+  <data name="Searching" xml:space="preserve"><value>搜尋中…</value></data>
+  <data name="SelectAProduct" xml:space="preserve"><value>請選擇一件商品</value></data>
+  <data name="SelectAShop" xml:space="preserve"><value>請選擇一家商店</value></data>
+  <data name="SelectTheExistingActivityInTheSchedule" xml:space="preserve"><value>此 ID 已存在，請從右側排程選取。</value></data>
+  <data name="Shops" xml:space="preserve"><value>商店</value></data>
+  <data name="Starts" xml:space="preserve"><value>開始日期</value></data>
+  <data name="StartsLocalTime" xml:space="preserve"><value>開始時間 · 本機</value></data>
+  <data name="Text" xml:space="preserve"><value>文字</value></data>
+  <data name="TextMapNotFoundIfYouOpenedTextMap" xml:space="preserve"><value>這裡找不到 TextMap。如果已經進了 TextMap，請回上一層選 resources。</value></data>
+  <data name="ThatProductIDIsInUseChoose" xml:space="preserve"><value>商品 ID 已存在，請更換 ID。</value></data>
+  <data name="TheSourceIsImportedOrChangedOn" xml:space="preserve"><value>來源檔案為匯入格式或已被修改，請另存新檔。</value></data>
+  <data name="UnappliedProductChanges" xml:space="preserve"><value>商品尚未套用</value></data>
+  <data name="UnsavedFileChanges" xml:space="preserve"><value>檔案尚未儲存</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>未開始</value></data>
+  <data name="Update" xml:space="preserve"><value>更新排程</value></data>
+  <data name="Weekly" xml:space="preserve"><value>每週</value></data>
+</root>

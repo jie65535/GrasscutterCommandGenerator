@@ -88,7 +88,7 @@
             this.LnkAttackInfusedWithItem = new System.Windows.Forms.LinkLabel();
             this.TCSpawnItems = new System.Windows.Forms.TabControl();
             this.TPSpawnItems = new System.Windows.Forms.TabPage();
-            this.ListEntity = new System.Windows.Forms.ListBox();
+            this.ListEntity = new ResourceListBox();
             this.PanelEntityFilterBar = new System.Windows.Forms.Panel();
             this.LblClearFilter = new System.Windows.Forms.Label();
             this.TxtEntityFilter = new System.Windows.Forms.TextBox();
@@ -893,7 +893,7 @@
         private System.Windows.Forms.LinkLabel LnkAttackInfusedWithItem;
         private System.Windows.Forms.TabControl TCSpawnItems;
         private System.Windows.Forms.TabPage TPSpawnItems;
-        private System.Windows.Forms.ListBox ListEntity;
+        private ResourceListBox ListEntity;
         private System.Windows.Forms.Panel PanelEntityFilterBar;
         private System.Windows.Forms.TextBox TxtEntityFilter;
         private System.Windows.Forms.ComboBox CmbFilterEntity;

@@ -78,6 +78,8 @@ namespace GrasscutterTools.Forms
             Banners = new Dictionary<int, List<DropData>>();
         }
 
+        private readonly Core.Storage.EditorFile document = new();
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
@@ -85,12 +87,12 @@ namespace GrasscutterTools.Forms
             {
                 // 加载文件路径
                 var path = Settings.Default.DropJsonPath;
-                TxtDropJsonPath.Text = path;
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     LoadBanners(path);
             }
             catch (Exception ex)
             {
+                TxtDropJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -98,7 +100,7 @@ namespace GrasscutterTools.Forms
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             // 保存文件路径
-            Settings.Default.DropJsonPath = TxtDropJsonPath.Text;
+            Settings.Default.DropJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -124,7 +126,7 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = TxtDropJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
@@ -135,17 +137,19 @@ namespace GrasscutterTools.Forms
             }
             catch (Exception ex)
             {
+                TxtDropJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         private void LoadBanners(string path)
         {
-            // 反序列化
-            var banners = JsonConvert.DeserializeObject<List<DropInfo>>(File.ReadAllText(path));
-            Banners = new Dictionary<int, List<DropData>>(banners.Count);
-            foreach (var item in banners)
-                Banners.Add(item.MonsterId, item.DropDataList);
+            var content = File.ReadAllText(path);
+            var rows = JsonConvert.DeserializeObject<List<DropInfo>>(content);
+            if (rows == null || rows.Any(item => item?.DropDataList == null)) throw new InvalidDataException(path);
+            Banners = rows.ToDictionary(item => item.MonsterId, item => item.DropDataList);
+            document.Accept(path, content);
+            TxtDropJsonPath.Text = document.FileName;
         }
 
         /// <summary>
@@ -156,7 +160,8 @@ namespace GrasscutterTools.Forms
             try
             {
                 var path = TxtDropJsonPath.Text.Trim();
-                if (path == string.Empty)
+                bool chooseFile = path == string.Empty;
+                if (chooseFile)
                 {
                     var dialog = new SaveFileDialog
                     {
@@ -165,10 +170,14 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = TxtDropJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
+
+                if (!chooseFile && document.Conflicts(path) && MessageBox.Show(UiText.Wishes.OverwriteDifferentContentOnDisk + Environment.NewLine + path,
+                    Resources.Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
 
                 // 序列化
                 var banners = new List<DropInfo>(Banners.Count);
@@ -180,11 +189,13 @@ namespace GrasscutterTools.Forms
                         DropDataList = item.Value,
                     });
                 }
-                File.WriteAllText(path, JsonConvert.SerializeObject(banners));
+                document.Save(path, JsonConvert.SerializeObject(banners));
+                TxtDropJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }
             catch (Exception ex)
             {
+                TxtDropJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

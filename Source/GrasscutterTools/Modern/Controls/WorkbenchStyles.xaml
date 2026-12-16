@@ -1,0 +1,140 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="clr-namespace:GrasscutterTools.Modern"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <FontFamily x:Key="UiTypeface">Segoe UI, Microsoft YaHei UI</FontFamily>
+    <sys:Double x:Key="UiBodySize">14</sys:Double>
+    <sys:Double x:Key="UiNoteSize">13</sys:Double>
+    <Thickness x:Key="ActionPadding">10,6</Thickness>
+    <Thickness x:Key="PrimaryActionPadding">16,7</Thickness>
+    <Thickness x:Key="FieldPadding">8,5</Thickness>
+    <Thickness x:Key="RowPadding">12,9</Thickness>
+
+    <Style TargetType="Button">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="BorderBrush" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="{StaticResource ActionPadding}"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Grid Background="Transparent">
+                        <Grid x:Name="Face" RenderTransformOrigin=".5,.5">
+                            <Border CornerRadius="9" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"/>
+                            <Border x:Name="Sweep" CornerRadius="9" IsHitTestVisible="False"/>
+                            <Border x:Name="Hover" CornerRadius="9" Background="#2679AFC9" Opacity="0" IsHitTestVisible="False"/>
+                            <Border x:Name="Highlight" CornerRadius="9" IsHitTestVisible="False"/>
+                            <ContentPresenter Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                              HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" RecognizesAccessKey="False"/>
+                        </Grid>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="local:Motion.Hot" Value="True"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Highlight" Property="BorderBrush" Value="#D7AE69"/><Setter TargetName="Highlight" Property="BorderThickness" Value="2"/></Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="Face" Property="local:Motion.Pressed" Value="True"/>
+                            <Setter TargetName="Highlight" Property="Background" Value="#32668EAE"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="PrimaryAction" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <Setter Property="Background" Value="#F0CD8E"/>
+        <Setter Property="Foreground" Value="#243248"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Padding" Value="{StaticResource PrimaryActionPadding}"/>
+    </Style>
+    <Style TargetType="TextBox">
+        <Setter Property="CaretBrush" Value="{DynamicResource Accent}"/>
+        <Setter Property="Padding" Value="{StaticResource FieldPadding}"/>
+        <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+        <Setter Property="Background" Value="{DynamicResource Card}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+        <Setter Property="VerticalContentAlignment" Value="Center"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="TextBox">
+                    <Grid>
+                        <Border x:Name="Edge" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7">
+                            <local:TextField x:Name="FieldBody">
+                                <ScrollViewer x:Name="PART_ContentHost"/>
+                            </local:TextField>
+                        </Border>
+                        <Border x:Name="Hover" BorderBrush="{DynamicResource Subtle}" BorderThickness="1" CornerRadius="7"
+                                IsHitTestVisible="False" Opacity="0"/>
+                        <Border x:Name="Underline" Background="{DynamicResource Accent}" Height="2" Margin="6,0" CornerRadius="1"
+                                RenderTransformOrigin=".5,.5" VerticalAlignment="Bottom" IsHitTestVisible="False" Opacity="0"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="local:Motion.Hot" Value="True"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="Hover" Property="Visibility" Value="Hidden"/>
+                            <Setter TargetName="Underline" Property="local:Motion.Marked" Value="True"/>
+                            <Setter TargetName="Edge" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <DataTemplate x:Key="EditorItem">
+        <TextBlock Text="{Binding}" TextWrapping="Wrap" ToolTip="{Binding}"/>
+    </DataTemplate>
+    <Style TargetType="ListBoxItem">
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ListBoxItem">
+                    <Grid Background="Transparent">
+                        <Border x:Name="Hover" Background="{DynamicResource Paper}" CornerRadius="6" Opacity="0" IsHitTestVisible="False"/>
+                        <Border x:Name="Row" Padding="{StaticResource RowPadding}" CornerRadius="6">
+                            <ContentPresenter/>
+                        </Border>
+                        <Border x:Name="FocusRing" CornerRadius="6" BorderBrush="{DynamicResource Accent}"
+                                BorderThickness="1" IsHitTestVisible="False" Visibility="Collapsed"/>
+                        <Border x:Name="Stripe" Width="3" MaxHeight="26" Margin="0,5" Background="{DynamicResource Accent}"
+                                HorizontalAlignment="Left" CornerRadius="1.5" RenderTransformOrigin=".5,.5" Opacity="0" IsHitTestVisible="False"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Hover" Property="local:Motion.Hot" Value="True"/></Trigger>
+                        <Trigger Property="IsKeyboardFocused" Value="True">
+                            <Setter TargetName="FocusRing" Property="Visibility" Value="Visible"/>
+                        </Trigger>
+                        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="Row" Property="Background" Value="{DynamicResource Selection}"/>
+                            <Setter TargetName="Stripe" Property="local:Motion.Marked" Value="True"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+    <Style x:Key="Heading" TargetType="TextBlock">
+        <Setter Property="FontSize" Value="17"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Margin" Value="3,21,0,11"/>
+    </Style>
+    <Style x:Key="Glyph" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+        <!-- Keep the icon font off the button so popups inherit the UI font. -->
+        <Setter Property="ContentTemplate">
+            <Setter.Value>
+                <DataTemplate>
+                    <TextBlock FontFamily="Segoe MDL2 Assets" Text="{Binding}"/>
+                </DataTemplate>
+            </Setter.Value>
+        </Setter>
+        <Setter Property="FontSize" Value="16"/>
+        <Setter Property="MinWidth" Value="36"/>
+        <Setter Property="Height" Value="34"/>
+    </Style>
+</ResourceDictionary>

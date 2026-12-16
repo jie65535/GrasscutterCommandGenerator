@@ -20,6 +20,7 @@
 using System;
 using System.Windows.Forms;
 using GrasscutterTools.Game;
+using GrasscutterTools.Game.Data.Excels;
 using GrasscutterTools.Properties;
 
 namespace GrasscutterTools.Pages
@@ -52,43 +53,13 @@ namespace GrasscutterTools.Pages
                 // 添加所有标签
                 var tags = sceneTagGroup.Value;
                 for (var i = 0; i < tags.Count; i++)
-                    node.Nodes.Add(tags.Ids[i].ToString(), tags.Names[i]);
+                {
+                    var tag = SceneTagData.FromResource(sceneId, tags.Ids[i], tags.Names[i]);
+                    node.Nodes.Add(tag.Id.ToString(), tags.Names[i]).Tag = tag;
+                }
             }
             TvSceneTags.EndUpdate();
         }
-
-        ///// <summary>
-        ///// 场景标签树视图选中后触发
-        ///// </summary>
-        //private void TvSceneTags_AfterSelect(object sender, TreeViewEventArgs e)
-        //{
-        //    // 忽略未知操作
-        //    if (e.Action == TreeViewAction.Unknown || !e.Node.IsSelected)
-        //        return;
-
-        //    // 处理根节点选中
-        //    var selectedNode = e.Node;
-        //    if (selectedNode.Level == 0)
-        //    {
-        //        if (ChkOnSceneSelectedEnter.Checked)
-        //        {
-        //            SetCommand("/tp", $"0 400 0 {selectedNode.Name}");
-        //        }
-        //    }
-        //    else
-        //    {
-        //        // 确认是否为默认状态
-        //        var isDefault = selectedNode.Text.Contains("(Default)");
-        //        var tagId = selectedNode.Name;
-        //        // 根据选项决定动作
-        //        var sub = isDefault 
-        //            ? RbOnDefaultSelectedCheck.Checked
-        //                ? "add" : "remove" 
-        //            : RbOnSelectedCheck.Checked
-        //                ? "add" : "remove";
-        //        SetCommand("/tag", $"{sub} {tagId}");
-        //    }
-        //}
 
         /// <summary>
         /// 点击解锁全部时触发
@@ -120,18 +91,15 @@ namespace GrasscutterTools.Pages
                     SetCommand("/tp", $"0 400 0 {selectedNode.Name}");
                 }
             }
-            else
+            else if (selectedNode.Tag is SceneTagData tag)
             {
-                // 确认是否为默认状态
-                var isDefault = selectedNode.Text.Contains("(Default)");
-                var tagId = selectedNode.Name;
-                // 根据选项决定动作
-                var isAdd = isDefault ? RbOnDefaultSelectedCheck.Checked : RbOnSelectedCheck.Checked;
+                // 经典界面和 WPF 共用节点数据，操作与显示文字无关。
+                var isAdd = tag.IsDefaultValid ? RbOnDefaultSelectedCheck.Checked : RbOnSelectedCheck.Checked;
                 // 如果是右键则相反
                 if (e.Button == MouseButtons.Right)
                     isAdd = !isAdd;
                 var sub = isAdd ? "add" : "remove";
-                SetCommand("/tag", $"{sub} {tagId}");
+                SetCommand("/tag", $"{sub} {tag.Id}");
                 // 设置为选中节点
                 TvSceneTags.SelectedNode = selectedNode;
             }

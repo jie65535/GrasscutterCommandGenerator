@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AdjustCoordinates" xml:space="preserve"><value>调整坐标</value></data>
+  <data name="AffectsEveryoneInTheTargetPlayerS" xml:space="preserve"><value>影响目标玩家所在天气区域内的所有玩家。选择「恢复」可取消该区域的强制天气。</value></data>
+  <data name="AllMaps" xml:space="preserve"><value>全部场景</value></data>
+  <data name="AllRegions" xml:space="preserve"><value>全部地区</value></data>
+  <data name="AlsoSwitchTo" xml:space="preserve"><value>同时切换至</value></data>
+  <data name="AncientSacredMountain" xml:space="preserve"><value>远古圣山</value></data>
+  <data name="BookmarkLoaded" xml:space="preserve"><value>已载入书签</value></data>
+  <data name="BookmarkName" xml:space="preserve"><value>书签名称</value></data>
+  <data name="Bookmarks" xml:space="preserve"><value>我的书签</value></data>
+  <data name="BookmarksChangedOnDiskReopenTheApp" xml:space="preserve"><value>书签已被修改，请重新打开工具</value></data>
+  <data name="BookmarksExported" xml:space="preserve"><value>已导出书签</value></data>
+  <data name="BookmarksImported" xml:space="preserve"><value>已导入书签</value></data>
+  <data name="CannotExportBookmarks" xml:space="preserve"><value>导出书签失败</value></data>
+  <data name="CannotLoadLandmarks" xml:space="preserve"><value>地标读取失败</value></data>
+  <data name="CannotReadBookmarks" xml:space="preserve"><value>书签读取失败</value></data>
+  <data name="CannotSaveBookmarks" xml:space="preserve"><value>保存书签失败</value></data>
+  <data name="CheckTheFileFormatAndSizeMax" xml:space="preserve"><value>无法读取合集，请检查文件格式和大小（最多 8 MB）</value></data>
+  <data name="CheckWeather" xml:space="preserve"><value>查询天气</value></data>
+  <data name="ChooseAFileOtherThanTheLocal" xml:space="preserve"><value>请选择本地书签以外的文件</value></data>
+  <data name="Clear" xml:space="preserve"><value>清除</value></data>
+  <data name="Coordinates" xml:space="preserve"><value>坐标传送</value></data>
+  <data name="CurrentMap" xml:space="preserve"><value>当前地图</value></data>
+  <data name="DefaultLocation" xml:space="preserve"><value>默认落点</value></data>
+  <data name="DeleteThisBookmark" xml:space="preserve"><value>删除这条书签？</value></data>
+  <data name="Destination" xml:space="preserve"><value>目标地图</value></data>
+  <data name="Domain" xml:space="preserve"><value>秘境入口</value></data>
+  <data name="Drop10" xml:space="preserve"><value>原地下降 10</value></data>
+  <data name="EditCoordinatesOnTheScenePageWithout" xml:space="preserve"><value>在场景页编辑坐标，不会传送。</value></data>
+  <data name="EnterAWholeNumberSuchAs0" xml:space="preserve"><value>请输入整数，如 0、100 或 -10</value></data>
+  <data name="ExistingNamesAreKeptInvalidEntriesShow" xml:space="preserve"><value>同名时保留本地书签。无效记录按行号或序号列出。导入不会执行传送。</value></data>
+  <data name="Export" xml:space="preserve"><value>导出合集</value></data>
+  <data name="FavoniusCathedral" xml:space="preserve"><value>西风大教堂</value></data>
+  <data name="FindAdventureRankAscensionStages" xml:space="preserve"><value>查找冒险等阶突破关卡</value></data>
+  <data name="FindDomainsWithThisName" xml:space="preserve"><value>在秘境中查找同名关卡</value></data>
+  <data name="Fixed" xml:space="preserve"><value>固定</value></data>
+  <data name="FixedLocation" xml:space="preserve"><value>指定地点</value></data>
+  <data name="FixedPosition" xml:space="preserve"><value>固定位置</value></data>
+  <data name="Freeze" xml:space="preserve"><value>冻结</value></data>
+  <data name="FrostMoon" xml:space="preserve"><value>霜月</value></data>
+  <data name="GameTime" xml:space="preserve"><value>游戏时间</value></data>
+  <data name="GoHere" xml:space="preserve"><value>传送到此处</value></data>
+  <data name="Import" xml:space="preserve"><value>导入合集</value></data>
+  <data name="Invalid" xml:space="preserve"><value>无效</value></data>
+  <data name="JSONKeepsSceneSettingsTXTExportsNames" xml:space="preserve"><value>JSON 保留场景设置，TXT 仅导出名称和传送坐标。</value></data>
+  <data name="KeptExisting" xml:space="preserve"><value>保留同名</value></data>
+  <data name="KnightsOfFavoniusHQ" xml:space="preserve"><value>西风骑士团</value></data>
+  <data name="Landmarks" xml:space="preserve"><value>旅行地标</value></data>
+  <data name="Load" xml:space="preserve"><value>载入坐标</value></data>
+  <data name="LocalWeather" xml:space="preserve"><value>当前区域天气</value></data>
+  <data name="Lock" xml:space="preserve"><value>锁定天气</value></data>
+  <data name="Map" xml:space="preserve"><value>场景</value></data>
+  <data name="MergeNewEntries" xml:space="preserve"><value>合并新增项</value></data>
+  <data name="MergePreview" xml:space="preserve"><value>合并预览</value></data>
+  <data name="MixedAxes" xml:space="preserve"><value>混合定位</value></data>
+  <data name="MixedAxesFixedValuesSetADestination" xml:space="preserve"><value>混合定位。固定值是目标坐标，偏移量从当前位置算起。Y 控制高度。</value></data>
+  <data name="MoveFromHere" xml:space="preserve"><value>相对移动</value></data>
+  <data name="MoveFromHereXAndZShift" xml:space="preserve"><value>从当前位置移动。X、Z 水平偏移，Y 正数上升、负数下降。填 0 保持不动。</value></data>
+  <data name="New" xml:space="preserve"><value>新增</value></data>
+  <data name="Offset" xml:space="preserve"><value>偏移</value></data>
+  <data name="OpenShenNeedsAbsoluteCoordinates" xml:space="preserve"><value>Open-Shen 请填写绝对坐标，不支持相对移动。</value></data>
+  <data name="OriginAtY300" xml:space="preserve"><value>回原点 · 高 300</value></data>
+  <data name="Position" xml:space="preserve"><value>坐标</value></data>
+  <data name="Region" xml:space="preserve"><value>地区</value></data>
+  <data name="Relative" xml:space="preserve"><value>相对</value></data>
+  <data name="ReplaceThisBookmark" xml:space="preserve"><value>替换同名书签？</value></data>
+  <data name="Restore" xml:space="preserve"><value>恢复</value></data>
+  <data name="Resume" xml:space="preserve"><value>恢复</value></data>
+  <data name="Rise100" xml:space="preserve"><value>原地升高 100</value></data>
+  <data name="SavedOnThisDeviceUncheckToUndo" xml:space="preserve"><value>只保存在本机，可随时取消标记。</value></data>
+  <data name="SceneUnavailable" xml:space="preserve"><value>未找到场景</value></data>
+  <data name="SeaOfBygoneEras" xml:space="preserve"><value>旧日之海</value></data>
+  <data name="SearchPlacesRegionsOrID" xml:space="preserve"><value>搜索地标、地区或 #编号</value></data>
+  <data name="SeeMatchingDomains" xml:space="preserve"><value>在秘境中查看相关关卡</value></data>
+  <data name="SeveralStagesShareThisNameTheirIDs" xml:space="preserve"><value>多个突破关卡同名，无法按编号判断阶次。进入秘境也可能不会推进任务。</value></data>
+  <data name="SomeNamesContainSpecialCharactersExportAs" xml:space="preserve"><value>名称包含特殊字符，请导出为 JSON</value></data>
+  <data name="Sources" xml:space="preserve"><value>数据来源</value></data>
+  <data name="Special" xml:space="preserve"><value>特殊地点</value></data>
+  <data name="Statue" xml:space="preserve"><value>七天神像</value></data>
+  <data name="SwitchJustThisAxisBetweenAFixed" xml:space="preserve"><value>只切换这一轴的固定值或偏移量</value></data>
+  <data name="SwitchScene" xml:space="preserve"><value>切换场景</value></data>
+  <data name="Teleport" xml:space="preserve"><value>按坐标传送</value></data>
+  <data name="TeleportOnCurrentMap" xml:space="preserve"><value>传送时使用当前地图</value></data>
+  <data name="TempleOfSpace" xml:space="preserve"><value>空之神殿</value></data>
+  <data name="Teyvat" xml:space="preserve"><value>提瓦特</value></data>
+  <data name="ThisMarksTheArchiveInteractionPointAdjust" xml:space="preserve"><value>观景点标记的是图鉴交互位置。到达后可自行调整机位和朝向。</value></data>
+  <data name="Unlock" xml:space="preserve"><value>解锁天气</value></data>
+  <data name="UnvisitedOnly" xml:space="preserve"><value>只看未去</value></data>
+  <data name="UseTheSceneSDefaultLocation" xml:space="preserve"><value>前往场景的默认落点</value></data>
+  <data name="Viewpoint" xml:space="preserve"><value>观景点</value></data>
+  <data name="Visited" xml:space="preserve"><value>去过这里</value></data>
+  <data name="VisitedMarker" xml:space="preserve"><value>已去</value></data>
+  <data name="Waypoint" xml:space="preserve"><value>传送锚点</value></data>
+  <data name="WeatherTime" xml:space="preserve"><value>天气与时间</value></data>
+  <data name="XAndZSetTheMapPosition" xml:space="preserve"><value>X、Z 决定平面位置，Y 是目标高度。</value></data>
+</root>

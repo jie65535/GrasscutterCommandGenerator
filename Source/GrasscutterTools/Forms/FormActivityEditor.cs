@@ -52,6 +52,8 @@ namespace GrasscutterTools.Forms
             DTPEndTime.Value = DateTime.Today.AddMonths(1);
         }
 
+        private readonly Core.Storage.EditorFile document = new();
+
         protected override void OnLoad(EventArgs e)
         {
             base.OnLoad(e);
@@ -61,19 +63,19 @@ namespace GrasscutterTools.Forms
             {
                 // 加载文件路径
                 var path = Settings.Default.ActivityConfigJsonPath;
-                ActivityConfigJsonPath.Text = path;
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     LoadActivityConfig(path);
             }
             catch (Exception ex)
             {
+                ActivityConfigJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            Settings.Default.ActivityConfigJsonPath = ActivityConfigJsonPath.Text;
+            Settings.Default.ActivityConfigJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -99,7 +101,7 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = ActivityConfigJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
@@ -110,6 +112,7 @@ namespace GrasscutterTools.Forms
             }
             catch (Exception ex)
             {
+                ActivityConfigJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -120,11 +123,20 @@ namespace GrasscutterTools.Forms
         /// <param name="path">ActivityConfig.json 文件路径</param>
         private void LoadActivityConfig(string path)
         {
-            ActivityConfigItems = JsonConvert.DeserializeObject<List<ActivityConfigItem>>(File.ReadAllText(path)) ?? new List<ActivityConfigItem>();
+            var content = File.ReadAllText(path);
+            var loaded = JsonConvert.DeserializeObject<List<ActivityConfigItem>>(content);
+            if (loaded == null || loaded.Any(item => item == null)) throw new InvalidDataException(path);
+            var rows = loaded.Select(Convert).ToArray();
             ListActivityConfigItems.BeginUpdate();
-            ListActivityConfigItems.Items.Clear();
-            ListActivityConfigItems.Items.AddRange(ActivityConfigItems.Select(Convert).ToArray());
-            ListActivityConfigItems.EndUpdate();
+            try
+            {
+                ActivityConfigItems = loaded;
+                ListActivityConfigItems.Items.Clear();
+                ListActivityConfigItems.Items.AddRange(rows);
+            }
+            finally { ListActivityConfigItems.EndUpdate(); }
+            document.Accept(path, content);
+            ActivityConfigJsonPath.Text = document.FileName;
         }
 
         private ListViewItem Convert(ActivityConfigItem item)
@@ -146,7 +158,8 @@ namespace GrasscutterTools.Forms
             try
             {
                 var path = ActivityConfigJsonPath.Text.Trim();
-                if (path == string.Empty)
+                bool chooseFile = path == string.Empty;
+                if (chooseFile)
                 {
                     var dialog = new SaveFileDialog
                     {
@@ -155,17 +168,23 @@ namespace GrasscutterTools.Forms
                     };
                     var result = dialog.ShowDialog();
                     if (result == DialogResult.OK)
-                        path = ActivityConfigJsonPath.Text = dialog.FileName;
+                        path = dialog.FileName;
                     else
                         return;
                 }
 
+                if (!chooseFile && document.Conflicts(path) && MessageBox.Show(UiText.Wishes.OverwriteDifferentContentOnDisk + Environment.NewLine + path,
+                    Resources.Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
+                    return;
+
                 // 序列化
-                File.WriteAllText(path, JsonConvert.SerializeObject(ActivityConfigItems, Formatting.Indented));
+                document.Save(path, JsonConvert.SerializeObject(ActivityConfigItems, Formatting.Indented));
+                ActivityConfigJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }
             catch (Exception ex)
             {
+                ActivityConfigJsonPath.Text = document.FileName;
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }

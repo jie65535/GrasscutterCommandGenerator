@@ -19,6 +19,7 @@
 
 using System;
 using System.Windows.Forms;
+using GrasscutterTools.Localization;
 
 namespace GrasscutterTools
 {
@@ -27,17 +28,18 @@ namespace GrasscutterTools
         /// <summary>
         /// 语言名称列表
         /// </summary>
-        public static readonly string[] LanguageNames = new string[] { "简体中文", "繁體中文", "English", "Русский" };
+        public static readonly string[] LanguageNames = LocalizationService.LanguageNames;
 
         /// <summary>
         /// 语言代码列表
         /// </summary>
-        public static readonly string[] Languages = new string[] { "zh-CN", "zh-TW", "en-US", "ru-RU" };
+        public static readonly string[] Languages = LocalizationService.Languages;
 
         public static void SetDefaultLanguage(string lang)
         {
-            System.Threading.Thread.CurrentThread.CurrentUICulture = new System.Globalization.CultureInfo(lang);
-            Properties.Settings.Default.DefaultLanguage = lang;
+            var culture = LocalizationService.Resolve(lang, System.Globalization.CultureInfo.CurrentUICulture);
+            LocalizationService.Apply(culture);
+            Properties.Settings.Default.DefaultLanguage = culture.Name;
         }
 
         /// <summary>
@@ -78,6 +80,7 @@ namespace GrasscutterTools
 
             foreach (Control c in control.Controls)
             {
+                if (c is System.Windows.Forms.Integration.ElementHost) continue;
                 if (c is UserControl uc)
                 {
                     LoadLanguage(uc, uc.GetType());

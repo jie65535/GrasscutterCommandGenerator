@@ -18,7 +18,6 @@
  **/
 
 using System;
-using System.IO;
 using System.Windows.Forms;
 
 using GrasscutterTools.Game;
@@ -47,27 +46,33 @@ namespace GrasscutterTools.Pages
         /// <summary>
         /// 气候类型列表
         /// </summary>
-        private static readonly string[] climateTypes = { "none", "sunny", "cloudy", "rain", "thunderstorm", "snow", "mist" };
+        // Grasscutter and LunaGC parse "none" as a weather ID. Clear it with numeric ID 0.
+        private static readonly string[] climateTypes = { "0", "sunny", "cloudy", "rain", "thunderstorm", "snow", "mist" };
 
         /// <summary>
         /// 气候类型下拉框选中项改变时触发
         /// </summary>
         private void CmbClimateType_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (CmbClimateType.SelectedIndex < 0)
-                return;
-            if (CommandVersion.Check(CommandVersion.V1_2_2))
-                SetCommand("/weather", CmbClimateType.SelectedIndex < climateTypes.Length ? climateTypes[CmbClimateType.SelectedIndex] : "none");
-            else
-                SetCommand("/weather", $"0 {CmbClimateType.SelectedIndex}");
+            GenerateClimate(CmbClimateType.SelectedIndex);
         }
+
+        internal void GenerateClimate(int index)
+        {
+            if (index < 0 || index >= climateTypes.Length)
+                return;
+            SetCommand("/weather", climateTypes[index]);
+        }
+
+        internal void GenerateLock(bool locked) =>
+            SetCommand("/prop", $"is_weather_locked {(locked ? BtnLockWeather : BtnUnlockWeather).Tag}");
 
         /// <summary>
         /// 锁定天气
         /// </summary>
         private void BtnLockWeather_Click(object sender, EventArgs e)
         {
-            SetCommand("/prop", $"is_weather_locked {((Button)sender).Tag}");
+            GenerateLock(sender == BtnLockWeather);
         }
 
         private ItemMapGroup weatherSources;
@@ -146,7 +151,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void ListFilteredWeathers_SelectedIndexChanged(object sender, EventArgs e)
         {
-            var item = (string)ListFilteredWeathers.SelectedItem;
+            if (ListFilteredWeathers.SelectedItem is not string item) return;
             // 生成命令
             SetCommand("/weather", item.Substring(0, item.IndexOf(':')).Trim());
         }

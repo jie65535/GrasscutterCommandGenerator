@@ -118,9 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="Artifact" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Artifact.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="ArtifactCat" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\en-us\ArtifactCat.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
@@ -129,9 +126,6 @@
   </data>
   <data name="ArtifactPartLabels" xml:space="preserve">
     <value>Goblet of Eonothem,Plume of Death,Circlet of Logos,Flower of Life,Sands of Eon</value>
-  </data>
-  <data name="ArtifactSubAttribution" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\ArtifactSubAttribution.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="AskConfirmDeletion" xml:space="preserve">
     <value>Are you sure you want to delete this command?</value>
@@ -187,15 +181,6 @@
   <data name="Help" xml:space="preserve">
     <value>Help</value>
   </data>
-  <data name="IconGrasscutter" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\IconGrasscutter.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Item" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Item.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
-  <data name="Monsters" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Monsters.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="NewVersionInfo" xml:space="preserve">
     <value>Name : {0}
 Update time : {1}
@@ -220,17 +205,11 @@ Do you want to check for updates? Selecting No will no longer remind you of this
   <data name="QueryServerStatusFailed" xml:space="preserve">
     <value>Failed to query server status:</value>
   </data>
-  <data name="Quest" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Quest.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="RequireOpenCommandTip" xml:space="preserve">
     <value>Please connect to a server that supports [OpenCommand] first</value>
   </data>
   <data name="RestoreCustomCommands" xml:space="preserve">
     <value>Are you sure you want to restore custom commands to defaults?</value>
-  </data>
-  <data name="Scene" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Scene.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="SettingLoadError" xml:space="preserve">
     <value>Settings load failed:</value>
@@ -288,9 +267,6 @@ Improvement suggestions have been submitted, please use caution to send emails t
   <data name="GachaBannerTitle" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\en-us\GachaBannerTitle.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;gb2312</value>
   </data>
-  <data name="Dungeon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Dungeon.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="All" xml:space="preserve">
     <value>All</value>
   </data>
@@ -339,9 +315,6 @@ Improvement suggestions have been submitted, please use caution to send emails t
   <data name="PageTasksTitle" xml:space="preserve">
     <value>Loop</value>
   </data>
-  <data name="Achievement" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Achievement.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="SelectAnyItem" xml:space="preserve">
     <value>Plase select any item first!</value>
   </data>
@@ -354,17 +327,8 @@ Improvement suggestions have been submitted, please use caution to send emails t
   <data name="PlayerProperty" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\en-us\PlayerProperty.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
-  <data name="Cutscene" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Cutscene.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;gb2312</value>
-  </data>
-  <data name="Activity" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Activity.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="PageHotKey" xml:space="preserve">
     <value>HotKey</value>
-  </data>
-  <data name="Gadget" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\en-us\Gadget.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="StartProxy" xml:space="preserve">
     <value>Start Proxy</value>
@@ -389,5 +353,221 @@ Improvement suggestions have been submitted, please use caution to send emails t
   </data>
   <data name="Weather" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\en-us\Weather.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="WorkbenchModern" xml:space="preserve">
+    <value>Modern UI</value>
+  </data>
+  <data name="WorkbenchClassic" xml:space="preserve">
+    <value>Classic</value>
+  </data>
+  <data name="WorkbenchWelcome" xml:space="preserve">
+    <value>Welcome back, Traveler</value>
+  </data>
+  <data name="WorkbenchLaunch" xml:space="preserve">
+    <value>Quick commands</value>
+  </data>
+  <data name="WorkbenchEditors" xml:space="preserve">
+    <value>Data tools</value>
+  </data>
+  <data name="WorkbenchSearch" xml:space="preserve">
+    <value>Search game data by name or ID</value>
+  </data>
+  <data name="WorkbenchFilter" xml:space="preserve">
+    <value>Search by name or ID</value>
+  </data>
+  <data name="WorkbenchQuick" xml:space="preserve">
+    <value>Global search</value>
+  </data>
+  <data name="WorkbenchMake" xml:space="preserve">
+    <value>Build command</value>
+  </data>
+  <data name="WorkbenchBuilt" xml:space="preserve">
+    <value>Command ready</value>
+  </data>
+  <data name="WorkbenchAmount" xml:space="preserve">
+    <value>Quantity</value>
+  </data>
+  <data name="WorkbenchLevel" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="WorkbenchSkill" xml:space="preserve">
+    <value>Talent</value>
+  </data>
+  <data name="WorkbenchConstellation" xml:space="preserve">
+    <value>Constellation</value>
+  </data>
+  <data name="WorkbenchRefine" xml:space="preserve">
+    <value>Refinement</value>
+  </data>
+  <data name="WorkbenchNoResults" xml:space="preserve">
+    <value>No matches</value>
+  </data>
+  <data name="WorkbenchLocal" xml:space="preserve">
+    <value>Offline</value>
+  </data>
+  <data name="WorkbenchOnline" xml:space="preserve">
+    <value>Remote mode</value>
+  </data>
+  <data name="WorkbenchHistory" xml:space="preserve">
+    <value>Command history</value>
+  </data>
+  <data name="WorkbenchCommand" xml:space="preserve">
+    <value>Type or generate a command</value>
+  </data>
+  <data name="WorkbenchClear" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="WorkbenchCopied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="WorkbenchAuto" xml:space="preserve">
+    <value>Auto-copy</value>
+  </data>
+  <data name="WorkbenchLog" xml:space="preserve">
+    <value>Output</value>
+  </data>
+  <data name="WorkbenchThemeSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="WorkbenchThemeLight" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="WorkbenchThemeDark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="WorkbenchTheme" xml:space="preserve">
+    <value>Toggle light and dark</value>
+  </data>
+  <data name="WorkbenchImage" xml:space="preserve">
+    <value>Home background</value>
+  </data>
+  <data name="WorkbenchReset" xml:space="preserve">
+    <value>Reset background</value>
+  </data>
+  <data name="WorkbenchBoth" xml:space="preserve">
+    <value>Add and finish</value>
+  </data>
+  <data name="WorkbenchLimits" xml:space="preserve">
+    <value>Enter a whole number in range</value>
+  </data>
+  <data name="WorkbenchGear" xml:space="preserve">
+    <value>Characters &amp; items</value>
+  </data>
+  <data name="WorkbenchWorld" xml:space="preserve">
+    <value>Exploration</value>
+  </data>
+  <data name="WorkbenchConnect" xml:space="preserve">
+    <value>Connections</value>
+  </data>
+  <data name="WorkbenchMacros" xml:space="preserve">
+    <value>Automation</value>
+  </data>
+  <data name="WorkbenchAdmin" xml:space="preserve">
+    <value>Management</value>
+  </data>
+  <data name="WorkbenchRail" xml:space="preserve">
+    <value>Toggle sidebar</value>
+  </data>
+  <data name="WorkbenchFlat" xml:space="preserve">
+    <value>Use custom page order</value>
+  </data>
+  <data name="WorkbenchPin" xml:space="preserve">
+    <value>Pin to home</value>
+  </data>
+  <data name="WorkbenchUnpin" xml:space="preserve">
+    <value>Unpin from home</value>
+  </data>
+  <data name="WorkbenchEditHome" xml:space="preserve">
+    <value>Customize</value>
+  </data>
+  <data name="WorkbenchPins" xml:space="preserve">
+    <value>Shortcuts</value>
+  </data>
+  <data name="WorkbenchBack" xml:space="preserve">
+    <value>Go back</value>
+  </data>
+  <data name="WorkbenchStyle" xml:space="preserve">
+    <value>Appearance</value>
+  </data>
+  <data name="WorkbenchStars" xml:space="preserve">
+    <value>Starfall</value>
+  </data>
+  <data name="WorkbenchDawn" xml:space="preserve">
+    <value>Daybreak</value>
+  </data>
+  <data name="WorkbenchEmber" xml:space="preserve">
+    <value>Sunset port</value>
+  </data>
+  <data name="WorkbenchRestorePins" xml:space="preserve">
+    <value>Reset shortcuts</value>
+  </data>
+  <data name="WorkbenchResetBg" xml:space="preserve">
+    <value>Use theme artwork</value>
+  </data>
+  <data name="WorkbenchPickBg" xml:space="preserve">
+    <value>Custom background</value>
+  </data>
+  <data name="WorkbenchShortcuts" xml:space="preserve">
+    <value>Pages appear in the order you pin them</value>
+  </data>
+  <data name="DropRangeTip" xml:space="preserve">
+    <value>Count accepts a fixed 1, an average of 1.5 or a range like 2;3.</value>
+  </data>
+  <data name="DropWholeCountTip" xml:space="preserve">
+    <value>Use a non-negative whole count such as 1 or 3.</value>
+  </data>
+  <data name="DropDecimalCountTip" xml:space="preserve">
+    <value>Use a fixed count like 1 or an average like 1.5. Use a decimal point.</value>
+  </data>
+  <data name="DropUnknownCount" xml:space="preserve">
+    <value>Unknown count format.</value>
+  </data>
+  <data name="DropMissingTarget" xml:space="preserve">
+    <value>Enter a target ID.</value>
+  </data>
+  <data name="DropSubtableTarget" xml:space="preserve">
+    <value>This target is a subtable. Its rules determine the drops.</value>
+  </data>
+  <data name="DropUnknownDraw" xml:space="preserve">
+    <value>Unknown draw mode. Chance unavailable.</value>
+  </data>
+  <data name="DropInvalidWeight" xml:space="preserve">
+    <value>Weights must be non-negative whole numbers.</value>
+  </data>
+  <data name="DropZeroWeight" xml:space="preserve">
+    <value>Total weight is zero. Give at least one entry a positive weight.</value>
+  </data>
+  <data name="DropWeightOverflow" xml:space="preserve">
+    <value>Total weight exceeds the limit.</value>
+  </data>
+  <data name="DropFullWeight" xml:space="preserve">
+    <value>Check this weight. An independent roll already succeeds at 10000.</value>
+  </data>
+  <data name="DropSelectionChance" xml:space="preserve">
+    <value>Chance per draw</value>
+  </data>
+  <data name="DropIndependentRoll" xml:space="preserve">
+    <value>Independent roll</value>
+  </data>
+  <data name="DropInvalidCount" xml:space="preserve">
+    <value>Check the count format.</value>
+  </data>
+  <data name="DropSelectedCount" xml:space="preserve">
+    <value>If selected</value>
+  </data>
+  <data name="DropAverage" xml:space="preserve">
+    <value>Average </value>
+  </data>
+  <data name="DropWeightBounds" xml:space="preserve">
+    <value>Weights range from 0 to 10000.</value>
+  </data>
+  <data name="DropEmptyWeightInterval" xml:space="preserve">
+    <value>Empty weight interval. Use 0–10000 for the full range.</value>
+  </data>
+  <data name="DropCountBounds" xml:space="preserve">
+    <value>Count must be 1–1000000.</value>
+  </data>
+  <data name="DropIntervalShare" xml:space="preserve">
+    <value>Interval share</value>
   </data>
 </root>

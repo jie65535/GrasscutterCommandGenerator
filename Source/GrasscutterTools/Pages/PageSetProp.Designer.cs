@@ -103,8 +103,8 @@
             0,
             0,
             0});
-            this.NUDTowerLevel.ValueChanged += new System.EventHandler(this.NUDBPLevel_ValueChanged);
-            this.NUDTowerLevel.Click += new System.EventHandler(this.NUDBPLevel_ValueChanged);
+            this.NUDTowerLevel.ValueChanged += new System.EventHandler(this.NUDTowerLevel_ValueChanged);
+            this.NUDTowerLevel.Click += new System.EventHandler(this.NUDTowerLevel_ValueChanged);
             // 
             // LblBPLevel
             // 
@@ -125,8 +125,8 @@
             0,
             0,
             0});
-            this.NUDBPLevel.ValueChanged += new System.EventHandler(this.NUDTowerLevel_ValueChanged);
-            this.NUDBPLevel.Click += new System.EventHandler(this.NUDTowerLevel_ValueChanged);
+            this.NUDBPLevel.ValueChanged += new System.EventHandler(this.NUDBPLevel_ValueChanged);
+            this.NUDBPLevel.Click += new System.EventHandler(this.NUDBPLevel_ValueChanged);
             // 
             // LblGodMode
             // 

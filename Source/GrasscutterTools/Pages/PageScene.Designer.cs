@@ -41,7 +41,7 @@
             this.NUDTpY = new System.Windows.Forms.NumericUpDown();
             this.NUDTpX = new System.Windows.Forms.NumericUpDown();
             this.LblSceneDescription = new System.Windows.Forms.Label();
-            this.ListScenes = new System.Windows.Forms.ListBox();
+            this.ListScenes = new ResourceListBox();
             this.LblTp = new System.Windows.Forms.Label();
             this.RbListCutScene = new System.Windows.Forms.RadioButton();
             this.BtnFreezeTime = new System.Windows.Forms.Button();
@@ -250,7 +250,7 @@
         private System.Windows.Forms.NumericUpDown NUDTpY;
         private System.Windows.Forms.NumericUpDown NUDTpX;
         private System.Windows.Forms.Label LblSceneDescription;
-        private System.Windows.Forms.ListBox ListScenes;
+        private ResourceListBox ListScenes;
         private System.Windows.Forms.Label LblTp;
         private System.Windows.Forms.RadioButton RbListCutScene;
         private System.Windows.Forms.Button BtnFreezeTime;

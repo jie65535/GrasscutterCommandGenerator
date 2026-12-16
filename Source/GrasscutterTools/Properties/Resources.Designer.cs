@@ -61,129 +61,11 @@ namespace GrasscutterTools.Properties {
         }
         
         /// <summary>
-        ///   查找类似 80001:风与异乡人 - 使用风元素吹散一株蒲公英。
-        ///80002:千嶂万仞 - 掌握「岩」的元素力。
-        ///80003:流水叮咛 - 集齐全套《清泉之心》。
-        ///80004:神戟狂言凌云霄 - 集齐全套《神霄折戟录》。
-        ///80005:醉客与狼的相遇 - 集齐全套《醉客轶事》。
-        ///80006:清泉、白马与月光 - 集齐全套《竹林月夜》。
-        ///80007:人铸赋形 - 锻造一把四星武器。
-        ///80008:生存专家 - 掌握10种菜肴的制作方法。
-        ///80009:生存专家 - 掌握20种菜肴的制作方法。
-        ///80010:生存专家 - 掌握40种菜肴的制作方法。
-        ///80011:星级大厨 - 10个料理食谱达到熟练。
-        ///80012:星级大厨 - 20个料理食谱达到熟练。
-        ///80013:星级大厨 - 40个料理食谱达到熟练。
-        ///80014:如日方升的旅程 - 角色首次突破至2阶。
-        ///80015:如日方升的旅程 - 角色首次突破至4阶。
-        ///80016:如日方升的旅程 - 角色首次突破至6阶。
-        ///80017:百炼千锤 - 将一个武器突破至2阶。
-        ///80018:百炼千锤 - 将一个武器突破至4阶。
-        ///80019:百炼千锤 - 将一个武器 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Achievement {
-            get {
-                return ResourceManager.GetString("Achievement", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 //［Activity ids-3.8 by dplek］
-        ///// Activity
-        ///2001:1.1未归的熄星
-        ///2002:1.3海灯节
-        ///2003:1.4风花节
-        ///2004:1.5导能原盘-诸论
-        ///2005:1.6盛夏！海岛？大冒险！
-        ///2006:2.0谒索雷痕
-        ///2007:2.1韶光抚月
-        ///2008:2.2雾海悬谜境
-        ///2009:2.3皑尘与雪影
-        ///2010:2.4飞彩镌流年
-        ///2011:2.5三界路飨祭
-        ///2012:2.6堇庭华彩
-        ///2013:2.7荒梦藏虞渊
-        ///2014:2.8远海诗夏游纪
-        ///2015:3.0雕琢童心
-        ///2016:3.1杯中遥吟之歌
-        ///2017:3.2智巧灵蕈大竞逐
-        ///2018:3.3秋津森夜试胆会
-        ///2019:3.4磬弦奏华夜
-        ///2020:3.5风花的呼吸
-        ///2021:3.6盛典与慧业
-        ///2022:3.7决战！召唤之巅！
-        ///2023:3.8清夏！乐园？大秘境！
-        ///2024:4.0机枢巧物前哨战
-        ///// 1.0
-        ///1001:海灯节
-        ///5001:元素烘炉（test）
-        ///5002:且试身手
-        ///5003:百货奇货
-        ///// 1.1
-        ///5004:映天之章
-        ///5005:元素烘炉
-        ///5006:佳 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Activity {
-            get {
-                return ResourceManager.GetString("Activity", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 全部 的本地化字符串。
         /// </summary>
         internal static string All {
             get {
                 return ResourceManager.GetString("All", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 20412:迷误者之灯
-        ///20413:迷误者之灯
-        ///20422:翠蔓的智者
-        ///20423:翠蔓的智者
-        ///20432:月桂的宝冠
-        ///20433:月桂的宝冠
-        ///20442:迷宫的游人
-        ///20443:迷宫的游人
-        ///20452:贤智的定期
-        ///20453:贤智的定期
-        ///20513:迷误者之灯
-        ///20514:迷误者之灯
-        ///20523:翠蔓的智者
-        ///20524:翠蔓的智者
-        ///20533:月桂的宝冠
-        ///20534:月桂的宝冠
-        ///20543:迷宫的游人
-        ///20544:迷宫的游人
-        ///20553:贤智的定期
-        ///20554:贤智的定期
-        ///21412:如蜜的终宴
-        ///21413:如蜜的终宴
-        ///21422:裁断的翎羽
-        ///21423:裁断的翎羽
-        ///21432:沙王的投影
-        ///21433:沙王的投影
-        ///21442:梦中的铁花
-        ///21443:梦中的铁花
-        ///21452:沉金的岁月
-        ///21453:沉金的岁月
-        ///21513:如蜜的终宴
-        ///21514:如蜜的终宴
-        ///21523:裁断的翎羽
-        ///21524:裁断的翎羽
-        ///21533:沙王的投影
-        ///21534:沙王的投影
-        ///21543:梦中的铁花
-        ///21544:梦中的铁花
-        ///21553:沉金的岁月
-        ///21554 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Artifact {
-            get {
-                return ResourceManager.GetString("Artifact", resourceCulture);
             }
         }
         
@@ -297,42 +179,6 @@ namespace GrasscutterTools.Properties {
         internal static string ArtifactPartLabels {
             get {
                 return ResourceManager.GetString("ArtifactPartLabels", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 101021: 生命值+24
-        ///101022: 生命值+30
-        ///201021: 生命值+50
-        ///201022: 生命值+61
-        ///201023: 生命值+72
-        ///301021: 生命值+100
-        ///301022: 生命值+115
-        ///301023: 生命值+129
-        ///301024: 生命值+143
-        ///401021: 生命值+167
-        ///401022: 生命值+191
-        ///401023: 生命值+215
-        ///401024: 生命值+239
-        ///501021: 生命值+209
-        ///501022: 生命值+239
-        ///501023: 生命值+269
-        ///501024: 生命值+299
-        ///101031: 生命值百分比+1.2%
-        ///101032: 生命值百分比+1.5%
-        ///201031: 生命值百分比+1.6%
-        ///201032: 生命值百分比+2.0%
-        ///201033: 生命值百分比+2.3%
-        ///301031: 生命值百分比+2.4%
-        ///301032: 生命值百分比+2.8%
-        ///301033: 生命值百分比+3.2%
-        ///301034: 生命值百分比+3.5%
-        ///401031: 生命值百分比+3.3%
-        ///401032: 生命值百分比+3.7 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string ArtifactSubAttribution {
-            get {
-                return ResourceManager.GetString("ArtifactSubAttribution", resourceCulture);
             }
         }
         
@@ -636,87 +482,6 @@ namespace GrasscutterTools.Properties {
         }
         
         /// <summary>
-        ///   查找类似 1:[测试]空画面
-        ///2:[测试]空画面
-        ///3:[疑似剧情]风起地七天神像激活
-        ///4:未知秘境内某门开启
-        ///5:未知秘境内某门开启
-        ///6:无画面(UI会闪一下)
-        ///7:未知区域画面旋转
-        ///8:进入风龙废墟秘境
-        ///9:达达乌帕谷剑屏障解锁
-        ///200201:[剧情]蒙德主线特瓦林最后战斗  秘境ID:20018(测试)或20025(正式)
-        ///10:风龙废墟解除三层封印1
-        ///11:风龙废墟解除三层封印2
-        ///12:风龙废墟解除三层封印3
-        ///13:秘境奖励领取时
-        ///14:未知区域画面旋转
-        ///15:不明地下视角
-        ///16:不明地下视角
-        ///17:忍冬之树普通
-        ///18:忍冬之树形态1
-        ///19:忍冬之树1升级2
-        ///20:忍冬之树形态2
-        ///21:忍冬之树2升级3
-        ///22:雪山冰本进入时
-        ///23:不明地下视角
-        ///24:不明地下视角
-        ///25:稻妻神樱树远景
-        ///26:[世界任务]神樱大祓净化进度1
-        ///27:[世界任务]神樱大祓净化进度2
-        ///28:[世界任务]神樱大祓净化进度3
-        ///29:[世界任务]神樱大祓净化进度4
-        ///30:[世界任务]神樱大祓净化进度5
-        ///31:稻妻荒海机关解锁
-        ///32:稻妻八酝岛阵代屋敷秘境解锁
-        ///33:稻妻清籁岛木 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Cutscene {
-            get {
-                return ResourceManager.GetString("Cutscene", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 1:深入狼之殿
-        ///2:丘丘人大本营(test)
-        ///3:丘丘人巢穴(test)
-        ///4:小岩洞据点(test)
-        ///5:小岩洞据点(test)
-        ///6:小岩洞秘境(test)
-        ///7:遗迹遇险点(test)
-        ///8:丘丘人小据点(test)
-        ///9:丘丘人大据点(test)
-        ///10:密林、废墟与龙之泪
-        ///11:壶中天
-        ///12:洞天云海地城玩法测试(test)
-        ///13:角色战斗测试(test)
-        ///15:低温关卡白盒(test)
-        ///16:移动平台性能测试(test)
-        ///17:战斗性能测试(test)
-        ///18:电桩电源白盒(test)
-        ///19:圣遗物新因子测试关卡3(test)
-        ///20:圣遗物新因子测试关卡1(test)
-        ///21:圣遗物新因子测试关卡2(test)
-        ///24:黑夜循环地城(test)
-        ///25:关卡玩法白盒CX(test)
-        ///26:机关玩法白盒(test)
-        ///27:怪物元素对抗地城(test)
-        ///28:地城功能白盒测试(test)
-        ///29:守护玩法白盒测试(test)
-        ///30:夺回宝物
-        ///31:岩元素白盒测试(test)
-        ///32:蒙德圣遗物挑战1白盒测试(test)
-        ///33:爬塔丘丘人模板(test)
-        ///34:云海白 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Dungeon {
-            get {
-                return ResourceManager.GetString("Dungeon", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 输入不能为空！ 的本地化字符串。
         /// </summary>
         internal static string EmptyInputTip {
@@ -844,40 +609,6 @@ namespace GrasscutterTools.Properties {
         }
         
         /// <summary>
-        ///   查找类似 // 机关装置
-        ///40000001:蒸汽桶炮
-        ///70220032:风车机关
-        ///70220033:风车机关02-永动风车机关
-        ///70290584:升降铁栅栏0.8倍版-升降铁栅栏
-        ///70310300:风元素交互 水方碑
-        ///70310301:火元素交互 水方碑
-        ///70320001:旋转喷火机关
-        ///70320002:单面喷火机关
-        ///70320003:地城循环点光源
-        ///70330086:雷元素溢出洞口
-        ///70330332:沙漠 火元素方碑-沙漠 火元素方碑
-        ///70330400:沙漠 雷元素方碑
-        ///70330401:沙漠 冰元素方碑
-        ///70330402:沙漠 风元素方碑
-        ///70330403:沙漠 水元素方碑
-        ///70330404:沙漠 草元素方碑
-        ///70330405:沙漠 岩元素方碑
-        ///70330441:海市蜃楼-火元素方碑
-        ///70350001:地城大门01-原始门（废弃）
-        ///70350002:地城大门02-地城大门 倒品 大
-        ///70350003:地城大门03-地城大门 倒品 小
-        ///70350004:升降铁栅栏
-        ///70350005:横向机关门
-        ///70350006:升降铁栅栏-升降铁栅栏 大
-        ///70350007:丘丘人升降 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Gadget {
-            get {
-                return ResourceManager.GetString("Gadget", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 导入成功! 的本地化字符串。
         /// </summary>
         internal static string GOODImportSuccess {
@@ -953,64 +684,6 @@ namespace GrasscutterTools.Properties {
         }
         
         /// <summary>
-        ///   查找类似 // 虚拟道具
-        ///101:角色经验
-        ///102:冒险阅历
-        ///105:好感经验
-        ///106:原粹树脂
-        ///107:传说钥匙
-        ///108:(test)天体推演
-        ///109:熄星能量
-        ///110:熄星精粹
-        ///111:微光精粹
-        ///112:温暖精粹
-        ///113:奇迹精粹
-        ///114:铁钱
-        ///115:平安玉符
-        ///116:节庆热度
-        ///117:奇术符
-        ///118:庆典巡回券
-        ///119:奇趣协力券
-        ///120:纯水真心
-        ///121:信任值
-        ///122:碎果数据
-        ///123:迷踪币
-        ///124:亮闪闪的漂流物
-        ///125:迷你「羽球」
-        ///126:神秘齿轮
-        ///127:鸣雷霰子
-        ///128:鸣雷纯晶
-        ///129:弈棋术经验
-        ///130:灵妙玉符
-        ///131:逐月节节庆热度
-        ///132:残悴之式札
-        ///133:虚损之拓本
-        ///134:朽裂之庚牌
-        ///135:踏雪章
-        ///136:克险章
-        ///137:逢福玉符
-        ///138:完璧玉符
-        ///139:降魔玉符
-        ///140:幽蕴砺石
-        ///141:花簇簇的漂流物
-        ///142:战策碎珀
-        ///143:巧思手记
-        ///144:随想草稿
-        ///145:古铁钱
-        ///146:牌手经验
-        ///147:节庆热度
-        ///148:营业收入
-        ///149:可用资金
-        ///150:巧策灵感
-        ///151:蘑菇宝钱 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Item {
-            get {
-                return ResourceManager.GetString("Item", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 将邮件发送给所有人在当前(v1.4.2)或更早版本可能导致服务器卡顿甚至耗尽资源而崩溃！
         ///实测在4H8G机器中向3k+账号发送邮件导致服务端卡死，在32H80G中仅获取所有玩家(2k+)就耗时40秒。
         ///目前已经提交了改进建议，在优化完成之前，请谨慎使用向所有玩家发送邮件！ 的本地化字符串。
@@ -1018,34 +691,6 @@ namespace GrasscutterTools.Properties {
         internal static string MailSendToAllWarning {
             get {
                 return ResourceManager.GetString("MailSendToAllWarning", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 // 普通怪物
-        ///20010101:草史莱姆
-        ///20010201:大型草史莱姆
-        ///20010202:大型草史莱姆-强攻强化
-        ///20010301:风史莱姆
-        ///20010302:风史莱姆（塔防）
-        ///20010381:Slime_Wind_02 - [N/A] 1192875865
-        ///20010401:大型风史莱姆
-        ///20010402:大型风史莱姆（塔防）
-        ///20010403:大型风史莱姆-强攻强化
-        ///20010481:Slime_Wind_03 - [N/A] 401698273
-        ///20010501:雷史莱姆
-        ///20010502:雷史莱姆（塔防）
-        ///20010503:Slime_Electric_02_SimpleStick - [N/A] 1834387465
-        ///20010581:Slime_Electric_02 - [N/A] 3442560241
-        ///20010601:大型雷史莱姆
-        ///20010602:大型雷史莱姆（塔防）
-        ///20010604:大型雷史莱姆-强攻强化
-        ///20010605:Slime_Electric_03_SimpleStick - [N/A] 3051091649
-        ///20010681:Sl [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Monsters {
-            get {
-                return ResourceManager.GetString("Monsters", resourceCulture);
             }
         }
         
@@ -1356,28 +1001,6 @@ namespace GrasscutterTools.Properties {
         }
         
         /// <summary>
-        ///   查找类似 30302:女神像解锁$HIDDEN - [N/A] 362713143
-        ///30303:女神像解锁$HIDDEN - [N/A] 715511863
-        ///30304:女神像解锁$HIDDEN - [N/A] 163018255
-        ///30305:女神像解锁$HIDDEN - [N/A] 3694648119
-        ///30306:女神像解锁$HIDDEN - [N/A] 3223799591
-        ///30307:女神像解锁$HIDDEN - [N/A] 1232757671
-        ///30308:女神像解锁$HIDDEN - [N/A] 3056513767
-        ///30309:女神像解锁$HIDDEN - [N/A] 2426653367
-        ///30310:女神像解锁$HIDDEN - [N/A] 2003131071
-        ///30311:女神像解锁$HIDDEN - [N/A] 105277231
-        ///30312:女神像解锁$HIDDEN - [N/A] 3391806215
-        ///30313:女神像解锁$HIDDEN - [N/A] 1357500887
-        ///30314:女神像解锁$HIDDEN - [N/A] 3054344935
-        ///30315:女神像 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Quest {
-            get {
-                return ResourceManager.GetString("Quest", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 请先连接到支持[OpenCommand]的服务器 的本地化字符串。
         /// </summary>
         internal static string RequireOpenCommandTip {
@@ -1392,43 +1015,6 @@ namespace GrasscutterTools.Properties {
         internal static string RestoreCustomCommands {
             get {
                 return ResourceManager.GetString("RestoreCustomCommands", resourceCulture);
-            }
-        }
-        
-        /// <summary>
-        ///   查找类似 1:BigWorld_LevelStreaming
-        ///2:BigWorld_LevelStreaming
-        ///3:提瓦特
-        ///4:金苹果群岛(1.6)
-        ///5:渊下宫
-        ///6:层岩巨渊·地下矿区
-        ///7:三界路飨祭
-        ///9:金苹果群岛(2.8)
-        ///10:Penumbra_LevelStreaming
-        ///1001:移动平台性能测试(test)
-        ///1002:攀爬测试2
-        ///1003:TheBigWorld
-        ///1004:Knight_Inside_Test
-        ///1005:ChurchSteal
-        ///1006:密林、废墟与龙之泪
-        ///1008:ChurchLobby
-        ///1009:AngelShare
-        ///1011:角色战斗测试(test)
-        ///1013:SneakAdvancedTest
-        ///1015:飞翔是勇气的奖励
-        ///1016:飞翔是勇气的奖励
-        ///1017:壶中天
-        ///1018:Chateau
-        ///1019:洞天云海地城玩法测试(test)
-        ///1023:Level_Yurenzhong
-        ///1024:突破：清扫遗迹中的魔物(test)
-        ///1030:TestIntercept_LiYue
-        ///1031:爬塔丘丘人模板(test)
-        ///1032:云海白 [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Scene {
-            get {
-                return ResourceManager.GetString("Scene", resourceCulture);
             }
         }
         
@@ -1772,6 +1358,126 @@ namespace GrasscutterTools.Properties {
         internal static string Weather {
             get {
                 return ResourceManager.GetString("Weather", resourceCulture);
+            }
+        }
+
+        internal static string DropRangeTip {
+            get {
+                return ResourceManager.GetString("DropRangeTip", resourceCulture);
+            }
+        }
+
+        internal static string DropWholeCountTip {
+            get {
+                return ResourceManager.GetString("DropWholeCountTip", resourceCulture);
+            }
+        }
+
+        internal static string DropDecimalCountTip {
+            get {
+                return ResourceManager.GetString("DropDecimalCountTip", resourceCulture);
+            }
+        }
+
+        internal static string DropUnknownCount {
+            get {
+                return ResourceManager.GetString("DropUnknownCount", resourceCulture);
+            }
+        }
+
+        internal static string DropMissingTarget {
+            get {
+                return ResourceManager.GetString("DropMissingTarget", resourceCulture);
+            }
+        }
+
+        internal static string DropSubtableTarget {
+            get {
+                return ResourceManager.GetString("DropSubtableTarget", resourceCulture);
+            }
+        }
+
+        internal static string DropUnknownDraw {
+            get {
+                return ResourceManager.GetString("DropUnknownDraw", resourceCulture);
+            }
+        }
+
+        internal static string DropInvalidWeight {
+            get {
+                return ResourceManager.GetString("DropInvalidWeight", resourceCulture);
+            }
+        }
+
+        internal static string DropZeroWeight {
+            get {
+                return ResourceManager.GetString("DropZeroWeight", resourceCulture);
+            }
+        }
+
+        internal static string DropWeightOverflow {
+            get {
+                return ResourceManager.GetString("DropWeightOverflow", resourceCulture);
+            }
+        }
+
+        internal static string DropFullWeight {
+            get {
+                return ResourceManager.GetString("DropFullWeight", resourceCulture);
+            }
+        }
+
+        internal static string DropSelectionChance {
+            get {
+                return ResourceManager.GetString("DropSelectionChance", resourceCulture);
+            }
+        }
+
+        internal static string DropIndependentRoll {
+            get {
+                return ResourceManager.GetString("DropIndependentRoll", resourceCulture);
+            }
+        }
+
+        internal static string DropInvalidCount {
+            get {
+                return ResourceManager.GetString("DropInvalidCount", resourceCulture);
+            }
+        }
+
+        internal static string DropSelectedCount {
+            get {
+                return ResourceManager.GetString("DropSelectedCount", resourceCulture);
+            }
+        }
+
+        internal static string DropAverage {
+            get {
+                return ResourceManager.GetString("DropAverage", resourceCulture);
+            }
+        }
+
+        internal static string DropWeightBounds {
+            get {
+                return ResourceManager.GetString("DropWeightBounds", resourceCulture);
+            }
+        }
+
+        internal static string DropEmptyWeightInterval {
+            get {
+                return ResourceManager.GetString("DropEmptyWeightInterval", resourceCulture);
+            }
+        }
+
+        internal static string DropCountBounds {
+            get {
+                return ResourceManager.GetString("DropCountBounds", resourceCulture);
+            }
+        }
+
+        internal static string DropIntervalShare {
+            get {
+                return ResourceManager.GetString("DropIntervalShare", resourceCulture);
             }
         }
     }

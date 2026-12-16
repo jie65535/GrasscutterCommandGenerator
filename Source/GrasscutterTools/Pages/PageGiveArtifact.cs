@@ -23,6 +23,7 @@ using System.Linq;
 using System.Windows.Forms;
 
 using GrasscutterTools.Game;
+using GrasscutterTools.Modern;
 using GrasscutterTools.Properties;
 using GrasscutterTools.Utils;
 
@@ -35,9 +36,6 @@ namespace GrasscutterTools.Pages
         public PageGiveArtifact()
         {
             InitializeComponent();
-            if (DesignMode) return;
-
-            CommandVersion.VersionChanged += (_, _1) => ChangeTPArtifact();
         }
 
         /// <summary>
@@ -49,6 +47,57 @@ namespace GrasscutterTools.Pages
         /// 部位标签集
         /// </summary>
         private string[] ArtifactPartLabels;
+
+        // Changing dependent controls fires several selection events. Only publish
+        // the complete build, once, so Shift/Ctrl/Alt still have their usual meaning.
+        private bool applyingBuild;
+        private int[] availableSlots = Array.Empty<int>();
+        private int SelectedSlot => CmbArtifactPart.SelectedIndex >= 0 && CmbArtifactPart.SelectedIndex < availableSlots.Length
+            ? availableSlots[CmbArtifactPart.SelectedIndex] : 0;
+
+        internal int MinLevel => (int)NUDArtifactLevel.Minimum;
+        internal int MaxLevel => (int)NUDArtifactLevel.Maximum;
+
+        internal ArtifactBuild ReadBuild()
+        {
+            var selected = CmbArtifactSet.SelectedIndex;
+            var set = GameData.ArtifactCats.Ids[Math.Max(0, selected)];
+            var build = new ArtifactBuild
+            {
+                SetId = set,
+                Slot = SelectedSlot == 0 ? 4 : SelectedSlot,
+                Stars = (int)NUDArtifactStars.Value,
+                Level = (int)NUDArtifactLevel.Value,
+                MainId = CmbMainAttribution.SelectedIndex < 0 ? 0 : ItemMap.ToId((string)CmbMainAttribution.SelectedItem)
+            };
+            foreach (string entry in ListSubAttributionChecked.Items)
+                build.Rolls.Add(new ArtifactBuild.Roll
+                {
+                    Id = ItemMap.ToId(entry),
+                    Count = int.Parse(entry.Substring(entry.LastIndexOf('x') + 1))
+                });
+            return build;
+        }
+
+        internal void ApplyBuild(ArtifactBuild build)
+        {
+            applyingBuild = true;
+            try
+            {
+                CmbArtifactSet.SelectedIndex = Array.IndexOf(GameData.ArtifactCats.Ids, build.SetId);
+                CmbArtifactPart.SelectedIndex = Array.IndexOf(availableSlots, build.Slot);
+                NUDArtifactStars.Value = build.Stars;
+                NUDArtifactLevel.Value = build.Level;
+                CmbMainAttribution.SelectedIndex = Array.IndexOf(GameData.ArtifactMainAttribution.Ids, build.MainId);
+                ListSubAttributionChecked.Items.Clear();
+                foreach (var roll in build.Rolls)
+                    ListSubAttributionChecked.Items.Add($"{roll.Id}:{GameData.ArtifactSubAttribution[roll.Id]} x{roll.Count}");
+            }
+            finally { applyingBuild = false; }
+            ArtifactInputChanged(null, EventArgs.Empty);
+        }
+
+        internal void OpenCharacterBuilder() => LnkCharacterBuilder_LinkClicked(null, null);
 
         /// <summary>
         /// 初始化圣遗物列表
@@ -79,7 +128,9 @@ namespace GrasscutterTools.Pages
 
             ArtifactPartLabels = Resources.ArtifactPartLabels.Split(',');
 
-            ChangeTPArtifact();
+            NUDArtifactLevel.Minimum = 0;
+            NUDArtifactLevel.Maximum = 20;
+            LblArtifactLevelTip.Text = $"[{NUDArtifactLevel.Minimum}-{NUDArtifactLevel.Maximum}]";
         }
 
         /// <summary>
@@ -97,12 +148,13 @@ namespace GrasscutterTools.Pages
             NUDArtifactStars.Minimum = GameData.Artifacts.Ids[beginIndex] / 100 % 10;
             NUDArtifactStars.Maximum = GameData.Artifacts.Ids[endIndex] / 100 % 10;
 
-            var parts = GameData.Artifacts.Names.Skip(beginIndex).Take(endIndex - beginIndex + 1).Distinct().ToArray();
-            var i = CmbArtifactPart.SelectedIndex;
+            var previous = SelectedSlot;
+            var parts = GameData.Artifacts.Ids.Skip(beginIndex).Take(endIndex - beginIndex + 1)
+                .GroupBy(id => id / 10 % 10).ToArray();
+            availableSlots = parts.Select(g => g.Key).ToArray();
             CmbArtifactPart.Items.Clear();
-            CmbArtifactPart.Items.AddRange(parts);
-            if (i < parts.Length) // 重新选中
-                CmbArtifactPart.SelectedIndex = i;
+            CmbArtifactPart.Items.AddRange(parts.Select(g => GameData.Artifacts[g.Last()]).ToArray());
+            CmbArtifactPart.SelectedIndex = Array.IndexOf(availableSlots, previous);
 
             ArtifactInputChanged(sender, e);
         }
@@ -117,10 +169,8 @@ namespace GrasscutterTools.Pages
                 LblArtifactName.Text = "";
                 return;
             }
-            var name = CmbArtifactPart.SelectedItem as string;
-            var id = GameData.Artifacts.Ids[Array.IndexOf(GameData.Artifacts.Names, name)];
-            var pardIndex = id / 10 % 10 - 1;
-            if (pardIndex < ArtifactPartLabels?.Length)
+            var pardIndex = SelectedSlot - 1;
+            if (pardIndex >= 0 && pardIndex < ArtifactPartLabels?.Length)
                 LblArtifactName.Text = ArtifactPartLabels[pardIndex];
             else
                 LblArtifactName.Text = "";
@@ -132,27 +182,17 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void ArtifactInputChanged(object sender, EventArgs e)
         {
+            if (applyingBuild) return;
             // 圣遗物ID五位数，ABCDE，其中AB是圣遗物类型（魔女/水/风套......）
             // C是星级（5就是五星），D是圣遗物部位，E是初始词条数量
             if (CmbArtifactSet.SelectedIndex < 0 || CmbArtifactPart.SelectedIndex < 0)
                 return;
-            //var setId = GameData.ArtifactCats.Ids[CmbArtifactSet.SelectedIndex];
-            //var part = CmbArtifactPart.SelectedIndex+1;
-            //var index = Array.FindLastIndex(
-            //    GameData.Artifacts.Ids,
-            //    it =>  it / 1000     == setId // 套装ID
-            //        //&& it / 100 % 10 == NUDArtifactStars.Value // 星级
-            //        && it / 10 % 10  == part // 部位
-            //    );
-            var name = CmbArtifactPart.SelectedItem as string;
-            var id = GameData.Artifacts.Ids[Array.LastIndexOf(GameData.Artifacts.Names, name)];
-            id = id / 1000 * 1000 + (int)NUDArtifactStars.Value * 100 + id % 100;
+            var setId = GameData.ArtifactCats.Ids[CmbArtifactSet.SelectedIndex];
+            int id = ArtifactBuild.ResolveId(setId, (int)NUDArtifactStars.Value, SelectedSlot);
+            if (id == 0) return;
             if (CmbMainAttribution.SelectedIndex < 0)
             {
-                if (CommandVersion.Check(CommandVersion.V1_2_2))
-                    SetCommand("/give", $"{id} lv{NUDArtifactLevel.Value}");
-                else
-                    SetCommand("/giveart", $"{id} {NUDArtifactLevel.Value}");
+                SetCommand("/give", $"{id} lv{NUDArtifactLevel.Value}");
             }
             else
             {
@@ -181,10 +221,7 @@ namespace GrasscutterTools.Pages
                             subAttrs += $"{kv.Key} ";
                     }
                 }
-                if (CommandVersion.Check(CommandVersion.V1_2_2))
-                    SetCommand("/give", $"{id} lv{NUDArtifactLevel.Value} {mainAttr} {subAttrs}");
-                else
-                    SetCommand("/giveart", $"{id} {mainAttr} {subAttrs}{NUDArtifactLevel.Value}");
+                SetCommand("/give", $"{id} lv{NUDArtifactLevel.Value} {mainAttr} {subAttrs}");
             }
         }
 
@@ -238,24 +275,6 @@ namespace GrasscutterTools.Pages
             CmbMainAttribution.SelectedIndex = -1;
             ListSubAttributionChecked.Items.Clear();
             ArtifactInputChanged(null, EventArgs.Empty);
-        }
-
-        /// <summary>
-        /// 改变圣遗物等级输入范围（旧版本范围是1-21）
-        /// </summary>
-        private void ChangeTPArtifact()
-        {
-            if (CommandVersion.Check(CommandVersion.V1_2_2))
-            {
-                NUDArtifactLevel.Minimum = 0;
-                NUDArtifactLevel.Maximum = 20;
-            }
-            else
-            {
-                NUDArtifactLevel.Minimum = 1;
-                NUDArtifactLevel.Maximum = 21;
-            }
-            LblArtifactLevelTip.Text = $"[{NUDArtifactLevel.Minimum}-{NUDArtifactLevel.Maximum}]";
         }
 
         /// <summary>

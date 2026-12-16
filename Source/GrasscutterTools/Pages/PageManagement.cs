@@ -70,13 +70,18 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void AccountButtonClicked(object sender, EventArgs e)
         {
-            var username = TxtAccountUserName.Text.Trim();
+            PrepareAccount((Button)sender, TxtAccountUserName.Text, ChkAccountSetUid.Checked);
+        }
+
+        private void PrepareAccount(Button button, string name, bool includeUid)
+        {
+            var username = name.Trim();
             if (string.IsNullOrEmpty(username))
             {
                 MessageBox.Show(Resources.UsernameCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
-            SetCommand($"/account {(sender as Button).Tag} {username} {(ChkAccountSetUid.Checked ? NUDAccountUid.Value.ToString() : "")}");
+            SetCommand($"/account {button.Tag} {username} {(includeUid ? NUDAccountUid.Value.ToString() : "")}");
         }
 
         /// <summary>

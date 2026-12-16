@@ -118,9 +118,6 @@
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
   <assembly alias="System.Windows.Forms" name="System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089" />
-  <data name="Artifact" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Artifact.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="ArtifactCat" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ru-ru\ArtifactCat.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
@@ -128,10 +125,7 @@
     <value>..\Resources\ru-ru\ArtifactMainAttribution.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="ArtifactPartLabels" xml:space="preserve">
-    <value>Goblet of Eonothem,Plume of Death,Circlet of Logos,Flower of Life,Sands of Eon</value>
-  </data>
-  <data name="ArtifactSubAttribution" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\ArtifactSubAttribution.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+    <value>Кубок пространства,Перо смерти,Корона разума,Цветок жизни,Пески времени</value>
   </data>
   <data name="AskConfirmDeletion" xml:space="preserve">
     <value>Вы точно хотите удалить эту команду?</value>
@@ -187,15 +181,6 @@
   <data name="Help" xml:space="preserve">
     <value>Помощь</value>
   </data>
-  <data name="IconGrasscutter" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\IconGrasscutter.ico;System.Drawing.Icon, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
-  </data>
-  <data name="Item" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Item.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
-  <data name="Monsters" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Monsters.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="NewVersionInfo" xml:space="preserve">
     <value>Название : {0}
 Время обновления : {1}
@@ -220,17 +205,11 @@
   <data name="QueryServerStatusFailed" xml:space="preserve">
     <value>Не удалось запросить состояние сервера:</value>
   </data>
-  <data name="Quest" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Quest.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="RequireOpenCommandTip" xml:space="preserve">
     <value>Пожалуйста, сначала подключитесь к серверу, который поддерживает [OpenCommand]</value>
   </data>
   <data name="RestoreCustomCommands" xml:space="preserve">
     <value>Вы уверены, что хотите восстановить пользовательские команды до списка по умолчанию?</value>
-  </data>
-  <data name="Scene" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Scene.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="SettingLoadError" xml:space="preserve">
     <value>Не удалось загрузить настройки:</value>
@@ -275,9 +254,6 @@
   </data>
   <data name="GachaBannerTitle" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ru-ru\GachaBannerTitle.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
-  <data name="Dungeon" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Dungeon.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="All" xml:space="preserve">
     <value>Все</value>
@@ -327,9 +303,6 @@
   <data name="PageTasksTitle" xml:space="preserve">
     <value>Циклы</value>
   </data>
-  <data name="Achievement" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Achievement.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="SelectAnyItem" xml:space="preserve">
     <value>Сначала выберите любой элемент</value>
   </data>
@@ -342,17 +315,8 @@
   <data name="PlayerProperty" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\ru-ru\PlayerProperty.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
-  <data name="Cutscene" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Cutscene.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;gb2312</value>
-  </data>
-  <data name="Activity" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Activity.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="PageHotKey" xml:space="preserve">
     <value>Горячая клавиша</value>
-  </data>
-  <data name="Gadget" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\ru-ru\Gadget.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="StartProxy" xml:space="preserve">
     <value>Запустить прокси</value>
@@ -377,5 +341,230 @@
   </data>
   <data name="Weather" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\en-us\Weather.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
+  </data>
+  <data name="WorkbenchModern" xml:space="preserve">
+    <value>Новый вид</value>
+  </data>
+  <data name="WorkbenchClassic" xml:space="preserve">
+    <value>Классика</value>
+  </data>
+  <data name="WorkbenchWelcome" xml:space="preserve">
+    <value>С возвращением, Путешественник</value>
+  </data>
+  <data name="WorkbenchLaunch" xml:space="preserve">
+    <value>Быстрые команды</value>
+  </data>
+  <data name="WorkbenchEditors" xml:space="preserve">
+    <value>Инструменты</value>
+  </data>
+  <data name="WorkbenchSearch" xml:space="preserve">
+    <value>Поиск по названию или ID</value>
+  </data>
+  <data name="WorkbenchFilter" xml:space="preserve">
+    <value>Поиск по имени или ID</value>
+  </data>
+  <data name="WorkbenchQuick" xml:space="preserve">
+    <value>Общий поиск</value>
+  </data>
+  <data name="WorkbenchMake" xml:space="preserve">
+    <value>Создать команду</value>
+  </data>
+  <data name="WorkbenchBuilt" xml:space="preserve">
+    <value>Команда готова</value>
+  </data>
+  <data name="WorkbenchAmount" xml:space="preserve">
+    <value>Количество</value>
+  </data>
+  <data name="WorkbenchLevel" xml:space="preserve">
+    <value>Уровень</value>
+  </data>
+  <data name="WorkbenchSkill" xml:space="preserve">
+    <value>Талант</value>
+  </data>
+  <data name="WorkbenchConstellation" xml:space="preserve">
+    <value>Созвездие</value>
+  </data>
+  <data name="WorkbenchRefine" xml:space="preserve">
+    <value>Пробуждение</value>
+  </data>
+  <data name="WorkbenchNoResults" xml:space="preserve">
+    <value>Ничего не найдено</value>
+  </data>
+  <data name="WorkbenchLocal" xml:space="preserve">
+    <value>Не подключено</value>
+  </data>
+  <data name="WorkbenchOnline" xml:space="preserve">
+    <value>Удалённый режим</value>
+  </data>
+  <data name="WorkbenchHistory" xml:space="preserve">
+    <value>История команд</value>
+  </data>
+  <data name="WorkbenchCommand" xml:space="preserve">
+    <value>Введите или создайте команду</value>
+  </data>
+  <data name="WorkbenchClear" xml:space="preserve">
+    <value>Очистить</value>
+  </data>
+  <data name="WorkbenchCopied" xml:space="preserve">
+    <value>Скопировано</value>
+  </data>
+  <data name="WorkbenchAuto" xml:space="preserve">
+    <value>Автокопия</value>
+  </data>
+  <data name="WorkbenchLog" xml:space="preserve">
+    <value>Журнал</value>
+  </data>
+  <data name="WorkbenchThemeSystem" xml:space="preserve">
+    <value>Как в системе</value>
+  </data>
+  <data name="WorkbenchThemeLight" xml:space="preserve">
+    <value>Светлая</value>
+  </data>
+  <data name="WorkbenchThemeDark" xml:space="preserve">
+    <value>Тёмная</value>
+  </data>
+  <data name="WorkbenchTheme" xml:space="preserve">
+    <value>Сменить тему</value>
+  </data>
+  <data name="WorkbenchImage" xml:space="preserve">
+    <value>Фон главной</value>
+  </data>
+  <data name="WorkbenchReset" xml:space="preserve">
+    <value>Сбросить фон</value>
+  </data>
+  <data name="WorkbenchBoth" xml:space="preserve">
+    <value>Добавить и завершить</value>
+  </data>
+  <data name="WorkbenchLimits" xml:space="preserve">
+    <value>Введите целое число в диапазоне</value>
+  </data>
+  <data name="WorkbenchGear" xml:space="preserve">
+    <value>Герои и вещи</value>
+  </data>
+  <data name="WorkbenchWorld" xml:space="preserve">
+    <value>Исследования</value>
+  </data>
+  <data name="WorkbenchConnect" xml:space="preserve">
+    <value>Подключения</value>
+  </data>
+  <data name="WorkbenchMacros" xml:space="preserve">
+    <value>Автоматизация</value>
+  </data>
+  <data name="WorkbenchAdmin" xml:space="preserve">
+    <value>Управление</value>
+  </data>
+  <data name="WorkbenchRail" xml:space="preserve">
+    <value>Свернуть или развернуть</value>
+  </data>
+  <data name="WorkbenchFlat" xml:space="preserve">
+    <value>Свой порядок страниц</value>
+  </data>
+  <data name="WorkbenchPin" xml:space="preserve">
+    <value>Закрепить на главной</value>
+  </data>
+  <data name="WorkbenchUnpin" xml:space="preserve">
+    <value>Открепить</value>
+  </data>
+  <data name="WorkbenchEditHome" xml:space="preserve">
+    <value>Настроить</value>
+  </data>
+  <data name="WorkbenchPins" xml:space="preserve">
+    <value>Избранное</value>
+  </data>
+  <data name="WorkbenchBack" xml:space="preserve">
+    <value>Назад</value>
+  </data>
+  <data name="WorkbenchStyle" xml:space="preserve">
+    <value>Оформление</value>
+  </data>
+  <data name="WorkbenchStars" xml:space="preserve">
+    <value>Звездопад</value>
+  </data>
+  <data name="WorkbenchDawn" xml:space="preserve">
+    <value>Рассвет</value>
+  </data>
+  <data name="WorkbenchEmber" xml:space="preserve">
+    <value>Закат</value>
+  </data>
+  <data name="WorkbenchRestorePins" xml:space="preserve">
+    <value>Сбросить избранное</value>
+  </data>
+  <data name="WorkbenchResetBg" xml:space="preserve">
+    <value>Вернуть фон темы</value>
+  </data>
+  <data name="WorkbenchPickBg" xml:space="preserve">
+    <value>Свой фон</value>
+  </data>
+  <data name="WorkbenchShortcuts" xml:space="preserve">
+    <value>Порядок зависит от выбора</value>
+  </data>
+  <data name="DropRangeTip" xml:space="preserve">
+    <value>Количество можно задать числом 1, средним 1.5 или диапазоном 2;3.</value>
+  </data>
+  <data name="DropWholeCountTip" xml:space="preserve">
+    <value>Введите целое неотрицательное количество, например 1 или 3.</value>
+  </data>
+  <data name="DropDecimalCountTip" xml:space="preserve">
+    <value>Введите число 1 или среднее 1.5. Дробную часть отделяйте точкой.</value>
+  </data>
+  <data name="DropUnknownCount" xml:space="preserve">
+    <value>Неизвестный формат количества.</value>
+  </data>
+  <data name="DropMissingTarget" xml:space="preserve">
+    <value>Укажите ID цели.</value>
+  </data>
+  <data name="DropSubtableTarget" xml:space="preserve">
+    <value>Цель — подтаблица. Добыча зависит от её правил.</value>
+  </data>
+  <data name="DropUnknownDraw" xml:space="preserve">
+    <value>Способ выбора неизвестен. Вероятность не определена.</value>
+  </data>
+  <data name="DropInvalidWeight" xml:space="preserve">
+    <value>Веса должны быть целыми и неотрицательными.</value>
+  </data>
+  <data name="DropZeroWeight" xml:space="preserve">
+    <value>Сумма весов равна 0. Укажите положительный вес хотя бы для одной записи.</value>
+  </data>
+  <data name="DropWeightOverflow" xml:space="preserve">
+    <value>Сумма весов превышает предел.</value>
+  </data>
+  <data name="DropFullWeight" xml:space="preserve">
+    <value>Проверьте вес. При независимом выборе уже достаточно 10000.</value>
+  </data>
+  <data name="DropSelectionChance" xml:space="preserve">
+    <value>Шанс за выбор</value>
+  </data>
+  <data name="DropIndependentRoll" xml:space="preserve">
+    <value>Независимый выбор</value>
+  </data>
+  <data name="DropInvalidCount" xml:space="preserve">
+    <value>Проверьте формат количества.</value>
+  </data>
+  <data name="DropSelectedCount" xml:space="preserve">
+    <value>При выборе</value>
+  </data>
+  <data name="DropAverage" xml:space="preserve">
+    <value>В среднем </value>
+  </data>
+  <data name="DropWeightBounds" xml:space="preserve">
+    <value>Диапазон весов от 0 до 10000.</value>
+  </data>
+  <data name="DropEmptyWeightInterval" xml:space="preserve">
+    <value>Пустой интервал весов. Полный диапазон 0–10000.</value>
+  </data>
+  <data name="DropCountBounds" xml:space="preserve">
+    <value>Количество от 1 до 1000000.</value>
+  </data>
+  <data name="DropIntervalShare" xml:space="preserve">
+    <value>Доля интервала</value>
+  </data>
+  <data name="GOODImportText" xml:space="preserve">
+    <value>Импортировать файл </value>
+  </data>
+  <data name="GOODImportTitle" xml:space="preserve">
+    <value>Импорт файла GOOD</value>
+  </data>
+  <data name="GOODImportSuccess" xml:space="preserve">
+    <value>Импорт завершён.</value>
   </data>
 </root>

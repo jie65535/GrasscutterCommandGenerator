@@ -1,0 +1,28 @@
+root = true
+
+[*.{cs,xaml,csproj,targets,proj,resx}]
+indent_style = space
+indent_size = 4
+insert_final_newline = true
+
+[*.{resx,csproj,targets,proj}]
+indent_size = 2
+
+[*.cs]
+dotnet_sort_system_directives_first = true
+csharp_new_line_before_open_brace = all
+csharp_prefer_simple_using_statement = true:suggestion
+csharp_style_expression_bodied_properties = true:suggestion
+
+# Leave the original copyright notices in the classic code untouched.
+[GrasscutterTools/{Core,Localization,Modern,Presentation,Servers}/**.cs]
+file_header_template = Grasscutter Tools\nSPDX-License-Identifier: AGPL-3.0-or-later
+dotnet_diagnostic.IDE0073.severity = suggestion
+
+[Tests/**.cs]
+file_header_template = Grasscutter Tools\nSPDX-License-Identifier: AGPL-3.0-or-later
+dotnet_diagnostic.IDE0073.severity = suggestion
+
+[*.Designer.cs]
+generated_code = true
+file_header_template = unset

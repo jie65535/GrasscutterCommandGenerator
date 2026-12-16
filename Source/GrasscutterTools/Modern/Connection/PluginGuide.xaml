@@ -1,0 +1,74 @@
+<UserControl x:Class="GrasscutterTools.Modern.PluginGuide" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Foreground="{DynamicResource Ink}" FontSize="14" UseLayoutRounding="True">
+    <UserControl.Resources>
+        <Style x:Key="Explanation" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Margin" Value="0,4,0,4"/>
+            <Setter Property="Foreground" Value="{DynamicResource Subtle}"/>
+        </Style>
+        <Style x:Key="Step" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="StepCard" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Card}"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="15,12"/>
+            <Setter Property="Margin" Value="0,0,0,9"/>
+        </Style>
+    </UserControl.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+            <Button x:Name="Return" DockPanel.Dock="Right" BorderBrush="{DynamicResource Line}" Margin="10,0,0,0"/>
+            <TextBlock x:Name="Heading" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+        </DockPanel>
+        <Border DockPanel.Dock="Bottom" Background="{DynamicResource Selection}" CornerRadius="12" Padding="14,9">
+            <DockPanel>
+                <Button x:Name="UseAddress" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="12,0,0,0" Style="{DynamicResource PrimaryAction}"/>
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock x:Name="Endpoint" FontFamily="Consolas" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                    <TextBlock x:Name="AddressHint" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel x:Name="Body" Margin="0,0,5,0">
+                <Border Style="{StaticResource StepCard}">
+                    <StackPanel>
+                        <TextBlock x:Name="Find" Style="{StaticResource Step}"/>
+                        <TextBlock x:Name="Intro" Style="{StaticResource Explanation}"/>
+                        <DockPanel Margin="0,4,0,6">
+                            <Button x:Name="Refresh" DockPanel.Dock="Right" Style="{DynamicResource PrimaryAction}" Margin="8,0,0,0"/>
+                            <Button x:Name="SelectRoot" DockPanel.Dock="Right" BorderBrush="{DynamicResource Line}" Margin="8,0,0,0"/>
+                            <Button x:Name="ShowRoot" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets" Content="&#xE8B7;"
+                                    Margin="4,0,0,0" Foreground="{DynamicResource Accent}" Padding="9,4"/>
+                            <TextBox x:Name="Folder" MinHeight="36" Padding="10,5"/>
+                        </DockPanel>
+                        <TextBlock x:Name="Detected" Foreground="{DynamicResource Accent}" TextWrapping="Wrap" FontWeight="SemiBold" AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StepCard}">
+                    <StackPanel>
+                        <TextBlock x:Name="Prepare" Style="{StaticResource Step}"/>
+                        <TextBlock x:Name="Instruction" Style="{StaticResource Explanation}"/>
+                        <WrapPanel>
+                            <Button x:Name="Visit" Background="{DynamicResource Selection}" Margin="0,3,9,3"/>
+                            <Button x:Name="ShowPlugins" BorderBrush="{DynamicResource Line}" Margin="0,3,9,3"/>
+                            <Button x:Name="Install" Foreground="{DynamicResource Accent}" Margin="0,3,0,3"/>
+                        </WrapPanel>
+                        <TextBlock x:Name="InstallStatus" TextWrapping="Wrap" FontWeight="SemiBold" Foreground="{DynamicResource Accent}" AutomationProperties.LiveSetting="Polite"/>
+                    </StackPanel>
+                </Border>
+                <Border Style="{StaticResource StepCard}">
+                    <StackPanel>
+                        <TextBlock x:Name="Next" Style="{StaticResource Step}"/>
+                        <TextBlock x:Name="NextHint" Style="{StaticResource Explanation}"/>
+                    </StackPanel>
+                </Border>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</UserControl>

@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AddEntry" xml:space="preserve"><value>＋ Add entry</value></data>
+  <data name="AddOrUpdateDrop" xml:space="preserve"><value>Add or update drop</value></data>
+  <data name="AlwaysNotify" xml:space="preserve"><value>Always notify</value></data>
+  <data name="AppliesUntilTheNextLevelThresholdEnter" xml:space="preserve"><value>Applies until the next level threshold. Enter a table ID here. Set items and weights in that table.</value></data>
+  <data name="ApplyChanges" xml:space="preserve"><value>Apply changes</value></data>
+  <data name="ApplyTheValuesInTheEditor" xml:space="preserve"><value>Apply the values in the editor?</value></data>
+  <data name="AutoPickup" xml:space="preserve"><value>Auto pickup</value></data>
+  <data name="CheckItemIDQuantity11000000And" xml:space="preserve"><value>Check item ID, quantity (1–1000000) and weight (0–10000).</value></data>
+  <data name="CheckThisField" xml:space="preserve"><value>Check this field</value></data>
+  <data name="ChestLevels" xml:space="preserve"><value>Chest levels</value></data>
+  <data name="ChestType" xml:space="preserve"><value>Chest type</value></data>
+  <data name="ChooseAMonsterOnTheLeft" xml:space="preserve"><value>Choose a monster on the left</value></data>
+  <data name="ChooseAnItemToAdjustPickupAnd" xml:space="preserve"><value>Choose an item to adjust pickup and notifications.</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="CopyAll" xml:space="preserve"><value>Copy all</value></data>
+  <data name="CtrlOrShiftToSelectSeveral" xml:space="preserve"><value>Ctrl or Shift to select several</value></data>
+  <data name="DeleteTheSelectedRule" xml:space="preserve"><value>Delete the selected rule?</value></data>
+  <data name="DiscardPendingEditsAndSwitchDrops" xml:space="preserve"><value>Discard pending edits and switch drops?</value></data>
+  <data name="Domains" xml:space="preserve"><value>Domains</value></data>
+  <data name="DoubleInCoOp" xml:space="preserve"><value>Double in co-op</value></data>
+  <data name="DrawMode" xml:space="preserve"><value>Draw mode</value></data>
+  <data name="DropCount" xml:space="preserve"><value>Drop count</value></data>
+  <data name="DropLevel" xml:space="preserve"><value>Drop level</value></data>
+  <data name="DropOnGround" xml:space="preserve"><value>Drop on ground</value></data>
+  <data name="DropSeparately" xml:space="preserve"><value>Drop separately</value></data>
+  <data name="DropTable" xml:space="preserve"><value>Drop table</value></data>
+  <data name="DropsTitle" xml:space="preserve"><value>Drops</value></data>
+  <data name="DuplicateIDOrLevel" xml:space="preserve"><value>Duplicate ID or level</value></data>
+  <data name="Energy" xml:space="preserve"><value>Energy</value></data>
+  <data name="FromLevel" xml:space="preserve"><value>From level</value></data>
+  <data name="GroupID" xml:space="preserve"><value>Group ID</value></data>
+  <data name="HideFirstPickupHint" xml:space="preserve"><value>Hide first pickup hint</value></data>
+  <data name="Items" xml:space="preserve"><value>Items</value></data>
+  <data name="LevelLimit" xml:space="preserve"><value>Level limit</value></data>
+  <data name="LevelMapping" xml:space="preserve"><value>Level mapping</value></data>
+  <data name="LevelRanges" xml:space="preserve"><value>Level ranges</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="LookupName" xml:space="preserve"><value>Lookup name</value></data>
+  <data name="Maximum" xml:space="preserve"><value>Maximum</value></data>
+  <data name="Minimum" xml:space="preserve"><value>Minimum</value></data>
+  <data name="MonsterLevels" xml:space="preserve"><value>Monster levels</value></data>
+  <data name="Monsters" xml:space="preserve"><value>Monsters</value></data>
+  <data name="NameOrID" xml:space="preserve"><value>Name or ID</value></data>
+  <data name="NoResults" xml:space="preserve"><value>No results</value></data>
+  <data name="Note" xml:space="preserve"><value>Note</value></data>
+  <data name="OnlyMatchingItemsQuantitiesAndWeightsAre" xml:space="preserve"><value>Only matching items, quantities and weights are shown.</value></data>
+  <data name="OnlyWithDrops" xml:space="preserve"><value>Only with drops</value></data>
+  <data name="Open" xml:space="preserve"><value>Open</value></data>
+  <data name="ParticleOrOrbID" xml:space="preserve"><value>Particle or orb ID</value></data>
+  <data name="Paste" xml:space="preserve"><value>Paste</value></data>
+  <data name="PickAnItemOrEnterItsID" xml:space="preserve"><value>Pick an item or enter its ID in the editor</value></data>
+  <data name="PickAnItemSetQuantityAndWeight" xml:space="preserve"><value>Pick an item, set quantity and weight, then apply</value></data>
+  <data name="PickOneByWeight" xml:space="preserve"><value>Pick one by weight</value></data>
+  <data name="PickupRules" xml:space="preserve"><value>Pickup rules</value></data>
+  <data name="Probabilities" xml:space="preserve"><value>Probabilities</value></data>
+  <data name="ProvideOneProbabilityForEachCountIn" xml:space="preserve"><value>Provide one probability for each count in the range.</value></data>
+  <data name="Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="RemoveTheVisibleDropsFromAllSelected" xml:space="preserve"><value>Remove the visible drops from all selected monsters?</value></data>
+  <data name="Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="RollIndependently" xml:space="preserve"><value>Roll independently</value></data>
+  <data name="SaveChangesToTheDropList" xml:space="preserve"><value>Save changes to the drop list?</value></data>
+  <data name="SendToBag" xml:space="preserve"><value>Send to bag</value></data>
+  <data name="SetTheLevelLimitAndItemFor" xml:space="preserve"><value>Set the level limit and item for this drop ID.</value></data>
+  <data name="SetTheParticleOrOrbIDAnd" xml:space="preserve"><value>Set the particle or orb ID and how many to drop.</value></data>
+  <data name="Shared" xml:space="preserve"><value>Shared</value></data>
+  <data name="SharedDrops" xml:space="preserve"><value>Shared drops</value></data>
+  <data name="SourceType" xml:space="preserve"><value>Source type</value></data>
+  <data name="TargetAnItemOrSubtableSelectAn" xml:space="preserve"><value>Target an item or subtable. Select an entry to see its count format and chance.</value></data>
+  <data name="TargetID" xml:space="preserve"><value>Target ID</value></data>
+  <data name="TheFileChangedOutsideTheEditorOverwrite" xml:space="preserve"><value>The file changed outside the editor. Overwrite?</value></data>
+  <data name="ThisTargetLinksBackToTheCurrent" xml:space="preserve"><value>This target links back to the current table. Choose another ID.</value></data>
+  <data name="Undo" xml:space="preserve"><value>Undo</value></data>
+  <data name="UnrecognizedDropFormat" xml:space="preserve"><value>Unrecognized drop format</value></data>
+  <data name="Unsaved" xml:space="preserve"><value>Unsaved</value></data>
+  <data name="UseCommasBetweenValuesEnterAFixed" xml:space="preserve"><value>Use commas between values. Enter a fixed count or a minimum and maximum.</value></data>
+  <data name="UseOnPickup" xml:space="preserve"><value>Use on pickup</value></data>
+  <data name="Weight" xml:space="preserve"><value>Weight</value></data>
+  <data name="Weight010000" xml:space="preserve"><value>Weight · 0–10000</value></data>
+</root>

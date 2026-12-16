@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AllBanners" xml:space="preserve"><value>Все баннеры</value></data>
+  <data name="BackToEditor" xml:space="preserve"><value>В редактор</value></data>
+  <data name="BannersSaved" xml:space="preserve"><value>Сохранено баннеров · {0}</value></data>
+  <data name="BuiltInSample" xml:space="preserve"><value>Встроенный пример</value></data>
+  <data name="CharacterEvent" xml:space="preserve"><value>Персонажи</value></data>
+  <data name="Characters" xml:space="preserve"><value>Персонажи</value></data>
+  <data name="CheckTheseIDsAgainstTheServerData" xml:space="preserve"><value>Сверьте ID с данными сервера. При сохранении они останутся в списке.</value></data>
+  <data name="Clone" xml:space="preserve"><value>Копия</value></data>
+  <data name="Comment" xml:space="preserve"><value>Комментарий</value></data>
+  <data name="CreateBanner" xml:space="preserve"><value>Создать баннер</value></data>
+  <data name="CurrentBanner" xml:space="preserve"><value>Текущий баннер</value></data>
+  <data name="FeaturedChanceOnAPull" xml:space="preserve"><value>Шанс акционного предмета при {0}★ · %</value></data>
+  <data name="Heroes" xml:space="preserve"><value>Герои</value></data>
+  <data name="IncludesLocalDefaults" xml:space="preserve"><value>Есть локальные значения по умолчанию</value></data>
+  <data name="NewBannerArtwork" xml:space="preserve"><value>Оформление нового баннера</value></data>
+  <data name="NewBannersUseSampleRulesCheckDates" xml:space="preserve"><value>Проверьте сроки и настройки нового баннера перед сохранением.</value></data>
+  <data name="NewEventBanner" xml:space="preserve"><value>Новый баннер события</value></data>
+  <data name="NoFeaturedItemsGrasscutterNormallyDrawsFrom" xml:space="preserve"><value>Для {0} нет предметов с повышенным шансом. Grasscutter обычно берёт их из основного пула.</value></data>
+  <data name="NoMatchingBanners" xml:space="preserve"><value>Подходящих баннеров нет</value></data>
+  <data name="NoMatchingCandidates" xml:space="preserve"><value>Нет подходящих вариантов</value></data>
+  <data name="NoMatchingWishes" xml:space="preserve"><value>Нет подходящих баннеров</value></data>
+  <data name="OneWish" xml:space="preserve"><value>Одна молитва</value></data>
+  <data name="OnlyThe5And4FeaturedItems" xml:space="preserve"><value>Меняются только предметы UP 5★ и 4★. Оформление и правила сохранятся.</value></data>
+  <data name="Open" xml:space="preserve"><value>Открыть…</value></data>
+  <data name="OverwriteDifferentContentOnDisk" xml:space="preserve"><value>Перезаписать другие данные на диске?</value></data>
+  <data name="Phase1" xml:space="preserve"><value>Фаза 1</value></data>
+  <data name="Phase2" xml:space="preserve"><value>Фаза 2</value></data>
+  <data name="PullWeight" xml:space="preserve"><value>Крутка {0}, вес {1}</value></data>
+  <data name="RarityWeights10000Units" xml:space="preserve"><value>Вес по редкости · 10 000 ед.</value></data>
+  <data name="RemoveYouCannotAddItBackFrom" xml:space="preserve"><value>Убрать #{0}? Добавить его снова из локального списка не получится.</value></data>
+  <data name="ReplaceFeaturedItemsOnly" xml:space="preserve"><value>Заменить только предметы UP</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Сохранить как…</value></data>
+  <data name="SaveChangesToTheBanners" xml:space="preserve"><value>Сохранить изменения в баннерах?</value></data>
+  <data name="SearchBanners" xml:space="preserve"><value>Поиск баннеров</value></data>
+  <data name="SearchCandidates" xml:space="preserve"><value>Поиск вариантов</value></data>
+  <data name="SelectABanner" xml:space="preserve"><value>Выберите баннер</value></data>
+  <data name="TenWishes" xml:space="preserve"><value>Десять молитв</value></data>
+  <data name="The3PoolIsEmptyA3" xml:space="preserve"><value>Пул 3★ пуст. При выпадении 3★ возможна ошибка.</value></data>
+  <data name="TheArtworkIsUnverifiedNewBannersUse" xml:space="preserve"><value>Оформление не подтверждено. Для нового баннера используется образец.</value></data>
+  <data name="TheXAxisCountsPullsSinceThe" xml:space="preserve"><value>По горизонтали — крутки с прошлого выпадения той же редкости. Сначала учитывается вес 5★, затем 4★ в пределах остатка.</value></data>
+  <data name="TwoPricesFoundKeepTheStandardValue" xml:space="preserve"><value>Указаны две цены. Оставить стандартное значение {0}?&#10;Да · {0} (стандартное поле)&#10;Нет · {1} (старый редактор)&#10;Отмена · Не открывать. При сохранении останется только выбранная цена.</value></data>
+  <data name="UnlistedLocally" xml:space="preserve"><value>Нет в местной базе</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Есть изменения</value></data>
+  <data name="VersionCharacterWeaponOrID" xml:space="preserve"><value>Версия, персонаж, оружие или ID</value></data>
+  <data name="WeaponEvent" xml:space="preserve"><value>Оружие</value></data>
+  <data name="Weapons" xml:space="preserve"><value>Оружие</value></data>
+  <data name="WeightsPity" xml:space="preserve"><value>Веса и гарант</value></data>
+  <data name="WishHistory" xml:space="preserve"><value>Баннеры по версиям</value></data>
+  <data name="WishLimit" xml:space="preserve"><value>Лимит молитв</value></data>
+</root>

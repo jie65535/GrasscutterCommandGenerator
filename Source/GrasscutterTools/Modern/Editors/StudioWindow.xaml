@@ -1,0 +1,60 @@
+<Window x:Class="GrasscutterTools.Modern.StudioWindow" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True"
+    WindowStartupLocation="CenterOwner" Width="1140" Height="760" MinWidth="620" MinHeight="380"
+    Foreground="{DynamicResource Ink}" Background="{DynamicResource Paper}">
+    <Window.Resources>
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="ScrollViewer.CanContentScroll" Value="True"/>
+            <Setter Property="VirtualizingPanel.IsVirtualizing" Value="True"/>
+            <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+            <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+        </Style>
+        <Style x:Key="Sheet" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Card}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="CornerRadius" Value="13"/>
+        </Style>
+        <Style x:Key="StudioTools" TargetType="Border" BasedOn="{StaticResource Sheet}">
+            <Setter Property="Padding" Value="12,7"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+            <Setter Property="MinHeight" Value="52"/>
+        </Style>
+        <Style x:Key="StudioFileIcon" TargetType="Border">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="0,0,10,0"/>
+            <Setter Property="Background" Value="{DynamicResource Paper}"/>
+            <Setter Property="CornerRadius" Value="9"/>
+            <Setter Property="TextElement.Foreground" Value="{DynamicResource Accent}"/>
+        </Style>
+        <Style x:Key="StudioFieldLabel" TargetType="TextBlock">
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="Foreground" Value="{DynamicResource Subtle}"/>
+            <Setter Property="FontSize" Value="13"/>
+        </Style>
+    </Window.Resources>
+    <DockPanel Margin="18,10,18,16">
+        <DockPanel DockPanel.Dock="Top" Margin="2,0,0,12">
+            <Image x:Name="Badge" Width="42" Height="42" RenderOptions.BitmapScalingMode="HighQuality"/>
+            <Button x:Name="PinWindow" DockPanel.Dock="Right" Padding="13,6" VerticalAlignment="Center"/>
+            <TextBlock x:Name="Heading" FontSize="21" Margin="12,0" FontWeight="SemiBold" VerticalAlignment="Center"
+                       TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <ScrollViewer x:Name="EditorViewport" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
+                      Focusable="False">
+            <!-- A finite viewport lets the lists virtualize even when the entire editor must scroll. -->
+            <ContentControl x:Name="Body" MinWidth="864" MinHeight="432"
+                            Width="{Binding ViewportWidth, ElementName=EditorViewport}"
+                            Height="{Binding ViewportHeight, ElementName=EditorViewport}"
+                            HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

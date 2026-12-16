@@ -1,0 +1,144 @@
+<UserControl x:Class="GrasscutterTools.Modern.ConnectionCenter" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Foreground="{DynamicResource Ink}" UseLayoutRounding="True">
+    <UserControl.Resources>
+        <Style x:Key="Panel" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Card}"/>
+            <Setter Property="CornerRadius" Value="14"/>
+            <Setter Property="Padding" Value="20,17"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+        </Style>
+        <Style x:Key="Note" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Subtle}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="Label" TargetType="TextBlock">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Width" Value="148"/>
+            <Setter Property="Margin" Value="0,0,12,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <DockPanel x:Name="Setup">
+            <Border x:Name="SessionBar" DockPanel.Dock="Top" Visibility="Collapsed" CornerRadius="10" Background="{DynamicResource Selection}"
+                    Padding="12,6" Margin="0,0,0,10">
+                <DockPanel>
+                    <Button x:Name="Disconnect" DockPanel.Dock="Right" Padding="9,5" FontSize="13"
+                            Background="Transparent" Foreground="{DynamicResource Subtle}"/>
+                    <Button x:Name="Resume" DockPanel.Dock="Right" Padding="12,5" Margin="0,0,10,0"
+                            Visibility="Collapsed" Background="{DynamicResource Card}"/>
+                    <TextBlock x:Name="SessionText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                </DockPanel>
+            </Border>
+            <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel>
+                    <Border Style="{StaticResource Panel}">
+                        <StackPanel>
+                            <StackPanel x:Name="Inputs">
+                                <DockPanel>
+                                    <TextBlock x:Name="Heading" Style="{StaticResource Label}"/>
+                                    <ComboBox x:Name="ServerType" Height="39" Background="{DynamicResource Paper}"/>
+                                </DockPanel>
+                                <DockPanel Margin="0,10,0,0">
+                                    <TextBlock x:Name="AddressLabel" Style="{StaticResource Label}"/>
+                                    <TextBox x:Name="Address" MinHeight="38" Background="{DynamicResource Paper}" MaxLength="1024"/>
+                                </DockPanel>
+                                <TextBlock x:Name="Warning" Style="{StaticResource Note}" Margin="160,6,0,0" Visibility="Collapsed"/>
+                                <DockPanel x:Name="Modes" Margin="0,12,0,0">
+                                    <TextBlock x:Name="ModeLabel" Style="{StaticResource Label}"/>
+                                    <UniformGrid Rows="1">
+                                        <Button x:Name="ByPlayer" FontSize="13" Padding="4,8" Margin="0,0,3,0"/>
+                                        <Button x:Name="ByKey" FontSize="13" Padding="4,8" Margin="3,0,0,0"/>
+                                    </UniformGrid>
+                                </DockPanel>
+                                <DockPanel x:Name="PlayerFields" Margin="0,10,0,0">
+                                    <TextBlock x:Name="PlayerLabel" Style="{StaticResource Label}"/>
+                                    <TextBox x:Name="PlayerId" MaxLength="10" MinHeight="38" Background="{DynamicResource Paper}"/>
+                                </DockPanel>
+                                <DockPanel x:Name="CodeFields" Margin="0,10,0,0" Visibility="Collapsed">
+                                    <TextBlock x:Name="CodeLabel" Style="{StaticResource Label}"/>
+                                    <TextBox x:Name="Code" MaxLength="4" MinHeight="38" Background="{DynamicResource Paper}"/>
+                                </DockPanel>
+                                <TextBlock x:Name="PlayerHint" Style="{StaticResource Note}" Margin="160,6,0,0"
+                                           Visibility="Collapsed" AutomationProperties.LiveSetting="Polite"/>
+                                <StackPanel x:Name="TokenFields" Margin="0,10,0,0" Visibility="Collapsed">
+                                    <DockPanel>
+                                        <TextBlock x:Name="SecretLabel" Style="{StaticResource Label}"/>
+                                        <PasswordBox x:Name="KeyBox" MinHeight="38" MaxLength="4096"/>
+                                    </DockPanel>
+                                    <TextBlock x:Name="SecretHint" Style="{StaticResource Note}" Margin="160,6,0,0"/>
+                                </StackPanel>
+                                <Expander x:Name="Extra" Margin="0,10,0,0" Visibility="Collapsed">
+                                    <StackPanel>
+                                        <DockPanel Margin="0,8,0,0">
+                                            <TextBlock x:Name="RegionLabel" Style="{StaticResource Label}"/>
+                                            <TextBox x:Name="Region" MaxLength="100"/>
+                                        </DockPanel>
+                                        <DockPanel Margin="0,8,0,0">
+                                            <TextBlock x:Name="PemLabel" Style="{StaticResource Label}"/>
+                                            <Button DockPanel.Dock="Right" x:Name="Browse" Margin="6,0,0,0" Background="{DynamicResource Paper}" Content="…"/>
+                                            <TextBox x:Name="Pem"/>
+                                        </DockPanel>
+                                    </StackPanel>
+                                </Expander>
+                            </StackPanel>
+                            <DockPanel Margin="0,14,0,0">
+                                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                    <Button x:Name="Test" MinWidth="104" Padding="10,4" Margin="0,0,8,0" Background="{DynamicResource Paper}"
+                                            ToolTipService.ShowOnDisabled="True"/>
+                                    <Button x:Name="Connect" Style="{DynamicResource PrimaryAction}" MinWidth="160" Height="39"
+                                            ToolTipService.ShowOnDisabled="True"/>
+                                </StackPanel>
+                                <TextBlock x:Name="Feedback" Style="{StaticResource Note}" Margin="0,0,14,0" VerticalAlignment="Center"
+                                           AutomationProperties.LiveSetting="Polite"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                    <Border x:Name="RecentCard" Style="{StaticResource Panel}" Margin="0,12,0,0">
+                        <StackPanel>
+                            <TextBlock x:Name="RecentTitle" FontWeight="SemiBold" Margin="0,0,0,7"/>
+                            <StackPanel x:Name="Saved"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Style="{StaticResource Panel}" Padding="0" Margin="0,12,0,0">
+                        <StackPanel>
+                            <Border x:Name="Cover" CornerRadius="13,13,0,0" MinHeight="68">
+                                <Border CornerRadius="13,13,0,0">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,.2" EndPoint="1,.5">
+                                            <GradientStop Color="#DF122441" Offset="0"/><GradientStop Color="#20183050" Offset="1"/>
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <StackPanel VerticalAlignment="Center" Margin="19,9">
+                                        <TextBlock x:Name="Protocol" Foreground="#F7D59A" FontSize="12" FontWeight="SemiBold"/>
+                                        <TextBlock x:Name="HelpTitle" FontSize="19" FontWeight="SemiBold" Foreground="White" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </Border>
+                            </Border>
+                            <StackPanel Margin="18,6,18,16">
+                                <StackPanel x:Name="Steps"/>
+                                <WrapPanel Margin="0,4,0,0">
+                                    <Button x:Name="Trouble" Margin="0,8,10,0" Foreground="{DynamicResource Accent}" Padding="12,7"/>
+                                    <Button x:Name="Install" Margin="0,8,0,0" Background="{DynamicResource Selection}" Padding="12,7"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </StackPanel>
+                    </Border>
+                    <Button x:Name="Utilities" Background="{DynamicResource Card}" Margin="0,11,0,0" FontSize="13" Padding="8,9"/>
+                </StackPanel>
+            </ScrollViewer>
+        </DockPanel>
+        <DockPanel x:Name="Subpage" Visibility="Collapsed">
+            <DockPanel x:Name="SectionBar" DockPanel.Dock="Top" Margin="0,0,0,9">
+                <Button x:Name="Return" Background="{DynamicResource Card}" Margin="0,0,10,0"/>
+                <TextBlock x:Name="Section" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <ContentControl x:Name="Tool" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+        </DockPanel>
+    </Grid>
+</UserControl>

@@ -83,8 +83,8 @@ namespace GrasscutterTools.Game.Gacha
         /// <summary>
         /// 抽卡消耗
         /// </summary>
-        [JsonProperty("coseItemAmount"), DefaultValue(1)]
-        public int CoseItemAmount { get; set; } = 1;
+        [JsonProperty("costItemAmount")]
+        public int CostItemAmount { get; set; } = 1;
 
         /// <summary>
         /// 这个表示十连祈愿用的道具，224是相遇之缘，223是纠缠之缘 - 选择一个作为该卡池的抽卡道具
@@ -96,8 +96,8 @@ namespace GrasscutterTools.Game.Gacha
         /// <summary>
         /// 十连抽卡消耗
         /// </summary>
-        [JsonProperty("coseItemAmount10"), DefaultValue(10)]
-        public int CoseItemAmount10 { get; set; } = 10;
+        [JsonProperty("costItemAmount10")]
+        public int CostItemAmount10 { get; set; } = 10;
 
         /// <summary>
         /// 开始时间（Unix时间戳）

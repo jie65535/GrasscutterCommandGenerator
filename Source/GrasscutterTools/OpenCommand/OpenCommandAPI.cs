@@ -19,6 +19,11 @@
 
 using System;
 using System.Threading.Tasks;
+using System.Threading;
+using System.IO;
+using System.Net;
+using System.Net.Security;
+using System.Text;
 
 using GrasscutterTools.Utils;
 
@@ -26,12 +31,13 @@ using Newtonsoft.Json;
 
 namespace GrasscutterTools.OpenCommand
 {
+    /// <summary>Manages OpenCommand discovery, authentication and command requests for one server.</summary>
     internal class OpenCommandAPI
     {
         public OpenCommandAPI(string host, string token = "")
         {
-            Host = host;
-            API = host + "/opencommand/api";
+            Host = host.Trim().TrimEnd('/');
+            API = Host + "/opencommand/api";
             Token = token;
             CanInvoke = !string.IsNullOrEmpty(token);
         }
@@ -40,8 +46,40 @@ namespace GrasscutterTools.OpenCommand
 
         private readonly string API;
 
-        public string Token { get; set; }
+        /// <summary>
+        /// Identifies the login by reference so pending requests and previews can detect
+        /// an account change even when the classic UI reuses this client.
+        /// </summary>
+        internal object Login { get; private set; } = new();
 
+        private string token;
+        public string Token
+        {
+            get => token;
+            set
+            {
+                if (token == value) return;
+                Login = new object();
+                CanInvoke = false;
+                PlayerUid = 0;
+                token = value;
+            }
+        }
+
+        /// <summary>The UID associated with this login, or zero when no player identity is bound.</summary>
+        internal uint PlayerUid { get; private set; }
+
+        internal void RestorePlayerIdentity(uint uid)
+        {
+            if (!CanInvoke || PlayerUid == uid) return;
+            Login = new object();
+            PlayerUid = uid;
+        }
+
+        /// <summary>
+        /// Indicates local readiness to send commands. A restored token may already
+        /// have expired on the server.
+        /// </summary>
         public bool CanInvoke { get; private set; }
 
         private Version version = new Version(1, 6, 1);
@@ -58,48 +96,110 @@ namespace GrasscutterTools.OpenCommand
 
         public bool CanInvokeMultipleCmd { get; private set; }
 
-        public async Task<bool> Ping()
+        internal string ReportedVersion { get; private set; }
+
+        public async Task<bool> Ping(CancellationToken cancellation = default)
         {
-            //try
-            //{
-            var response = await DoRequest("ping");
-            if (response.Data is string str && Version.TryParse(str, out var version))
-                Version = version;
-            
-            return response.RetCode == 200;
-            //}
-            //catch (Exception)
-            //{
-            //    return false;
-            //}
+            var response = await DoRequest("ping", null, cancellation);
+            if (response.Data is not string str || string.IsNullOrWhiteSpace(str) || str.Length > 100)
+                throw new InvalidDataException("OpenCommand ping");
+            ReportedVersion = str;
+            if (Version.TryParse(str, out var version)) Version = version;
+            return true;
         }
 
-        public async Task SendCode(int playerId)
+        public async Task SendCode(int playerId, CancellationToken cancellation = default)
         {
-            var response = await DoRequest("sendCode", playerId);
-            Token = response.Data as string;
+            var login = Login;
+            var response = await DoRequest("sendCode", playerId, cancellation);
+            if (login != Login) throw new OperationCanceledException();
+            if (response.Data is not string token || string.IsNullOrWhiteSpace(token))
+                throw new InvalidDataException("sendCode");
+            Token = token;
+            CanInvoke = false;
+            PlayerUid = (uint)playerId;
         }
 
-        public async Task Verify(int code)
+        public async Task Verify(int code, CancellationToken cancellation = default)
         {
-            await DoRequest("verify", code);
+            var login = Login;
+            await DoRequest("verify", code, cancellation);
+            if (login != Login) throw new OperationCanceledException();
             CanInvoke = true;
         }
 
+        /// <summary>Sends one command request and returns the plugin's text reply, if any.</summary>
+        /// <exception cref="TimeoutException">
+        /// The server may have applied the command. Check the result before retrying.
+        /// </exception>
         public async Task<string> Invoke(string command)
         {
             var response = await DoRequest("command", command);
             return response.Data as string;
         }
 
-        private async Task<Response> DoRequest(string action, object data = null)
+        /// <summary>
+        /// Sends a single POST without redirects or automatic retries. Discovery and
+        /// code requests omit credentials. A 401 invalidates only the originating login.
+        /// </summary>
+        private async Task<Response> DoRequest(string action, object data = null, CancellationToken cancellation = default)
         {
-            var response = await HttpHelper.PostAsync<Response>(API, new Request(Token, action, data));
-            if (response.RetCode == 401)
-                Token = "";
+            var login = Login;
+            byte[] body = Encoding.UTF8.GetBytes(JsonConvert.SerializeObject(
+                new Request(action is "ping" or "sendCode" ? "" : Token, action, data)));
+            var request = WebRequest.CreateHttp(API);
+            request.AllowAutoRedirect = false;
+            request.Method = "POST";
+            request.ContentType = "application/json; charset=utf-8";
+            request.ContentLength = body.Length;
+            request.ServerCertificateValidationCallback = (_, _, _, errors) => errors == SslPolicyErrors.None;
+            using var timeout = CancellationTokenSource.CreateLinkedTokenSource(cancellation);
+            timeout.CancelAfter(TimeSpan.FromSeconds(10));
+            using var stop = timeout.Token.Register(request.Abort);
+            Response response;
+            try
+            {
+                using (var stream = await request.GetRequestStreamAsync().ConfigureAwait(false))
+                    await stream.WriteAsync(body, 0, body.Length, timeout.Token).ConfigureAwait(false);
+                using var http = (HttpWebResponse)await request.GetResponseAsync().ConfigureAwait(false);
+                if (http.StatusCode != HttpStatusCode.OK) throw new InvokeException("HTTP " + (int)http.StatusCode, (int)http.StatusCode);
+                using var input = http.GetResponseStream();
+                using var buffer = new MemoryStream();
+                byte[] chunk = new byte[8192];
+                int read;
+                while ((read = await input.ReadAsync(chunk, 0, chunk.Length, timeout.Token).ConfigureAwait(false)) != 0)
+                {
+                    if (buffer.Length + read > 4 * 1024 * 1024) throw new InvalidDataException("OpenCommand");
+                    buffer.Write(chunk, 0, read);
+                }
+                response = JsonConvert.DeserializeObject<Response>(Encoding.UTF8.GetString(buffer.ToArray()),
+                    new JsonSerializerSettings { MaxDepth = 32 });
+                if (response == null || response.RetCode == 0) throw new InvalidDataException("OpenCommand");
+            }
+            catch (Exception) when (timeout.IsCancellationRequested)
+            {
+                cancellation.ThrowIfCancellationRequested();
+                throw new TimeoutException("OpenCommand");
+            }
+            catch (WebException ex) when (ex.Response is HttpWebResponse)
+            {
+                using var http = (HttpWebResponse)ex.Response;
+                int status = (int)http.StatusCode;
+                if (status == 401 && login == Login) Invalidate();
+                throw new InvokeException("HTTP " + status, status);
+            }
+            if (response.RetCode == 401 && login == Login) Invalidate();
             if (response.RetCode != 200)
-                throw new InvokeException(response.Message);
+                throw new InvokeException(response.Message, response.RetCode);
             return response;
+        }
+
+        internal void RestorePlayerSession() => CanInvoke = !string.IsNullOrWhiteSpace(Token);
+
+        internal void Invalidate()
+        {
+            Token = "";
+            CanInvoke = false;
         }
 
         public class Request
@@ -135,9 +235,8 @@ namespace GrasscutterTools.OpenCommand
 
         internal class InvokeException : Exception
         {
-            public InvokeException(string message) : base(message)
-            {
-            }
+            internal int Code { get; }
+            public InvokeException(string message, int code = 0) : base(message) => Code = code;
         }
     }
 }

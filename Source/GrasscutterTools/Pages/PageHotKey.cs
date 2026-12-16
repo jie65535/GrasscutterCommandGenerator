@@ -92,12 +92,11 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void InitHotKeys()
         {
-            if (!File.Exists(HotKeysFilePath))
-                return;
             try
             {
-                // 还原设置
+                // The global preference exists even before the first shortcut is saved.
                 Common.KeyGo.IsEnabled = ChkEnableGlobal.Checked = Settings.Default.IsHotkeyEenabled;
+                if (!File.Exists(HotKeysFilePath)) return;
                 Common.KeyGo.Items = LoadKeyItems();
                 LvHotKeyList.Items.AddRange(Common.KeyGo.Items.Select(HotKeyItemToViewItem).ToArray());
                 Logger.I(TAG, "Start Register All HotKeys");
@@ -121,7 +120,7 @@ namespace GrasscutterTools.Pages
 
             if (!HotKeysChanged) return;
             Logger.I(TAG, "Save all HotKeys to: " + HotKeysFilePath);
-            File.WriteAllText(HotKeysFilePath, JsonConvert.SerializeObject(Common.KeyGo.Items));
+            Core.Storage.AtomicFile.WriteText(HotKeysFilePath, JsonConvert.SerializeObject(Common.KeyGo.Items));
         }
 
         /// <summary>
@@ -164,35 +163,45 @@ namespace GrasscutterTools.Pages
 
             try
             {
-                var i = Common.KeyGo.Items.FindIndex(it => it.Tag == tag);
-                if (i == -1)
-                {
-                    var item = new HotKeyItem(tag, commands, hotKey);
-                    Logger.I(TAG, $"New HotKey item [{hotKey}]");
-                    Common.KeyGo.AddHotKey(item);
-                    LvHotKeyList.Items.Add(HotKeyItemToViewItem(item));
-                }
-                else
-                {
-                    var item = Common.KeyGo.Items[i];
-                    item.Commands = commands;
-                    if (item.HotKey != hotKey)
-                    {
-                        Logger.I(TAG, $"Update HotKey from [{item.HotKey}] to [{hotKey}]");
-                        item.HotKey = hotKey;
-                        Common.KeyGo.ChangeHotKey(item);
-                    }
-
-                    LvHotKeyList.Items[i] = HotKeyItemToViewItem(item);
-                }
-
-                HotKeysChanged = true;
+                SaveHotKey(tag, commands, hotKey);
             }
             catch (Exception ex)
             {
                 Logger.E(TAG, "AddOrUpdate HotKey failed", ex);
                 MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
+        }
+
+        private void SaveHotKey(string tag, string commands, string hotKey)
+        {
+            var keys = Common.KeyGo;
+            int i = keys.Items.FindIndex(it => it.Tag == tag);
+            if (i < 0)
+            {
+                var item = new HotKeyItem(tag, commands, hotKey);
+                keys.AddHotKey(item);
+                LvHotKeyList.Items.Add(HotKeyItemToViewItem(item));
+            }
+            else
+            {
+                var old = keys.Items[i];
+                if (old.HotKey != hotKey)
+                {
+                    // Secure the replacement first. If registration fails, the original shortcut still works.
+                    var replacement = new HotKeyItem(tag, commands, hotKey, old.IsEnabled);
+                    if (replacement.IsEnabled) keys.RegKey(replacement);
+                    try { keys.UnRegKey(old); }
+                    catch
+                    {
+                        keys.UnRegKey(replacement);
+                        throw;
+                    }
+                    keys.Items[i] = replacement;
+                }
+                else old.Commands = commands;
+                LvHotKeyList.Items[i] = HotKeyItemToViewItem(keys.Items[i]);
+            }
+            HotKeysChanged = true;
         }
 
         /// <summary>
@@ -272,6 +281,7 @@ namespace GrasscutterTools.Pages
                     Common.KeyGo.UnRegKey(item);
                 }
                 // 更新使能状态
+                if (item.IsEnabled != isEnable) HotKeysChanged = true;
                 item.IsEnabled = isEnable;
             }
             catch (Exception ex)
@@ -289,7 +299,7 @@ namespace GrasscutterTools.Pages
         /// <param name="tag">标签名</param>
         public void AddNewHotKey(string tag)
         {
-            TxtHotKey.Tag = "";
+            TxtHotKey.Clear();
             TxtTag.Text = tag;
         }
 

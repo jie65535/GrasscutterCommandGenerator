@@ -21,13 +21,17 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
+using GrasscutterTools.Core.Operations;
 using GrasscutterTools.Game;
 using GrasscutterTools.Pages;
+using GrasscutterTools.Modern;
 using GrasscutterTools.Properties;
+using GrasscutterTools.Servers;
 using GrasscutterTools.Utils;
 
 namespace GrasscutterTools.Forms
@@ -56,33 +60,11 @@ namespace GrasscutterTools.Forms
 
             try
             {
-                if (!Settings.Default.IsUpgraded)
-                {
-                    Settings.Default.Upgrade();
-                    Settings.Default.IsUpgraded = true;
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.W(TAG, "Upgrade Settings failed.", ex);
-            }
-
-            try
-            {
-                var location = Settings.Default.MainFormLocation;
-                // 还原窗体位置
-                if (location.X > 0 && location.Y > 0)
+                var saved = new Rectangle(Settings.Default.MainFormLocation, Settings.Default.MainFormSize);
+                if (saved.Width > 0 && saved.Height > 0)
                 {
                     StartPosition = FormStartPosition.Manual;
-                    Location = location;
-                    Logger.I(TAG, "Restore window location: " + Location);
-                }
-
-                // 还原窗体大小
-                if (Settings.Default.MainFormSize != default)
-                {
-                    Size = Settings.Default.MainFormSize;
-                    Logger.I(TAG, "Restore window size: " + Size);
+                    Bounds = WindowPlacement.Restore(saved, Screen.FromRectangle(saved).WorkingArea, MinimumSize);
                 }
 
                 // 还原导航容器间隔位置
@@ -93,9 +75,10 @@ namespace GrasscutterTools.Forms
                 }
 
                 // 还原窗口的不透明度
-                if (Settings.Default.WindowOpacity < 100)
+                var opacity = PageSettings.WindowOpacityPercent;
+                if (opacity < 100)
                 {
-                    Opacity = Settings.Default.WindowOpacity / 100.0;
+                    Opacity = opacity / 100.0;
                     Logger.I(TAG, "Restore window opacity: " + Opacity);
                 }
 
@@ -119,6 +102,10 @@ namespace GrasscutterTools.Forms
         /// </summary>
         public void Reload()
         {
+            // Only the active page belongs to the form during a language change.
+            foreach (var page in Pages.Values)
+                if (page.Parent == null && page is not PageLandmarks)
+                    MultiLanguage.LoadLanguage(page, page.GetType());
             FormMain_Load(this, null);
         }
 
@@ -149,9 +136,10 @@ namespace GrasscutterTools.Forms
             }
 
             // 默认选中首页
-            if (ListPages.SelectedIndex == -1)
+            if (!changingLanguage && ListPages.SelectedIndex == -1)
                 ListPages.SelectedIndex = 0;
 
+            InitializeLayout();
             Logger.I(TAG, "FormMain_Load completed");
         }
 
@@ -161,17 +149,43 @@ namespace GrasscutterTools.Forms
         private void FormMain_FormClosed(object sender, FormClosedEventArgs e)
         {
             Logger.I(TAG, "FormMain FormClosed enter");
-            // 遍历每一个页面，通知关闭
-            foreach (var page in Pages.Values)
+            var failures = SaveOnClose(Pages.Values);
+            if (failures.Count > 0)
+                MessageBox.Show(string.Join(Environment.NewLine + Environment.NewLine, failures),
+                    Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+            Logger.I(TAG, "FormMain FormClosed completed");
+        }
+
+        internal IReadOnlyList<string> SaveOnClose(IEnumerable<BasePage> pages)
+        {
+            // 各页独立保存或释放资源，最后再统一写入设置。
+            var failures = new List<string>();
+            foreach (var page in pages.ToArray())
             {
-                Logger.I(TAG, $"{page.Name} OnClosed enter");
-                page.OnClosed();
-                Logger.I(TAG, $"{page.Name} OnClosed completed");
+                try
+                {
+                    Logger.I(TAG, $"{page.Name} OnClosed enter");
+                    page.OnClosed();
+                    Logger.I(TAG, $"{page.Name} OnClosed completed");
+                }
+                catch (Exception ex)
+                {
+                    Logger.E(TAG, $"{page.Name} OnClosed failed.", ex);
+                    var status = ex is IOException or UnauthorizedAccessException ? UiText.Drops.Unsaved : Resources.Error;
+                    failures.Add($"{page.Text}  ·  {status}{Environment.NewLine}{ex.Message}");
+                }
             }
 
-            // 保存当前设置
-            SaveSettings();
-            Logger.I(TAG, "FormMain FormClosed completed");
+            try
+            {
+                SaveSettings();
+            }
+            catch (Exception ex)
+            {
+                Logger.E(TAG, "Save settings failed.", ex);
+                failures.Add(Resources.SettingSaveError + Environment.NewLine + ex.Message);
+            }
+            return failures;
         }
 
         /// <summary>
@@ -179,25 +193,21 @@ namespace GrasscutterTools.Forms
         /// </summary>
         private void SaveSettings()
         {
-            try
+            Settings.Default.AutoCopy = ChkAutoCopy.Checked;
+            if (IsModern)
+                SaveModernSize();
+            else
             {
-                // 记录界面状态
-                Settings.Default.AutoCopy = ChkAutoCopy.Checked;
                 // 记录窗口位置
-                if (WindowState == FormWindowState.Normal)
-                    Settings.Default.MainFormLocation = Location;
+                var saved = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
+                Settings.Default.MainFormLocation = saved.Location;
                 // 如果命令窗口已经弹出了，则不要保存多余的高度
-                Settings.Default.MainFormSize = TxtCommandRunLog != null ? new Size(Width, Height - TxtCommandRunLogMinHeight) : Size;
+                Settings.Default.MainFormSize = TxtCommandRunLog != null
+                    ? new Size(saved.Width, saved.Height - TxtCommandRunLogMinHeight) : saved.Size;
                 // 记录导航容器分隔位置
                 Settings.Default.NavContainerSplitterDistance = NavContainer.SplitterDistance;
-                // 保存设置
-                Settings.Default.Save();
             }
-            catch (Exception ex)
-            {
-                Logger.E(TAG, "Save settings failed.", ex);
-                MessageBox.Show(Resources.SettingSaveError + ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-            }
+            Settings.Default.Save();
         }
 
         #endregion - 初始化 Init -
@@ -228,7 +238,7 @@ namespace GrasscutterTools.Forms
             CreatePage<PageScene>();
             CreatePage<PageSceneTag>();
             CreatePage<PageWeather>();
-            CreatePage<PageTasks>();
+            CreatePage<PageTasks>().BindTarget = BindDeferredTarget;
             CreatePage<PageManagement>();
             CreatePage<PageMail>();
             CreatePage<PageQuest>();
@@ -247,6 +257,43 @@ namespace GrasscutterTools.Forms
         /// bool Item2 = IsVisible
         /// </summary>
         public List<Tuple<string, bool>> PageTabOrders { get; set; }
+
+        // Classic and WPF share the order setting. Keep the WPF-only entry out of
+        // both classic lists without losing its position or checked state.
+        private (int Index, bool Visible)? landmarkOrder;
+
+        private void InsertLandmarkPage()
+        {
+            var index = landmarkOrder?.Index ?? (PageTabOrders.FindIndex(p => p.Item1 == nameof(PageScene)) + 1);
+            PageTabOrders.Insert(Math.Min(index, PageTabOrders.Count),
+                Tuple.Create(nameof(PageLandmarks), landmarkOrder?.Visible ?? true));
+        }
+
+        private void SetLandmarkRegistration(bool modern)
+        {
+            if (modern == Pages.ContainsKey(nameof(PageLandmarks))) return;
+            if (modern)
+            {
+                CreatePage<PageLandmarks>();
+                InsertLandmarkPage();
+            }
+            else
+            {
+                int index = PageTabOrders.FindIndex(p => p.Item1 == nameof(PageLandmarks));
+                if (index >= 0)
+                {
+                    landmarkOrder = (index, PageTabOrders[index].Item2);
+                    PageTabOrders.RemoveAt(index);
+                }
+                if (currentPage is PageLandmarks)
+                    currentPage = PageTabOrders.Any(p => p.Item1 == nameof(PageScene) && p.Item2)
+                        ? Pages[nameof(PageScene)] : Home;
+                Pages[nameof(PageLandmarks)].Dispose();
+                Pages.Remove(nameof(PageLandmarks));
+            }
+            UpdatePagesNav();
+            Pages[nameof(PageSettings)].OnLoad();
+        }
 
         /// <summary>
         /// 加载页面选项卡顺序
@@ -271,7 +318,11 @@ namespace GrasscutterTools.Forms
                     // 冒号分隔的项   "PageHome:1"  0=隐藏 1=显示
                     var sp = item.IndexOf(':');
                     if (sp == -1 || !int.TryParse(item.Substring(sp + 1), out var isVisible)) continue;
-                    tabOrders.Add(new Tuple<string, bool>(item.Substring(0, sp), isVisible != 0));
+                    var key = item.Substring(0, sp);
+                    if (key == nameof(PageLandmarks))
+                        landmarkOrder = (tabOrders.Count, isVisible != 0);
+                    else
+                        tabOrders.Add(new Tuple<string, bool>(key, isVisible != 0));
                 }
             }
 
@@ -283,10 +334,13 @@ namespace GrasscutterTools.Forms
         /// </summary>
         public void ResetPageTabOrders()
         {
+            landmarkOrder = null;
             PageTabOrders = new List<Tuple<string, bool>>(Pages.Count);
             // 默认状态
             foreach (var tab in Pages)
-                PageTabOrders.Add(new Tuple<string, bool>(tab.Key, true));
+                if (tab.Value is not PageLandmarks)
+                    PageTabOrders.Add(new Tuple<string, bool>(tab.Key, true));
+            if (Pages.ContainsKey(nameof(PageLandmarks))) InsertLandmarkPage();
         }
 
         /// <summary>
@@ -304,6 +358,8 @@ namespace GrasscutterTools.Forms
             // 冒号分隔的项   "PageHome:1"  0=隐藏 1=显示
             foreach (var pageOrder in PageTabOrders)
                 setting.Add($"{pageOrder.Item1}:{(pageOrder.Item2?'1':'0')}");
+            if (!Pages.ContainsKey(nameof(PageLandmarks)) && landmarkOrder is { } stored)
+                setting.Insert(Math.Min(stored.Index, setting.Count), $"{nameof(PageLandmarks)}:{(stored.Visible ? '1' : '0')}");
             Settings.Default.PageOrders = setting;
         }
 
@@ -368,6 +424,7 @@ namespace GrasscutterTools.Forms
             }
 
             ListPages.EndUpdate();
+            if (!changingLanguage) RefreshNavigation();
         }
 
         /// <summary>
@@ -375,7 +432,7 @@ namespace GrasscutterTools.Forms
         /// </summary>
         private void ListPages_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (ListPages.SelectedIndex == -1) return;
+            if (changingLanguage || ListPages.SelectedIndex == -1) return;
             // 根据选中索引反查选中页面Key
             var key = PageTabOrders.Where(it => it.Item2)
                 .ElementAt(ListPages.SelectedIndex)
@@ -390,8 +447,15 @@ namespace GrasscutterTools.Forms
         /// <param name="page">页面实例</param>
         private void ShowPage(BasePage page)
         {
+            currentPage = page;
+            if (IsModern)
+            {
+                workbench.ShowPage(page);
+                return;
+            }
             NavContainer.Panel2.SuspendLayout();
             NavContainer.Panel2.Controls.Clear();
+            if (page.ResourceList != null) page.ResourceList.Visible = true;
             NavContainer.Panel2.Controls.Add(page);
             NavContainer.Panel2.ResumeLayout();
         }
@@ -439,6 +503,7 @@ namespace GrasscutterTools.Forms
             var page = new T
             {
                 SetCommand = SetCommand,
+                SetCommandBatch = SetCommandBatch,
                 RunCommands = RunCommands,
                 GetCommand = () => CmbCommand.Text,
                 Dock = DockStyle.Fill,
@@ -457,10 +522,41 @@ namespace GrasscutterTools.Forms
         /// </summary>
         private void OnHotKeyTrigger(object sender, HotKeyTriggerEventArgs e)
         {
-            BeginInvoke(new Func<Task>(() => RunRawCommands(e.HotKeyItem.Commands)));
+            QueueShortcut(e.HotKeyItem);
             e.Handle = true;
         }
 
+        private void QueueShortcut(HotKeyItem item)
+        {
+            if (!BtnInvokeOpenCommand.Enabled || confirming || string.IsNullOrWhiteSpace(item.Commands)) return;
+            var sameTarget = BindDeferredTarget();
+            string commands = item.Commands;
+            var id = item.HotKeyId;
+            BeginInvoke(new Func<Task>(() =>
+            {
+                if (!item.IsEnabled || id != item.HotKeyId || commands != item.Commands ||
+                    !Common.KeyGo.Items.Contains(item) || workbench?.IsEditingHotKey == true ||
+                    !sameTarget()) return Task.CompletedTask;
+                return RunRawCommands(commands);
+            }));
+        }
+
+        // A deferred shortcut or recurring task must not follow a later sign-in.
+        // If still offline, keep the existing hint for connecting to a server.
+        private Func<bool> BindDeferredTarget()
+        {
+            var original = CaptureOperationSession();
+            bool online = original.Connected;
+            return () =>
+            {
+                var current = CaptureOperationSession();
+                if (online ? original.IsCurrent(current) : !current.Connected) return true;
+                workbench?.Notify(CommandDock.ChangedConnection);
+                return false;
+            };
+        }
+
+        private const int WM_SETTINGCHANGE = 0x001A;
         private const int WM_HOTKEY = 0x312;
 
         protected override void WndProc(ref Message m)
@@ -468,8 +564,13 @@ namespace GrasscutterTools.Forms
             base.WndProc(ref m);
             switch (m.Msg)
             {
+                case WM_SETTINGCHANGE:
+                    workbench?.RefreshSystemTheme();
+                    break;
                 case WM_HOTKEY:
-                    Common.KeyGo.ProcessHotKey(m.WParam.ToInt32());
+                    if (workbench?.IsEditingHotKey == true)
+                        workbench.PreviewRegisteredHotKey(m.WParam.ToInt32());
+                    else Common.KeyGo.ProcessHotKey(m.WParam.ToInt32());
                     break;
             }
         }
@@ -482,25 +583,36 @@ namespace GrasscutterTools.Forms
         /// 设置命令
         /// </summary>
         /// <param name="command">命令</param>
-        private void SetCommand(string command)
+        private void SetCommand(string command) =>
+            SetPreparedCommand(command, CommandOrigin.Bind(Common.OC?.CanInvoke == true ? Common.OC : null));
+
+        private void SetPreparedCommand(string command, CommandOrigin origin)
         {
-            Logger.I(TAG, $"SetCommand(\"{command}\")");
+            Logger.I(TAG, "Prepared command");
+            var modifiers = workbench?.EditingText == true ? Keys.None : ModifierKeys;
             var oldCommand = CmbCommand.Text;
-            if (ModifierKeys == Keys.Shift && !string.IsNullOrEmpty(oldCommand))
+            var previous = PreviewOrigin;
+            if (modifiers == Keys.Shift && !string.IsNullOrEmpty(oldCommand))
+            {
                 command = $"{oldCommand} | {command}";
+                origin = CommandOrigin.Combine(new[] { previous, origin });
+            }
             AddCommandToList(command);
+            BindPreview(command, origin);
             if (ChkAutoCopy.Checked)
                 CopyCommand();
 
-            if (ModifierKeys == Keys.Control)
+            if (modifiers == Keys.Control)
             {
                 OnOpenCommandInvoke();
             }
-            else if (ModifierKeys == Keys.Alt)
+            else if (modifiers == Keys.Alt)
             {
                 OnOpenCommandInvoke();
                 CmbCommand.Text = oldCommand;
+                BindPreview(oldCommand, previous);
             }
+            else workbench?.DockBar.Prepared();
         }
 
         /// <summary>
@@ -516,6 +628,7 @@ namespace GrasscutterTools.Forms
                 CmbCommand.Items.RemoveAt(0);
             CmbCommand.Items.Add(command);
             CmbCommand.SelectedIndex = CmbCommand.Items.Count - 1;
+            workbench?.SyncCommand(CmbCommand.Text);
         }
 
         /// <summary>
@@ -525,12 +638,23 @@ namespace GrasscutterTools.Forms
         /// <param name="args">参数</param>
         private void SetCommand(string command, string args)
         {
-            if (!string.IsNullOrEmpty(args))
-                command = $"{command} {args}";
-            command = command.Trim();
-            if (Settings.Default.IsIncludeUID)
-                command = $"{command} @{Settings.Default.Uid}";
-            SetCommand(command);
+            SetCommandBatch(new[] { $"{command} {args}" });
+        }
+
+        // OpenCommand already supplies the authenticated player as the default
+        // recipient. A stored console UID must never override that identity.
+        internal static uint SignedInPlayer => Common.OC is { CanInvoke: true } api ? api.PlayerUid : 0;
+        internal static string TargetLabel => SignedInPlayer > 0 ? $"UID {SignedInPlayer}" :
+            Settings.Default.IsIncludeUID ? $"UID {Settings.Default.Uid}" : null;
+        internal static OperationTarget OpenCommandTarget(ServerFamily family) =>
+            new(family, SignedInPlayer, Settings.Default.IsIncludeUID ? Settings.Default.Uid : null);
+        internal static string WithTarget(string command) => OpenCommandTarget(ServerFamily.Grasscutter).WithTarget(command);
+
+        private void SetCommandBatch(string[] commands)
+        {
+            if (changingLanguage) return;
+            var target = OpenCommandTarget(workbench?.Family ?? ServerFamily.Grasscutter);
+            PrepareLines(commands.Select(target.WithTarget).ToArray(), Common.OC?.CanInvoke == true ? Common.OC : null);
         }
 
         /// <summary>
@@ -570,17 +694,68 @@ namespace GrasscutterTools.Forms
         /// <summary>
         /// 点击执行开放命令按钮时触发
         /// </summary>
-        private async void BtnInvokeOpenCommand_Click(object sender, EventArgs e)
+        private async void BtnInvokeOpenCommand_Click(object sender, EventArgs e) => await InvokePreview();
+
+        internal Task<bool> InvokePreview()
         {
-            if (!BtnInvokeOpenCommand.Enabled) return;
+            if (confirming || !BtnInvokeOpenCommand.Enabled || workbench?.DockBar.CanInvokeCurrent() == false)
+                return Task.FromResult(false);
             var cmd = CmbCommand.Text;
             if (cmd.Length < 2)
             {
                 ShowTip(Resources.CommandContentCannotBeEmpty, CmbCommand);
-                return;
+                return Task.FromResult(false);
             }
 
-            await RunRawCommands(cmd);
+            if (!IsModern) return InvokeClassicPreview(cmd);
+            var dock = workbench.DockBar;
+            // Reject stale targets before offering to repeat an interrupted batch.
+            if (CurrentSession != null && PreviewOrigin != null && !PreviewOrigin.Matches(CurrentSession))
+            {
+                workbench.Notify(CommandDock.ChangedConnection);
+                return Task.FromResult(false);
+            }
+            confirming = true;
+            try { if (!dock.CanRunPreview()) return Task.FromResult(false); }
+            finally { confirming = false; }
+            var prepared = dock.PreparedCommands(cmd);
+            if (prepared != null) return RunBatch(prepared, cmd);
+            // Keep authored plugin groups intact. For generated player actions,
+            // wait for each reply so permission errors can stop subsequent sends.
+            bool stepByStep = SignedInPlayer > 0 && PreviewOrigin != null;
+            return RunBatch(FormatCommands(cmd, workbench.IsShen || stepByStep || dock.IsAppliedQueue(cmd)), cmd);
+        }
+
+        private Task<bool> InvokeClassicPreview(string cmd)
+        {
+            if (PreviewOrigin != null && !PreviewOrigin.Matches(Common.OC) || Receipts.StaleRecovery(cmd, Common.OC))
+            {
+                ShowTip(CommandDock.ChangedConnection, CmbCommand);
+                return Task.FromResult(false);
+            }
+            bool queue = MergedQueueText == cmd;
+            if (queue && CommandDock.Combine(CommandQueue, out _) != cmd)
+            {
+                ShowTip(UiText.Commands.QueueChangedTheInputStillContainsThe, CmbCommand);
+                return Task.FromResult(false);
+            }
+
+            var warning = Receipts.RepeatWarning(cmd);
+            var session = CaptureOperationSession();
+            if (warning != null && session.Connected)
+            {
+                confirming = true;
+                try
+                {
+                    if (MessageBox.Show(this, warning, BtnInvokeOpenCommand.Text, MessageBoxButtons.YesNo,
+                        MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes ||
+                        !session.IsCurrent(CaptureOperationSession()) || CommandText != cmd)
+                        return Task.FromResult(false);
+                }
+                finally { confirming = false; }
+            }
+            return RunBatch(Receipts.PreparedCommands(cmd) ?? FormatCommands(cmd, queue ||
+                SignedInPlayer > 0 && PreviewOrigin != null), cmd);
         }
 
         /// <summary>
@@ -588,11 +763,13 @@ namespace GrasscutterTools.Forms
         /// </summary>
         /// <param name="commands">命令字符串</param>
         /// <returns>是否执行成功</returns>
-        private async Task<bool> RunRawCommands(string commands)
+        private Task<bool> RunRawCommands(string commands) => RunCommands(FormatCommands(commands, false));
+
+        private string[] FormatCommands(string text, bool separate)
         {
-            if (commands.IndexOf('|') == -1 || Common.OC?.CanInvokeMultipleCmd == true)
-                return await RunCommands(FormatCommand(commands));
-            return await RunCommands(commands.Split('|').Select(FormatCommand).ToArray());
+            if (text.IndexOf('|') == -1 || (!separate && Common.OC?.CanInvokeMultipleCmd == true))
+                return new[] { FormatCommand(text) };
+            return text.Split('|').Select(FormatCommand).ToArray();
         }
 
         /// <summary>
@@ -611,54 +788,127 @@ namespace GrasscutterTools.Forms
         /// </summary>
         /// <param name="commands">命令列表</param>
         /// <returns>是否执行成功</returns>
-        private async Task<bool> RunCommands(params string[] commands)
+        private Task<bool> RunCommands(params string[] commands) => RunBatch(commands, null);
+
+        internal ServerFamily ConnectedHttpFamily => ((PageOpenCommand)Pages[nameof(PageOpenCommand)]).ConnectedFamily
+            ?? ServerFamily.Grasscutter;
+
+        private OperationSession CaptureOperationSession()
         {
-            if (Common.OC == null || !Common.OC.CanInvoke)
+            var family = workbench?.Family ?? ConnectedHttpFamily;
+            return family == ServerFamily.OpenShen
+                ? new OperationSession(new OperationTarget(family, workbench.ShenUid), workbench.ActiveShen)
+                : new OperationSession(OpenCommandTarget(family), Common.OC);
+        }
+
+        private bool confirming;
+
+        private async Task<bool> RunBatch(string[] commands, string preview)
+        {
+            if (confirming || !BtnInvokeOpenCommand.Enabled) return false;
+            var session = CaptureOperationSession();
+            bool StillConnected() => session.IsCurrent(CaptureOperationSession());
+            if (!StillConnected())
             {
-                ShowTip(Resources.RequireOpenCommandTip, BtnInvokeOpenCommand);
-                NavigateTo<PageOpenCommand>();
+                if (IsModern) workbench.RequestSignIn();
+                else
+                {
+                    ShowTip(Resources.RequireOpenCommandTip, BtnInvokeOpenCommand);
+                    NavigateTo<PageOpenCommand>();
+                }
                 return false;
             }
 
-            ExpandCommandRunLog();
+            // A raw command, hotkey or timer cannot enter the gRPC dispatcher.
+            // Review the entire preview before the first request leaves the client.
+            if (session.Native && (preview == null || !session.AllowsNativePreview(PreviewOrigin, commands)))
+            {
+                workbench.Notify(Workbench.NativeOnly);
+                return false;
+            }
+            if (preview != null && PreviewOrigin != null && !PreviewOrigin.Matches(session.Endpoint))
+            {
+                workbench?.Notify(CommandDock.ChangedConnection);
+                return false;
+            }
+            var batch = new CommandBatch(commands, session.SendAsync, StillConnected);
+            // Modal confirmation can pump a timer tick or a registered shortcut.
+            confirming = true;
+            try { if (IsModern && !workbench.ConfirmInventoryChanges(commands)) return false; }
+            finally { confirming = false; }
+            if (!StillConnected() || !BtnInvokeOpenCommand.Enabled) return false;
+
+            if (IsModern) workbench.DockBar.BeginReceipts(commands, session.Endpoint, preview);
+            else Receipts.Begin(commands, session.Endpoint, preview);
+            ExpandCommandRunLog(commands.Length > 1);
             try
             {
                 BtnInvokeOpenCommand.Enabled = false;
                 BtnInvokeOpenCommand.Cursor = Cursors.WaitCursor;
-                int i = 0;
-                foreach (var command in commands)
+                void Sending(int i, string command)
                 {
                     TxtCommandRunLog.AppendText(">");
                     TxtCommandRunLog.AppendText(command);
                     if (commands.Length > 1)
-                        TxtCommandRunLog.AppendText($" ({++i}/{commands.Length})");
+                        TxtCommandRunLog.AppendText($" ({i}/{commands.Length})");
+                    if (IsModern) workbench.DockBar.ReportAction(i, commands.Length, command);
+                    else Receipts.Rows[i - 1].Update(null, false, false);
                     TxtCommandRunLog.AppendText(Environment.NewLine);
-                    var cmd = command.TrimStart('/');
-                    try
+                    Logger.I(TAG, "Sending command");
+                }
+                void Received(int i, string command, string msg, bool denied)
+                {
+                    if (IsModern)
                     {
-                        Logger.I(TAG, "RunCommand:" + cmd);
-                        var msg = await Common.OC.Invoke(cmd);
-                        TxtCommandRunLog.AppendText(string.IsNullOrEmpty(msg) ? "OK" : msg.Replace("\n", "\r\n"));
-                        TxtCommandRunLog.AppendText(Environment.NewLine);
+                        bool noDetails = string.IsNullOrWhiteSpace(msg);
+                        msg = workbench.DockBar.ReplyText(msg);
+                        workbench.DockBar.ReportAction(i, commands.Length, command, msg, noDetails: noDetails, denied: denied);
                     }
-                    catch (Exception ex)
-                    {
-                        Logger.W(TAG, "RunCommand Error:", ex);
-                        TxtCommandRunLog.AppendText("Error: ");
-                        TxtCommandRunLog.AppendText(ex.Message);
-                        TxtCommandRunLog.AppendText(Environment.NewLine);
-                        MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
-                        return false;
-                    }
+                    else Receipts.Rows[i - 1].Update(msg ?? "", false, string.IsNullOrWhiteSpace(msg), denied);
+                    TxtCommandRunLog.AppendText(string.IsNullOrEmpty(msg) ? "OK" : msg.Replace("\n", "\r\n"));
+                    TxtCommandRunLog.AppendText(Environment.NewLine);
                     TxtCommandRunLog.ScrollToCaret();
                 }
+                var result = await batch.RunAsync(() => workbench?.DockBar.StopRequested == true,
+                    msg => !session.Native && PermissionReply.IsDenied(msg), Sending, Received);
+                int replied = result.Replied;
+                switch (result.Status)
+                {
+                    case BatchStatus.Stopped:
+                        if (IsModern) workbench.DockBar.BatchStopped(replied, commands.Length, false);
+                        else Receipts.Interrupted(MergedQueueText, false);
+                        break;
+                    case BatchStatus.Denied:
+                        if (IsModern) workbench.DockBar.PermissionStopped(replied, commands.Length, commands[replied - 1], session.Http);
+                        else Receipts.Interrupted(MergedQueueText, false);
+                        break;
+                    case BatchStatus.Failed:
+                        var ex = result.Error;
+                        var detail = ex switch
+                        {
+                            TimeoutException => UiText.Shen.RequestTimedOut + "  ·  " + UiText.Commands.CheckBeforeRetry,
+                            OperationCanceledException => UiText.Shen.StoppedWaiting + "  " + UiText.Commands.CheckBeforeRetry,
+                            _ => ex.Message
+                        };
+                        workbench?.DockBar.ReportAction(replied + 1, commands.Length, commands[replied], detail, true);
+                        Logger.W(TAG, "RunCommand Error:", ex);
+                        TxtCommandRunLog.AppendText("Error: " + detail + Environment.NewLine);
+                        if (IsModern) workbench.DockBar.BatchStopped(replied, commands.Length, true);
+                        else
+                        {
+                            Receipts.Rows[replied].Update(detail, true, false);
+                            Receipts.Interrupted(MergedQueueText, true);
+                            MessageBox.Show(detail, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        }
+                        break;
+                }
+                return result.Status == BatchStatus.Completed;
             }
             finally
             {
                 BtnInvokeOpenCommand.Cursor = Cursors.Default;
                 BtnInvokeOpenCommand.Enabled = true;
             }
-            return true;
         }
 
         /// <summary>
@@ -674,9 +924,13 @@ namespace GrasscutterTools.Forms
         /// <summary>
         /// 展开命令记录（可重入）
         /// </summary>
-        private void ExpandCommandRunLog()
+        private void ExpandCommandRunLog(bool expand = true)
         {
-            if (GrpCommand.Height < TxtCommandRunLogMinHeight)
+            if (IsModern)
+            {
+                if (expand) workbench.ShowLog();
+            }
+            else if (GrpCommand.Height < TxtCommandRunLogMinHeight)
             {
                 if (WindowState == FormWindowState.Maximized)
                     WindowState = FormWindowState.Normal;
@@ -702,6 +956,7 @@ namespace GrasscutterTools.Forms
                     ScrollBars = ScrollBars.Vertical,
                 };
                 GrpCommand.Controls.Add(TxtCommandRunLog);
+                TxtCommandRunLog.TextChanged += (_, _) => workbench?.UpdateLog(TxtCommandRunLog.Text);
             }
         }
 
@@ -714,8 +969,21 @@ namespace GrasscutterTools.Forms
         /// </summary>
         private void FormMain_KeyDown(object sender, KeyEventArgs e)
         {
-            if (e.KeyCode == Keys.F5)
+            if (HandleShortcut(e.KeyData) && IsModern)
+                e.SuppressKeyPress = true;
+        }
+
+        internal bool HandleShortcut(Keys keyData, bool repeat = false)
+        {
+            if (workbench?.IsEditingHotKey == true) return false;
+            var e = new KeyEventArgs(keyData);
+            if (IsModern && e.Control && e.KeyCode == Keys.K)
             {
+                workbench.Search();
+            }
+            else if (e.KeyCode == Keys.F5)
+            {
+                if (repeat || workbench?.OnConnectionPage == true) return true;
                 // F5 为执行命令
                 OnOpenCommandInvoke();
             }
@@ -723,38 +991,48 @@ namespace GrasscutterTools.Forms
             {
                 // Alt|Ctrl+数字键 = 跳转到对应页面
                 var i = e.KeyCode == Keys.D0 ? 9 : e.KeyCode - Keys.D1;
-                if (i < ListPages.Items.Count)
-                    ListPages.SelectedIndex = i;
+                if (IsModern) return NavigateModernShortcut(i);
+                if (i < ListPages.Items.Count) ListPages.SelectedIndex = i;
             }
             else if (e.Control && e.KeyCode == Keys.Tab)
             {
                 // 切换到下一个页面
+                if (IsModern) return NavigateModernShortcut(null);
                 ListPages.SelectedIndex = (ListPages.SelectedIndex + 1) % ListPages.Items.Count;
             }
-            else if (Common.KeyGo.IsEnabled == false)
+            else if (!Common.KeyGo.IsEnabled && workbench?.EditingInput != true)
             {
-                foreach (var hotkeyItem in Common.KeyGo.Items)
-                {
-                    if (!hotkeyItem.IsEnabled) continue;
-
-                    var t = hotkeyItem.HotKey.LastIndexOf('+');
-                    var key = (t >= 0) ? hotkeyItem.HotKey.Substring(t+1) : hotkeyItem.HotKey;
-                    if (e.KeyCode != (Keys)Enum.Parse(typeof(Keys), key.Trim()))
-                        continue;
-
-                    if (t >= 0)
-                    {
-                        if (hotkeyItem.HotKey.Contains("Ctrl") && !e.Control)
-                            continue;
-                        if (hotkeyItem.HotKey.Contains("Shift") && !e.Shift)
-                            continue;
-                        if (hotkeyItem.HotKey.Contains("Alt") && !e.Alt)
-                            continue;
-                    }
-                    BeginInvoke(new Func<Task>(() => RunRawCommands(hotkeyItem.Commands)));
-                    break;
-                }
+                var item = Common.KeyGo.MatchLocal(keyData,
+                    (System.Windows.Input.Keyboard.Modifiers & System.Windows.Input.ModifierKeys.Windows) != 0);
+                if (item == null) return false;
+                if (!repeat) QueueShortcut(item);
             }
+            else return false;
+            return true;
+        }
+
+        private bool NavigateModernShortcut(int? position)
+        {
+            // Catalog pages focus and select the filter on entry. Keep consecutive
+            // navigation shortcuts working there, but leave edits to the input.
+            var filter = workbench.Filter;
+            if (workbench.EditingInput && !(filter.IsKeyboardFocused && filter.SelectionLength == filter.Text.Length))
+                return false;
+            if (System.Windows.Input.Keyboard.FocusedElement is System.Windows.Controls.ComboBox { IsDropDownOpen: true }
+                or System.Windows.Controls.ComboBoxItem) return false;
+
+            // The grouped sidebar and the classic page list have different indices.
+            // Select by page identity so both layouts still track the same page.
+            var pages = workbench.NavigationPages;
+            if (pages.Count == 0) return false;
+            int index = position ?? 0;
+            if (!position.HasValue)
+            {
+                while (index < pages.Count && pages[index] != currentPage) index++;
+                index = index + 1 < pages.Count ? index + 1 : 0;
+            }
+            if (index < pages.Count) SelectPage(pages[index]);
+            return true;
         }
 
         /// <summary>
@@ -772,6 +1050,11 @@ namespace GrasscutterTools.Forms
             if (InvokeRequired)
             {
                 BeginInvoke(new Action(() => ShowTip(message, control)));
+                return;
+            }
+            if (IsModern)
+            {
+                workbench.Notify(message);
                 return;
             }
             TTip.Show(message, control, 0, control.Size.Height, 3000);
@@ -808,6 +1091,7 @@ namespace GrasscutterTools.Forms
         /// </summary>
         private void CmbCommand_TextChanged(object sender, EventArgs e)
         {
+            workbench?.SyncCommand(CmbCommand.Text);
             LblClearFilter.Visible = CmbCommand.Text.Length > 0;
         }
 

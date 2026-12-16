@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionKeptRetryAfterAuthorization" xml:space="preserve"><value>Action kept. Retry after authorization.</value></data>
+  <data name="ActiveCharacter" xml:space="preserve"><value>Active character</value></data>
+  <data name="AddToTeam" xml:space="preserve"><value>Add to team</value></data>
+  <data name="AffectsAllPlayersInTheArea" xml:space="preserve"><value>Affects all players in the area</value></data>
+  <data name="AllCharacters" xml:space="preserve"><value>All characters</value></data>
+  <data name="AllTalents" xml:space="preserve"><value>All talents</value></data>
+  <data name="Anemo" xml:space="preserve"><value>Anemo</value></data>
+  <data name="BatchSummary" xml:space="preserve"><value>{0} replies · {1} unsent</value></data>
+  <data name="Character" xml:space="preserve"><value>Character</value></data>
+  <data name="CharacterRetained" xml:space="preserve"><value>Character retained</value></data>
+  <data name="CheckActionsAndEditOrRemoveBlank" xml:space="preserve"><value>Check actions and edit or remove blank rows</value></data>
+  <data name="CheckRemovingACharacterRequiresATeam" xml:space="preserve"><value>Check {0}. Removing a character requires a team slot starting at 1.</value></data>
+  <data name="CheckWeather" xml:space="preserve"><value>Check weather</value></data>
+  <data name="ChooseAnActionToReview" xml:space="preserve"><value>Choose an action to review</value></data>
+  <data name="ClearInput" xml:space="preserve"><value>Clear input</value></data>
+  <data name="ClearQueue" xml:space="preserve"><value>Clear queue</value></data>
+  <data name="Cloudy" xml:space="preserve"><value>Cloudy</value></data>
+  <data name="CombineSelected" xml:space="preserve"><value>Combine selected</value></data>
+  <data name="Command" xml:space="preserve"><value>Command</value></data>
+  <data name="CommandCount" xml:space="preserve"><value>{0} commands</value></data>
+  <data name="CommandPreview" xml:space="preserve"><value>Command</value></data>
+  <data name="ConnectToReviewThisActionNothingSent" xml:space="preserve"><value>Connect to review this action. Nothing sent yet.</value></data>
+  <data name="ConnectionChangedCheckTheTargetAndSelect" xml:space="preserve"><value>Connection changed. Check the target and select the actions again.</value></data>
+  <data name="Constellation" xml:space="preserve"><value>Constellation {0}</value></data>
+  <data name="Copy" xml:space="preserve"><value>Copy</value></data>
+  <data name="CountInParentheses" xml:space="preserve"><value>({0})</value></data>
+  <data name="Cryo" xml:space="preserve"><value>Cryo</value></data>
+  <data name="CtrlKToSearchGameDataAnd" xml:space="preserve"><value>Ctrl + K to search game data and tools</value></data>
+  <data name="CurrentScene" xml:space="preserve"><value>Current scene</value></data>
+  <data name="CustomCommandCheckTheOriginalBeforeRunning" xml:space="preserve"><value>Custom command. Check the original before running</value></data>
+  <data name="DefaultTarget" xml:space="preserve"><value>Default target</value></data>
+  <data name="DeleteCommand" xml:space="preserve"><value>Delete command</value></data>
+  <data name="Dendro" xml:space="preserve"><value>Dendro</value></data>
+  <data name="EarlierUnsent" xml:space="preserve"><value>Earlier unsent · {0}</value></data>
+  <data name="EditCommand" xml:space="preserve"><value>Edit command</value></data>
+  <data name="EditCommands" xml:space="preserve"><value>Edit commands</value></data>
+  <data name="Electro" xml:space="preserve"><value>Electro</value></data>
+  <data name="ElementalBurst" xml:space="preserve"><value>Elemental burst</value></data>
+  <data name="ElementalSkill" xml:space="preserve"><value>Elemental skill</value></data>
+  <data name="Favorites" xml:space="preserve"><value>★ Favorites</value></data>
+  <data name="FinishOrClearTheNewActionFirst" xml:space="preserve"><value>Finish or clear the new action first.</value></data>
+  <data name="Finishing" xml:space="preserve"><value>Finishing…</value></data>
+  <data name="FirstSlot" xml:space="preserve"><value>first slot</value></data>
+  <data name="FreezeGameTime" xml:space="preserve"><value>Freeze game time</value></data>
+  <data name="Generate" xml:space="preserve"><value>Generate</value></data>
+  <data name="Geo" xml:space="preserve"><value>Geo</value></data>
+  <data name="GiveAllCharacters" xml:space="preserve"><value>Give all characters</value></data>
+  <data name="GiveAllWeapons" xml:space="preserve"><value>Give all weapons</value></data>
+  <data name="GrantAllAchievements" xml:space="preserve"><value>Grant all achievements</value></data>
+  <data name="GroupReply" xml:space="preserve"><value>Group reply</value></data>
+  <data name="History" xml:space="preserve"><value>History</value></data>
+  <data name="Hydro" xml:space="preserve"><value>Hydro</value></data>
+  <data name="ImportingWillReplaceYourCurrentCommandsContinue" xml:space="preserve"><value>Importing will replace your current commands. Continue?</value></data>
+  <data name="IncludeAction" xml:space="preserve"><value>Include action</value></data>
+  <data name="InputIsOutdatedFillInTheBlank" xml:space="preserve"><value>Input is outdated. Fill in the blank commands.</value></data>
+  <data name="KeepInput" xml:space="preserve"><value>Keep input</value></data>
+  <data name="LastSlot" xml:space="preserve"><value>last slot</value></data>
+  <data name="Lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="LockWeather" xml:space="preserve"><value>Lock weather</value></data>
+  <data name="Log" xml:space="preserve"><value>Log</value></data>
+  <data name="Mist" xml:space="preserve"><value>Mist</value></data>
+  <data name="MixedCoordinatesForOffsets" xml:space="preserve"><value>Mixed coordinates (~ for offsets)</value></data>
+  <data name="MixedTargetUIDs" xml:space="preserve"><value>Mixed target UIDs</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>Move down</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>Move up</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="NewCommand" xml:space="preserve"><value>New command</value></data>
+  <data name="NoCustomCommandsYet" xml:space="preserve"><value>No custom commands yet</value></data>
+  <data name="NoDetails" xml:space="preserve"><value>No details</value></data>
+  <data name="NoDetailsReturnedCheckInGame" xml:space="preserve"><value>No details returned. Check in game.</value></data>
+  <data name="NoFavoriteCommandsYet" xml:space="preserve"><value>No favorite commands yet</value></data>
+  <data name="NoValue" xml:space="preserve"><value>None</value></data>
+  <data name="None" xml:space="preserve"><value>None</value></data>
+  <data name="NormalAttack" xml:space="preserve"><value>Normal attack</value></data>
+  <data name="NothingSelectedTheInputStillContainsThe" xml:space="preserve"><value>Nothing selected. The input still contains the previous commands.</value></data>
+  <data name="PrepareAnActionThenClickAddTo" xml:space="preserve"><value>Prepare an action, then click Add to queue</value></data>
+  <data name="PrepareUnsent" xml:space="preserve"><value>Prepare {0} unsent</value></data>
+  <data name="Preview" xml:space="preserve"><value>Preview</value></data>
+  <data name="PreviewOnlyUnconfirmedRequestsAreExcluded" xml:space="preserve"><value>Preview only. Unconfirmed requests are excluded.</value></data>
+  <data name="Pyro" xml:space="preserve"><value>Pyro</value></data>
+  <data name="Queue" xml:space="preserve"><value>Queue</value></data>
+  <data name="QueueChangedTheInputStillContainsThe" xml:space="preserve"><value>Queue changed. The input still contains the previous commands.</value></data>
+  <data name="Rain" xml:space="preserve"><value>Rain</value></data>
+  <data name="RawLog" xml:space="preserve"><value>Raw log</value></data>
+  <data name="Ready" xml:space="preserve"><value>Ready</value></data>
+  <data name="Refinement" xml:space="preserve"><value>Refinement</value></data>
+  <data name="RelativeCoordinates" xml:space="preserve"><value>Relative coordinates</value></data>
+  <data name="RemoveAllCommandsFromTheQueue" xml:space="preserve"><value>Remove all commands from the queue?</value></data>
+  <data name="RemoveFromTeam" xml:space="preserve"><value>Remove from team</value></data>
+  <data name="ReplaceThePreviewWithoutRunningAnything" xml:space="preserve"><value>Replace the preview without running anything</value></data>
+  <data name="Replied" xml:space="preserve"><value>Replied</value></data>
+  <data name="ResetConstellations" xml:space="preserve"><value>Reset constellations</value></data>
+  <data name="RestoreDefaults" xml:space="preserve"><value>Restore defaults</value></data>
+  <data name="RestoreLocalWeather" xml:space="preserve"><value>Restore local weather</value></data>
+  <data name="Results" xml:space="preserve"><value>Results</value></data>
+  <data name="ReviewDetails" xml:space="preserve"><value>Review details</value></data>
+  <data name="ReviewThenClickRunOrPressF" xml:space="preserve"><value>Review, then click Run or press F5</value></data>
+  <data name="ReviveAndHealTheParty" xml:space="preserve"><value>Revive and heal the party</value></data>
+  <data name="RevokeAllAchievements" xml:space="preserve"><value>Revoke all achievements</value></data>
+  <data name="Running" xml:space="preserve"><value>Running</value></data>
+  <data name="Scene" xml:space="preserve"><value>Scene</value></data>
+  <data name="SearchNamesOrCommands" xml:space="preserve"><value>Search names or commands</value></data>
+  <data name="SelectAndOrderActionsThenCombine" xml:space="preserve"><value>Select and order actions, then combine</value></data>
+  <data name="Sending" xml:space="preserve"><value>Sending</value></data>
+  <data name="ServerReply" xml:space="preserve"><value>Server reply</value></data>
+  <data name="SetLevel" xml:space="preserve"><value>Set level</value></data>
+  <data name="Slot" xml:space="preserve"><value>slot {0}</value></data>
+  <data name="Snow" xml:space="preserve"><value>Snow</value></data>
+  <data name="SomeActionsMayAlreadyHaveTakenEffect" xml:space="preserve"><value>Some actions may already have taken effect. Send the entire batch again anyway?</value></data>
+  <data name="SpawnPoint" xml:space="preserve"><value>Spawn point</value></data>
+  <data name="StopAfterThis" xml:space="preserve"><value>Stop after this</value></data>
+  <data name="Stopped" xml:space="preserve"><value>Stopped</value></data>
+  <data name="Sunny" xml:space="preserve"><value>Sunny</value></data>
+  <data name="SyncInput" xml:space="preserve"><value>Sync input</value></data>
+  <data name="ThisNameIsAlreadyInUse" xml:space="preserve"><value>This name is already in use.</value></data>
+  <data name="Thunderstorm" xml:space="preserve"><value>Thunderstorm</value></data>
+  <data name="TravelerElement" xml:space="preserve"><value>Traveler element</value></data>
+  <data name="Unconfirmed" xml:space="preserve"><value>Unconfirmed</value></data>
+  <data name="UnconfirmedAction" xml:space="preserve"><value>Unconfirmed #{0}</value></data>
+  <data name="UndoRemoval" xml:space="preserve"><value>Undo removal</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="UnlockAll" xml:space="preserve"><value>Unlock all</value></data>
+  <data name="UnlockConstellations" xml:space="preserve"><value>Unlock constellations</value></data>
+  <data name="UnlockWeather" xml:space="preserve"><value>Unlock weather</value></data>
+  <data name="Unsent" xml:space="preserve"><value>Unsent</value></data>
+  <data name="UseCommandBar" xml:space="preserve"><value>Use command bar</value></data>
+  <data name="UseOneLineSeparateCommandsWith" xml:space="preserve"><value>Use one line. Separate commands with |.</value></data>
+  <data name="Weather" xml:space="preserve"><value>Weather</value></data>
+  <data name="FinishBeforeSwitching" xml:space="preserve"><value>Wait for the current action to finish before switching layouts.</value></data>
+  <data name="CheckBeforeRetry" xml:space="preserve"><value>Result unconfirmed. Check in the game before trying again.</value></data>
+  <data name="RepeatUnconfirmedAction" xml:space="preserve"><value>The previous action may have taken effect. Run it again?</value></data>
+</root>

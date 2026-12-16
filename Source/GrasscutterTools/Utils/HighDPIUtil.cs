@@ -1,32 +1,31 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Runtime.InteropServices;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace GrasscutterTools.Utils
 {
-    internal class HighDPIUtil
+    internal static class HighDPIUtil
     {
         public static void SetDpiAwareness()
         {
-            var dpiAwareness = ProcessDpiAwareness.PerMonitorDpiAware;
-            var hresult = SetProcessDpiAwareness(dpiAwareness);
-            if (hresult != 0)
+            // A manifest or a Windows compatibility override may already have set this.
+            try
             {
-                throw new System.ComponentModel.Win32Exception(hresult);
+                const int perMonitor = 2;
+                const int alreadyConfigured = unchecked((int)0x80070005);
+                int result = SetProcessDpiAwareness(perMonitor);
+                if (result == 0 || result == alreadyConfigured) return;
             }
+            catch (Exception ex) when (ex is DllNotFoundException or EntryPointNotFoundException)
+            {
+                // Older versions of Windows have only the system-wide API.
+            }
+            SetProcessDPIAware();
         }
 
         [DllImport("shcore.dll")]
-        private static extern int SetProcessDpiAwareness(ProcessDpiAwareness value);
+        private static extern int SetProcessDpiAwareness(int value);
 
-        private enum ProcessDpiAwareness
-        {
-            DpiUnaware = 0,
-            SystemDpiAware = 1,
-            PerMonitorDpiAware = 2
-        }
+        [DllImport("user32.dll")]
+        private static extern bool SetProcessDPIAware();
     }
 }

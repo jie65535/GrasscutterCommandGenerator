@@ -37,7 +37,7 @@
             this.ListGiveItemLogs = new System.Windows.Forms.ListBox();
             this.ChkDrop = new System.Windows.Forms.CheckBox();
             this.TxtGameItemFilter = new System.Windows.Forms.TextBox();
-            this.ListGameItems = new System.Windows.Forms.ListBox();
+            this.ListGameItems = new ResourceListBox();
             this.LblGameItemAmount = new System.Windows.Forms.Label();
             this.LblGameItemLevel = new System.Windows.Forms.Label();
             this.NUDGameItemAmout = new System.Windows.Forms.NumericUpDown();
@@ -221,7 +221,7 @@
         private System.Windows.Forms.ListBox ListGiveItemLogs;
         private System.Windows.Forms.CheckBox ChkDrop;
         private System.Windows.Forms.TextBox TxtGameItemFilter;
-        private System.Windows.Forms.ListBox ListGameItems;
+        private ResourceListBox ListGameItems;
         private System.Windows.Forms.Label LblGameItemAmount;
         private System.Windows.Forms.Label LblGameItemLevel;
         private System.Windows.Forms.NumericUpDown NUDGameItemAmout;

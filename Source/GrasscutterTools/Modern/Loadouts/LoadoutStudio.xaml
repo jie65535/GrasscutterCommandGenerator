@@ -1,0 +1,283 @@
+<UserControl x:Class="GrasscutterTools.Modern.LoadoutStudio" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:GrasscutterTools.Modern" Foreground="{DynamicResource Ink}">
+    <UserControl.Resources>
+        <Style TargetType="ListBox">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled"/>
+            <Setter Property="VirtualizingPanel.VirtualizationMode" Value="Recycling"/>
+            <Setter Property="VirtualizingPanel.ScrollUnit" Value="Pixel"/>
+        </Style>
+        <Style x:Key="Sheet" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Card}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Padding" Value="12"/>
+            <Setter Property="CornerRadius" Value="13"/>
+        </Style>
+        <Style x:Key="PickGear" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Border Width="25" Height="25" x:Name="Check" Background="{DynamicResource Paper}" BorderBrush="{DynamicResource Subtle}" BorderThickness="1" CornerRadius="7">
+                            <Path x:Name="Mark" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed"
+                                  Data="M0,6 L4,10 13,1" Stroke="#243248" StrokeThickness="2" StrokeLineJoin="Round"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Check" Property="Background" Value="#F0CD8E"/>
+                                <Setter TargetName="Check" Property="BorderBrush" Value="#F0CD8E"/>
+                                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Check" Property="BorderThickness" Value="3"/><Setter TargetName="Check" Property="BorderBrush" Value="#73B9FF"/></Trigger>
+                            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Check" Property="Opacity" Value=".75"/></Trigger>
+                            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="Check" Property="Opacity" Value=".35"/></Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="Caption" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Subtle}"/>
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Margin" Value="1,0,0,5"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <DataTemplate x:Key="Option">
+            <DockPanel ToolTip="{Binding Hint}">
+                <local:StudioIcon Width="26" Height="26" Margin="0,0,8,0" IconKey="{Binding IconKey}"
+                                  Fallback="{Binding Fallback}"/>
+                <TextBlock Text="{Binding Text}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+        </DataTemplate>
+    </UserControl.Resources>
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+            <Button x:Name="ChangeAvatar" DockPanel.Dock="Right" Padding="12,6" Margin="10,0,0,0" Background="{DynamicResource Card}" Foreground="{DynamicResource Accent}" IsEnabled="False"/>
+            <Button x:Name="QuickTab" Padding="12,7" Margin="0,0,4,0"/>
+            <Button x:Name="DetailTab" Padding="12,7" Margin="0,0,4,0"/>
+            <Button x:Name="ReviewTab" Padding="12,7" IsEnabled="False"/>
+            <TextBlock x:Name="ModeHint" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center"
+                       Margin="16,0,0,0" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <DockPanel x:Name="SavedBar" DockPanel.Dock="Top" Margin="0,0,0,12" Visibility="Collapsed">
+            <Button DockPanel.Dock="Right" x:Name="Delete" Background="{DynamicResource Card}" Margin="8,0,0,0"/>
+            <Button DockPanel.Dock="Right" x:Name="Save" Background="{DynamicResource Selection}" Margin="8,0,0,0"/>
+            <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition Width="4*"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
+                <ComboBox x:Name="Saved" DisplayMemberPath="Name" Height="36" Margin="0,0,10,0" ToolTip="{Binding SelectedItem.Name, RelativeSource={RelativeSource Self}}"/>
+                <TextBox Grid.Column="1" x:Name="PlanName" MaxLength="90" Height="36"/>
+            </Grid>
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Bottom" Margin="3,12,0,0">
+            <Button x:Name="Generate" DockPanel.Dock="Right" Style="{DynamicResource PrimaryAction}" Height="36" MinWidth="108" Margin="10,0,0,0"/>
+            <Button x:Name="Queue" DockPanel.Dock="Right" Background="{DynamicResource Selection}" Height="36" MinWidth="108" Margin="10,0,0,0"/>
+            <TextBlock x:Name="Status" VerticalAlignment="Center" Foreground="{DynamicResource Subtle}" FontSize="13"
+                       TextWrapping="Wrap" TextTrimming="CharacterEllipsis" MaxHeight="54" Margin="0,0,8,0"
+                       ToolTip="{Binding Text, RelativeSource={RelativeSource Self}}" AutomationProperties.LiveSetting="Polite"/>
+        </DockPanel>
+        <Grid>
+        <Grid x:Name="QuickView">
+            <Grid.ColumnDefinitions><ColumnDefinition Width="45*"/><ColumnDefinition Width="55*"/></Grid.ColumnDefinitions>
+            <Border Style="{DynamicResource Sheet}" Margin="0,0,6,0">
+                <ScrollViewer x:Name="QuickScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,3,0">
+                        <Border CornerRadius="12" Padding="9,6">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0" Color="#233959"/>
+                                    <GradientStop Offset="1" Color="#755386"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <DockPanel>
+                                <local:StudioIcon x:Name="QuickPortrait" Height="76" Width="76" Margin="0,0,9,0"/>
+                                <CheckBox Style="{StaticResource PickGear}" x:Name="GiveAvatar" DockPanel.Dock="Right" VerticalAlignment="Center" Padding="0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="QuickName" FontSize="19" FontWeight="SemiBold" Foreground="White" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="QuickLevel" FontSize="13" Margin="0,5,3,0" Foreground="#FFE1A2" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <DockPanel Margin="2,8,0,5">
+                            <Button x:Name="ChangeWeapon" DockPanel.Dock="Right" Padding="8,4" Foreground="{DynamicResource Accent}"/>
+                            <TextBlock x:Name="QuickWeaponTitle" FontSize="16" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <Border Background="{DynamicResource Paper}" CornerRadius="10" Padding="13,6">
+                            <DockPanel>
+                                <local:StudioIcon x:Name="QuickWeapon" Width="60" Height="60" Margin="0,0,12,0"/>
+                                <CheckBox Style="{StaticResource PickGear}" x:Name="GiveWeapon" DockPanel.Dock="Right" VerticalAlignment="Center" Padding="0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="WeaponName" FontWeight="SemiBold" FontSize="15" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="WeaponStats" FontSize="13" Foreground="{DynamicResource Subtle}" Margin="0,3,0,0" TextWrapping="Wrap"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <DockPanel Margin="2,10,2,7">
+                            <CheckBox Style="{StaticResource PickGear}" x:Name="GivePieces" DockPanel.Dock="Right" VerticalAlignment="Center" Padding="0"/>
+                            <TextBlock x:Name="QuickPiecesTitle" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                        </DockPanel>
+                        <StackPanel x:Name="PieceStrip"/>
+                        <TextBlock x:Name="QuickStats" Margin="2,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Subtle}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <Border Grid.Column="1" Style="{DynamicResource Sheet}" Margin="6,0,0,0">
+                <DockPanel>
+                    <TextBlock x:Name="ChooseSet" DockPanel.Dock="Top" FontWeight="SemiBold" FontSize="17" Margin="2,0,0,12"/>
+                    <Grid>
+                        <ListBox x:Name="Choices" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Box" Margin="0,0,5,9" CornerRadius="10" Background="{DynamicResource Paper}"
+                                                        Padding="12,11" BorderThickness="1" BorderBrush="{DynamicResource Line}" Cursor="Hand">
+                                                    <DockPanel>
+                                                        <TextBlock x:Name="Tick" Text="&#xE73E;" DockPanel.Dock="Right" VerticalAlignment="Center"
+                                                                   FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource Accent}" Margin="5,0,0,0" Opacity="0"/>
+                                                        <ContentPresenter/>
+                                                    </DockPanel>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Box" Property="BorderBrush" Value="{DynamicResource Accent}"/></Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Box" Property="Background" Value="{DynamicResource Selection}"/>
+                                                        <Setter TargetName="Box" Property="BorderBrush" Value="#D7AE69"/>
+                                                        <Setter TargetName="Tick" Property="Opacity" Value="1"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                            <ListBox.ItemTemplate>
+                                <DataTemplate>
+                                    <DockPanel ToolTip="{Binding Hint}">
+                                        <local:StudioIcon IconKey="{Binding Icon}" Width="41" Height="41" Margin="0,0,10,0" VerticalAlignment="Top"/>
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Title}" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap" Foreground="{DynamicResource Ink}"/>
+                                            <TextBlock Text="{Binding Main}" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Accent}"/>
+                                            <TextBlock Text="{Binding Stats}" FontSize="13" Margin="0,4,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                                        </StackPanel>
+                                    </DockPanel>
+                                </DataTemplate>
+                            </ListBox.ItemTemplate>
+                        </ListBox>
+                        <StackPanel x:Name="NoSets" VerticalAlignment="Center" Margin="22">
+                            <TextBlock x:Name="NoSetsText" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                            <Button x:Name="OpenDetails" HorizontalAlignment="Center" Background="{DynamicResource Selection}" Margin="0,15,0,0"/>
+                        </StackPanel>
+                    </Grid>
+                </DockPanel>
+            </Border>
+        </Grid>
+        <Grid x:Name="DetailView" Visibility="Collapsed">
+
+            <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+            <Border Style="{DynamicResource Sheet}" Margin="0,0,6,0">
+                <ScrollViewer x:Name="CharacterScroll" VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="0,0,3,0">
+                        <Border CornerRadius="10" Padding="12,5">
+                            <Border.Background>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                    <GradientStop Offset="0" Color="#293A5B"/>
+                                    <GradientStop Offset="1" Color="#745483"/>
+                                </LinearGradientBrush>
+                            </Border.Background>
+                            <DockPanel>
+                                <local:StudioIcon x:Name="Portrait" Width="64" Height="64" Margin="0,0,12,0"/>
+                                <StackPanel VerticalAlignment="Center">
+                                    <TextBlock x:Name="AvatarName" Foreground="White" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="AvatarDetail" Foreground="#FFE1A2" Margin="0,3,0,0"/>
+                                </StackPanel>
+                            </DockPanel>
+                        </Border>
+                        <CheckBox x:Name="Include" Margin="2,11,0,8"/>
+                        <UniformGrid x:Name="AvatarFields" Rows="1" Margin="-4,0,-4,0">
+                            <StackPanel Margin="4,0"><TextBlock x:Name="LevelLabel" Style="{StaticResource Caption}"/><ComboBox x:Name="Level"/></StackPanel>
+                            <StackPanel x:Name="ConstPanel" Margin="4,0"><TextBlock x:Name="ConstLabel" Style="{StaticResource Caption}"/><ComboBox x:Name="Constellation"/></StackPanel>
+                            <StackPanel x:Name="SkillPanel" Margin="4,0"><TextBlock x:Name="SkillLabel" Style="{StaticResource Caption}"/><ComboBox x:Name="Skill"/></StackPanel>
+                        </UniformGrid>
+                        <Border Background="{DynamicResource Line}" Height="1" Margin="0,14,0,10"/>
+                        <DockPanel Margin="0,0,0,8">
+                            <CheckBox x:Name="AllWeapons" DockPanel.Dock="Right" Margin="9,0,0,0" VerticalAlignment="Center"/>
+                            <TextBlock x:Name="WeaponLabel" FontWeight="SemiBold" FontSize="16" Margin="0,0,16,0" VerticalAlignment="Center"/>
+                        </DockPanel>
+                            <Grid Margin="0,0,0,6">
+                                <TextBox x:Name="Search" local:TextField.Clearable="True" Height="33" Padding="29,3,7,3"/>
+                                <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource Subtle}" Margin="9,0" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                            </Grid>
+                        <ComboBox x:Name="Weapon" ItemTemplate="{StaticResource Option}" TextSearch.TextPath="Text"/>
+                        <UniformGrid x:Name="WeaponFields" Rows="1" Margin="-4,9,-4,0">
+                            <StackPanel Margin="4,0"><TextBlock x:Name="WeaponLevelLabel" Style="{StaticResource Caption}"/><ComboBox x:Name="WeaponLevel"/></StackPanel>
+                            <StackPanel Margin="4,0"><TextBlock x:Name="RefineLabel" Style="{StaticResource Caption}"/><ComboBox x:Name="Refinement"/></StackPanel>
+                        </UniformGrid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+            <Border Grid.Column="1" Style="{DynamicResource Sheet}" Margin="6,0,0,0">
+                <ScrollViewer x:Name="ArtifactsScroll" VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <WrapPanel Margin="0,0,0,6">
+                            <TextBlock x:Name="CommunityTitle" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <StackPanel Orientation="Horizontal">
+                                <Button x:Name="ImportBuilds" Padding="7,4"/>
+                                <Button x:Name="ShareBuild" Padding="7,4"/>
+                                <Button x:Name="FetchBuilds" Padding="7,4"/>
+                            </StackPanel>
+                        </WrapPanel>
+                        <DockPanel Margin="0,0,0,9">
+                            <Button x:Name="ApplyBuild" DockPanel.Dock="Right" Background="{DynamicResource Selection}"
+                                    Margin="7,0,0,0" IsEnabled="False" MinWidth="68"/>
+                            <Button x:Name="PluginCopy" DockPanel.Dock="Right" Margin="7,0,0,0" Content="/build" IsEnabled="False" Padding="8,4"/>
+                            <ComboBox x:Name="Community" Height="35" IsEnabled="False"/>
+                        </DockPanel>
+                        <DockPanel>
+                            <Button x:Name="Clear" DockPanel.Dock="Right" Padding="8,4"/>
+                            <TextBlock x:Name="PiecesLabel" FontWeight="SemiBold" FontSize="16" VerticalAlignment="Center"/>
+                        </DockPanel>
+                        <TextBlock x:Name="PiecesHint" Margin="0,2,0,4" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                        <StackPanel x:Name="Slots"/>
+                        <TextBlock x:Name="Summary" Foreground="{DynamicResource Accent}" TextWrapping="Wrap" FontSize="13" Margin="2,9,2,2"/>
+                        <Expander Margin="0,8,0,0">
+                            <Expander.Header>
+                                <TextBlock x:Name="PreviewLabel" FontSize="13" Foreground="{DynamicResource Subtle}"/>
+                            </Expander.Header>
+                            <TextBox x:Name="Preview" IsReadOnly="True" FontFamily="Consolas, Microsoft YaHei UI" FontSize="13"
+                                     TextWrapping="Wrap" VerticalContentAlignment="Top" Background="{DynamicResource Paper}" Padding="8,5"/>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+        </Grid>
+        <Border x:Name="ReviewView" Visibility="Collapsed" Style="{StaticResource Sheet}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="2,0,2,9">
+                    <TextBlock x:Name="ReviewTarget" DockPanel.Dock="Right" Foreground="{DynamicResource Accent}"
+                               VerticalAlignment="Center" FontWeight="SemiBold" Margin="12,0,0,0"/>
+                    <TextBlock x:Name="ReviewTitle" FontWeight="SemiBold" FontSize="16" TextWrapping="Wrap"/>
+                </DockPanel>
+                <ScrollViewer x:Name="ReviewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Margin="0,0,4,0">
+                        <StackPanel x:Name="ReviewRows"/>
+                        <Expander Margin="2,6,2,2">
+                            <Expander.Header>
+                                <TextBlock Text="{Binding Text, ElementName=PreviewLabel}" Foreground="{DynamicResource Subtle}"/>
+                            </Expander.Header>
+                            <TextBox IsReadOnly="True" FontFamily="Consolas" TextWrapping="Wrap" FontSize="13"
+                                     Text="{Binding Text, ElementName=Preview, Mode=OneWay}" Background="{DynamicResource Paper}"/>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+            </DockPanel>
+        </Border>
+        </Grid>
+    </DockPanel>
+</UserControl>

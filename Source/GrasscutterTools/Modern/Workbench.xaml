@@ -1,0 +1,173 @@
+<UserControl x:Class="GrasscutterTools.Modern.Workbench" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="clr-namespace:GrasscutterTools.Modern"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    FontFamily="{DynamicResource UiTypeface}" FontSize="{DynamicResource UiBodySize}" UseLayoutRounding="True"
+    Background="{DynamicResource Paper}" Foreground="{DynamicResource Ink}">
+    <UserControl.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Controls/WorkbenchStyles.xaml"/>
+                <ResourceDictionary Source="Controls/ChoiceControls.xaml"/>
+                <ResourceDictionary Source="Controls/SurfaceControls.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            <ControlTemplate x:Key="CompassEmblem" TargetType="Control">
+                <Viewbox>
+                    <Grid Width="37" Height="37">
+                        <Ellipse Stroke="#CBA774" Margin="4"/>
+                        <Path Fill="#FBE4AE" Data="M18.5,0 L22,14 37,18.5 22,22 18.5,37 15,22 0,18.5 15,14Z"/>
+                        <Path Fill="#243650" Data="M18.5,12 L23,18.5 18.5,25 14,18.5Z"/>
+                    </Grid>
+                </Viewbox>
+            </ControlTemplate>
+        </ResourceDictionary>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition x:Name="RailWidth" Width="202"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <DockPanel Background="{DynamicResource Rail}">
+            <DockPanel DockPanel.Dock="Top" Height="72" Margin="11,0">
+                <Button x:Name="ToggleRail" Width="44" Height="48" Padding="3">
+                    <Control Width="37" Height="37" Template="{StaticResource CompassEmblem}" Focusable="False"/>
+                </Button>
+                <StackPanel x:Name="Brand" Margin="8,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="Grasscutter" Foreground="#FFF7E5" FontFamily="Georgia" FontSize="19"/>
+                    <TextBlock Text="T O O L S" Foreground="#DBC390" FontWeight="SemiBold" FontSize="10" Margin="1,3,0,0"/>
+                </StackPanel>
+            </DockPanel>
+            <Border DockPanel.Dock="Bottom" BorderBrush="#354359" BorderThickness="0,1,0,0" Margin="10,6,10,0" Padding="0,5">
+                <StackPanel>
+                    <StackPanel x:Name="UtilityNav"/>
+                    <Button x:Name="Classic" Height="34" HorizontalContentAlignment="Left" Foreground="#E8C68A"/>
+                </StackPanel>
+            </Border>
+            <ScrollViewer x:Name="NavScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel x:Name="Navigation" Margin="10,0,5,0"/>
+            </ScrollViewer>
+        </DockPanel>
+        <DockPanel Grid.Column="1" Margin="22,0,22,14">
+            <DockPanel DockPanel.Dock="Top" Height="65">
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button x:Name="Update" Visibility="Collapsed" Width="38" Height="38" Padding="4">
+                        <Grid Width="24" Height="24">
+                            <Ellipse Stroke="{DynamicResource Line}" StrokeThickness="2"/>
+                            <Ellipse x:Name="UpdateRing" Stroke="{DynamicResource Accent}" StrokeThickness="2"
+                                     RenderTransformOrigin="0.5,0.5">
+                                <Ellipse.RenderTransform><RotateTransform Angle="-90"/></Ellipse.RenderTransform>
+                            </Ellipse>
+                            <Path x:Name="UpdateSymbol" Stroke="{DynamicResource Accent}" StrokeThickness="1.6"
+                                  StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round"/>
+                            <Ellipse x:Name="UpdateDot" Fill="{DynamicResource Accent}" Width="7" Height="7"
+                                     VerticalAlignment="Top" HorizontalAlignment="Right"/>
+                        </Grid>
+                    </Button>
+                    <Button x:Name="Connection" Foreground="{DynamicResource Subtle}"/>
+                    <Border Width="1" Height="19" Margin="8,0" Background="{DynamicResource Line}"/>
+                    <Button x:Name="LanguageButton"/>
+                    <Button x:Name="Theme" Style="{StaticResource Glyph}"/>
+                    <Button x:Name="Wallpaper" Content="&#xEB9F;" Style="{StaticResource Glyph}"/>
+                </StackPanel>
+                <Button x:Name="Back" Content="&#xE72B;" Style="{StaticResource Glyph}" Margin="-6,0,3,0"/>
+                <Button x:Name="Pin" Style="{StaticResource Glyph}" Foreground="{DynamicResource Subtle}" DockPanel.Dock="Right"/>
+                <TextBlock x:Name="Title" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+            </DockPanel>
+            <TextBlock x:Name="ServerHint" DockPanel.Dock="Top" Margin="3,0,3,9"
+                       Foreground="{DynamicResource Subtle}" FontSize="{StaticResource UiNoteSize}" TextWrapping="Wrap"
+                       Visibility="Collapsed"/>
+            <local:CommandDock DockPanel.Dock="Bottom" x:Name="DockBar"/>
+            <Grid>
+            <Grid x:Name="PageArea" ClipToBounds="True">
+                <ScrollViewer x:Name="Dashboard" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <Grid MinHeight="{Binding ActualHeight, ElementName=Dashboard}" VerticalAlignment="Top">
+                        <Grid.RowDefinitions>
+                            <RowDefinition MinHeight="148" MaxHeight="395"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid x:Name="Hero">
+                            <Border x:Name="Cover" CornerRadius="15"/>
+                            <Border CornerRadius="15" x:Name="Shade">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0.5" EndPoint="1,0.5">
+                                        <GradientStop Color="#EA102044" Offset="0"/>
+                                        <GradientStop Color="#B7122243" Offset=".40"/>
+                                        <GradientStop Color="#00122243" Offset=".76"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <StackPanel VerticalAlignment="Center" Margin="32,0" HorizontalAlignment="Left">
+                                <TextBlock x:Name="Version" FontFamily="Georgia" Foreground="#F4D498" FontSize="{StaticResource UiNoteSize}"/>
+                                <TextBlock x:Name="Welcome" Foreground="#FFFBF1" FontSize="29" FontWeight="SemiBold" Margin="0,8,0,20"/>
+                                <Button x:Name="Find" Background="#EFFFFFFF" Width="405" Height="43" HorizontalAlignment="Left" HorizontalContentAlignment="Stretch" Padding="13,0">
+                                    <DockPanel>
+                                        <TextBlock FontFamily="Segoe MDL2 Assets" Text="&#xE721;" Foreground="#3F5470" FontSize="16" VerticalAlignment="Center"/>
+                                        <TextBlock DockPanel.Dock="Right" Text="Ctrl + K" Foreground="#526681" VerticalAlignment="Center" FontSize="12"/>
+                                        <TextBlock x:Name="FindText" Foreground="#455777" Margin="10,0" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                                    </DockPanel>
+                                </Button>
+                            </StackPanel>
+                        </Grid>
+                        <DockPanel Grid.Row="1" x:Name="QuickHeading">
+                            <Button DockPanel.Dock="Right" x:Name="EditHome" Margin="0,8,0,2" Padding="8,4" Foreground="{DynamicResource Subtle}"/>
+                            <Button DockPanel.Dock="Right" x:Name="Guide" Margin="0,8,8,2" Padding="8,4" Foreground="{DynamicResource Accent}"/>
+                            <TextBlock x:Name="QuickTitle" Style="{StaticResource Heading}"/>
+                        </DockPanel>
+                        <UniformGrid Grid.Row="2" x:Name="Launchers" Margin="-6,-4"/>
+                        <Expander Grid.Row="3" x:Name="ToolShelf" Margin="0,14,0,0">
+                            <Expander.Header>
+                                <TextBlock x:Name="ToolsTitle" FontSize="15" FontWeight="SemiBold" Foreground="{DynamicResource Subtle}"/>
+                            </Expander.Header>
+                            <UniformGrid x:Name="Editors" Columns="3" Margin="-6,0,-6,0"/>
+                        </Expander>
+                    </Grid>
+                </ScrollViewer>
+                <ContentControl x:Name="EditorSlot" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+                <Grid x:Name="CatalogView" Visibility="Collapsed">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="3*"/><ColumnDefinition Width="2*" MinWidth="276"/></Grid.ColumnDefinitions>
+                    <Border x:Name="CatalogChoices" Background="{DynamicResource Card}" CornerRadius="12" Padding="16">
+                        <DockPanel>
+                            <Grid DockPanel.Dock="Top" Margin="0,0,0,12">
+                                <TextBox x:Name="Filter" Height="39" Padding="12,6" local:TextField.Clearable="True"/>
+                            </Grid>
+                            <ListBox x:Name="Results" VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                                     ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled" BorderThickness="0" Background="Transparent" Foreground="{DynamicResource Ink}">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <DockPanel>
+                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Id}" FontFamily="Consolas" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center"/>
+                                            <TextBlock Text="{Binding Category}" Margin="0,0,14,0" Foreground="{DynamicResource Subtle}"/>
+                                            <TextBlock Text="{Binding Name}" ToolTip="{Binding Name}" TextTrimming="CharacterEllipsis"/>
+                                        </DockPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+                    <Border x:Name="CatalogDetail" Grid.Column="1" Background="{DynamicResource Card}" Margin="16,0,0,0" CornerRadius="12" Padding="20">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto">
+                            <StackPanel>
+                                <TextBlock x:Name="SelectionType" Foreground="{DynamicResource Subtle}"/>
+                                <TextBlock x:Name="SelectionName" TextWrapping="Wrap" FontSize="22" FontWeight="SemiBold" Margin="0,6,0,12"/>
+                                <StackPanel x:Name="Parameters"/>
+                                <Button x:Name="Generate" FontWeight="SemiBold" Margin="0,22,0,0" Background="#EDCC8E" Foreground="#23334C" Height="43"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </Grid>
+            <DockPanel x:Name="SignIn" Visibility="Collapsed">
+                <Border DockPanel.Dock="Top" Padding="12,8" Margin="0,0,0,9" Background="{DynamicResource Selection}" CornerRadius="10">
+                    <DockPanel>
+                        <Button x:Name="ReviewAfterConnect" DockPanel.Dock="Right" Background="{DynamicResource Card}" Padding="10,4" Margin="8,0,0,0"/>
+                        <TextBlock x:Name="HeldAction" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                    </DockPanel>
+                </Border>
+                <ContentControl x:Name="SignInHost" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch"/>
+            </DockPanel>
+            </Grid>
+        </DockPanel>
+    </Grid>
+</UserControl>

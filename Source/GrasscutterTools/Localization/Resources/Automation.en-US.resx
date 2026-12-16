@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionToAssign" xml:space="preserve"><value>Action to assign</value></data>
+  <data name="Add" xml:space="preserve"><value>Add</value></data>
+  <data name="AddTask" xml:space="preserve"><value>Add task</value></data>
+  <data name="AfterAddingATaskClickStartThe" xml:space="preserve"><value>After adding a task, click Start. The first run waits one interval.</value></data>
+  <data name="AlreadyAssignedToChooseAnother" xml:space="preserve"><value>Already assigned to “{0}”. Choose another.</value></data>
+  <data name="AssignAShortcut" xml:space="preserve"><value>Assign a shortcut</value></data>
+  <data name="AssignedAction" xml:space="preserve"><value>Assigned action</value></data>
+  <data name="ChooseAnAction" xml:space="preserve"><value>Choose an action</value></data>
+  <data name="ChooseAnotherKey" xml:space="preserve"><value>Choose another key.</value></data>
+  <data name="ChooseEditCommandsBelowAndEnterA" xml:space="preserve"><value>Choose “Edit commands” below and enter a command.</value></data>
+  <data name="ClickAndPressKeysEGCtrl" xml:space="preserve"><value>Click and press keys, e.g. Ctrl + J</value></data>
+  <data name="CouldNotAssignTheShortcutCheckWhether" xml:space="preserve"><value>Could not assign the shortcut. Check whether it is in use.</value></data>
+  <data name="Duration" xml:space="preserve"><value>{0} h {1} min {2} s</value></data>
+  <data name="EGReminder" xml:space="preserve"><value>e.g. Reminder</value></data>
+  <data name="EGReturnToTown" xml:space="preserve"><value>e.g. Return to town</value></data>
+  <data name="Enter11000Runs" xml:space="preserve"><value>Enter 1–1000 runs.</value></data>
+  <data name="EnterAShortcutName" xml:space="preserve"><value>Enter a shortcut name.</value></data>
+  <data name="EnterATaskName" xml:space="preserve"><value>Enter a task name.</value></data>
+  <data name="IntervalHHMmSsOrSeconds" xml:space="preserve"><value>Interval (HH:mm:ss or seconds)</value></data>
+  <data name="ListeningPressNewKeysToReplaceEsc" xml:space="preserve"><value>Listening. Press new keys to replace, Esc to cancel.</value></data>
+  <data name="Name" xml:space="preserve"><value>Name</value></data>
+  <data name="NoRepeatingTasksYet" xml:space="preserve"><value>No repeating tasks yet</value></data>
+  <data name="NoShortcutsYet" xml:space="preserve"><value>No shortcuts yet</value></data>
+  <data name="NowPressTheMainKey" xml:space="preserve"><value>Now press the main key.</value></data>
+  <data name="PrepareAnActionOnItsPageThen" xml:space="preserve"><value>Prepare an action on its page, then come back. Or edit the command below.</value></data>
+  <data name="PressAKeyOptionallyWithCtrlAlt" xml:space="preserve"><value>Press a key, optionally with Ctrl, Alt or Shift.</value></data>
+  <data name="RecordingCancelled" xml:space="preserve"><value>Recording cancelled.</value></data>
+  <data name="Remove" xml:space="preserve"><value>Remove</value></data>
+  <data name="RepeatingTasks" xml:space="preserve"><value>Repeating tasks</value></data>
+  <data name="Runs" xml:space="preserve"><value>Runs</value></data>
+  <data name="SavedStartTheTaskOnTheLeft" xml:space="preserve"><value>Saved. Start the task on the left.</value></data>
+  <data name="SearchTools" xml:space="preserve"><value>Search tools</value></data>
+  <data name="SelectANameToEditCheckThe" xml:space="preserve"><value>Select a name to edit. Check the box to enable.</value></data>
+  <data name="SelectANameToEditTheFirst" xml:space="preserve"><value>Select a name to edit. The first run waits one interval.</value></data>
+  <data name="Shortcut" xml:space="preserve"><value>Shortcut</value></data>
+  <data name="ShortcutAssigned" xml:space="preserve"><value>Shortcut assigned.</value></data>
+  <data name="ShortcutRemoved" xml:space="preserve"><value>Shortcut removed.</value></data>
+  <data name="Shortcuts" xml:space="preserve"><value>Shortcuts</value></data>
+  <data name="Start" xml:space="preserve"><value>Start</value></data>
+  <data name="Stop" xml:space="preserve"><value>Stop</value></data>
+  <data name="StopTheTaskBeforeEditing" xml:space="preserve"><value>Stop the task before editing.</value></data>
+  <data name="TaskName" xml:space="preserve"><value>Task name</value></data>
+  <data name="TaskSettings" xml:space="preserve"><value>Task settings</value></data>
+  <data name="UntilStopped" xml:space="preserve"><value>Until stopped</value></data>
+  <data name="UpdateTask" xml:space="preserve"><value>Update task</value></data>
+  <data name="UpdateThisTaskBeforeStarting" xml:space="preserve"><value>Update this task before starting.</value></data>
+  <data name="Use186399WholeSecondsEG" xml:space="preserve"><value>Use 1–86399 whole seconds, e.g. 15 or 00:00:15.</value></data>
+  <data name="VisitAFavoriteSpotOftenAssignA" xml:space="preserve"><value>Visit a favorite spot often? Assign a shortcut to teleport there.</value></data>
+</root>

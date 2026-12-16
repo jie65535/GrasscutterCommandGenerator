@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AcceptAndFinishImmediately" xml:space="preserve"><value>Accept and finish immediately</value></data>
+  <data name="AcceptAndFinishOnlyThisMaySkip" xml:space="preserve"><value>Accept and finish only {0}. This may skip its story.</value></data>
+  <data name="AcceptQuest" xml:space="preserve"><value>Accept quest</value></data>
+  <data name="AcceptToPlayPrerequisitesMayApply" xml:space="preserve"><value>Accept {0} to play. Prerequisites may apply.</value></data>
+  <data name="AddedToQueue" xml:space="preserve"><value>Added to queue</value></data>
+  <data name="AllAchievements" xml:space="preserve"><value>All achievements</value></data>
+  <data name="AllMatchingItemsMayBeRemoved" xml:space="preserve"><value>All matching items may be removed. </value></data>
+  <data name="AllRanks" xml:space="preserve"><value>All ranks</value></data>
+  <data name="AppliesToEveryAchievementForThisPlayer" xml:space="preserve"><value>Applies to every achievement for this player, including hidden results.</value></data>
+  <data name="Bow" xml:space="preserve"><value>Bow</value></data>
+  <data name="BuiltIntoLunaGCRenewed70Changing" xml:space="preserve"><value>Built into LunaGC-Renewed 7.0. Changing element may reset the Traveler’s constellation.</value></data>
+  <data name="BulkGrantsIgnoreTheCurrentSearchAnd" xml:space="preserve"><value>Bulk grants ignore the current search and filters.</value></data>
+  <data name="Catalyst" xml:space="preserve"><value>Catalyst</value></data>
+  <data name="CharacterLoadouts" xml:space="preserve"><value>Character loadouts</value></data>
+  <data name="CheckTarget" xml:space="preserve"><value>Check target</value></data>
+  <data name="CheckTheCustomClearCommand" xml:space="preserve"><value>Check the custom clear command</value></data>
+  <data name="CheckToSelectShiftSelectsARange" xml:space="preserve"><value>Check to select  ·  Shift selects a range</value></data>
+  <data name="Checked" xml:space="preserve"><value>Checked</value></data>
+  <data name="CheckedOnly" xml:space="preserve"><value>Checked only</value></data>
+  <data name="ChooseAnAchievement" xml:space="preserve"><value>Choose an achievement</value></data>
+  <data name="Claymore" xml:space="preserve"><value>Claymore</value></data>
+  <data name="ClearSearch" xml:space="preserve"><value>Clear search</value></data>
+  <data name="ClearSelection" xml:space="preserve"><value>Clear selection</value></data>
+  <data name="ClickToPrepareThenPressF5" xml:space="preserve"><value>Click to prepare, then press F5. Ctrl+click to run now.</value></data>
+  <data name="ClipboardBusy" xml:space="preserve"><value>Clipboard busy</value></data>
+  <data name="ConfirmBulkGrants" xml:space="preserve"><value>Confirm bulk grants</value></data>
+  <data name="ConfirmGrantsAndCleanup" xml:space="preserve"><value>Confirm grants and cleanup</value></data>
+  <data name="ConfirmInventoryCleanup" xml:space="preserve"><value>Confirm inventory cleanup</value></data>
+  <data name="Const" xml:space="preserve"><value>Const.</value></data>
+  <data name="CopiedID" xml:space="preserve"><value>Copied ID</value></data>
+  <data name="CopyID" xml:space="preserve"><value>Copy ID</value></data>
+  <data name="Creature" xml:space="preserve"><value>Creature</value></data>
+  <data name="Drop" xml:space="preserve"><value>Drop</value></data>
+  <data name="DropItem" xml:space="preserve"><value>Drop item</value></data>
+  <data name="Element" xml:space="preserve"><value>Element</value></data>
+  <data name="EnterASingleCommandLineFirst" xml:space="preserve"><value>Enter a single command line first</value></data>
+  <data name="EntranceStageOrDomainID" xml:space="preserve"><value>Entrance, stage or domain ID</value></data>
+  <data name="Give" xml:space="preserve"><value>Give</value></data>
+  <data name="GiveAll" xml:space="preserve"><value>Give all</value></data>
+  <data name="GiveAllCharactersWeaponsAndMaterials" xml:space="preserve"><value>Give all characters, weapons and materials</value></data>
+  <data name="GiveArtifact" xml:space="preserve"><value>Give artifact</value></data>
+  <data name="GiveCharacter" xml:space="preserve"><value>Give character</value></data>
+  <data name="GiveItem" xml:space="preserve"><value>Give</value></data>
+  <data name="GiveWeapon" xml:space="preserve"><value>Give weapon</value></data>
+  <data name="GrantAchievement" xml:space="preserve"><value>Grant achievement</value></data>
+  <data name="Grid" xml:space="preserve"><value>Grid</value></data>
+  <data name="Hidden" xml:space="preserve"><value>Hidden</value></data>
+  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>Initial level and refinement</value></data>
+  <data name="ItemSaved" xml:space="preserve"><value>Item saved</value></data>
+  <data name="KeepQueryAndSearchAll" xml:space="preserve"><value>Search all categories</value></data>
+  <data name="KeepSearchAndClearFilters" xml:space="preserve"><value>Keep search and clear filters</value></data>
+  <data name="List" xml:space="preserve"><value>List</value></data>
+  <data name="LocalEditingOnlyUseTheAdminPanel" xml:space="preserve"><value>Local editing only. Use the admin panel on the connection page for native commands.</value></data>
+  <data name="Lock" xml:space="preserve"><value>Lock</value></data>
+  <data name="MarkOnlyAsCompleteThisMaySkip" xml:space="preserve"><value>Mark only {0} as complete. This may skip its story.</value></data>
+  <data name="MarkQuestAsComplete" xml:space="preserve"><value>Mark quest as complete</value></data>
+  <data name="NameIDPinyinOrTool" xml:space="preserve"><value>Name, ID, pinyin or tool</value></data>
+  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>New avatars only. Level and constellations are separate steps.</value></data>
+  <data name="NoCreaturesOrSceneObjectsFoundTry" xml:space="preserve"><value>No creatures or scene objects found. Try part of a name or a full ID.</value></data>
+  <data name="Object" xml:space="preserve"><value>Object</value></data>
+  <data name="OneOfEachItemWillNotBe" xml:space="preserve"><value>One of each item will not be kept automatically.</value></data>
+  <data name="OpenSpawnSelectTheEntryThereTo" xml:space="preserve"><value>Open Spawn. Select the entry there to update the command.</value></data>
+  <data name="PickUpTheItemsNearYourCharacter" xml:space="preserve"><value>Pick up the items near your character.</value></data>
+  <data name="Polearm" xml:space="preserve"><value>Polearm</value></data>
+  <data name="PrepareHereThenClickRunBelow" xml:space="preserve"><value>Prepare here, then click Run below</value></data>
+  <data name="ReadyForReview" xml:space="preserve"><value>Ready for review</value></data>
+  <data name="Recent" xml:space="preserve"><value>Recent</value></data>
+  <data name="RemoveAllMatchingInventoryItems" xml:space="preserve"><value>Remove all matching inventory items</value></data>
+  <data name="RemoveMatchingArtifacts" xml:space="preserve"><value>Remove matching artifacts</value></data>
+  <data name="RemoveMatchingMaterials" xml:space="preserve"><value>Remove matching materials</value></data>
+  <data name="RemoveMatchingWeapons" xml:space="preserve"><value>Remove matching weapons</value></data>
+  <data name="RequiresSwitchElement" xml:space="preserve"><value>Requires SwitchElement ↗</value></data>
+  <data name="Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="ResetConst" xml:space="preserve"><value>Reset const.</value></data>
+  <data name="ReviewActions" xml:space="preserve"><value>Review {1} of {0} actions</value></data>
+  <data name="RevokeAchievement" xml:space="preserve"><value>Revoke achievement</value></data>
+  <data name="SameQuestTitle" xml:space="preserve"><value>Same quest title</value></data>
+  <data name="Save" xml:space="preserve"><value>Save</value></data>
+  <data name="SaveAction" xml:space="preserve"><value>Save action</value></data>
+  <data name="SaveAndReuse" xml:space="preserve"><value>Save and reuse</value></data>
+  <data name="SavePreset" xml:space="preserve"><value>Save preset</value></data>
+  <data name="SaveTheExactTextInTheCommand" xml:space="preserve"><value>Save the exact text in the command bar</value></data>
+  <data name="Saved" xml:space="preserve"><value>Saved</value></data>
+  <data name="SavedItems" xml:space="preserve"><value>Saved items</value></data>
+  <data name="ScenesDomainsAndCutscenesHaveSeparateLists" xml:space="preserve"><value>Scenes, domains and cutscenes have separate lists. Try another tab.</value></data>
+  <data name="SearchAllCategories" xml:space="preserve"><value>Search all categories</value></data>
+  <data name="SearchByQuestNameObjectiveOrID" xml:space="preserve"><value>Search by quest name, objective or ID. Use the checkboxes to include hidden, unreleased or test quests.</value></data>
+  <data name="SearchTips" xml:space="preserve"><value>Search tips</value></data>
+  <data name="SelectOnAnEntryToSaveIt" xml:space="preserve"><value>Select ☆ on an entry to save it</value></data>
+  <data name="SelectOneOrCheckSeveral" xml:space="preserve"><value>Select one or check several.</value></data>
+  <data name="SelectTheEntryAboveToUpdateThe" xml:space="preserve"><value>Select the entry above to update the command.</value></data>
+  <data name="SendBatch" xml:space="preserve"><value>Send batch</value></data>
+  <data name="ServerDefaultTarget" xml:space="preserve"><value>Server default target</value></data>
+  <data name="Set" xml:space="preserve"><value>Set</value></data>
+  <data name="SetConst" xml:space="preserve"><value>Set const.</value></data>
+  <data name="SetProgress" xml:space="preserve"><value>Set progress</value></data>
+  <data name="SetTalent" xml:space="preserve"><value>Set talent</value></data>
+  <data name="ShowAll" xml:space="preserve"><value>Show all</value></data>
+  <data name="Stats" xml:space="preserve"><value>Stats</value></data>
+  <data name="Sword" xml:space="preserve"><value>Sword</value></data>
+  <data name="TargetActiveCharacter" xml:space="preserve"><value>Target · Active character</value></data>
+  <data name="TargetAllCharacters" xml:space="preserve"><value>Target · All characters</value></data>
+  <data name="TargetSelectedCharacter" xml:space="preserve"><value>Target · Selected character</value></data>
+  <data name="TargetTraveler" xml:space="preserve"><value>Target · Traveler</value></data>
+  <data name="Teleport" xml:space="preserve"><value>Teleport</value></data>
+  <data name="TheCurrentCommandIsUnchanged" xml:space="preserve"><value> The current command is unchanged.</value></data>
+  <data name="ThePlayerGetsTheItemsDirectly" xml:space="preserve"><value>The player gets the items directly.</value></data>
+  <data name="TheServerDeterminesTheFinalScopeCancel" xml:space="preserve"><value>The server determines the final scope. Cancel to leave the entire batch unsent.</value></data>
+  <data name="ThisActionIsUnavailableOnTheCurrent" xml:space="preserve"><value>This action is unavailable on the current server.</value></data>
+  <data name="ThisIDAppearsInTheItemList" xml:space="preserve"><value>This ID appears in the item list. For a scene object, try part of its name or its model ID.</value></data>
+  <data name="ThisIDHasNoMatchHereInventory" xml:space="preserve"><value>This ID has no match here. Inventory items and world objects can use different IDs. Availability varies by server version.</value></data>
+  <data name="TryAShorterNameOrAnID" xml:space="preserve"><value>Try a shorter name or an ID. Search for “domain” to browse domains.</value></data>
+  <data name="TryPartOfTheNameOrThe" xml:space="preserve"><value>Try part of the name or the full ID. Search all categories to look for other types.</value></data>
+  <data name="Type" xml:space="preserve"><value>Type</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Unlock</value></data>
+  <data name="Unsave" xml:space="preserve"><value>Unsave</value></data>
+  <data name="UseAgain" xml:space="preserve"><value>Use again</value></data>
+  <data name="UseTheOpenShenPanelForNative" xml:space="preserve"><value>Use the Open-Shen panel for native commands or choose a supported action again.</value></data>
+  <data name="YouCanBrowseOrEditHereThis" xml:space="preserve"><value>You can browse or edit here. This page cannot send actions to Open-Shen.</value></data>
+  <data name="YourRecentlyUsedEntriesWillAppearHere" xml:space="preserve"><value>Your recently used entries will appear here</value></data>
+  <data name="FullAvatarID" xml:space="preserve"><value>Full character ID</value></data>
+  <data name="NoExactID" xml:space="preserve"><value>No exact ID match</value></data>
+  <data name="SelectPartialID" xml:space="preserve"><value>These results match only some digits. Select an entry or keep typing the ID.</value></data>
+</root>

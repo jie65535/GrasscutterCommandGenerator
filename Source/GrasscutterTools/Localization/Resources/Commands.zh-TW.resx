@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="ActionKeptRetryAfterAuthorization" xml:space="preserve"><value>操作已保留，授權後再執行</value></data>
+  <data name="ActiveCharacter" xml:space="preserve"><value>出戰角色</value></data>
+  <data name="AddToTeam" xml:space="preserve"><value>加入隊伍</value></data>
+  <data name="AffectsAllPlayersInTheArea" xml:space="preserve"><value>影響所在地區的所有玩家</value></data>
+  <data name="AllCharacters" xml:space="preserve"><value>所有角色</value></data>
+  <data name="AllTalents" xml:space="preserve"><value>所有天賦</value></data>
+  <data name="Anemo" xml:space="preserve"><value>風</value></data>
+  <data name="BatchSummary" xml:space="preserve"><value>已收到 {0} 條回覆，{1} 條未傳送</value></data>
+  <data name="Character" xml:space="preserve"><value>角色</value></data>
+  <data name="CharacterRetained" xml:space="preserve"><value>保留角色</value></data>
+  <data name="CheckActionsAndEditOrRemoveBlank" xml:space="preserve"><value>請勾選操作，編輯或移除空白列</value></data>
+  <data name="CheckRemovingACharacterRequiresATeam" xml:space="preserve"><value>請核對 {0}，移出隊伍需要填寫位置序號，從 1 開始。</value></data>
+  <data name="CheckWeather" xml:space="preserve"><value>查看天氣</value></data>
+  <data name="ChooseAnActionToReview" xml:space="preserve"><value>選擇一項，核對後再執行</value></data>
+  <data name="ClearInput" xml:space="preserve"><value>清空預覽</value></data>
+  <data name="ClearQueue" xml:space="preserve"><value>清空佇列</value></data>
+  <data name="Cloudy" xml:space="preserve"><value>多雲</value></data>
+  <data name="CombineSelected" xml:space="preserve"><value>合併所選</value></data>
+  <data name="Command" xml:space="preserve"><value>命令</value></data>
+  <data name="CommandCount" xml:space="preserve"><value>共 {0} 條</value></data>
+  <data name="CommandPreview" xml:space="preserve"><value>命令預覽</value></data>
+  <data name="ConnectToReviewThisActionNothingSent" xml:space="preserve"><value>連線後再確認，目前操作會保留</value></data>
+  <data name="ConnectionChangedCheckTheTargetAndSelect" xml:space="preserve"><value>連線已變更，請重新核對目標並選擇操作。</value></data>
+  <data name="Constellation" xml:space="preserve"><value>{0} 命</value></data>
+  <data name="Copy" xml:space="preserve"><value>複製</value></data>
+  <data name="CountInParentheses" xml:space="preserve"><value>{0} 條</value></data>
+  <data name="Cryo" xml:space="preserve"><value>冰</value></data>
+  <data name="CtrlKToSearchGameDataAnd" xml:space="preserve"><value>按 Ctrl + K 搜尋遊戲資料和功能</value></data>
+  <data name="CurrentScene" xml:space="preserve"><value>目前場景</value></data>
+  <data name="CustomCommandCheckTheOriginalBeforeRunning" xml:space="preserve"><value>自訂命令，請先核對原文</value></data>
+  <data name="DefaultTarget" xml:space="preserve"><value>預設目標</value></data>
+  <data name="DeleteCommand" xml:space="preserve"><value>刪除命令</value></data>
+  <data name="Dendro" xml:space="preserve"><value>草</value></data>
+  <data name="EarlierUnsent" xml:space="preserve"><value>上批未傳送 · {0}</value></data>
+  <data name="EditCommand" xml:space="preserve"><value>編輯命令</value></data>
+  <data name="EditCommands" xml:space="preserve"><value>編輯命令</value></data>
+  <data name="Electro" xml:space="preserve"><value>雷</value></data>
+  <data name="ElementalBurst" xml:space="preserve"><value>元素爆發</value></data>
+  <data name="ElementalSkill" xml:space="preserve"><value>元素戰技</value></data>
+  <data name="Favorites" xml:space="preserve"><value>★ 收藏</value></data>
+  <data name="FinishOrClearTheNewActionFirst" xml:space="preserve"><value>請先完成或清空底部的新操作。</value></data>
+  <data name="Finishing" xml:space="preserve"><value>等待目前回覆</value></data>
+  <data name="FirstSlot" xml:space="preserve"><value>首位</value></data>
+  <data name="FreezeGameTime" xml:space="preserve"><value>暫停遊戲時間</value></data>
+  <data name="Generate" xml:space="preserve"><value>產生</value></data>
+  <data name="Geo" xml:space="preserve"><value>岩</value></data>
+  <data name="GiveAllCharacters" xml:space="preserve"><value>取得全部角色</value></data>
+  <data name="GiveAllWeapons" xml:space="preserve"><value>發放全部武器</value></data>
+  <data name="GrantAllAchievements" xml:space="preserve"><value>達成全部成就</value></data>
+  <data name="GroupReply" xml:space="preserve"><value>整組回覆</value></data>
+  <data name="History" xml:space="preserve"><value>歷史</value></data>
+  <data name="Hydro" xml:space="preserve"><value>水</value></data>
+  <data name="ImportingWillReplaceYourCurrentCommandsContinue" xml:space="preserve"><value>匯入會取代目前命令庫，要繼續嗎？</value></data>
+  <data name="IncludeAction" xml:space="preserve"><value>包含此操作</value></data>
+  <data name="InputIsOutdatedFillInTheBlank" xml:space="preserve"><value>請編輯或刪除佇列中的空白列。</value></data>
+  <data name="KeepInput" xml:space="preserve"><value>保留原文</value></data>
+  <data name="LastSlot" xml:space="preserve"><value>末位</value></data>
+  <data name="Lock" xml:space="preserve"><value>鎖定</value></data>
+  <data name="LockWeather" xml:space="preserve"><value>鎖定天氣</value></data>
+  <data name="Log" xml:space="preserve"><value>日誌</value></data>
+  <data name="Mist" xml:space="preserve"><value>霧天</value></data>
+  <data name="MixedCoordinatesForOffsets" xml:space="preserve"><value>混合座標（~ 為偏移）</value></data>
+  <data name="MixedTargetUIDs" xml:space="preserve"><value>目標 UID 不一致</value></data>
+  <data name="MoveDown" xml:space="preserve"><value>下移</value></data>
+  <data name="MoveUp" xml:space="preserve"><value>上移</value></data>
+  <data name="Name" xml:space="preserve"><value>標籤</value></data>
+  <data name="NewCommand" xml:space="preserve"><value>新增命令</value></data>
+  <data name="NoCustomCommandsYet" xml:space="preserve"><value>還沒有自訂命令</value></data>
+  <data name="NoDetails" xml:space="preserve"><value>無詳情</value></data>
+  <data name="NoDetailsReturnedCheckInGame" xml:space="preserve"><value>伺服器未回覆詳情，請在遊戲內確認。</value></data>
+  <data name="NoFavoriteCommandsYet" xml:space="preserve"><value>還沒有收藏的命令</value></data>
+  <data name="NoValue" xml:space="preserve"><value>無</value></data>
+  <data name="None" xml:space="preserve"><value>無元素</value></data>
+  <data name="NormalAttack" xml:space="preserve"><value>普通攻擊</value></data>
+  <data name="NothingSelectedTheInputStillContainsThe" xml:space="preserve"><value>未勾選操作，底部仍是舊內容。</value></data>
+  <data name="PrepareAnActionThenClickAddTo" xml:space="preserve"><value>選好內容，再點「加入佇列」</value></data>
+  <data name="PrepareUnsent" xml:space="preserve"><value>只準備未傳送的 {0} 條</value></data>
+  <data name="Preview" xml:space="preserve"><value>查看操作</value></data>
+  <data name="PreviewOnlyUnconfirmedRequestsAreExcluded" xml:space="preserve"><value>只填入預覽，核對後再執行。未確認的操作不會帶入。</value></data>
+  <data name="Pyro" xml:space="preserve"><value>火</value></data>
+  <data name="Queue" xml:space="preserve"><value>佇列</value></data>
+  <data name="QueueChangedTheInputStillContainsThe" xml:space="preserve"><value>佇列已變更，底部仍是舊內容。</value></data>
+  <data name="Rain" xml:space="preserve"><value>下雨</value></data>
+  <data name="RawLog" xml:space="preserve"><value>原始日誌</value></data>
+  <data name="Ready" xml:space="preserve"><value>已準備</value></data>
+  <data name="Refinement" xml:space="preserve"><value>精煉</value></data>
+  <data name="RelativeCoordinates" xml:space="preserve"><value>相對座標</value></data>
+  <data name="RemoveAllCommandsFromTheQueue" xml:space="preserve"><value>移除佇列中的所有命令？</value></data>
+  <data name="RemoveFromTeam" xml:space="preserve"><value>移出隊伍</value></data>
+  <data name="ReplaceThePreviewWithoutRunningAnything" xml:space="preserve"><value>以勾選的操作取代底部預覽，確認後再執行</value></data>
+  <data name="Replied" xml:space="preserve"><value>已回覆</value></data>
+  <data name="ResetConstellations" xml:space="preserve"><value>重設命座</value></data>
+  <data name="RestoreDefaults" xml:space="preserve"><value>還原預設</value></data>
+  <data name="RestoreLocalWeather" xml:space="preserve"><value>恢復區域天氣</value></data>
+  <data name="Results" xml:space="preserve"><value>本次結果</value></data>
+  <data name="ReviewDetails" xml:space="preserve"><value>查看操作詳情</value></data>
+  <data name="ReviewThenClickRunOrPressF" xml:space="preserve"><value>核對後點擊「執行」或按 F5</value></data>
+  <data name="ReviveAndHealTheParty" xml:space="preserve"><value>復活並回滿隊伍生命</value></data>
+  <data name="RevokeAllAchievements" xml:space="preserve"><value>撤銷全部成就</value></data>
+  <data name="Running" xml:space="preserve"><value>執行中</value></data>
+  <data name="Scene" xml:space="preserve"><value>場景</value></data>
+  <data name="SearchNamesOrCommands" xml:space="preserve"><value>搜尋標籤或命令</value></data>
+  <data name="SelectAndOrderActionsThenCombine" xml:space="preserve"><value>勾選並排序，合併後再執行</value></data>
+  <data name="Sending" xml:space="preserve"><value>傳送中</value></data>
+  <data name="ServerReply" xml:space="preserve"><value>伺服器回覆</value></data>
+  <data name="SetLevel" xml:space="preserve"><value>設定等級</value></data>
+  <data name="Slot" xml:space="preserve"><value>第 {0} 位</value></data>
+  <data name="Snow" xml:space="preserve"><value>下雪</value></data>
+  <data name="SomeActionsMayAlreadyHaveTakenEffect" xml:space="preserve"><value>部分操作可能已經生效。再次執行整批可能重複發放。仍要全部重傳嗎？</value></data>
+  <data name="SpawnPoint" xml:space="preserve"><value>出生點</value></data>
+  <data name="StopAfterThis" xml:space="preserve"><value>停止後續操作</value></data>
+  <data name="Stopped" xml:space="preserve"><value>執行中斷</value></data>
+  <data name="Sunny" xml:space="preserve"><value>晴天</value></data>
+  <data name="SyncInput" xml:space="preserve"><value>重新同步</value></data>
+  <data name="ThisNameIsAlreadyInUse" xml:space="preserve"><value>標籤已存在，請更換名稱。</value></data>
+  <data name="Thunderstorm" xml:space="preserve"><value>雷暴</value></data>
+  <data name="TravelerElement" xml:space="preserve"><value>旅行者元素</value></data>
+  <data name="Unconfirmed" xml:space="preserve"><value>未確認</value></data>
+  <data name="UnconfirmedAction" xml:space="preserve"><value>第 {0} 條未確認</value></data>
+  <data name="UndoRemoval" xml:space="preserve"><value>復原移除</value></data>
+  <data name="Unlock" xml:space="preserve"><value>解除鎖定</value></data>
+  <data name="UnlockAll" xml:space="preserve"><value>解鎖全部</value></data>
+  <data name="UnlockConstellations" xml:space="preserve"><value>解鎖命座</value></data>
+  <data name="UnlockWeather" xml:space="preserve"><value>解除天氣鎖定</value></data>
+  <data name="Unsent" xml:space="preserve"><value>未傳送</value></data>
+  <data name="UseCommandBar" xml:space="preserve"><value>使用命令列內容</value></data>
+  <data name="UseOneLineSeparateCommandsWith" xml:space="preserve"><value>請輸入單行命令，用 | 分隔多條命令。</value></data>
+  <data name="Weather" xml:space="preserve"><value>天氣</value></data>
+  <data name="FinishBeforeSwitching" xml:space="preserve"><value>請等目前的操作完成後再切換介面。</value></data>
+  <data name="CheckBeforeRetry" xml:space="preserve"><value>結果未確認，請先在遊戲內核對。</value></data>
+  <data name="RepeatUnconfirmedAction" xml:space="preserve"><value>上次操作可能已經生效。確定要再執行一次嗎？</value></data>
+</root>

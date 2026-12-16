@@ -23,9 +23,6 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 
-using GrasscutterTools.Game;
-using GrasscutterTools.Utils;
-
 namespace GrasscutterTools.Pages
 {
     internal class BasePage : UserControl
@@ -41,8 +38,6 @@ namespace GrasscutterTools.Pages
 
         #region - 命令相关 -
 
-        protected static CommandVersion CommandVersion => Common.CommandVersion;
-
         public delegate void SetCommandHandler(string command, string args = "");
 
         /// <summary>
@@ -51,6 +46,9 @@ namespace GrasscutterTools.Pages
         /// <param name="command">命令</param>
         /// <param name="args">参数</param>
         public SetCommandHandler SetCommand { get; set; }
+
+        // Keep generated batches structured until each command has its target.
+        internal Action<string[]> SetCommandBatch { get; set; }
 
         public delegate Task<bool> RunCommandsHandler(params string[] commands);
 
@@ -89,6 +87,11 @@ namespace GrasscutterTools.Pages
         }
 
         #endregion - 命令相关 -
+
+        // Fixed-visibility game data lists are used as managed selection models in WPF.
+        internal virtual ResourceListBox ResourceList => null;
+
+        internal virtual void BuildEditor(Modern.PageEditor ui) { }
 
         #region - 生命周期事件 -
 

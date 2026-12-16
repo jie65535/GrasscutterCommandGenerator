@@ -20,15 +20,27 @@
 using System.Threading.Tasks;
 
 using GrasscutterTools.DispatchServer.Model;
-using GrasscutterTools.Utils;
+using System;
+using System.Net.Http;
+using System.Threading;
+using Newtonsoft.Json;
 
 namespace GrasscutterTools.DispatchServer
 {
     internal static class DispatchServerAPI
     {
-        public static async Task<ServerStatus> QueryServerStatus(string host)
+        private static readonly HttpClient StatusClient = new(new HttpClientHandler { AllowAutoRedirect = false })
         {
-            var response = await HttpHelper.GetAsync<ServerStatusResponse>(host + "/status/server");
+            Timeout = TimeSpan.FromSeconds(3),
+            MaxResponseContentBufferSize = 512 * 1024
+        };
+
+        public static async Task<ServerStatus> QueryServerStatus(string host, CancellationToken cancellation = default)
+        {
+            using var http = await StatusClient.GetAsync(host + "/status/server", cancellation).ConfigureAwait(false);
+            http.EnsureSuccessStatusCode();
+            var json = await http.Content.ReadAsStringAsync().ConfigureAwait(false);
+            var response = JsonConvert.DeserializeObject<ServerStatusResponse>(json, new JsonSerializerSettings { MaxDepth = 24 });
             return response?.Status;
         }
     }

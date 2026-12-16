@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AccountToDelete" xml:space="preserve"><value>Имя удаляемого аккаунта</value></data>
+  <data name="ArtifactEnhancement" xml:space="preserve"><value>Улучшение артефактов</value></data>
+  <data name="AttachItem" xml:space="preserve"><value>Прикрепить предмет</value></data>
+  <data name="AttachmentsAndMail" xml:space="preserve"><value>Вложения и письма</value></data>
+  <data name="BanEndsOn" xml:space="preserve"><value>Дата разблокировки</value></data>
+  <data name="BattlePassLevel" xml:space="preserve"><value>Уровень БП</value></data>
+  <data name="CertificateAndProxyDetails" xml:space="preserve"><value>Сертификат и сведения о прокси</value></data>
+  <data name="CharacterAscension" xml:space="preserve"><value>Возвышение персонажей</value></data>
+  <data name="CharacterTalents" xml:space="preserve"><value>Таланты персонажей</value></data>
+  <data name="ChooseADateAndTimeInThe" xml:space="preserve"><value>Выберите будущую дату и время.</value></data>
+  <data name="ChooseAFeatureToEnableOrDisable" xml:space="preserve"><value>Выберите функцию</value></data>
+  <data name="ChooseFunction" xml:space="preserve"><value>Выберите функцию</value></data>
+  <data name="ChoosePosition" xml:space="preserve"><value>Координаты</value></data>
+  <data name="ClearAllPermissions" xml:space="preserve"><value>Снять все права</value></data>
+  <data name="CombatStats" xml:space="preserve"><value>Боевые характеристики</value></data>
+  <data name="ComposeMail" xml:space="preserve"><value>Новое письмо</value></data>
+  <data name="ConsoleAndOfflineCommands" xml:space="preserve"><value>Консоль и команды без подключения</value></data>
+  <data name="Cooking" xml:space="preserve"><value>Готовка</value></data>
+  <data name="CreateAccount" xml:space="preserve"><value>Создать аккаунт</value></data>
+  <data name="CustomStateID" xml:space="preserve"><value>Свой ID функции</value></data>
+  <data name="DefaultTags" xml:space="preserve"><value>Метки по умолчанию</value></data>
+  <data name="DeleteAccount" xml:space="preserve"><value>Удалить аккаунт</value></data>
+  <data name="Disable" xml:space="preserve"><value>Выключить</value></data>
+  <data name="DisableFeature" xml:space="preserve"><value>Отключить</value></data>
+  <data name="Diving" xml:space="preserve"><value>Ныряние</value></data>
+  <data name="Enable" xml:space="preserve"><value>Включить</value></data>
+  <data name="EnableFeature" xml:space="preserve"><value>Включить</value></data>
+  <data name="EnterAStateID" xml:space="preserve"><value>Введите ID функции</value></data>
+  <data name="EnterAValidPlayerUID" xml:space="preserve"><value>Укажите корректный UID</value></data>
+  <data name="EnterAWholeNumber" xml:space="preserve"><value>Введите целое число</value></data>
+  <data name="EnterAWholeNumberFrom0To" xml:space="preserve"><value>Введите целое число от 0 до 2147483647.</value></data>
+  <data name="Expeditions" xml:space="preserve"><value>Экспедиции</value></data>
+  <data name="FindEntitiesByNameOrID" xml:space="preserve"><value>Поиск по названию или ID</value></data>
+  <data name="Flight" xml:space="preserve"><value>Полёт</value></data>
+  <data name="GameProxyIsOff" xml:space="preserve"><value>Прокси выключен</value></data>
+  <data name="GameProxyIsOn" xml:space="preserve"><value>Прокси включён</value></data>
+  <data name="GameServerAddress" xml:space="preserve"><value>Адрес игрового сервера</value></data>
+  <data name="Grant" xml:space="preserve"><value>Выдать</value></data>
+  <data name="IfYouCanAlreadyEnterTheGame" xml:space="preserve"><value>Если игра уже подключается к серверу, включать прокси не нужно.</value></data>
+  <data name="InfiniteHP" xml:space="preserve"><value>Бесконечное HP</value></data>
+  <data name="LeftClickUsesYourChoiceAboveRight" xml:space="preserve"><value>Левая кнопка выполняет выбранное действие, правая — обратное.</value></data>
+  <data name="ListPermissions" xml:space="preserve"><value>Список прав</value></data>
+  <data name="LocalTime" xml:space="preserve"><value>Местное время</value></data>
+  <data name="NewAccountName" xml:space="preserve"><value>Имя нового аккаунта</value></data>
+  <data name="OpenState" xml:space="preserve"><value>Статус функции</value></data>
+  <data name="PaimonMenu" xml:space="preserve"><value>Меню Паймон</value></data>
+  <data name="Permission" xml:space="preserve"><value>Право</value></data>
+  <data name="Position" xml:space="preserve"><value>Позиция</value></data>
+  <data name="PrepareMail" xml:space="preserve"><value>Подготовить письмо</value></data>
+  <data name="PrepareMailForEveryone" xml:space="preserve"><value>Подготовить письмо для всех</value></data>
+  <data name="ReasonOptional" xml:space="preserve"><value>Причина (необязательно)</value></data>
+  <data name="RecipientUID" xml:space="preserve"><value>UID получателя</value></data>
+  <data name="RegularTags" xml:space="preserve"><value>Обычные метки</value></data>
+  <data name="RemoveSelectedItem" xml:space="preserve"><value>Убрать выбранное</value></data>
+  <data name="Resin" xml:space="preserve"><value>Смола</value></data>
+  <data name="RevealMap" xml:space="preserve"><value>Открыть карту</value></data>
+  <data name="Revoke" xml:space="preserve"><value>Отозвать</value></data>
+  <data name="Rotation" xml:space="preserve"><value>Поворот</value></data>
+  <data name="ScenesAndTags" xml:space="preserve"><value>Сцены и метки</value></data>
+  <data name="SearchOrEnterAName" xml:space="preserve"><value>Поиск или название</value></data>
+  <data name="SpiralAbyss" xml:space="preserve"><value>Витая Бездна</value></data>
+  <data name="SpiralAbyssFloor" xml:space="preserve"><value>Этаж Бездны</value></data>
+  <data name="StartTheProxyWhenTheToolOpens" xml:space="preserve"><value>Запускать прокси вместе с утилитой</value></data>
+  <data name="StartingAreaBoundary" xml:space="preserve"><value>Граница начальной области</value></data>
+  <data name="StopTheProxyToChangeTheAddress" xml:space="preserve"><value>Остановите прокси, чтобы изменить адрес. При выходе из утилиты он тоже отключится.</value></data>
+  <data name="Target" xml:space="preserve"><value>Новое значение</value></data>
+  <data name="TargetPlayerUID" xml:space="preserve"><value>UID игрока</value></data>
+  <data name="TaskNameEGDailySupplies" xml:space="preserve"><value>Имя задачи, например «Запасы»</value></data>
+  <data name="TheProxyUsesEavesdropToForwardGame" xml:space="preserve"><value>Для игровых запросов используется Eavesdrop. Временный корневой сертификат действует один месяц. Если он больше не нужен, отключите прокси и удалите сертификат.</value></data>
+  <data name="TheseAreTargetValuesClickOrChange" xml:space="preserve"><value>Здесь указаны новые значения. Выберите или измените число и нажмите F5.</value></data>
+  <data name="TheseChoicesApplyToTagsMarkedDefault" xml:space="preserve"><value>Для меток с пометкой (Default) действуют эти настройки. Обычно это состояние сцены до разблокировки.</value></data>
+  <data name="ThisChangesTheWindowsSystemProxyOn" xml:space="preserve"><value>При включении изменятся настройки прокси Windows. В первый раз Windows запросит доверие к сертификату утилиты.</value></data>
+  <data name="WeaponAscension" xml:space="preserve"><value>Возвышение оружия</value></data>
+  <data name="WeaponEnhancement" xml:space="preserve"><value>Улучшение оружия</value></data>
+  <data name="WeaponRefinement" xml:space="preserve"><value>Пробуждение оружия</value></data>
+  <data name="WholeNumber" xml:space="preserve"><value>Целое число</value></data>
+  <data name="WithAGameCodeActionsDefaultTo" xml:space="preserve"><value>При входе по коду действия применяются к вашему аккаунту. Здесь UID вводить не нужно.</value></data>
+  <data name="WorldBoundary" xml:space="preserve"><value>Граница мира</value></data>
+</root>

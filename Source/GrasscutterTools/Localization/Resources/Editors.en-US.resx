@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Activities" xml:space="preserve"><value>Activities</value></data>
+  <data name="ActivityID" xml:space="preserve"><value>Activity ID</value></data>
+  <data name="ActivityType" xml:space="preserve"><value>Activity type</value></data>
+  <data name="AddToSchedule" xml:space="preserve"><value>Add to schedule</value></data>
+  <data name="AllCategories" xml:space="preserve"><value>All categories</value></data>
+  <data name="ApplyProduct" xml:space="preserve"><value>Apply product</value></data>
+  <data name="ApplyProductChanges" xml:space="preserve"><value>Apply product changes?</value></data>
+  <data name="ApplyThisDraftToTheSchedule" xml:space="preserve"><value>Apply this draft to the schedule?</value></data>
+  <data name="Auto" xml:space="preserve"><value>Auto</value></data>
+  <data name="Browse" xml:space="preserve"><value>Browse…</value></data>
+  <data name="BuyLimit" xml:space="preserve"><value>Buy limit</value></data>
+  <data name="CheckActivityIDTypeAndScheduleID" xml:space="preserve"><value>Check activity ID, type and schedule ID</value></data>
+  <data name="CheckDates" xml:space="preserve"><value>Check dates</value></data>
+  <data name="ChooseAnItem" xml:space="preserve"><value>Choose an item</value></data>
+  <data name="ChooseAnItemThenApply" xml:space="preserve"><value>Choose an item, then apply</value></data>
+  <data name="ChooseDate" xml:space="preserve"><value>Choose date</value></data>
+  <data name="ChooseTheResourcesFolderContainingTextMap" xml:space="preserve"><value>Choose the resources folder containing TextMap</value></data>
+  <data name="ChooseTheResourcesFolderContainingTextMapAnd" xml:space="preserve"><value>Choose the resources folder containing TextMap and press Enter.</value></data>
+  <data name="ClearInput" xml:space="preserve"><value>Clear input</value></data>
+  <data name="ClearShop" xml:space="preserve"><value>Clear shop</value></data>
+  <data name="ConditionIDsCommaSeparated" xml:space="preserve"><value>Condition IDs (comma separated)</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="CopyHash" xml:space="preserve"><value>Copy hash</value></data>
+  <data name="CopyID" xml:space="preserve"><value>Copy ID</value></data>
+  <data name="CopyText" xml:space="preserve"><value>Copy text</value></data>
+  <data name="CostItem" xml:space="preserve"><value>Cost item</value></data>
+  <data name="CouldnTOpenTheFolderPickerPaste" xml:space="preserve"><value>Couldn’t open the folder picker. Paste the path into the box instead.</value></data>
+  <data name="CreateAShopOrOpenAnExisting" xml:space="preserve"><value>Create a shop or open an existing file</value></data>
+  <data name="CustomShop" xml:space="preserve"><value>Custom shop</value></data>
+  <data name="Daily" xml:space="preserve"><value>Daily</value></data>
+  <data name="Days" xml:space="preserve"><value> days</value></data>
+  <data name="DiscardChangesToThisProduct" xml:space="preserve"><value>Discard changes to this product?</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Duplicate</value></data>
+  <data name="Ended" xml:space="preserve"><value>Ended</value></data>
+  <data name="Ends" xml:space="preserve"><value>Ends</value></data>
+  <data name="EndsLocalTime" xml:space="preserve"><value>Ends · local time</value></data>
+  <data name="FileChangedOnDiskSaveAsA" xml:space="preserve"><value>File changed on disk. Save as a new file.</value></data>
+  <data name="Goods" xml:space="preserve"><value>Goods</value></data>
+  <data name="Item" xml:space="preserve"><value>Item</value></data>
+  <data name="Load" xml:space="preserve"><value>Load</value></data>
+  <data name="Loading" xml:space="preserve"><value>Loading…</value></data>
+  <data name="LoadingText" xml:space="preserve"><value>Loading…</value></data>
+  <data name="MaxLevel" xml:space="preserve"><value>Max level</value></data>
+  <data name="MinLevel" xml:space="preserve"><value>Min level</value></data>
+  <data name="Monthly" xml:space="preserve"><value>Monthly</value></data>
+  <data name="NameOrID" xml:space="preserve"><value>Name or ID</value></data>
+  <data name="Never" xml:space="preserve"><value>Never</value></data>
+  <data name="New" xml:space="preserve"><value>＋ New</value></data>
+  <data name="NoMatches" xml:space="preserve"><value>No matches</value></data>
+  <data name="NoMatchingActivities" xml:space="preserve"><value>No matching activities</value></data>
+  <data name="NoMatchingProducts" xml:space="preserve"><value>No matching products</value></data>
+  <data name="NoMatchingShops" xml:space="preserve"><value>No matching shops</value></data>
+  <data name="NoMatchingText" xml:space="preserve"><value>No matches</value></data>
+  <data name="NoTextForThisLanguageTryAnother" xml:space="preserve"><value>No text for this language. Try another language.</value></data>
+  <data name="OpenAFileOrSelectAnActivity" xml:space="preserve"><value>Open a file or select an activity to schedule.</value></data>
+  <data name="OpenFile" xml:space="preserve"><value>Open file</value></data>
+  <data name="PasteAFolderPathAndPressEnter" xml:space="preserve"><value>Paste a folder path and press Enter</value></data>
+  <data name="ProductID" xml:space="preserve"><value>Product ID</value></data>
+  <data name="Refresh" xml:space="preserve"><value>Refresh</value></data>
+  <data name="RefreshParameter" xml:space="preserve"><value>Refresh parameter</value></data>
+  <data name="Regex" xml:space="preserve"><value>Regex</value></data>
+  <data name="Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="ResourcesFolder" xml:space="preserve"><value>Resources folder</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Save as</value></data>
+  <data name="SaveChangesToTheFile" xml:space="preserve"><value>Save changes to the file?</value></data>
+  <data name="SaveChangesToThisFile" xml:space="preserve"><value>Save changes to this file?</value></data>
+  <data name="SaveFile" xml:space="preserve"><value>Save file</value></data>
+  <data name="Schedule" xml:space="preserve"><value>Schedule</value></data>
+  <data name="ScheduleID" xml:space="preserve"><value>Schedule ID</value></data>
+  <data name="FileLoaded" xml:space="preserve"><value>File loaded</value></data>
+  <data name="FileUnchanged" xml:space="preserve"><value>No changes. File left untouched.</value></data>
+  <data name="FileSavedLocally" xml:space="preserve"><value>File saved. Reload it on the server.</value></data>
+  <data name="ShopImported" xml:space="preserve"><value>Imported. Save as Shop.json to use it.</value></data>
+  <data name="ScheduleUpdatedSaveTheFileToKeep" xml:space="preserve"><value>Schedule updated. Save the file to keep changes.</value></data>
+  <data name="Search" xml:space="preserve"><value>Search</value></data>
+  <data name="SearchByNameOrId" xml:space="preserve"><value>Name or ID</value></data>
+  <data name="SearchTextHashOrID" xml:space="preserve"><value>Search text, hash or ID</value></data>
+  <data name="Searching" xml:space="preserve"><value>Searching…</value></data>
+  <data name="SelectAProduct" xml:space="preserve"><value>Select a product</value></data>
+  <data name="SelectAShop" xml:space="preserve"><value>Select a shop</value></data>
+  <data name="SelectTheExistingActivityInTheSchedule" xml:space="preserve"><value>Select the existing activity in the schedule to edit it.</value></data>
+  <data name="Shops" xml:space="preserve"><value>Shops</value></data>
+  <data name="Starts" xml:space="preserve"><value>Starts</value></data>
+  <data name="StartsLocalTime" xml:space="preserve"><value>Starts · local time</value></data>
+  <data name="Text" xml:space="preserve"><value>Text</value></data>
+  <data name="TextMapNotFoundIfYouOpenedTextMap" xml:space="preserve"><value>TextMap not found. If you opened TextMap, go up one level and choose resources.</value></data>
+  <data name="ThatProductIDIsInUseChoose" xml:space="preserve"><value>That product ID is in use. Choose another ID.</value></data>
+  <data name="TheSourceIsImportedOrChangedOn" xml:space="preserve"><value>The source is imported or changed on disk. Save to another file.</value></data>
+  <data name="UnappliedProductChanges" xml:space="preserve"><value>Unapplied product changes</value></data>
+  <data name="UnsavedFileChanges" xml:space="preserve"><value>Unsaved file changes</value></data>
+  <data name="Upcoming" xml:space="preserve"><value>Upcoming</value></data>
+  <data name="Update" xml:space="preserve"><value>Update</value></data>
+  <data name="Weekly" xml:space="preserve"><value>Weekly</value></data>
+</root>

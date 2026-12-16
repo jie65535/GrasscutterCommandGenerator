@@ -18,9 +18,9 @@
  **/
 
 using System;
-using System.Globalization;
 using System.Windows.Forms;
 
+using GrasscutterTools.Core.Player;
 using GrasscutterTools.Game.Props;
 using GrasscutterTools.Properties;
 
@@ -30,106 +30,111 @@ namespace GrasscutterTools.Pages
     {
         public override string Text => Resources.PageSetPropTitle;
 
-        private const string SetPropPrefix = "/prop";
+        private readonly PlayerState Player;
+        private bool applying;
+        private readonly CheckBox[] switches;
 
         public PageSetProp()
         {
+            Player = new PlayerState((command, args) => SetCommand(command, args), commands => SetCommandBatch(commands));
             InitializeComponent();
+            switches = new[] { LblGodMode, LblUnlimitedStamina, LblUnlimitedEnergy, ChkTimeFreeze, ChkFly, ChkDive };
+            Player.Changed += ApplyState;
+            NUDOpenStateValue.ValueChanged += (_, _) =>
+            {
+                if (!applying) Player.SelectOpenState((int)NUDOpenStateValue.Value);
+            };
+            ApplyState();
+        }
+
+        // The classic controls mirror accepted edits, including edits made in WPF.
+        // A narrower numeric range must never prepare another operation.
+        private void ApplyState()
+        {
+            applying = true;
+            try
+            {
+                void SetNumber(NumericUpDown field, PlayerNumber number)
+                {
+                    field.Maximum = number.Maximum;
+                    field.Minimum = number.Minimum;
+                    field.Value = number.Value;
+                }
+                SetNumber(NUDWorldLevel, Player.World);
+                SetNumber(NUDTowerLevel, Player.Tower);
+                SetNumber(NUDBPLevel, Player.Pass);
+                if (CmbPlayerProperty.Items.Count > 0 && CmbPlayerProperty.SelectedItem != Player.Selected)
+                    CmbPlayerProperty.SelectedItem = Player.Selected;
+                SetNumber(NUDPlayerPropertyValue, Player.Attribute);
+                LblPlayerPropertyDesc.Text = Player.Selected.Description;
+                NUDOpenStateValue.Value = Player.OpenState ?? 0;
+                foreach (var option in switches) option.Checked = Player.IsEnabled((string)option.Tag);
+            }
+            finally { applying = false; }
         }
 
         public override void OnLoad()
         {
-            foreach (var line in Resources.PlayerProperty.Split('\n'))
+            PlayerProperty.LoadLabels(Resources.PlayerProperty);
+            applying = true;
+            try
             {
-                try
-                {
-                    var values = line.Split(':');
-                    var prop = PlayerProperty.Values.Find(it => it.Id == values[0]);
-                    if (prop == null) continue;
-                    prop.Name = values[1].Trim();
-                    var desc = values[2].Trim();
-                    if (!string.IsNullOrEmpty(desc))
-                        prop.Description = desc;
-                }
-                catch
-                {
-                }
+                CmbPlayerProperty.DisplayMember = nameof(PlayerProperty.Name);
+                CmbPlayerProperty.DataSource = PlayerProperty.Values;
             }
-            CmbPlayerProperty.DataSource = PlayerProperty.Values;
-            CmbPlayerProperty.DisplayMember = "Name";
+            finally { applying = false; }
+            ApplyState();
         }
 
         private void NUDWorldLevel_ValueChanged(object sender, EventArgs e)
         {
-            SetCommand(SetPropPrefix, "worldlevel " + NUDWorldLevel.Value);
+            if (!applying) Player.Set(Player.World, (int)NUDWorldLevel.Value, true);
         }
 
         private void NUDBPLevel_ValueChanged(object sender, EventArgs e)
         {
-            SetCommand(SetPropPrefix, "bplevel " + NUDTowerLevel.Value);
+            if (!applying) Player.Set(Player.Pass, (int)NUDBPLevel.Value, true);
         }
 
         private void NUDTowerLevel_ValueChanged(object sender, EventArgs e)
         {
-            SetCommand(SetPropPrefix, "towerlevel " + NUDBPLevel.Value);
+            if (!applying) Player.Set(Player.Tower, (int)NUDTowerLevel.Value, true);
         }
 
-        private void BtnSetPropButton_Click(object sender, EventArgs e)
-        {
-            SetCommand(SetPropPrefix, (sender as Button).Tag as string);
-        }
+        private void BtnSetPropButton_Click(object sender, EventArgs e) => Player.RevealMap();
 
-        private void BtnSetOpenState_Click(object sender, EventArgs e)
-        {
-            SetCommand(SetPropPrefix, "SetOpenState " + NUDOpenStateValue.Value);
-        }
+        private void BtnSetOpenState_Click(object sender, EventArgs e) => ApplyOpenState(true);
+        private void BtnUnsetOpenState_Click(object sender, EventArgs e) => ApplyOpenState(false);
 
-        private void BtnUnsetOpenState_Click(object sender, EventArgs e)
+        private void ApplyOpenState(bool enable)
         {
-            SetCommand(SetPropPrefix, "UnsetOpenState " + NUDOpenStateValue.Value);
+            Player.SelectOpenState((int)NUDOpenStateValue.Value);
+            Player.SetOpenState(enable);
         }
 
         private void NUDPlayerPropertyValue_ValueChanged(object sender, EventArgs e)
         {
-            if (CmbPlayerProperty.SelectedIndex == -1)
-                return;
-            var selectedItem = (PlayerProperty)CmbPlayerProperty.SelectedItem;
-            SetCommand(SetPropPrefix, selectedItem.Id.ToLower(CultureInfo.CurrentCulture) + " " + NUDPlayerPropertyValue.Value);
+            if (!applying && CmbPlayerProperty.SelectedIndex >= 0)
+                Player.Set(Player.Attribute, (int)NUDPlayerPropertyValue.Value, true);
         }
 
         private void BtnPlayerPropertyButton_Click(object sender, EventArgs e)
         {
-            if (CmbPlayerProperty.SelectedIndex == -1)
-                return;
-            var selectedItem = (PlayerProperty)CmbPlayerProperty.SelectedItem;
-            SetCommand(SetPropPrefix, selectedItem.Id.ToLower(CultureInfo.CurrentCulture) + " " + (sender as Button).Tag);
+            if (CmbPlayerProperty.SelectedIndex >= 0) Player.SetPropertySwitch(sender == BtnPlayerPropertyOn);
         }
 
         private void CmbPlayerProperty_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (CmbPlayerProperty.SelectedIndex == -1)
-                return;
-            var selectedItem = (PlayerProperty)CmbPlayerProperty.SelectedItem;
-            NUDPlayerPropertyValue.Maximum = selectedItem.Max;
-            NUDPlayerPropertyValue.Minimum = selectedItem.Min;
-            LblPlayerPropertyDesc.Text = selectedItem.Description;
+            if (!applying && CmbPlayerProperty.SelectedItem is PlayerProperty selected)
+                Player.Select(selected);
         }
 
         private void PropCheckedChanged(object sender, EventArgs e)
         {
-            var chk = sender as CheckBox;
-            var prop = chk.Tag as string;
-            SetCommand(SetPropPrefix, prop + ' ' + (chk.Checked ? "on" : "off"));
+            if (!applying && sender is CheckBox option) Player.SetFlag((string)option.Tag, option.Checked);
         }
 
-        private void BtnUnlockMapBarrier_Click(object sender, EventArgs e)
-        {
-            SetCommand($"{SetPropPrefix} SetOpenState 47 | {SetPropPrefix} SetOpenState 48");
-        }
-
-        private void BtnUnlockAll_Click(object sender, EventArgs e)
-        {
-            SetCommand("/unlockall");
-        }
+        private void BtnUnlockMapBarrier_Click(object sender, EventArgs e) => Player.UnlockBoundaries();
+        private void BtnUnlockAll_Click(object sender, EventArgs e) => Player.UnlockAll();
     }
 }

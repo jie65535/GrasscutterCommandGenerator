@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AdvancedSettings" xml:space="preserve"><value>Advanced settings</value></data>
+  <data name="AllThreeTalents" xml:space="preserve"><value>All three talents</value></data>
+  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>Ask the host for the gRPC admin address and static admin token. Enter the target player’s UID. Test requires admin.server.list.&#10;Use HTTPS remotely. For a private certificate, check the hostname and the CA file from your host.</value></data>
+  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>Ask the host for the OpenCommand address. If you host the server, open the setup guide.</value></data>
+  <data name="AutomaticallyCopyGeneratedCommandsToTheClipboard" xml:space="preserve"><value>Automatically copy generated commands to the clipboard</value></data>
+  <data name="Back" xml:space="preserve"><value>Back</value></data>
+  <data name="BackToConnection" xml:space="preserve"><value>Back to connection</value></data>
+  <data name="BrowseBySceneRegionOrType" xml:space="preserve"><value>Browse by scene, region or type.</value></data>
+  <data name="BrowseOnly" xml:space="preserve"><value>Browse only</value></data>
+  <data name="BuildACharacter" xml:space="preserve"><value>Build a character</value></data>
+  <data name="BuildArtifacts" xml:space="preserve"><value>Build artifacts</value></data>
+  <data name="CanTConnectMissingACodeStuck" xml:space="preserve"><value>Can't connect, missing a code, stuck on a quest or getting no drops?</value></data>
+  <data name="CannotOpenCheckThePathOrDefault" xml:space="preserve"><value>Cannot open. Check the path or default browser.</value></data>
+  <data name="Check" xml:space="preserve"><value>Check</value></data>
+  <data name="CheckAgain" xml:space="preserve"><value>Check again</value></data>
+  <data name="CheckAndCopyLocalJAR" xml:space="preserve"><value>Check and copy local JAR…</value></data>
+  <data name="CheckIncompleteChooseALocalFolderWith" xml:space="preserve"><value>Check incomplete. Choose a local folder with a readable configuration.</value></data>
+  <data name="CheckServerAddress" xml:space="preserve"><value>Ask the host for the OpenCommand address, including the port. Click Test address and look for OpenCommand and its version.&#10;A player count only confirms the status page works. Ask the host to check whether OpenCommand loaded in the startup log.</value></data>
+  <data name="CheckServerFolder" xml:space="preserve"><value>Check server folder</value></data>
+  <data name="CheckTheAdminEndpointAndEnterYour" xml:space="preserve"><value>Check the admin endpoint and enter your token. For TLS use the hostname on the certificate and select the CA file if needed.</value></data>
+  <data name="CheckTheUIDInTheBottomRight" xml:space="preserve"><value>Check the UID in the bottom right of the game. A login name won’t work. Ask the host whether the tool points to the server you joined.&#10;Running several servers? Look for your login in their logs and connect the tool to that one.</value></data>
+  <data name="CheckWhichFileYourServerReadsSome" xml:space="preserve"><value>Check which file your server reads. Some LunaGC-Renewed builds use other drop tables.&#10;Press Ctrl + K and search for “drop editor”. Check MonsterDrop.json by monster level or ChestDrop.json for chests. Follow the drop table ID to edit items and weights. Back up the original before replacing it.</value></data>
+  <data name="Checking" xml:space="preserve"><value>Checking…</value></data>
+  <data name="ChooseACharacterThenAWeaponAnd" xml:space="preserve"><value>Choose a character, then a weapon and artifacts. You can skip claiming the character.</value></data>
+  <data name="ChooseServerFolder" xml:space="preserve"><value>Choose server folder</value></data>
+  <data name="ChooseTheFolderWhereYouSeeConfig" xml:space="preserve"><value>If OpenCommand already works, skip installation. For a new setup, select the server folder containing config.json and plugins.</value></data>
+  <data name="ChooseTheFolderWithOpenShenToml" xml:space="preserve"><value>Choose the folder with open-shen.toml. Only the admin listener and TLS settings are checked. No settings change.</value></data>
+  <data name="ConnectToAServer" xml:space="preserve"><value>Connect to a server</value></data>
+  <data name="ConstellationLimit" xml:space="preserve"><value>6 unlocks all</value></data>
+  <data name="CustomPluginPathCheckFolderStructurePluginsAnd" xml:space="preserve"><value>Custom plugin path. Check folderStructure.plugins and install manually.</value></data>
+  <data name="DoINeedAConsoleTokenTo" xml:space="preserve"><value>Do I need a console token to give myself items?</value></data>
+  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>Enable the built-in admin service</value></data>
+  <data name="ExamplesOpenAPageWithoutSendingAn" xml:space="preserve"><value>Examples open a page without sending an action. Check the preview at the bottom, then click Run.</value></data>
+  <data name="ExploreANewArea" xml:space="preserve"><value>Explore a new area</value></data>
+  <data name="FileFoundRestartAndCheckTheConnection" xml:space="preserve"><value>File found. Restart and check the connection.</value></data>
+  <data name="FillsTheAddressOnly" xml:space="preserve"><value> · Fills the address only</value></data>
+  <data name="FindScenicSpotsFromTheArchive" xml:space="preserve"><value>Find scenic spots from the archive.</value></data>
+  <data name="ForOpenShenEnterTheAdminEndpoint" xml:space="preserve"><value>For Open-Shen, enter the admin endpoint, token and target UID.</value></data>
+  <data name="GemsAndMora" xml:space="preserve"><value>Gems and Mora</value></data>
+  <data name="GetPrimogemsFor10Wishes" xml:space="preserve"><value>Get Primogems for 10 wishes</value></data>
+  <data name="GoUpOneLevelAndSelectThe" xml:space="preserve"><value>Go up one level and select the folder containing config.json.</value></data>
+  <data name="ICanSeeThePlayerCountWhy" xml:space="preserve"><value>I can see the player count. Why can’t I connect?</value></data>
+  <data name="IMConnectedWhyDoIGet" xml:space="preserve"><value>I’m connected. Why do I get “Permission denied”?</value></data>
+  <data name="IMInGameWhyDoesIt" xml:space="preserve"><value>I’m in game. Why does it say “Player not found”?</value></data>
+  <data name="IUnlockedEverythingWhyIsMyQuest" xml:space="preserve"><value>I unlocked everything. Why is my quest stuck?</value></data>
+  <data name="InGameMail" xml:space="preserve"><value>In-game mail</value></data>
+  <data name="InterfaceAnimations" xml:space="preserve"><value>Interface animations</value></data>
+  <data name="Level1Refinement1" xml:space="preserve"><value>Level 1, refinement 1</value></data>
+  <data name="LevelAndConstellations" xml:space="preserve"><value>Level and constellations</value></data>
+  <data name="LevelAndRefinement" xml:space="preserve"><value>Level and refinement</value></data>
+  <data name="LocalDefault" xml:space="preserve"><value>Local default</value></data>
+  <data name="LocalSettings" xml:space="preserve"><value>Local settings</value></data>
+  <data name="MapAndTeleport" xml:space="preserve"><value>Map and teleport</value></data>
+  <data name="MultipleOpenCommandJARsStopTheServerAnd" xml:space="preserve"><value>Multiple OpenCommand JARs. Stop the server and keep one compatible version.</value></data>
+  <data name="MyServerWonTStartWhichError" xml:space="preserve"><value>My server won’t start. Which error do I check first?</value></data>
+  <data name="NetworkProxy" xml:space="preserve"><value>Network proxy</value></data>
+  <data name="NoChooseInGameCodeActionsApply" xml:space="preserve"><value>No. Choose In-game code. Actions apply to your character by default. If a saved session expired, choose Use a new code.&#10;Only console sign-in needs consoleToken. Keep tokens and screenshots of your settings private.</value></data>
+  <data name="NoHereOnANewServerStart" xml:space="preserve"><value>No {0} here. On a new server, start it once and check again.</value></data>
+  <data name="NoJARNeededFollowTheExampleTo" xml:space="preserve"><value>No JAR needed. Follow the example to enable [admin], grant permissions and set an access token. Remote access requires TLS.</value></data>
+  <data name="NoLocalAdminListenerRecognizedCheckThe" xml:space="preserve"><value>No local [admin] listener recognized. Check the example.</value></data>
+  <data name="NoLocalHTTPPortRecognizedCheckServer" xml:space="preserve"><value>No local HTTP port recognized. Check server type and bind address.</value></data>
+  <data name="NoPluginsFolderStartTheServerOnce" xml:space="preserve"><value>No plugins folder. Start the server once and check again.</value></data>
+  <data name="NotInstalledCheckCompatibilityExistingFilesAnd" xml:space="preserve"><value>Not installed. Check compatibility, existing files and write access.</value></data>
+  <data name="OfficialExample" xml:space="preserve"><value>Official example</value></data>
+  <data name="OneWish" xml:space="preserve"><value>1 wish</value></data>
+  <data name="OpenCommandMissingChooseATrustedLocalJAR" xml:space="preserve"><value>OpenCommand missing. Choose a trusted local JAR.</value></data>
+  <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
+  <data name="OpenPlugins" xml:space="preserve"><value>Open plugins</value></data>
+  <data name="OpenShenUsesTheConnectedUIDReconnect" xml:space="preserve"><value>Open-Shen uses the connected UID. Reconnect to switch players.</value></data>
+  <data name="OpenStates" xml:space="preserve"><value>Open states</value></data>
+  <data name="OpenStatesUnlockFeaturesLikeSpiralAbyss" xml:space="preserve"><value>Open states unlock features like Spiral Abyss. Quests track progress separately. Check the player UID and prerequisites. Back up before editing progress.&#10;For missing story events, inaccessible domains or attacks dealing no damage, ask the host what this build supports.</value></data>
+  <data name="Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="PlacesAndDomains" xml:space="preserve"><value>Places and domains</value></data>
+  <data name="PlayerAccess" xml:space="preserve"><value>Player access</value></data>
+  <data name="PlayerSettings" xml:space="preserve"><value>Player settings</value></data>
+  <data name="PluginReleases" xml:space="preserve"><value>Open download page</value></data>
+  <data name="PressEnterToCheckTheFolder" xml:space="preserve"><value>Press Enter to check the folder</value></data>
+  <data name="PreviewAWaypointInMondstadtConfirmingOnly" xml:space="preserve"><value>Preview a waypoint in Mondstadt. Confirming only requests a teleport.</value></data>
+  <data name="RefinementLimit" xml:space="preserve"><value>5 is max</value></data>
+  <data name="RepeatActions" xml:space="preserve"><value>Repeat actions</value></data>
+  <data name="ReturnToEnterTheAddressManually" xml:space="preserve"><value>Return to enter the address manually.</value></data>
+  <data name="ReturnToTeyvat" xml:space="preserve"><value>Return to Teyvat</value></data>
+  <data name="RunTheToolFromAnyFolderIf" xml:space="preserve"><value>Keep the GM tool anywhere. If OpenCommand works, there’s no need to reinstall it.&#10;Hosting Grasscutter, LunaGC or LunaGC-Renewed? Try the same OpenCommand .jar for all three. Stop the server, put the file in the plugins folder next to config.json, then restart and use Test address to check the plugin version.</value></data>
+  <data name="SavedCommands" xml:space="preserve"><value>Saved commands</value></data>
+  <data name="SceneFlags" xml:space="preserve"><value>Scene flags</value></data>
+  <data name="ScrollUpToTheFirstStartupError" xml:space="preserve"><value>Scroll up to the first startup error. For a MongoDB timeout, check that the database is running at the configured address. For missing resources, check their folder and match the files to your server and game versions.&#10;The setup guide checks connection settings. Supply game resources separately.</value></data>
+  <data name="SearchForAMapOrDomainFor" xml:space="preserve"><value>Search for a map or domain. For manual travel, enter absolute X, Y and Z coordinates.</value></data>
+  <data name="SearchForAMapOrDomainTo" xml:space="preserve"><value>Search for a map or domain. To move up, choose Move from here and increase Y.</value></data>
+  <data name="SearchForCodePermissionOrErrorNumber" xml:space="preserve"><value>Search for code, permission or error number</value></data>
+  <data name="SearchForTokenCertificateOrErrorCode" xml:space="preserve"><value>Search for token, certificate or error code</value></data>
+  <data name="ServerSetup" xml:space="preserve"><value>Server setup</value></data>
+  <data name="SetProgressTo" xml:space="preserve"><value>Set progress to</value></data>
+  <data name="SetUpTheOpenCommandPlugin" xml:space="preserve"><value>Set up the OpenCommand plugin</value></data>
+  <data name="SetsAndStats" xml:space="preserve"><value>Sets and stats</value></data>
+  <data name="Spawn" xml:space="preserve"><value>Spawn</value></data>
+  <data name="StartInTeyvatChooseASceneA" xml:space="preserve"><value>Start in Teyvat. Choose a scene, a saved location or coordinates.</value></data>
+  <data name="StartOrFinish" xml:space="preserve"><value>Start or finish</value></data>
+  <data name="StartTheServerAndReturn" xml:space="preserve"><value>Start the server and return</value></data>
+  <data name="StartTheServerAndUseTestAddress" xml:space="preserve"><value>Support varies by fork. Start the server and choose Test address. If you see the OpenCommand version, enter the game and try connecting with a code.</value></data>
+  <data name="StartWith1600PrimogemsCheckTheAmount" xml:space="preserve"><value>Start with 1600 Primogems. Check the amount and choose Give item.</value></data>
+  <data name="StartWith1600PrimogemsYouCanAdjust" xml:space="preserve"><value>Start with 1600 Primogems. You can adjust the amount.</value></data>
+  <data name="StaySignedInTheCodeConfirmsWho" xml:space="preserve"><value>Stay signed in. The code confirms who you are. Your account still needs permission for the action. Tell the host your UID and what you tried to do.&#10;Hosting? If you see How to grant access, follow those steps. The console is the window that shows server logs as you play. Retry after access is granted.</value></data>
+  <data name="StopTheServerUnderAssetsDownloadThe" xml:space="preserve"><value>For Grasscutter, LunaGC and LunaGC-Renewed, try the same official plugin first. Download the .jar under Assets. Stop the server and keep just one copy in plugins.</value></data>
+  <data name="SummonCreatures" xml:space="preserve"><value>Summon creatures</value></data>
+  <data name="TalentsAndStats" xml:space="preserve"><value>Talents and stats</value></data>
+  <data name="TheTestPassesWhyDoesTheGame" xml:space="preserve"><value>The test passes. Why does the game show 4201 or 502?</value></data>
+  <data name="ThemeAndBackground" xml:space="preserve"><value>Theme and background</value></data>
+  <data name="ThisTestChecksTheGMConnectionConfirm" xml:space="preserve"><value>This test checks the GM connection. Confirm the game version and login address with the host. On another device, 127.0.0.1 points to that device.&#10;Try signing in again and ask the host if your login request reached the server.</value></data>
+  <data name="Tool" xml:space="preserve"><value>Tool</value></data>
+  <data name="Troubleshooting" xml:space="preserve"><value>Troubleshooting</value></data>
+  <data name="TryASingleKeywordOrErrorCode" xml:space="preserve"><value>Try a single keyword or error code.</value></data>
+  <data name="TypeCheckedOriginCannotBeVerifiedConfirm" xml:space="preserve"><value>Type checked. Origin cannot be verified. Confirm the server is stopped and you trust this file. Copy to the destination below?</value></data>
+  <data name="UnlockOrEdit" xml:space="preserve"><value>Unlock or edit</value></data>
+  <data name="UnrecognizedOrIncompatibleJARCheckTheGame" xml:space="preserve"><value>Unrecognized or incompatible JAR. Check the game, version and duplicates before installing.</value></data>
+  <data name="UseAddress" xml:space="preserve"><value>Use address</value></data>
+  <data name="Viewpoints" xml:space="preserve"><value>Viewpoints</value></data>
+  <data name="WaypointsAndStatues" xml:space="preserve"><value>Waypoints and statues</value></data>
+  <data name="WeatherAndClock" xml:space="preserve"><value>Weather and clock</value></data>
+  <data name="WhatWouldYouLikeToDo" xml:space="preserve"><value>What would you like to do?</value></data>
+  <data name="WhereDoIGetTheCodeDo" xml:space="preserve"><value>Where do I get the code? Do I need to be in game?</value></data>
+  <data name="WhereDoIPutOpenCommandAndThe" xml:space="preserve"><value>Where do I put OpenCommand and the GM tool?</value></data>
+  <data name="WhereDoITypeTheCommandTo" xml:space="preserve"><value>Where do I type the command to get Primogems?</value></data>
+  <data name="WhereIsYourServerFolder" xml:space="preserve"><value>Where is your server folder?</value></data>
+  <data name="WhichAddressAndTokenDoesOpenShen" xml:space="preserve"><value>Which address and token does Open-Shen need?</value></data>
+  <data name="WhyAreDropsUnchangedAfterEditingDrop" xml:space="preserve"><value>Why are drops unchanged after editing Drop.json?</value></data>
+  <data name="WishCount" xml:space="preserve"><value>{0} wishes</value></data>
+  <data name="WorldLevelAndStamina" xml:space="preserve"><value>World level and stamina</value></data>
+  <data name="YesOnceYouCanMoveEnterThe" xml:space="preserve"><value>Yes. Once you can move, enter the UID at the bottom right of the game screen and click Send code. Test address won’t send one.&#10;Look for an [Open Command] message in game. Enter the four digits here and click Verify and connect. If it’s missing, wait for the countdown before resending.</value></data>
+  <data name="YouCanUseTheControlsConnectPress" xml:space="preserve"><value>You can use the controls. Connect, press Ctrl + K and search for “give item”. Select Primogem, enter the amount and click Give item.&#10;Check the amount and recipient at the bottom, then click Run or press F5.</value></data>
+</root>

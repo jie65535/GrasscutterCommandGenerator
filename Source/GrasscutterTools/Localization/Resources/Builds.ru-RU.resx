@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AllTypes" xml:space="preserve"><value>Все типы</value></data>
+  <data name="Apply" xml:space="preserve"><value>Выбрать</value></data>
+  <data name="ArtifactPresets" xml:space="preserve"><value>Наборы артефактов</value></data>
+  <data name="BackToLoadoutEsc" xml:space="preserve"><value>Вернуться к сборке  ·  Esc</value></data>
+  <data name="Change" xml:space="preserve"><value>Сменить</value></data>
+  <data name="ChangeCharacter" xml:space="preserve"><value>Сменить героя</value></data>
+  <data name="CharacterExcluded" xml:space="preserve"><value>Без выдачи героя</value></data>
+  <data name="CharacterLoadout" xml:space="preserve"><value>Снаряжение персонажа</value></data>
+  <data name="CheckWhatYouWantPickABuild" xml:space="preserve"><value>Отметьте нужное и выберите сборку справа.</value></data>
+  <data name="CheckedItemsOnly" xml:space="preserve"><value>Только отмеченные</value></data>
+  <data name="ChooseABuild" xml:space="preserve"><value>Выберите сборку</value></data>
+  <data name="ChooseACharacter" xml:space="preserve"><value>Выберите персонажа</value></data>
+  <data name="ChooseArtifacts" xml:space="preserve"><value>Выбрать артефакты</value></data>
+  <data name="CommandPreview" xml:space="preserve"><value>Просмотр команд</value></data>
+  <data name="Community" xml:space="preserve"><value>Сборки</value></data>
+  <data name="CopyTheCommandForTheActiveCharacter" xml:space="preserve"><value>Копирует команду для активного персонажа. На сервере нужны CharacterBuilder и эта сборка.</value></data>
+  <data name="Current" xml:space="preserve"><value>Текущий</value></data>
+  <data name="Customize" xml:space="preserve"><value>Настроить</value></data>
+  <data name="Draft" xml:space="preserve"><value>Черновик</value></data>
+  <data name="DraftsOnlyAfterRunningTheCommandsEquip" xml:space="preserve"><value>Только в очередь. После выполнения экипируйте предметы в игре.</value></data>
+  <data name="EditLevelsAndGearImportSaveOr" xml:space="preserve"><value>Измените уровни и снаряжение, сохраните или импортируйте сборку.</value></data>
+  <data name="EnterToChoose" xml:space="preserve"><value>Enter для выбора</value></data>
+  <data name="ExportFive20ArtifactsWithMainStats" xml:space="preserve"><value>Экспорт пяти артефактов +20 с основными характеристиками без персонажа и оружия</value></data>
+  <data name="ImportAndReplaceMatchingCommunityBuildsPersonal" xml:space="preserve"><value>Импортировать с заменой одноимённых сборок персонажа? Личные наборы сохранятся.</value></data>
+  <data name="IncludeCharacter" xml:space="preserve"><value>Выдать персонажа</value></data>
+  <data name="InvalidFormat" xml:space="preserve"><value>Неверный формат</value></data>
+  <data name="LevelAbove20" xml:space="preserve"><value>Уровень выше +20</value></data>
+  <data name="LoadingBuilds" xml:space="preserve"><value>Загрузка сборок…</value></data>
+  <data name="Loadouts" xml:space="preserve"><value>Сборки героев</value></data>
+  <data name="MainStat" xml:space="preserve"><value>Основная характеристика</value></data>
+  <data name="NewLoadout" xml:space="preserve"><value>Новый набор</value></data>
+  <data name="NoAutoRunEquipItemsInGame" xml:space="preserve"><value>Без автозапуска. Экипируйте предметы в игре.</value></data>
+  <data name="NoBuildsForThisCharacterYetGet" xml:space="preserve"><value>Готовых сборок пока нет. Можно получить персонажа и оружие или выбрать артефакты вручную.</value></data>
+  <data name="NoBuildsYetImportBuildsJson" xml:space="preserve"><value>Нет сборок. Импортируйте builds.json</value></data>
+  <data name="NoUIDSpecified" xml:space="preserve"><value>UID не задан</value></data>
+  <data name="NoUsableFivePieceBuildsCheckCharacter" xml:space="preserve"><value>Нет подходящих наборов из пяти предметов. Проверьте имена, слоты и характеристики.</value></data>
+  <data name="None" xml:space="preserve"><value>Нет</value></data>
+  <data name="OnlyCheckedItemsAreIncluded" xml:space="preserve"><value>Будут добавлены только отмеченные предметы.</value></data>
+  <data name="OverFourSubstats" xml:space="preserve"><value>Более четырёх бонусов</value></data>
+  <data name="Prepare" xml:space="preserve"><value>Подготовить</value></data>
+  <data name="QuickSetup" xml:space="preserve"><value>Быстрый подбор</value></data>
+  <data name="Random" xml:space="preserve"><value>Случайно</value></data>
+  <data name="RandomMainStatOmitsSubstatsFromThe" xml:space="preserve"><value>При случайной основной характеристике команда не учитывает дополнительные.</value></data>
+  <data name="RenameToSaveACopy" xml:space="preserve"><value>Измените имя для создания копии</value></data>
+  <data name="ReplaceTheFiveArtifactsAndKeepCharacter" xml:space="preserve"><value>Заменить пять артефактов, сохранив настройки персонажа и оружия</value></data>
+  <data name="ReplaceTheInputPressF5To" xml:space="preserve"><value>Заменить ввод. Нажмите F5 для запуска.</value></data>
+  <data name="ReplaceThisLoadout" xml:space="preserve"><value>Заменить этот набор?</value></data>
+  <data name="Review" xml:space="preserve"><value>Проверить</value></data>
+  <data name="SaveLoadout" xml:space="preserve"><value>Сохранить</value></data>
+  <data name="SavePresetsOnTheArtifactsPagePick" xml:space="preserve"><value>Сохраните наборы на странице артефактов и выберите по одному на слот.</value></data>
+  <data name="SelectAtLeastOneItem" xml:space="preserve"><value>Выберите хотя бы один предмет.</value></data>
+  <data name="SomeItemsInThisLoadoutAreUnavailable" xml:space="preserve"><value>Некоторые предметы этого набора недоступны.</value></data>
+  <data name="Substats" xml:space="preserve"><value>Доп. характеристики</value></data>
+  <data name="TargetOrCommandsChangedReviewAgain" xml:space="preserve"><value>Цель или команды изменились. Проверьте ещё раз.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Недоступно</value></data>
+  <data name="UnknownCharacter" xml:space="preserve"><value>Неизвестный персонаж</value></data>
+  <data name="UpdateCommunityBuildsImportsAndPersonalLoadouts" xml:space="preserve"><value>Обновить сборки? Импортированные и личные наборы сохранятся.</value></data>
+  <data name="UsableBuildsSkipped" xml:space="preserve"><value>Доступно сборок: {0}. Пропущено: {1}.</value></data>
+  <data name="WeaponMismatch" xml:space="preserve"><value>Неверное оружие</value></data>
+</root>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AllTypes" xml:space="preserve"><value>All types</value></data>
+  <data name="Apply" xml:space="preserve"><value>Apply</value></data>
+  <data name="ArtifactPresets" xml:space="preserve"><value>Artifact presets</value></data>
+  <data name="BackToLoadoutEsc" xml:space="preserve"><value>Back to loadout  ·  Esc</value></data>
+  <data name="Change" xml:space="preserve"><value>Change</value></data>
+  <data name="ChangeCharacter" xml:space="preserve"><value>Change character</value></data>
+  <data name="CharacterExcluded" xml:space="preserve"><value>Character excluded</value></data>
+  <data name="CharacterLoadout" xml:space="preserve"><value>Character loadout</value></data>
+  <data name="CheckWhatYouWantPickABuild" xml:space="preserve"><value>Check what you want. Pick a build on the right.</value></data>
+  <data name="CheckedItemsOnly" xml:space="preserve"><value>Checked items only</value></data>
+  <data name="ChooseABuild" xml:space="preserve"><value>Choose a build</value></data>
+  <data name="ChooseACharacter" xml:space="preserve"><value>Choose a character</value></data>
+  <data name="ChooseArtifacts" xml:space="preserve"><value>Choose artifacts</value></data>
+  <data name="CommandPreview" xml:space="preserve"><value>Command preview</value></data>
+  <data name="Community" xml:space="preserve"><value>Community</value></data>
+  <data name="CopyTheCommandForTheActiveCharacter" xml:space="preserve"><value>Copy the command for the active character. Requires CharacterBuilder and this build on the server.</value></data>
+  <data name="Current" xml:space="preserve"><value>Current</value></data>
+  <data name="Customize" xml:space="preserve"><value>Customize</value></data>
+  <data name="Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="DraftsOnlyAfterRunningTheCommandsEquip" xml:space="preserve"><value>Drafts only. After running the commands, equip the items in game.</value></data>
+  <data name="EditLevelsAndGearImportSaveOr" xml:space="preserve"><value>Edit levels and gear, import, save or share builds.</value></data>
+  <data name="EnterToChoose" xml:space="preserve"><value>Enter to choose</value></data>
+  <data name="ExportFive20ArtifactsWithMainStats" xml:space="preserve"><value>Export five +20 artifacts with main stats, excluding character and weapon settings</value></data>
+  <data name="ImportAndReplaceMatchingCommunityBuildsPersonal" xml:space="preserve"><value>Import and replace matching community builds? Personal loadouts are kept.</value></data>
+  <data name="IncludeCharacter" xml:space="preserve"><value>Include character</value></data>
+  <data name="InvalidFormat" xml:space="preserve"><value>Invalid format</value></data>
+  <data name="LevelAbove20" xml:space="preserve"><value>Level above +20</value></data>
+  <data name="LoadingBuilds" xml:space="preserve"><value>Loading builds…</value></data>
+  <data name="Loadouts" xml:space="preserve"><value>Loadouts</value></data>
+  <data name="MainStat" xml:space="preserve"><value>Main stat</value></data>
+  <data name="NewLoadout" xml:space="preserve"><value>New loadout</value></data>
+  <data name="NoAutoRunEquipItemsInGame" xml:space="preserve"><value>No auto-run. Equip items in game.</value></data>
+  <data name="NoBuildsForThisCharacterYetGet" xml:space="preserve"><value>No builds for this character yet. Get the character and weapon or pick your own artifacts.</value></data>
+  <data name="NoBuildsYetImportBuildsJson" xml:space="preserve"><value>No builds yet. Import builds.json</value></data>
+  <data name="NoUIDSpecified" xml:space="preserve"><value>No UID specified</value></data>
+  <data name="NoUsableFivePieceBuildsCheckCharacter" xml:space="preserve"><value>No usable five-piece builds. Check character keys, slots and stats.</value></data>
+  <data name="None" xml:space="preserve"><value>None</value></data>
+  <data name="OnlyCheckedItemsAreIncluded" xml:space="preserve"><value>Only checked items are included.</value></data>
+  <data name="OverFourSubstats" xml:space="preserve"><value>Over four substats</value></data>
+  <data name="Prepare" xml:space="preserve"><value>Prepare</value></data>
+  <data name="QuickSetup" xml:space="preserve"><value>Quick setup</value></data>
+  <data name="Random" xml:space="preserve"><value>Random</value></data>
+  <data name="RandomMainStatOmitsSubstatsFromThe" xml:space="preserve"><value>Random main stat omits substats from the command.</value></data>
+  <data name="RenameToSaveACopy" xml:space="preserve"><value>Rename to save a copy</value></data>
+  <data name="ReplaceTheFiveArtifactsAndKeepCharacter" xml:space="preserve"><value>Replace the five artifacts and keep character and weapon settings</value></data>
+  <data name="ReplaceTheInputPressF5To" xml:space="preserve"><value>Replace the input. Press F5 to run.</value></data>
+  <data name="ReplaceThisLoadout" xml:space="preserve"><value>Replace this loadout?</value></data>
+  <data name="Review" xml:space="preserve"><value>Review</value></data>
+  <data name="SaveLoadout" xml:space="preserve"><value>Save loadout</value></data>
+  <data name="SavePresetsOnTheArtifactsPagePick" xml:space="preserve"><value>Save presets on the Artifacts page. Pick one per slot.</value></data>
+  <data name="SelectAtLeastOneItem" xml:space="preserve"><value>Select at least one item.</value></data>
+  <data name="SomeItemsInThisLoadoutAreUnavailable" xml:space="preserve"><value>Some items in this loadout are unavailable.</value></data>
+  <data name="Substats" xml:space="preserve"><value>Substats</value></data>
+  <data name="TargetOrCommandsChangedReviewAgain" xml:space="preserve"><value>Target or commands changed. Review again.</value></data>
+  <data name="Unavailable" xml:space="preserve"><value>Unavailable</value></data>
+  <data name="UnknownCharacter" xml:space="preserve"><value>Unknown character</value></data>
+  <data name="UpdateCommunityBuildsImportsAndPersonalLoadouts" xml:space="preserve"><value>Update community builds? Imports and personal loadouts are kept.</value></data>
+  <data name="UsableBuildsSkipped" xml:space="preserve"><value>{0} usable builds, {1} skipped.</value></data>
+  <data name="WeaponMismatch" xml:space="preserve"><value>Weapon mismatch</value></data>
+</root>

@@ -35,7 +35,7 @@
             this.TCMailRight = new System.Windows.Forms.TabControl();
             this.TPMailSelectableItemList = new System.Windows.Forms.TabPage();
             this.LblClearFilter = new System.Windows.Forms.Label();
-            this.ListMailSelectableItems = new System.Windows.Forms.ListBox();
+            this.ListMailSelectableItems = new ResourceListBox();
             this.TxtMailSelectableItemFilter = new System.Windows.Forms.TextBox();
             this.PanelMailItemArgs = new System.Windows.Forms.Panel();
             this.NUDMailItemLevel = new System.Windows.Forms.NumericUpDown();
@@ -351,7 +351,7 @@
         private System.Windows.Forms.Button BtnDeleteMailItem;
         private System.Windows.Forms.TabControl TCMailRight;
         private System.Windows.Forms.TabPage TPMailSelectableItemList;
-        private System.Windows.Forms.ListBox ListMailSelectableItems;
+        private ResourceListBox ListMailSelectableItems;
         private System.Windows.Forms.TextBox TxtMailSelectableItemFilter;
         private System.Windows.Forms.Panel PanelMailItemArgs;
         private System.Windows.Forms.NumericUpDown NUDMailItemLevel;

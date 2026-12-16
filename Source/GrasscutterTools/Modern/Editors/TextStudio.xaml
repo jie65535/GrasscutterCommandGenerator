@@ -1,0 +1,64 @@
+<UserControl x:Class="GrasscutterTools.Modern.TextStudio" x:ClassModifier="internal"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:local="clr-namespace:GrasscutterTools.Modern"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Foreground="{DynamicResource Ink}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Style="{DynamicResource StudioTools}">
+            <DockPanel>
+                <ComboBox x:Name="Locale" DockPanel.Dock="Right" Width="168" Margin="12,0,0,0"/>
+                <Button x:Name="ReadFolder" DockPanel.Dock="Right" Background="{DynamicResource Selection}" Margin="6,0,0,0" Padding="14,7"/>
+                <Button x:Name="Browse" DockPanel.Dock="Right" Background="{DynamicResource Paper}" Margin="8,0,0,0" Padding="14,7"/>
+                <TextBox x:Name="DirectoryLabel" MinHeight="36" Padding="10,5" Background="{DynamicResource Paper}"/>
+            </DockPanel>
+        </Border>
+        <Border DockPanel.Dock="Bottom" Style="{DynamicResource Sheet}" Margin="0,12,0,0">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,6">
+                    <Button x:Name="CopyText" Background="{DynamicResource Selection}" FontWeight="SemiBold" DockPanel.Dock="Right"/>
+                    <Button x:Name="CopyId" DockPanel.Dock="Right" Margin="0,0,6,0"/>
+                    <Button x:Name="CopyHash" DockPanel.Dock="Right" Margin="0,0,6,0"/>
+                    <TextBlock x:Name="Info" Foreground="{DynamicResource Accent}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+                </DockPanel>
+                <TextBox x:Name="Preview" IsReadOnly="True" VerticalContentAlignment="Top" Background="{DynamicResource Paper}"
+                         BorderThickness="0" Height="68" TextWrapping="Wrap" VerticalScrollBarVisibility="Auto"/>
+            </DockPanel>
+        </Border>
+        <Border Style="{DynamicResource Sheet}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top">
+                    <Button x:Name="Find" Style="{DynamicResource PrimaryAction}" DockPanel.Dock="Right"/>
+                    <CheckBox x:Name="Pattern" DockPanel.Dock="Right" VerticalAlignment="Center" Margin="14,0"/>
+                    <TextBox x:Name="Query" Padding="11,6" MinHeight="38"
+                             local:TextField.Clearable="True"/>
+                </DockPanel>
+                <Border DockPanel.Dock="Top" Padding="12,14,12,8" Margin="0,0,0,4" BorderThickness="0,0,0,1"
+                        BorderBrush="{DynamicResource Line}" TextElement.Foreground="{DynamicResource Subtle}"
+                        TextElement.FontSize="13" TextElement.FontWeight="SemiBold">
+                    <DockPanel>
+                        <TextBlock Text="Hash" Width="132"/>
+                        <TextBlock x:Name="Count" DockPanel.Dock="Right" Margin="10,0"/>
+                        <TextBlock Text="TextMap ID" Width="236"/>
+                        <TextBlock x:Name="TextLabel"/>
+                    </DockPanel>
+                </Border>
+                <Grid>
+                    <ListBox x:Name="Rows">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <DockPanel>
+                                    <TextBlock Text="{Binding Hash}" Width="132" FontFamily="Consolas" Foreground="{DynamicResource Accent}"/>
+                                    <TextBlock Text="{Binding Id}" Width="236" TextTrimming="CharacterEllipsis" ToolTip="{Binding Id}" Foreground="{DynamicResource Subtle}"/>
+                                    <TextBlock Text="{Binding Text}" MaxHeight="21" TextTrimming="CharacterEllipsis"/>
+                                </DockPanel>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                    <StackPanel VerticalAlignment="Center" Margin="20,0">
+                        <ProgressBar x:Name="Progress" Width="180" Height="4" Visibility="Collapsed" IsIndeterminate="True"/>
+                        <TextBlock x:Name="Empty" Margin="0,12,0,0" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" TextAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            </DockPanel>
+        </Border>
+    </DockPanel>
+</UserControl>

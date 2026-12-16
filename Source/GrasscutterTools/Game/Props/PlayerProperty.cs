@@ -68,18 +68,41 @@ namespace GrasscutterTools.Game.Props
             new PlayerProperty("PLAYER_WAIT_SUB_HOME_COIN")
         };
 
+        public override string ToString() => string.IsNullOrWhiteSpace(Name) ? Id : Name;
+
         public string Id { get; }
-        public string Name { get; set; }
+        public string Name { get; private set; }
         public int Min { get; }
         public int Max { get; }
-        public string Description { get; set; }
+        public string Description { get; private set; }
+        private readonly string defaultDescription;
+
+        internal static void LoadLabels(string table)
+        {
+            // An untranslated description must never retain the previous UI language.
+            foreach (var item in Values)
+            {
+                item.Name = item.Id;
+                item.Description = item.defaultDescription;
+            }
+            foreach (var row in table.Split('\n'))
+            {
+                var parts = row.Split(new[] { ':' }, 3);
+                if (parts.Length < 2) continue;
+                var item = Values.Find(p => p.Id == parts[0].Trim());
+                if (item == null) continue;
+                if (!string.IsNullOrWhiteSpace(parts[1])) item.Name = parts[1].Trim();
+                if (parts.Length == 3 && !string.IsNullOrWhiteSpace(parts[2]))
+                    item.Description = parts[2].Trim();
+            }
+        }
 
         private PlayerProperty(string id, int min = int.MinValue, int max = int.MaxValue, string description = "")
         {
             Id = id;
             Min = min;
             Max = max;
-            Description = description;
+            defaultDescription = Description = description;
         }
     }
 }

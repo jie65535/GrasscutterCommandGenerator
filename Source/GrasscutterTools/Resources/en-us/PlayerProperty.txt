@@ -10,10 +10,10 @@ IS_SPRING_AUTO_USE:Is_spring_auto_use:
 SPRING_AUTO_USE_PERCENT:Spring_auto_use_percent:
 IS_FLYABLE:Is_flyable:
 IS_WEATHER_LOCKED:Is_weather_locked:
-IS_GAME_TIME_LOCKED:Is_game_time_locked:
+IS_GAME_TIME_LOCKED:Lock game time:Controls the day and night cycle. Other timers may keep running.
 IS_TRANSFERABLE:Is_transferable:
-MAX_STAMINA:Max_stamina:
-CUR_PERSIST_STAMINA:Cur_persist_stamina:
+MAX_STAMINA:Stamina limit:Range 0–24000. For free sprinting use Unlimited stamina. Note the original value first. The tool cannot read it back.
+CUR_PERSIST_STAMINA:Stamina used:From 0 to the current stamina limit.
 CUR_TEMPORARY_STAMINA:Cur_temporary_stamina:
 PLAYER_LEVEL:Player_level:
 PLAYER_EXP:Player_exp:

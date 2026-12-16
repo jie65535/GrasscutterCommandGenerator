@@ -1,0 +1,22 @@
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <UiResource Include="Localization\Resources\*.resx" />
+    <EmbeddedResource Include="@(UiResource)" />
+    <Compile Include="$(IntermediateOutputPath)UiText.g.cs" />
+    <None Include="Localization\Build\GenerateUiText.cs;Localization\Localization.targets" />
+  </ItemGroup>
+  <UsingTask TaskName="GenerateUiText" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <Task>
+      <Code Type="Class" Language="cs" Source="$(MSBuildThisFileDirectory)Build\GenerateUiText.cs" />
+    </Task>
+  </UsingTask>
+  <!-- Run before WPF creates its temporary assembly, which uses the same source file. -->
+  <Target Name="PrepareUiText" BeforeTargets="PrepareForBuild"
+          Condition="'$(MSBuildProjectExtension)' == '.csproj' and !$(MSBuildProjectName.EndsWith('_wpftmp'))">
+    <GenerateUiText Files="@(UiResource)" OutputPath="$(IntermediateOutputPath)UiText.g.cs" />
+    <ItemGroup>
+      <FileWrites Include="$(IntermediateOutputPath)UiText.g.cs" />
+    </ItemGroup>
+  </Target>
+</Project>

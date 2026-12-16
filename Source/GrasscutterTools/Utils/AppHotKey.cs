@@ -35,7 +35,9 @@ namespace GrasscutterTools.Utils
         /// <param name="key">热键</param>
         public static void RegKey(IntPtr hwnd, int hotKey_id, KeyModifiers keyModifiers, Keys key)
         {
-            if (!RegisterHotKey(hwnd, hotKey_id, keyModifiers, key))
+            // One key press should not send a stream of commands on key repeat.
+            const KeyModifiers noRepeat = (KeyModifiers)0x4000; // MOD_NOREPEAT
+            if (!RegisterHotKey(hwnd, hotKey_id, keyModifiers | noRepeat, key))
                 throw new Win32Exception();
         }
 

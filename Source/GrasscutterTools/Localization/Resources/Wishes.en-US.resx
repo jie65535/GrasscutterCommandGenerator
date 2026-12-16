@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="AllBanners" xml:space="preserve"><value>All banners</value></data>
+  <data name="BackToEditor" xml:space="preserve"><value>Back to editor</value></data>
+  <data name="BannersSaved" xml:space="preserve"><value>Banners saved · {0}</value></data>
+  <data name="BuiltInSample" xml:space="preserve"><value>Built-in sample</value></data>
+  <data name="CharacterEvent" xml:space="preserve"><value>Characters</value></data>
+  <data name="Characters" xml:space="preserve"><value>Characters</value></data>
+  <data name="CheckTheseIDsAgainstTheServerData" xml:space="preserve"><value>Check these IDs against the server data. Saving keeps them.</value></data>
+  <data name="Clone" xml:space="preserve"><value>Clone</value></data>
+  <data name="Comment" xml:space="preserve"><value>Comment</value></data>
+  <data name="CreateBanner" xml:space="preserve"><value>Create banner</value></data>
+  <data name="CurrentBanner" xml:space="preserve"><value>Current banner</value></data>
+  <data name="FeaturedChanceOnAPull" xml:space="preserve"><value>Featured chance on a {0}★ pull · %</value></data>
+  <data name="Heroes" xml:space="preserve"><value>Heroes</value></data>
+  <data name="IncludesLocalDefaults" xml:space="preserve"><value>Includes local defaults</value></data>
+  <data name="NewBannerArtwork" xml:space="preserve"><value>New banner artwork</value></data>
+  <data name="NewBannersUseSampleRulesCheckDates" xml:space="preserve"><value>New banners use sample rules. Check dates before saving.</value></data>
+  <data name="NewEventBanner" xml:space="preserve"><value>New event banner</value></data>
+  <data name="NoFeaturedItemsGrasscutterNormallyDrawsFrom" xml:space="preserve"><value>No featured {0} items. Grasscutter normally draws from the base pool.</value></data>
+  <data name="NoMatchingBanners" xml:space="preserve"><value>No matching banners</value></data>
+  <data name="NoMatchingCandidates" xml:space="preserve"><value>No matching candidates</value></data>
+  <data name="NoMatchingWishes" xml:space="preserve"><value>No matching wishes</value></data>
+  <data name="OneWish" xml:space="preserve"><value>One wish</value></data>
+  <data name="OnlyThe5And4FeaturedItems" xml:space="preserve"><value>Only the 5★ and 4★ featured items change. Artwork and rules stay intact.</value></data>
+  <data name="Open" xml:space="preserve"><value>Open…</value></data>
+  <data name="OverwriteDifferentContentOnDisk" xml:space="preserve"><value>Overwrite different content on disk?</value></data>
+  <data name="Phase1" xml:space="preserve"><value>Phase 1</value></data>
+  <data name="Phase2" xml:space="preserve"><value>Phase 2</value></data>
+  <data name="PullWeight" xml:space="preserve"><value>Pull {0}, weight {1}</value></data>
+  <data name="RarityWeights10000Units" xml:space="preserve"><value>Rarity weights · 10,000 units</value></data>
+  <data name="RemoveYouCannotAddItBackFrom" xml:space="preserve"><value>Remove #{0}? You cannot add it back from the local list.</value></data>
+  <data name="ReplaceFeaturedItemsOnly" xml:space="preserve"><value>Replace featured items only</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Save as…</value></data>
+  <data name="SaveChangesToTheBanners" xml:space="preserve"><value>Save changes to the banners?</value></data>
+  <data name="SearchBanners" xml:space="preserve"><value>Search banners</value></data>
+  <data name="SearchCandidates" xml:space="preserve"><value>Search candidates</value></data>
+  <data name="SelectABanner" xml:space="preserve"><value>Select a banner</value></data>
+  <data name="TenWishes" xml:space="preserve"><value>Ten wishes</value></data>
+  <data name="The3PoolIsEmptyA3" xml:space="preserve"><value>The 3★ pool is empty. A 3★ draw may fail.</value></data>
+  <data name="TheArtworkIsUnverifiedNewBannersUse" xml:space="preserve"><value>The artwork is unverified. New banners use sample artwork.</value></data>
+  <data name="TheXAxisCountsPullsSinceThe" xml:space="preserve"><value>The X-axis counts pulls since the last drop of that rarity. 5★ takes priority, then 4★ up to the remaining weight.</value></data>
+  <data name="TwoPricesFoundKeepTheStandardValue" xml:space="preserve"><value>Two prices found. Keep the standard value of {0}?&#10;Yes · {0} (standard)&#10;No · {1} (older editor)&#10;Cancel · Stop opening. Only the selected price will be saved.</value></data>
+  <data name="UnlistedLocally" xml:space="preserve"><value>Unlisted locally</value></data>
+  <data name="UnsavedChanges" xml:space="preserve"><value>Unsaved changes</value></data>
+  <data name="VersionCharacterWeaponOrID" xml:space="preserve"><value>Version, character, weapon or ID</value></data>
+  <data name="WeaponEvent" xml:space="preserve"><value>Weapons</value></data>
+  <data name="Weapons" xml:space="preserve"><value>Weapons</value></data>
+  <data name="WeightsPity" xml:space="preserve"><value>Weights &amp; pity</value></data>
+  <data name="WishHistory" xml:space="preserve"><value>Wish history</value></data>
+  <data name="WishLimit" xml:space="preserve"><value>Wish limit</value></data>
+</root>
