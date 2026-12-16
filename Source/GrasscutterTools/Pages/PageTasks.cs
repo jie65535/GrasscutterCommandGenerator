@@ -132,6 +132,8 @@ namespace GrasscutterTools.Pages
             task.TriggerCount.ToString(),
         });
 
+        internal bool LocalEditingOnly { get; set; }
+
         /// <summary>
         /// 列表选中项改变时触发
         /// </summary>
@@ -144,16 +146,17 @@ namespace GrasscutterTools.Pages
             DTPDelay.Value = DateTime.Today.Add(TimeSpan.FromSeconds(task.DelayS));
             NUDTriggerCount.Value = task.TriggerCount;
             // 设置命令
-            SetCommand(task.Content);
+            if (!LocalEditingOnly) SetCommand(task.Content);
         }
 
         /// <summary>
         /// 点击确定按钮时触发
         /// </summary>
-        private void BtnAccept_Click(object sender, EventArgs e)
+        private void BtnAccept_Click(object sender, EventArgs e) => SaveTask(GetCommand());
+
+        internal void SaveTask(string commands)
         {
             var tag = TxtTag.Text.Trim();
-            var commands = GetCommand();
             var delay = DTPDelay.Value.TimeOfDay;
             var count = (int)NUDTriggerCount.Value;
             if (string.IsNullOrEmpty(tag) || string.IsNullOrWhiteSpace(commands) || delay.TotalSeconds < 1)

@@ -7,9 +7,7 @@
   <data name="AllTypes" xml:space="preserve"><value>Все типы</value></data>
   <data name="Apply" xml:space="preserve"><value>Выбрать</value></data>
   <data name="ArtifactPresets" xml:space="preserve"><value>Наборы артефактов</value></data>
-  <data name="BackToLoadoutEsc" xml:space="preserve"><value>Вернуться к сборке  ·  Esc</value></data>
   <data name="Change" xml:space="preserve"><value>Сменить</value></data>
-  <data name="ChangeCharacter" xml:space="preserve"><value>Сменить героя</value></data>
   <data name="CharacterExcluded" xml:space="preserve"><value>Без выдачи героя</value></data>
   <data name="CharacterLoadout" xml:space="preserve"><value>Снаряжение персонажа</value></data>
   <data name="CheckWhatYouWantPickABuild" xml:space="preserve"><value>Отметьте нужное и выберите сборку справа.</value></data>
@@ -20,9 +18,7 @@
   <data name="CommandPreview" xml:space="preserve"><value>Просмотр команд</value></data>
   <data name="Community" xml:space="preserve"><value>Сборки</value></data>
   <data name="CopyTheCommandForTheActiveCharacter" xml:space="preserve"><value>Копирует команду для активного персонажа. На сервере нужны CharacterBuilder и эта сборка.</value></data>
-  <data name="Current" xml:space="preserve"><value>Текущий</value></data>
   <data name="Customize" xml:space="preserve"><value>Настроить</value></data>
-  <data name="Draft" xml:space="preserve"><value>Черновик</value></data>
   <data name="DraftsOnlyAfterRunningTheCommandsEquip" xml:space="preserve"><value>Только в очередь. После выполнения экипируйте предметы в игре.</value></data>
   <data name="EditLevelsAndGearImportSaveOr" xml:space="preserve"><value>Измените уровни и снаряжение, сохраните или импортируйте сборку.</value></data>
   <data name="EnterToChoose" xml:space="preserve"><value>Enter для выбора</value></data>
@@ -48,7 +44,7 @@
   <data name="Random" xml:space="preserve"><value>Случайно</value></data>
   <data name="RandomMainStatOmitsSubstatsFromThe" xml:space="preserve"><value>При случайной основной характеристике команда не учитывает дополнительные.</value></data>
   <data name="RenameToSaveACopy" xml:space="preserve"><value>Измените имя для создания копии</value></data>
-  <data name="ReplaceTheFiveArtifactsAndKeepCharacter" xml:space="preserve"><value>Заменить пять артефактов, сохранив настройки персонажа и оружия</value></data>
+  <data name="ApplyCommunityGear" xml:space="preserve"><value>Применить артефакты и оружие, если оно указано. Отметки, уровень и пробуждение оружия сохранятся.</value></data>
   <data name="ReplaceTheInputPressF5To" xml:space="preserve"><value>Заменить ввод. Нажмите F5 для запуска.</value></data>
   <data name="ReplaceThisLoadout" xml:space="preserve"><value>Заменить этот набор?</value></data>
   <data name="Review" xml:space="preserve"><value>Проверить</value></data>
@@ -63,4 +59,28 @@
   <data name="UpdateCommunityBuildsImportsAndPersonalLoadouts" xml:space="preserve"><value>Обновить сборки? Импортированные и личные наборы сохранятся.</value></data>
   <data name="UsableBuildsSkipped" xml:space="preserve"><value>Доступно сборок: {0}. Пропущено: {1}.</value></data>
   <data name="WeaponMismatch" xml:space="preserve"><value>Неверное оружие</value></data>
+  <data name="BasicSetup" xml:space="preserve"><value>Open-Shen выдаёт базовое снаряжение. Параметры сборки даны для справки. Если персонаж уже есть, снимите флажок «Выдать персонажа».</value></data>
+  <data name="BasicReview" xml:space="preserve"><value>Проверить снаряжение</value></data>
+  <data name="BasicPrepare" xml:space="preserve"><value>Подготовить снаряжение</value></data>
+  <data name="BasicNoTalents" xml:space="preserve"><value>Без изменения уровней талантов</value></data>
+  <data name="BasicWeapon" xml:space="preserve"><value>Оружие 1-го уровня · Пробуждение 1</value></data>
+  <data name="BasicArtifacts" xml:space="preserve"><value>Артефакты +0 · Случайные характеристики</value></data>
+  <data name="BasicReference" xml:space="preserve"><value>Для справки</value></data>
+  <data name="BasicUnsupported" xml:space="preserve"><value>Open-Shen не может выдать выбранные предметы. Измените выбор.</value></data>
+  <data name="ShenReview" xml:space="preserve"><value>Проверить сборку</value></data>
+  <data name="ShenArtifacts" xml:space="preserve"><value>Артефакты по сборке</value></data>
+  <data name="ShenTalentRange" xml:space="preserve"><value>В настройках сборки выберите уровень талантов от 1 до 10 или 0, чтобы их не менять.</value></data>
+  <data name="ShenWeaponInvalid" xml:space="preserve"><value>Проверьте уровень и ранг пробуждения выбранного оружия.</value></data>
+  <data name="ShenNeedsChanges" xml:space="preserve"><value>Нужно изменить параметры артефактов</value></data>
+  <data name="RandomFill" xml:space="preserve"><value>Сервер может добавить случайные доп. характеристики.</value></data>
+  <data name="LevelCap" xml:space="preserve"><value>Этот артефакт можно усилить только до +{0}.</value></data>
+  <data name="PartialStats" xml:space="preserve"><value>Характеристики могут отличаться</value></data>
+  <data name="SkipArtifact" xml:space="preserve"><value>Выберите другую сборку или снимите отметки с несовместимых артефактов при проверке.</value></data>
+  <data name="TierMismatch" xml:space="preserve"><value>Эти доп. характеристики недоступны для артефакта {0}★.</value></data>
+  <data name="UncheckPieces" xml:space="preserve"><value>Снять отметки ({0})</value></data>
+  <data name="SeveralIncompatible" xml:space="preserve"><value>Не удаётся выдать артефакты с заданными характеристиками ({0}).</value></data>
+  <data name="GrantNow" xml:space="preserve"><value>Выдать сразу</value></data>
+  <data name="ConfirmGrant" xml:space="preserve"><value>Подтвердить выдачу</value></data>
+  <data name="EquipAfterGrant" xml:space="preserve"><value>Наденьте снаряжение в игре после выдачи.</value></data>
+  <data name="CheckDelivery" xml:space="preserve"><value>Проверьте, что получите, и подтвердите выдачу.</value></data>
 </root>

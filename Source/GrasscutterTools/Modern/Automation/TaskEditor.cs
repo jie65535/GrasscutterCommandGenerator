@@ -9,12 +9,46 @@ using System.Windows.Controls;
 using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using GrasscutterTools.Core.Automation;
+using GrasscutterTools.Pages;
 using F = System.Windows.Forms;
 
 namespace GrasscutterTools.Modern
 {
+    internal partial class Workbench
+    {
+        private void RefreshAutomationCapabilities()
+        {
+            if (current is PageTasks or PageHotKey)
+                editor?.SetAutomationEnabled(Capabilities.UsesOpenCommand, current);
+            if (studio is CommandLibrary library) library.SetAutomationEnabled(Capabilities.UsesOpenCommand);
+        }
+    }
+
     internal sealed partial class PageEditor
     {
+        private bool usesOpenCommand = true;
+        private BasePage automationPage;
+
+        internal void SetAutomationEnabled(bool enabled, BasePage page)
+        {
+            if (usesOpenCommand == enabled) return;
+            usesOpenCommand = enabled;
+            if (automationPage == null)
+            {
+                automationPage = page;
+                // Classic reuses these page instances after the WPF editor is disposed.
+                detach.Add(() => LocalEditing(false));
+            }
+            LocalEditing(!enabled);
+            Refresh();
+
+            void LocalEditing(bool local)
+            {
+                if (page is PageTasks tasks) tasks.LocalEditingOnly = local;
+                if (page is PageHotKey keys) keys.LocalEditingOnly = local;
+            }
+        }
+
         private static string Unlimited => UiText.Automation.UntilStopped;
 
         private static TextBlock TaskLabel(string text = "") => new()
@@ -24,13 +58,20 @@ namespace GrasscutterTools.Modern
 
         private FrameworkElement EmptyAutomationList(StackPanel parent, string iconKey, string title, string hint)
         {
-            var empty = AutomationEmptyState(iconKey, TaskLabel(title), hint);
+            var empty = AutomationEmptyState(iconKey, TaskLabel(title));
+            var description = TaskLabel(hint);
+            description.TextAlignment = TextAlignment.Center;
+            description.LineHeight = 21;
+            description.MaxWidth = 270;
+            description.SetResourceReference(TextBlock.ForegroundProperty, "Subtle");
+            empty.Children.Add(description);
+            bindings.Add(() => description.Visibility = usesOpenCommand ? Visibility.Visible : Visibility.Collapsed);
             detach.Add(() => StudioIcon.Detach(empty));
             parent.Children.Add(empty);
             return empty;
         }
 
-        internal static StackPanel AutomationEmptyState(string iconKey, TextBlock heading, string hint = null)
+        internal static StackPanel AutomationEmptyState(string iconKey, TextBlock heading)
         {
             var icon = new StudioIcon { Width = 64, Height = 64, IconKey = iconKey };
             var badge = new Border
@@ -49,15 +90,6 @@ namespace GrasscutterTools.Modern
                 Margin = new Thickness(0,24,0,26), Children = { badge, heading }
             };
             StudioIcon.Attach(empty);
-            if (hint != null)
-            {
-                var description = TaskLabel(hint);
-                description.TextAlignment = TextAlignment.Center;
-                description.LineHeight = 21;
-                description.MaxWidth = 270;
-                description.SetResourceReference(TextBlock.ForegroundProperty, "Subtle");
-                empty.Children.Add(description);
-            }
             return empty;
         }
 
@@ -109,11 +141,12 @@ namespace GrasscutterTools.Modern
             return (command, saved) =>
             {
                 bool empty = string.IsNullOrWhiteSpace(command);
-                search.Visibility = empty && workbench != null ? Visibility.Visible : Visibility.Collapsed;
+                panel.Visibility = usesOpenCommand || !empty ? Visibility.Visible : Visibility.Collapsed;
+                search.Visibility = usesOpenCommand && empty && workbench != null ? Visibility.Visible : Visibility.Collapsed;
                 caption.Text = empty ? UiText.Automation.ChooseAnAction
                     : saved ? UiText.Automation.AssignedAction
                     : UiText.Automation.ActionToAssign;
-                var bar = workbench?.DockBar;
+                var bar = usesOpenCommand ? workbench?.DockBar : null;
                 preview.TextWrapping = empty ? TextWrapping.Wrap : TextWrapping.NoWrap;
                 preview.TextTrimming = empty ? TextTrimming.None : TextTrimming.CharacterEllipsis;
                 preview.Text = empty
@@ -174,13 +207,16 @@ namespace GrasscutterTools.Modern
             body.Children.Add(status);
 
             F.ListViewItem Existing() => source.Items.Cast<F.ListViewItem>().FirstOrDefault(row => row.Text == name.Text.Trim());
+            // Local edits keep the saved OpenCommand action, never the current native preview.
+            string Draft() => usesOpenCommand ? getCommand() : Existing()?.SubItems[1].Text;
             bool ValidCount() => repeat.IsChecked == true || TaskInput.TryCount(times.Text, (int)count.Maximum, out _);
             bool CanSave() => taskIntervalValid && ValidCount() && name.Text.Trim().Length > 0 &&
-                !string.IsNullOrWhiteSpace(getCommand()) && Existing()?.Checked != true;
+                !string.IsNullOrWhiteSpace(Draft()) && Existing()?.Checked != true;
             var apply = ActionButton("", () =>
             {
                 if (!CanSave()) return;
-                accept.PerformClick();
+                if (usesOpenCommand) accept.PerformClick();
+                else ((PageTasks)automationPage).SaveTask(Draft());
             }, true);
             var delete = ActionButton(UiText.Automation.Remove, () =>
             {
@@ -220,9 +256,9 @@ namespace GrasscutterTools.Modern
             detach.Add(() => source.ItemChecked -= Schedule);
 
             bool Changed(F.ListViewItem row) => row.Text == name.Text.Trim() &&
-                (!taskIntervalValid || !ValidCount() || row.SubItems[1].Text != getCommand() ||
+                (!taskIntervalValid || !ValidCount() || row.SubItems[1].Text != Draft() ||
                  row.SubItems[2].Text != delay.Value.TimeOfDay.ToString() || row.SubItems[3].Text != count.Value.ToString());
-            bool CanStart(F.ListViewItem row) => !Changed(row) && !string.IsNullOrWhiteSpace(row.Text) &&
+            bool CanStart(F.ListViewItem row) => usesOpenCommand && !Changed(row) && !string.IsNullOrWhiteSpace(row.Text) &&
                 !string.IsNullOrWhiteSpace(row.SubItems[1].Text) && TimeSpan.TryParse(row.SubItems[2].Text, out var span) &&
                 span > TimeSpan.Zero && span < TimeSpan.FromDays(1);
             bindings.Add(() =>
@@ -237,7 +273,9 @@ namespace GrasscutterTools.Modern
                 var existing = Existing();
                 bool running = existing?.Checked == true;
                 bool modified = existing != null && Changed(existing);
-                string command = getCommand();
+                string command = Draft();
+                body.IsEnabled = usesOpenCommand || existing != null;
+                name.IsReadOnly = !usesOpenCommand;
                 apply.IsEnabled = CanSave();
                 delete.IsEnabled = existing != null && !running;
                 ((TextBlock)apply.Content).Text = existing == null
@@ -247,6 +285,7 @@ namespace GrasscutterTools.Modern
                 status.SetResourceReference(TextBlock.ForegroundProperty, !ValidCount() ? "WarningText" : "Subtle");
                 status.Text = running ? UiText.Automation.StopTheTaskBeforeEditing
                     : !ValidCount() ? UiText.Automation.Enter11000Runs
+                    : !usesOpenCommand ? ""
                     : string.IsNullOrWhiteSpace(command) || !taskIntervalValid ? ""
                     : name.Text.Trim().Length == 0 ? UiText.Automation.EnterATaskName
                     : modified ? UiText.Automation.UpdateThisTaskBeforeStarting
@@ -255,7 +294,7 @@ namespace GrasscutterTools.Modern
 
                 list.Visibility = source.Items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
                 status.Visibility = status.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
-                help.Visibility = list.Visibility;
+                help.Visibility = usesOpenCommand ? list.Visibility : Visibility.Collapsed;
                 empty.Visibility = source.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
                 while (list.Items.Count > source.Items.Count) list.Items.RemoveAt(list.Items.Count - 1);
                 for (int i = 0; i < source.Items.Count; i++)

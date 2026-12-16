@@ -21,11 +21,37 @@ namespace GrasscutterTools.Modern
             var pages = form.Pages.Values.ToArray();
             var session = CurrentSession;
             if (session == null || Family != expected) throw new InvalidOperationException("Missing server fixture");
+            bool shen = expected == ServerFamily.OpenShen;
+            var tasks = pages.OfType<PageTasks>().Single();
+            var shortcuts = pages.OfType<PageHotKey>().Single();
+            var features = IndexFeatures(shen);
+            bool propertyActions = !shen && visiblePages.Any(p => p is PageSetProp);
+            foreach (var keyword in new[] { "godmode", "unlimited stamina", "无限能量", "unlock map", "openstate" })
+                if (features.ContainsKey(keyword) != propertyActions)
+                    throw new InvalidOperationException($"Unexpected search availability on {expected}: {keyword}");
+
             foreach (var page in pages)
             {
                 form.SelectPage(page);
                 await Dispatcher.Yield(DispatcherPriority.ContextIdle);
                 UpdateLayout();
+                // The same classic controls are reused after navigating away or switching layouts.
+                if (tasks.LocalEditingOnly != (shen && page == tasks) ||
+                    shortcuts.LocalEditingOnly != (shen && page == shortcuts))
+                    throw new InvalidOperationException($"Incorrect local editing state on {expected} {page.Name}");
+                if (page is PageCustomCommands)
+                {
+                    var library = (CommandLibrary)EditorSlot.Content;
+                    library.Create.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    if (library.Pull.Visibility != (shen ? Visibility.Collapsed : Visibility.Visible) ||
+                        library.Draft.Text != (shen ? "" : text))
+                        throw new InvalidOperationException($"Incorrect command library draft on {expected}");
+                    library.Draft.Text = "local draft";
+                    library.Pull.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                    if (library.Draft.Text != (shen ? "local draft" : text))
+                        throw new InvalidOperationException($"Incorrect command bar import on {expected}");
+                    library.Cancel.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                }
                 if (current != page || CurrentSession != session || form.CommandText != text || form.CommandQueue.Count != queue)
                     throw new InvalidOperationException($"Unexpected change opening {expected} {page.Name}");
                 if (page is PageHome)
@@ -37,7 +63,7 @@ namespace GrasscutterTools.Modern
                         throw new InvalidOperationException($"Incorrect home shortcuts on {expected}");
                 }
                 bool unavailable = page is PageMail or PageManagement or PageTasks or PageHotKey or PageSceneTag
-                    or PageSetProp or PageSpawn or PageGiveArtifact or PageCustomCommands;
+                    or PageSetProp or PageSpawn or PageCustomCommands;
                 if (ServerHint.IsVisible != (expected == ServerFamily.OpenShen && unavailable))
                     throw new InvalidOperationException($"Incorrect capability hint on {expected} {page.Name}");
                 if (expected != ServerFamily.OpenShen) continue;

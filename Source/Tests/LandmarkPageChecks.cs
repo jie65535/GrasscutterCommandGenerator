@@ -6,6 +6,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Threading;
 using GrasscutterTools.Pages;
 
@@ -129,9 +130,45 @@ namespace GrasscutterTools.Modern
                 var draft = form.CollectGenerated(() => Click("Go"));
                 Check(draft.Single().StartsWith("/tp " + string.Join(" ", choice.Point.Coordinates) +
                     " " + choice.Point.SceneId), "direct teleport draft");
+                list.ScrollIntoView(choice);
+                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                UpdateLayout();
+                var row = (ListBoxItem)list.ItemContainerGenerator.ContainerFromItem(choice);
+                void FirstClick() => row.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice,
+                    Environment.TickCount, MouseButton.Left) { RoutedEvent = Mouse.PreviewMouseDownEvent });
+                void DoubleClick(DependencyObject source, MouseButton button) =>
+                    list.RaiseEvent(new MouseButtonEventArgs(Mouse.PrimaryDevice, Environment.TickCount, button)
+                        { RoutedEvent = Control.PreviewMouseDoubleClickEvent, Source = source });
+                Check(row?.IsSelected == true && form.CollectGenerated(() =>
+                {
+                    FirstClick();
+                    DoubleClick(list, MouseButton.Left);
+                    FirstClick();
+                    DoubleClick(row, MouseButton.Right);
+                    DoubleClick(row, MouseButton.Left);
+                    list.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(list),
+                        Environment.TickCount, Key.Enter) { RoutedEvent = Keyboard.PreviewKeyDownEvent });
+                }).Length == 0, "ignore blank space, right-click, unmatched click and Enter");
+                var settings = Properties.Settings.Default;
+                bool previousUidMode = settings.IsIncludeUID;
+                try
+                {
+                    FirstClick();
+                    settings.IsIncludeUID = !previousUidMode;
+                    Check(form.CollectGenerated(() => DoubleClick(row, MouseButton.Left)).Length == 0,
+                        "the second click cannot teleport a different target");
+                }
+                finally { settings.IsIncludeUID = previousUidMode; }
+                Check(form.CollectGenerated(() =>
+                {
+                    FirstClick();
+                    DoubleClick(row, MouseButton.Left);
+                    DoubleClick(row, MouseButton.Left);
+                }).SequenceEqual(draft), "only a complete left double-click on the selected row teleports once");
                 Click("Edit");
                 Check(current is PageScene && editingCoordinates && position.SequenceEqual(choice.Point.Coordinates)
                     && loadedDestination == choice.Point, "adjust in scene");
+                Check(form.CollectGenerated(() => Click("Go")).Length == 0, "hidden landmark page cannot teleport");
                 GoBack();
                 Check(current == link && list.SelectedItem == choice && list.Items.Count < all.Length, "return to selection");
                 Check(form.CommandText == command && form.CommandQueue.Count == queue, "no implicit command");

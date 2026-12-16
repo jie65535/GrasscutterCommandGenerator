@@ -55,6 +55,7 @@ namespace GrasscutterTools.Modern
                 PageQuest => GameActions.Quest(operation),
                 PageAchievement => GameActions.Achievement(operation) +
                     (category != null && markedAchievements.Count > 0 ? "  × " + markedAchievements.Count : ""),
+                PageAvatar when shenSkillsOnly => UiText.Catalog.SetSkills,
                 PageAvatar => GameActions.GiveAvatar,
                 PageScene when item.Kind == "Dungeon" => GameActions.EnterDomain,
                 PageScene when item.Kind == "Cutscene" => PlayCutscene,

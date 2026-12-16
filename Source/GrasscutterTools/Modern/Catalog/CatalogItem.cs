@@ -93,6 +93,7 @@ namespace GrasscutterTools.Modern
             {
                 page.DropMode = useDrop;
                 RefreshAction(item);
+                RefreshCatalogQuickHint();
                 give.SetResourceReference(BackgroundProperty, useDrop ? "Paper" : "Selection");
                 drop.SetResourceReference(BackgroundProperty, useDrop ? "Selection" : "Paper");
                 give.SetResourceReference(ForegroundProperty, useDrop ? "Ink" : "Accent");

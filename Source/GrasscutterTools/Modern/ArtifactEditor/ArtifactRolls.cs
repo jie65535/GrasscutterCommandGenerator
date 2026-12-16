@@ -94,13 +94,14 @@ namespace GrasscutterTools.Modern
             internal List<ArtifactBuild.Roll> Rolls;
         }
 
-        // Search the distinct combinations of at most four tiers. For six rolls
-        // there are 209 nonempty candidates. Ties prefer fewer rolls, then fewer IDs.
+        // Four tiers yield 209 combinations at six rolls and 2379 at thirteen.
+        // Ties prefer fewer rolls, then fewer IDs.
         internal static Match Nearest(IEnumerable<int> candidates, int stars, int limit, decimal target)
         {
             var options = candidates.Distinct().Where(id => id / 100000 == stars && Value(id).HasValue)
                 .OrderByDescending(id => id).ToArray();
-            if (options.Length == 0 || limit is < 1 or > 6 || target <= 0) return null;
+            if (options.Length is < 1 or > 4 || limit is < 1 or > ShenArtifacts.MaxCustomRolls || target <= 0)
+                return null;
             var values = options.Select(id => Value(id).Value).ToArray();
             var used = new int[options.Length];
             var best = new Match();

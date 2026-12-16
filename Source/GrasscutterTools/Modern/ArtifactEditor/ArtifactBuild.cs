@@ -57,5 +57,24 @@ namespace GrasscutterTools.Modern
         internal int ItemId => SourceId != 0 && SourceId / 10 == SetId * 100 + Stars * 10 + Slot
             && GameData.Artifacts[SourceId] != ItemMap.EmptyName ? SourceId : ResolveId(SetId, Stars, Slot);
         internal string PartName => GameData.Artifacts[ItemId];
+
+        internal static int MaxLevel(int stars) => stars switch { 5 => 20, 4 => 16, 3 => 12, _ => 4 };
+
+        /// <summary>Match a loadout's specified rolls without changing the stored piece or its export.</summary>
+        internal ArtifactBuild ForDelivery()
+        {
+            // GC randomly fills missing rolls. The final digit selects the number
+            // of starting stats within the same set, rarity and slot.
+            if (Stars != 5 || Level is < 0 or > 20 || MainId == 0 || Rolls == null) return this;
+            int item = ItemId;
+            if (SourceId != 0 && SourceId != item) return this;
+            long initial = Rolls.Sum(r => (long)r.Count) - Level / 4;
+            if (initial is not (3 or 4) || item % 10 == initial) return this;
+            int equivalent = item / 10 * 10 + (int)initial;
+            if (GameData.Artifacts[equivalent] == ItemMap.EmptyName) return this;
+            var copy = Copy();
+            copy.SourceId = equivalent;
+            return copy;
+        }
     }
 }

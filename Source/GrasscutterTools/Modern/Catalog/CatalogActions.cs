@@ -153,9 +153,8 @@ namespace GrasscutterTools.Modern
             all.Click += (_, _) =>
             {
                 allWeapons = all.IsChecked == true;
-                actionGuidance.Text = allWeapons ? UiText.Catalog.BulkGrantsIgnoreTheCurrentSearchAnd
-                    : UiText.Catalog.PrepareHereThenClickRunBelow;
                 RefreshAction(selectedEntry);
+                RefreshCatalogQuickHint();
             };
             Parameters.Children.Add(all);
         }

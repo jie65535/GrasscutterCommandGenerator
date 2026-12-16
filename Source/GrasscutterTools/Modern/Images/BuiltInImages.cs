@@ -17,6 +17,14 @@ namespace GrasscutterTools.Modern
 
         internal static BitmapImage Catalog(string name) => Icon("Catalog/" + name);
 
+        internal static BitmapImage Element(Game.AvatarElement element) => Icon("Elements/" + element);
+
+        internal static BitmapImage ElementForAvatar(int id)
+        {
+            var element = Game.AvatarTags.Element(id);
+            return element == Game.AvatarElement.Unknown ? null : Element(element);
+        }
+
         // Slot IDs follow the game data, independently of the visual equipment order.
         private static readonly string[] Slots = { "Goblet", "Feather", "Circlet", "Flower", "Sands" };
         internal static BitmapImage Artifact(int slot) =>

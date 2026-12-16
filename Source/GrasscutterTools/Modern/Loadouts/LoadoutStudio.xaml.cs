@@ -14,6 +14,7 @@ using System.Windows.Input;
 using System.Windows.Media;
 using GrasscutterTools.Forms;
 using GrasscutterTools.Game;
+using GrasscutterTools.Servers;
 using GrasscutterTools.Utils;
 using Newtonsoft.Json;
 using Strings = GrasscutterTools.Properties.Resources;
@@ -30,15 +31,88 @@ namespace GrasscutterTools.Modern
         private Loadout initial;
         private readonly Dictionary<int, (Loadout Plan, Option Weapon, List<ArtifactBuild> Pieces, string SavedName, ArtifactBuild[] Omitted)> drafts = new();
         internal int CharacterId => initial.AvatarId;
-        internal IEnumerable<int> DraftIds => drafts.Keys;
         private bool updating;
         private bool canSave = true;
         private string[] preview = Array.Empty<string>();
         private string None => UiText.Builds.None;
-        private string DefaultStatus => UiText.Builds.DraftsOnlyAfterRunningTheCommandsEquip;
+        private string DefaultStatus => autoExecute ? UiText.Builds.EquipAfterGrant : UiText.Builds.DraftsOnlyAfterRunningTheCommandsEquip;
         internal static string Caption => UiText.Builds.CharacterLoadout;
         internal event Action<string[], bool> Prepared;
-        internal event Action ChooseCharacter;
+        private OperationTarget? recipient;
+        private bool autoExecute, targetChanged, adjustedDelivery, delivering;
+        internal CommandOrigin DeliveryOrigin { get; private set; }
+        internal object ShenSession { get; private set; }
+        internal uint ShenUid { get; private set; }
+        internal ServerCapabilities ShenCapabilities { get; private set; }
+        private bool ShenMode => ShenSession != null;
+        private bool BasicGear => ShenMode && !ShenCapabilities.AvatarSkills &&
+            !ShenCapabilities.WeaponUpgrades && !ShenCapabilities.CustomArtifacts;
+        private bool RandomArtifacts => ShenMode && !ShenCapabilities.CustomArtifacts;
+        private string DeliveryTarget => ShenMode
+            ? (ShenUid == 0 ? UiText.Builds.NoUIDSpecified : "UID " + ShenUid.ToString(CultureInfo.InvariantCulture))
+            : recipient is not OperationTarget target ? FormMain.TargetLabel
+            : target.PlayerUid > 0 ? $"UID {target.PlayerUid}"
+            : target.ConsoleUid.HasValue ? $"UID {target.ConsoleUid}" : null;
+
+        internal bool MatchesDelivery(object session, OperationTarget target, bool execute) =>
+            recipient is OperationTarget prior && prior.Family == target.Family &&
+            prior.PlayerUid == target.PlayerUid && prior.ConsoleUid == target.ConsoleUid &&
+            prior.Capabilities.Features == target.Capabilities.Features && autoExecute == execute &&
+            (DeliveryOrigin == null ? session == null : DeliveryOrigin.Matches(session));
+
+        internal void SetDeliveryTarget(object session, OperationTarget target, bool execute)
+        {
+            execute &= session != null;
+            if (closed || MatchesDelivery(session, target, execute)) return;
+            bool changed = recipient.HasValue && !MatchesDelivery(session, target, autoExecute);
+            recipient = target;
+            DeliveryOrigin = CommandOrigin.Bind(session);
+            autoExecute = execute;
+            targetChanged |= changed;
+            bool native = target.Capabilities.NativeOnly;
+            SetShenTarget(native ? session : null, native ? target.PlayerUid : 0, native ? target.Capabilities : null);
+            if (changed && ReviewView.Visibility == Visibility.Visible) SwitchView(true);
+            UpdatePreview();
+        }
+
+        internal void SetDelivering(bool active)
+        {
+            delivering = active;
+            if (!closed) Generate.IsEnabled = ready && preview.Length > 0 && !active;
+        }
+
+        internal void ReviewChanges()
+        {
+            targetChanged = true;
+            SwitchView(false, true);
+            Status.Text = UiText.Builds.TargetOrCommandsChangedReviewAgain;
+        }
+
+        internal void SetShenTarget(object session, uint uid, ServerCapabilities? capabilities = null)
+        {
+            var caps = capabilities ?? ServerCapabilities.For(ServerFamily.OpenShen);
+            if (closed || ReferenceEquals(ShenSession, session) && ShenUid == uid &&
+                ShenCapabilities.Features == caps.Features) return;
+            ShenSession = session;
+            ShenUid = uid;
+            ShenCapabilities = caps;
+            if (ready) RefreshChoices();
+            // Keep the saved build and the draft intact. Only the delivery preview changes.
+            SkillPanel.IsEnabled = !ShenMode || caps.AvatarSkills;
+            SkillLabel.Text = !ShenMode ? T("Skill") :
+                T("Skill") + (caps.AvatarSkills ? " (0–10)" : " · " + UiText.Builds.BasicReference);
+            Skill.ToolTip = ShenMode && caps.AvatarSkills ? UiText.Builds.ShenTalentRange : null;
+            if (Skill.SelectedItem is int skill) SelectSkill(skill);
+            BasicWeaponHint.Text = UiText.Builds.BasicWeapon;
+            ChooseSet.Text = RandomArtifacts ? UiText.Builds.BasicReference : UiText.Builds.ChooseABuild;
+            ArtifactGroup.IsExpanded = false;
+            // A different session, even with the same UID, requires a fresh review.
+            bool wasReviewing = ReviewView.Visibility == Visibility.Visible;
+            SwitchView(wasReviewing || QuickView.Visibility == Visibility.Visible);
+            UpdatePreview();
+            if (wasReviewing) Status.Text = UiText.Builds.TargetOrCommandsChangedReviewAgain;
+        }
+
         private static string T(string key) => Localization.LocalizationService.WorkbenchText(key);
 
         private sealed class Option
@@ -51,13 +125,11 @@ namespace GrasscutterTools.Modern
             public ArtifactBuild Piece { get; set; }
         }
 
-        internal LoadoutStudio(Loadout start)
+        internal LoadoutStudio(Loadout start, ShenClient session = null, uint uid = 0)
         {
             initial = start;
             InitializeComponent();
             StudioIcon.Attach(this);
-            ChangeAvatar.Content = UiText.Builds.ChangeCharacter;
-            ChangeAvatar.Click += (_, _) => ChooseCharacter?.Invoke();
             DisplayAvatar();
             Include.Content = UiText.Builds.IncludeCharacter;
             LevelLabel.Text = WeaponLevelLabel.Text = T("Level");
@@ -74,7 +146,11 @@ namespace GrasscutterTools.Modern
             AutomationProperties.SetName(PlanName, Caption);
             Level.ItemsSource = WeaponLevel.ItemsSource = Enumerable.Range(1, 90).ToArray();
             Constellation.ItemsSource = Enumerable.Range(0, 7).ToArray();
-            Skill.ItemsSource = Enumerable.Range(0, 17).ToArray();
+            Skill.DropDownClosed += (_, _) =>
+            {
+                if (ShenMode && ShenCapabilities.AvatarSkills && Skill.Items.Count > 11 &&
+                    Skill.SelectedItem is int skill && skill <= 10) SelectSkill(skill);
+            };
             Refinement.ItemsSource = Enumerable.Range(1, 5).ToArray();
 
             weapons.Add(new Option { Text = None });
@@ -94,7 +170,15 @@ namespace GrasscutterTools.Modern
             }
             InitializeQuick();
             Apply(start);
-            foreach (var box in slots.Values.Concat(new[] { Weapon, Level, Constellation, Skill, WeaponLevel, Refinement }))
+            foreach (var box in slots.Values)
+                box.SelectionChanged += (_, e) =>
+                {
+                    if (updating) return;
+                    if (box.SelectedIndex == 0 && e.RemovedItems.OfType<Option>().FirstOrDefault()?.Piece is ArtifactBuild piece)
+                        omitted[piece.Slot] = piece;
+                    UpdatePreview();
+                };
+            foreach (var box in new[] { Weapon, Level, Constellation, Skill, WeaponLevel, Refinement })
                 box.SelectionChanged += (_, _) => UpdatePreview();
             Include.Click += (_, _) => UpdatePreview();
             Saved.SelectionChanged += (_, _) =>
@@ -117,16 +201,10 @@ namespace GrasscutterTools.Modern
                 if (e.Key == Key.Enter) { Weapon.Focus(); Weapon.IsDropDownOpen = true; e.Handled = true; }
                 else if (e.Key == Key.Escape && Search.Text.Length != 0) { Search.Clear(); e.Handled = true; }
             };
-            Clear.Click += (_, _) =>
-            {
-                omitted.Clear();
-                updating = true;
-                foreach (var box in slots.Values) box.SelectedIndex = 0;
-                updating = false;
-                UpdatePreview();
-            };
+            Clear.Click += (_, _) => TogglePieces(false);
             Save.Click += (_, _) => Persist(false);
             Delete.Click += (_, _) => Persist(true);
+            if (session != null) SetShenTarget(session, uid, session.Capabilities);
             InitializeCommunity();
         }
 
@@ -177,7 +255,10 @@ namespace GrasscutterTools.Modern
 
         internal void SwitchCharacter(int id, Loadout start = null)
         {
-            if (!ready || closed || id == initial.AvatarId || !GameData.Avatars.Ids.Contains(id)) return;
+            // The picker can be reopened before the community files finish loading.
+            // InitializeCommunity reads the latest character when those files are ready.
+            if (closed || id == initial.AvatarId || !GameData.Avatars.Ids.Contains(id)) return;
+            ArtifactGroup.IsExpanded = false;
             List<Loadout> saved;
             try { saved = ReadSaved(); }
             catch (Exception ex)
@@ -193,8 +274,8 @@ namespace GrasscutterTools.Modern
             bool returning = drafts.TryGetValue(id, out var draft);
             DisplayAvatar();
             var previous = saved.FirstOrDefault(p => p.AvatarId == id && p.Name == draft.SavedName);
-            RefreshSaved(saved, previous);
-            if (bundled != null) RefreshCommunity(draft.Plan?.Name);
+            RefreshSaved(saved, previous, refreshChoices: bundled == null);
+            if (ready && bundled != null) RefreshCommunity(draft.Plan?.Name);
             Apply(draft.Plan ?? initial);
             if (returning)
             {
@@ -213,6 +294,21 @@ namespace GrasscutterTools.Modern
             ReviewScroll.ScrollToTop();
         }
 
+        private void SelectSkill(int skill)
+        {
+            // Keep an out-of-range draft visible until its owner explicitly corrects it.
+            bool wasUpdating = updating;
+            updating = true;
+            try
+            {
+                int max = ShenMode && ShenCapabilities.AvatarSkills ? 10 : 16;
+                var levels = Enumerable.Range(0, max + 1);
+                Skill.ItemsSource = (skill > max ? levels.Concat(new[] { skill }) : levels).ToArray();
+                Skill.SelectedItem = skill;
+            }
+            finally { updating = wasUpdating; }
+        }
+
         private void Apply(Loadout plan)
         {
             updating = true;
@@ -222,20 +318,26 @@ namespace GrasscutterTools.Modern
             PlanName.Text = plan == initial ? AvatarName.Text + " · " + Caption : plan.Name;
             Include.IsChecked = plan.IncludeAvatar;
             Level.SelectedItem = plan.Level;
-            Skill.SelectedItem = plan.Skill;
+            SelectSkill(plan.Skill);
             Constellation.SelectedItem = plan.Constellation;
             WeaponLevel.SelectedItem = plan.WeaponLevel;
             Refinement.SelectedItem = plan.Refinement;
-            Search.Clear();
-            int type = LoadoutWeapons.Type(plan.AvatarId);
-            bool all = type == 0 || (plan.WeaponId != 0 && plan.WeaponId / 1000 != type);
-            AllWeapons.IsChecked = all;
-            Weapon.ItemsSource = all ? weapons : weapons.Where(w => w.Id == 0 || w.Id / 1000 == type).ToList();
-            Weapon.SelectedItem = weapons.First(w => w.Id == plan.WeaponId);
+            SelectWeapon(plan.WeaponId);
             SetPieces(plan);
             Delete.IsEnabled = canSave && plan != initial;
             updating = false;
             UpdatePreview();
+        }
+
+        private void SelectWeapon(int weaponId, bool include = true)
+        {
+            Search.Clear();
+            int type = LoadoutWeapons.Type(initial.AvatarId);
+            bool all = type == 0 || (weaponId != 0 && weaponId / 1000 != type);
+            AllWeapons.IsChecked = all;
+            Weapon.ItemsSource = all ? weapons : weapons.Where(w => w.Id == 0 || w.Id / 1000 == type).ToList();
+            lastWeapon = weaponId == 0 ? null : weapons.First(w => w.Id == weaponId);
+            Weapon.SelectedItem = include && lastWeapon != null ? lastWeapon : weapons[0];
         }
 
         private void SetPieces(Loadout plan)
@@ -295,8 +397,20 @@ namespace GrasscutterTools.Modern
             if (updating) return;
             var plan = Current();
             AvatarFields.IsEnabled = plan.IncludeAvatar;
-            WeaponFields.IsEnabled = plan.WeaponId != 0;
-            preview = plan.Commands().Select(FormMain.WithTarget).ToArray();
+            bool initialWeapon = ShenMode && !ShenCapabilities.WeaponUpgrades;
+            WeaponFields.IsEnabled = plan.WeaponId != 0 && !initialWeapon;
+            BasicWeaponHint.Visibility = initialWeapon && plan.WeaponId != 0 ? Visibility.Visible : Visibility.Collapsed;
+            string problem = null;
+            preview = ShenMode ? plan.ShenCommands(ShenUid, ShenCapabilities, out problem)
+                : plan.Commands().Select(command => recipient?.WithTarget(command) ?? FormMain.WithTarget(command)).ToArray();
+            int unavailable = ShenMode && problem != null ? plan.Pieces.Count(p => PieceIssue(p) != null) : 0;
+            SkipIncompatible.Visibility = unavailable > 0 ? Visibility.Visible : Visibility.Collapsed;
+            if (unavailable > 0) SkipIncompatible.Content = UiText.Builds.UncheckPieces(unavailable);
+            if (unavailable > 1) problem = UiText.Builds.SeveralIncompatible(unavailable);
+            string hint = problem ?? DeliveryHint(plan);
+            adjustedDelivery = !string.IsNullOrEmpty(hint);
+            BasicHint.Text = hint;
+            BasicHint.Visibility = BasicHint.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             Preview.Text = string.Join(Environment.NewLine, preview);
             var summary = LoadoutStats.Summary(plan.Pieces);
             Summary.Text = summary;
@@ -306,8 +420,19 @@ namespace GrasscutterTools.Modern
             PreviewLabel.Text = UiText.Builds.CommandPreview + "   ·   " + preview.Length;
             Queue.Content = UiText.Common.AddToQueue + "   (" + preview.Length + ")";
             Queue.IsEnabled = preview.Length != 0;
-            Save.IsEnabled = canSave && Queue.IsEnabled;
+            Save.IsEnabled = canSave && (ShenMode ? plan.IncludeAvatar || plan.WeaponId != 0 || plan.Pieces.Count != 0 : Queue.IsEnabled);
             UpdateQuick(plan);
+        }
+
+        private string DeliveryHint(Loadout plan)
+        {
+            if (!ShenMode) return FirstIssue(plan.Pieces) ?? "";
+            if (BasicGear) return UiText.Builds.BasicSetup;
+            var limits = new List<string>();
+            if (plan.IncludeAvatar && !ShenCapabilities.AvatarSkills) limits.Add(UiText.Builds.BasicNoTalents);
+            if (plan.WeaponId != 0 && !ShenCapabilities.WeaponUpgrades) limits.Add(UiText.Builds.BasicWeapon);
+            if (plan.Pieces.Count != 0 && RandomArtifacts) limits.Add(UiText.Builds.BasicArtifacts);
+            return limits.Count == 0 ? "" : "Open-Shen   ·   " + string.Join("   ·   ", limits);
         }
 
         private static List<Loadout> ReadSaved()
@@ -317,14 +442,14 @@ namespace GrasscutterTools.Modern
             return list;
         }
 
-        private void RefreshSaved(List<Loadout> list, Loadout selected)
+        private void RefreshSaved(List<Loadout> list, Loadout selected, bool refreshChoices = true)
         {
             initial.Name = UiText.Builds.NewLoadout;
             updating = true;
             Saved.ItemsSource = new[] { initial }.Concat(list.Where(p => p.AvatarId == initial.AvatarId)).ToArray();
             Saved.SelectedItem = selected ?? initial;
             updating = false;
-            if (ready) RefreshChoices();
+            if (ready && refreshChoices) RefreshChoices();
         }
 
         private void Persist(bool delete)

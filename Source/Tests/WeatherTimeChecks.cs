@@ -7,6 +7,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Threading;
 using GrasscutterTools.Game;
 using GrasscutterTools.Pages;
@@ -25,6 +26,7 @@ namespace GrasscutterTools.Modern
             string Draft(Button button) => form.CollectGenerated(() =>
                 button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent))).Single();
             var before = form.CommandText;
+            var previousFilters = WeatherFilters;
             int count = form.CommandQueue.Count;
             try
             {
@@ -42,7 +44,8 @@ namespace GrasscutterTools.Modern
                 view.MaxWidth = 610;
                 UpdateLayout();
                 Check(view.TimePanel.IsVisible && view.FreezeTime.ActualWidth > 0 && view.ResumeTime.ActualWidth > 0 &&
-                    view.ClimateTiles.ActualWidth > 350 && view.WeatherList.ActualHeight > 0, "narrow view");
+                    view.ClimateTiles.ActualWidth > 350 && view.WeatherList.ActualHeight > 0 &&
+                    view.Search.ActualWidth >= 100 && view.ApplyWeather.ActualWidth >= 50, "narrow view");
                 Check(!view.FreezeTime.IsKeyboardFocused && !view.ResumeTime.IsKeyboardFocused &&
                     AutomationProperties.GetName(view.FreezeTime) != AutomationProperties.GetName(view.ResumeTime),
                     "navigation never focuses a time action");
@@ -106,6 +109,49 @@ namespace GrasscutterTools.Modern
                     "/weather 0", "clear climate without sending none");
 
                 var weather = (PageWeather)current;
+                view.Search.Text = "1";
+                Check(view.WeatherList.Items.Count > 0, "region search has results");
+                Check(form.CollectGenerated(() => view.WeatherList.SelectedIndex = 0).Length == 0,
+                    "selection alone is not a weather action");
+                view.WeatherList.ScrollIntoView(view.WeatherList.SelectedItem);
+                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                UpdateLayout();
+                var row = (ListBoxItem)view.WeatherList.ItemContainerGenerator.ContainerFromIndex(0);
+                void Pointer(RoutedEvent phase) => row.RaiseEvent(
+                    new MouseButtonEventArgs(Mouse.PrimaryDevice, Environment.TickCount, MouseButton.Left)
+                    { RoutedEvent = phase });
+                string[] browsing = form.CollectGenerated(() =>
+                {
+                    Pointer(Mouse.PreviewMouseDownEvent);
+                    Pointer(Mouse.PreviewMouseUpEvent);
+                    view.Search.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(view.Search),
+                        Environment.TickCount, Key.Enter) { RoutedEvent = Keyboard.KeyDownEvent });
+                });
+                Check(browsing.Length == 0 && view.ApplyWeather.IsEnabled &&
+                    Draft(view.ApplyWeather).StartsWith("/weather "), "only Apply acts on a selected weather");
+                view.Search.Text = "unknown-weather-78fc";
+                Check(!view.ApplyWeather.IsEnabled && form.CollectGenerated(() =>
+                    view.ApplyWeather.RaiseEvent(new RoutedEventArgs(Button.ClickEvent))).Length == 0,
+                    "filtering away the selected weather disables Apply");
+                view.Search.Text = "1";
+                view.WeatherList.SelectedIndex = 0;
+                var settings = Properties.Settings.Default;
+                bool includeUid = settings.IsIncludeUID;
+                try
+                {
+                    var release = QuickInput.Capture(this, () => weather.GenerateClimate(1));
+                    settings.IsIncludeUID = !includeUid;
+                    Check(form.CollectGenerated(release).Length == 0, "target change cancels a pending gesture");
+                }
+                finally { settings.IsIncludeUID = includeUid; }
+                form.SelectPage(form.Home);
+                Check(form.CollectGenerated(() => view.FreezeTime.RaiseEvent(new RoutedEventArgs(Button.ClickEvent))).Length == 0,
+                    "discarded view cannot act");
+                form.SelectPage(weather);
+                var restored = (WeatherStudio)EditorSlot.Content;
+                Check(restored.Search.Text == "1" && restored.Scenes.SelectedIndex == 1 &&
+                    restored.WeatherList.SelectedIndex == 0 && restored.ApplyWeather.IsEnabled && form.CommandText == before,
+                    "weather filters and selection restored silently");
                 var scene = (PageScene)form.Pages[nameof(PageScene)];
                 using var luna = new WeatherStudio(weather, scene, ServerFamily.LunaGC, null);
                 Check(Draft((Button)luna.ClimateTiles.Children[0]).Split('@')[0].Trim() == "/weather 0" &&
@@ -136,7 +182,11 @@ namespace GrasscutterTools.Modern
                 Check(form.CommandText == before && form.CommandQueue.Count == count, "no implicit action");
                 Console.WriteLine("Weather and time checks passed");
             }
-            finally { form.SelectPage(form.Home); }
+            finally
+            {
+                form.SelectPage(form.Home);
+                WeatherFilters = previousFilters;
+            }
         }
     }
 }

@@ -104,7 +104,7 @@ namespace GrasscutterTools.Forms
         {
             // Only the active page belongs to the form during a language change.
             foreach (var page in Pages.Values)
-                if (page.Parent == null && page is not PageLandmarks)
+                if (page.Parent == null && !ModernAnchors.ContainsKey(page.Name))
                     MultiLanguage.LoadLanguage(page, page.GetType());
             FormMain_Load(this, null);
         }
@@ -258,38 +258,51 @@ namespace GrasscutterTools.Forms
         /// </summary>
         public List<Tuple<string, bool>> PageTabOrders { get; set; }
 
-        // Classic and WPF share the order setting. Keep the WPF-only entry out of
-        // both classic lists without losing its position or checked state.
-        private (int Index, bool Visible)? landmarkOrder;
-
-        private void InsertLandmarkPage()
+        // Save absolute positions for WPF-only pages while the classic list omits them.
+        private readonly Dictionary<string, (int Index, bool Visible)> modernOrder = new();
+        private static readonly Dictionary<string, string> ModernAnchors = new()
         {
-            var index = landmarkOrder?.Index ?? (PageTabOrders.FindIndex(p => p.Item1 == nameof(PageScene)) + 1);
-            PageTabOrders.Insert(Math.Min(index, PageTabOrders.Count),
-                Tuple.Create(nameof(PageLandmarks), landmarkOrder?.Visible ?? true));
+            [nameof(PageLandmarks)] = nameof(PageScene),
+            [nameof(PageTeams)] = nameof(PageAvatar)
+        };
+
+        private void InsertModernPages()
+        {
+            foreach (var pair in modernOrder.OrderBy(item => item.Value.Index))
+                PageTabOrders.Insert(Math.Min(pair.Value.Index, PageTabOrders.Count),
+                    Tuple.Create(pair.Key, pair.Value.Visible));
+            foreach (var pair in ModernAnchors.Where(item => !modernOrder.ContainsKey(item.Key)))
+                PageTabOrders.Insert(PageTabOrders.FindIndex(p => p.Item1 == pair.Value) + 1,
+                    Tuple.Create(pair.Key, true));
         }
 
-        private void SetLandmarkRegistration(bool modern)
+        private void SetModernRegistration(bool modern)
         {
             if (modern == Pages.ContainsKey(nameof(PageLandmarks))) return;
             if (modern)
             {
                 CreatePage<PageLandmarks>();
-                InsertLandmarkPage();
+                CreatePage<PageTeams>();
+                InsertModernPages();
             }
             else
             {
-                int index = PageTabOrders.FindIndex(p => p.Item1 == nameof(PageLandmarks));
-                if (index >= 0)
+                modernOrder.Clear();
+                for (int i = PageTabOrders.Count - 1; i >= 0; i--)
                 {
-                    landmarkOrder = (index, PageTabOrders[index].Item2);
-                    PageTabOrders.RemoveAt(index);
+                    var order = PageTabOrders[i];
+                    if (!ModernAnchors.ContainsKey(order.Item1)) continue;
+                    modernOrder[order.Item1] = (i, order.Item2);
+                    PageTabOrders.RemoveAt(i);
                 }
-                if (currentPage is PageLandmarks)
-                    currentPage = PageTabOrders.Any(p => p.Item1 == nameof(PageScene) && p.Item2)
-                        ? Pages[nameof(PageScene)] : Home;
-                Pages[nameof(PageLandmarks)].Dispose();
-                Pages.Remove(nameof(PageLandmarks));
+                foreach (var pair in ModernAnchors)
+                {
+                    if (currentPage == Pages[pair.Key])
+                        currentPage = PageTabOrders.Any(p => p.Item1 == pair.Value && p.Item2)
+                            ? Pages[pair.Value] : Home;
+                    Pages[pair.Key].Dispose();
+                    Pages.Remove(pair.Key);
+                }
             }
             UpdatePagesNav();
             Pages[nameof(PageSettings)].OnLoad();
@@ -319,8 +332,8 @@ namespace GrasscutterTools.Forms
                     var sp = item.IndexOf(':');
                     if (sp == -1 || !int.TryParse(item.Substring(sp + 1), out var isVisible)) continue;
                     var key = item.Substring(0, sp);
-                    if (key == nameof(PageLandmarks))
-                        landmarkOrder = (tabOrders.Count, isVisible != 0);
+                    if (ModernAnchors.ContainsKey(key))
+                        modernOrder[key] = (tabOrders.Count + modernOrder.Count, isVisible != 0);
                     else
                         tabOrders.Add(new Tuple<string, bool>(key, isVisible != 0));
                 }
@@ -334,13 +347,13 @@ namespace GrasscutterTools.Forms
         /// </summary>
         public void ResetPageTabOrders()
         {
-            landmarkOrder = null;
+            modernOrder.Clear();
             PageTabOrders = new List<Tuple<string, bool>>(Pages.Count);
             // 默认状态
             foreach (var tab in Pages)
-                if (tab.Value is not PageLandmarks)
+                if (!ModernAnchors.ContainsKey(tab.Key))
                     PageTabOrders.Add(new Tuple<string, bool>(tab.Key, true));
-            if (Pages.ContainsKey(nameof(PageLandmarks))) InsertLandmarkPage();
+            if (Pages.ContainsKey(nameof(PageLandmarks))) InsertModernPages();
         }
 
         /// <summary>
@@ -358,8 +371,9 @@ namespace GrasscutterTools.Forms
             // 冒号分隔的项   "PageHome:1"  0=隐藏 1=显示
             foreach (var pageOrder in PageTabOrders)
                 setting.Add($"{pageOrder.Item1}:{(pageOrder.Item2?'1':'0')}");
-            if (!Pages.ContainsKey(nameof(PageLandmarks)) && landmarkOrder is { } stored)
-                setting.Insert(Math.Min(stored.Index, setting.Count), $"{nameof(PageLandmarks)}:{(stored.Visible ? '1' : '0')}");
+            if (!Pages.ContainsKey(nameof(PageLandmarks)))
+                foreach (var pair in modernOrder.OrderBy(item => item.Value.Index))
+                    setting.Insert(Math.Min(pair.Value.Index, setting.Count), $"{pair.Key}:{(pair.Value.Visible ? '1' : '0')}");
             Settings.Default.PageOrders = setting;
         }
 
@@ -588,6 +602,11 @@ namespace GrasscutterTools.Forms
 
         private void SetPreparedCommand(string command, CommandOrigin origin)
         {
+            if (workbench?.IsShen == true && origin?.Native != true)
+            {
+                workbench.Notify(Workbench.UnsupportedAction);
+                return;
+            }
             Logger.I(TAG, "Prepared command");
             var modifiers = workbench?.EditingText == true ? Keys.None : ModifierKeys;
             var oldCommand = CmbCommand.Text;
@@ -653,6 +672,11 @@ namespace GrasscutterTools.Forms
         private void SetCommandBatch(string[] commands)
         {
             if (changingLanguage) return;
+            if (workbench?.IsShen == true)
+            {
+                workbench.Notify(Workbench.UnsupportedAction);
+                return;
+            }
             var target = OpenCommandTarget(workbench?.Family ?? ServerFamily.Grasscutter);
             PrepareLines(commands.Select(target.WithTarget).ToArray(), Common.OC?.CanInvoke == true ? Common.OC : null);
         }
@@ -696,7 +720,9 @@ namespace GrasscutterTools.Forms
         /// </summary>
         private async void BtnInvokeOpenCommand_Click(object sender, EventArgs e) => await InvokePreview();
 
-        internal Task<bool> InvokePreview()
+        internal Task<bool> InvokePreview() => InvokePreview(quick: false);
+
+        private Task<bool> InvokePreview(bool quick)
         {
             if (confirming || !BtnInvokeOpenCommand.Enabled || workbench?.DockBar.CanInvokeCurrent() == false)
                 return Task.FromResult(false);
@@ -719,11 +745,11 @@ namespace GrasscutterTools.Forms
             try { if (!dock.CanRunPreview()) return Task.FromResult(false); }
             finally { confirming = false; }
             var prepared = dock.PreparedCommands(cmd);
-            if (prepared != null) return RunBatch(prepared, cmd);
+            if (prepared != null) return RunBatch(prepared, cmd, quick);
             // Keep authored plugin groups intact. For generated player actions,
             // wait for each reply so permission errors can stop subsequent sends.
             bool stepByStep = SignedInPlayer > 0 && PreviewOrigin != null;
-            return RunBatch(FormatCommands(cmd, workbench.IsShen || stepByStep || dock.IsAppliedQueue(cmd)), cmd);
+            return RunBatch(FormatCommands(cmd, quick || workbench.IsShen || stepByStep || dock.IsAppliedQueue(cmd)), cmd, quick);
         }
 
         private Task<bool> InvokeClassicPreview(string cmd)
@@ -797,13 +823,13 @@ namespace GrasscutterTools.Forms
         {
             var family = workbench?.Family ?? ConnectedHttpFamily;
             return family == ServerFamily.OpenShen
-                ? new OperationSession(new OperationTarget(family, workbench.ShenUid), workbench.ActiveShen)
+                ? new OperationSession(new OperationTarget(family, workbench.ShenUid, capabilities: workbench.Capabilities), workbench.ActiveShen)
                 : new OperationSession(OpenCommandTarget(family), Common.OC);
         }
 
         private bool confirming;
 
-        private async Task<bool> RunBatch(string[] commands, string preview)
+        private async Task<bool> RunBatch(string[] commands, string preview, bool quick = false)
         {
             if (confirming || !BtnInvokeOpenCommand.Enabled) return false;
             var session = CaptureOperationSession();
@@ -840,7 +866,7 @@ namespace GrasscutterTools.Forms
 
             if (IsModern) workbench.DockBar.BeginReceipts(commands, session.Endpoint, preview);
             else Receipts.Begin(commands, session.Endpoint, preview);
-            ExpandCommandRunLog(commands.Length > 1);
+            if (!quick) ExpandCommandRunLog(commands.Length > 1);
             try
             {
                 BtnInvokeOpenCommand.Enabled = false;

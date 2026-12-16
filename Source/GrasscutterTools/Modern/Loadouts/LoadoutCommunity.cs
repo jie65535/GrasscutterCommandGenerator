@@ -22,7 +22,7 @@ namespace GrasscutterTools.Modern
         {
             CommunityTitle.Text = CommunityLabel;
             ApplyBuild.Content = UiText.Builds.Apply;
-            ApplyBuild.ToolTip = UiText.Builds.ReplaceTheFiveArtifactsAndKeepCharacter;
+            ApplyBuild.ToolTip = UiText.Builds.ApplyCommunityGear;
             ImportBuilds.Content = UiText.Common.Import;
             ShareBuild.Content = UiText.Common.Export;
             FetchBuilds.Content = UiText.Common.Update;
@@ -112,19 +112,20 @@ namespace GrasscutterTools.Modern
                 Saved.SelectedItem = initial;
                 Delete.IsEnabled = false;
                 PlanName.Text = set.Name;
-                omitted.Clear();
                 if (set.Weapon != 0)
                 {
-                    Search.Clear();
-                    int type = LoadoutWeapons.Type(initial.AvatarId);
-                    bool all = type == 0 || set.Weapon / 1000 != type;
-                    AllWeapons.IsChecked = all;
-                    Weapon.ItemsSource = all ? weapons : weapons.Where(w => w.Id == 0 || w.Id / 1000 == type).ToList();
-                    Weapon.SelectedItem = weapons.First(w => w.Id == set.Weapon);
-                    WeaponLevel.SelectedItem = 90;
-                    Refinement.SelectedItem = 5;
+                    // No suggested weapon at first entry is different from a player unchecking it.
+                    bool include = lastWeapon == null || GiveWeapon.IsChecked == true;
+                    SelectWeapon(set.Weapon, include);
                 }
-                SetPieces(new Loadout { Pieces = set.Pieces });
+
+                // Carry the selection by slot. Both the review rows and the quick restore
+                // button must point at the new pieces, including when the whole set is off.
+                var included = set.Pieces.Where(p => !omitted.ContainsKey(p.Slot)).ToList();
+                omitted.Clear();
+                foreach (var piece in set.Pieces.Except(included)) omitted[piece.Slot] = piece;
+                if (included.Count == 0) lastPieces = set.Pieces;
+                SetPieces(new Loadout { Pieces = included });
             }
             finally { updating = false; }
             UpdatePreview();

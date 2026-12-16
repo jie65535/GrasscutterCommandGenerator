@@ -26,7 +26,7 @@
     <UpdateRequired>false</UpdateRequired>
     <MapFileExtensions>true</MapFileExtensions>
     <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>2.0.0.%2a</ApplicationVersion>
+    <ApplicationVersion>2.1.0.%2a</ApplicationVersion>
     <IsWebBootstrapper>false</IsWebBootstrapper>
     <UseApplicationTrust>false</UseApplicationTrust>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -159,6 +159,7 @@
     <Compile Include="Game\Activity\ActivityConfigItem.cs" />
     <Compile Include="Game\Activity\NewActivityItem.cs" />
     <Compile Include="Game\CutScene\CutSceneItem.cs" />
+    <Compile Include="Game\AvatarTags.cs" />
     <Compile Include="Game\Data\Excels\AvatarData.cs" />
     <Compile Include="Game\Data\Excels\AchievementData.cs" />
     <Compile Include="Game\Data\Excels\DungeonData.cs" />
@@ -937,6 +938,7 @@
     </EmbeddedResource>
     <Resource Include="Resources\Images\Backgrounds\*.jpg" />
     <Resource Include="Resources\Images\ArtifactSlots\*.png" />
+    <Resource Include="Resources\Images\Elements\*.png" />
     <Resource Include="Resources\Images\Catalog\*.png" />
     <Compile Include="Pages\ResourceListBox.cs" />
     <Compile Include="Forms\FormMain.Modern.cs" />
@@ -954,6 +956,7 @@
     <GameTable Include="Resources\Travel\Waypoints.tsv;Resources\Travel\Waypoints.md;Resources\Travel\Viewpoints.tsv;Resources\Travel\Viewpoints.md" />
     <GameTableName Include="Achievement;Activity;Artifact;ArtifactSubAttribution;Cutscene;Dungeon;Gadget;Item;Monsters;Quest;Scene" />
     <GameTable Include="Resources\CharacterBuilder\builds.json;Resources\CharacterBuilder\foxievi-7.1.json" />
+    <GameTable Include="Resources\Teams.json" />
     <GameTable Include="@(GameTableName->'Resources\zh-cn\%(Identity).txt');
                         @(GameTableName->'Resources\zh-tw\%(Identity).txt');
                         @(GameTableName->'Resources\en-us\%(Identity).txt');

@@ -4,6 +4,7 @@
 using System;
 using System.Globalization;
 using System.Linq;
+using GrasscutterTools.Core.Operations;
 using GrasscutterTools.Game;
 using Strings = GrasscutterTools.Properties.Resources;
 
@@ -76,8 +77,7 @@ namespace GrasscutterTools.Modern
             var count = UiText.Commands.CommandCount(lines.Length);
             if (family == ServerFamily.OpenShen)
             {
-                // A character grant can include two more actions. Keep the level and
-                // constellation visible, and pair each step with its own UID if mixed.
+                // Keep the individual upgrades visible and pair each step with its own UID if mixed.
                 return count + "  ·  " + (distinct.Length == 1
                     ? target + "  ·  " + string.Join("  /  ", descriptions)
                     : labels.MixedTargets + "  ·  " + string.Join("  /  ",
@@ -101,7 +101,7 @@ namespace GrasscutterTools.Modern
         {
             target = null;
             var a = line.Split(' ');
-            int at = a[0] is "avatar" or "talent" or "quest" ? 2 : 1;
+            int at = a[0] is "avatar" or "talent" or "quest" or "artifact" or "team" ? 2 : 1;
             if (a.Length <= at || a[at].Length < 2 || a[at][0] != '@' || a[at][1] == '0' ||
                 !uint.TryParse(a[at].Substring(1), NumberStyles.None, CultureInfo.InvariantCulture, out uint uid) || uid == 0)
                 return null;
@@ -113,14 +113,39 @@ namespace GrasscutterTools.Modern
 
             switch (a[0])
             {
+                case "team" when a.Length is >= 4 and <= 8 && a[1] == "set":
+                    var members = new string[a.Length - 3];
+                    for (int i = 0; i < members.Length; i++)
+                    {
+                        if (!Id(a[i + 3], out int member) || TeamMember(member) is not string memberName)
+                            return null;
+                        members[i] = memberName;
+                    }
+                    if (a.Skip(3).Distinct().Count() != members.Length) return null;
+                    return UiText.Commands.ReplaceEntireTeam + "  ·  " + string.Join(" → ", members);
+                case "give" when a.Length == 6 && Id(a[2], out int weaponId) && Id(a[3], out int amount):
+                    if (amount > 1_000_000 || Known(GameData.Weapons?[weaponId]) is not string weaponName ||
+                        !Option(a[4], "level=", out int level) || level is < 1 or > 90 ||
+                        !Option(a[5], "refinement=", out int rank) || rank is < 1 or > 5) return null;
+                    return $"{GameActions.GiveWeapon}  {weaponName} × {amount}  ·  Lv.{level}  ·  " +
+                        UiText.Commands.Refinement + " " + rank;
+                case "artifact" when a.Length is 6 or 7 && a[1] == "give" && Id(a[3], out int piece):
+                    return ShenArtifact(a, piece);
+                case "avatar" when a.Length == 7 && a[1] == "skill" && Id(a[3], out int skillAvatar):
+                    int skillId = QuickCommands.AvatarCatalogId(skillAvatar);
+                    if (skillId == skillAvatar || Known(GameData.Avatars?[skillId]) is not string owner ||
+                        !a.Skip(4).All(x => Id(x, out int n) && n <= 10)) return null;
+                    return UiText.Catalog.SetSkills + $"  {owner} → {a[4]}/{a[5]}/{a[6]}";
                 case "give" when a.Length == 4 && Id(a[2], out int item) && Id(a[3], out int count):
                     bool weapon = Known(GameData.Weapons?[item]) != null;
-                    var op = new GameOperation { Id = item, Kind = weapon ? OperationKind.Weapon : OperationKind.Item, Count = count };
+                    bool artifact = Known(GameData.Artifacts?[item]) != null;
+                    var kind = weapon ? OperationKind.Weapon : artifact ? OperationKind.Artifact : OperationKind.Item;
+                    var op = new GameOperation { Id = item, Kind = kind, Count = count };
                     // Use the generator's catalog exclusions and quantity limits. Never
                     // substitute regenerated text into a draft, history or execution.
                     if (!ShenActions.Build(op, uid).Contains(line)) return null;
-                    var action = weapon ? GameActions.GiveWeapon : GameActions.GiveItem;
-                    var name = weapon ? GameData.Weapons[item] : GameData.Items[item];
+                    var action = weapon ? GameActions.GiveWeapon : artifact ? GameActions.GiveArtifact : GameActions.GiveItem;
+                    var name = weapon ? GameData.Weapons[item] : artifact ? GameData.Artifacts[item] : GameData.Items[item];
                     return $"{action}  {name} × {count}";
                 case "avatar":
                 case "talent":
@@ -160,6 +185,34 @@ namespace GrasscutterTools.Modern
                         UiText.Commands.AffectsAllPlayersInTheArea;
                 default: return null;
             }
+        }
+
+        private static bool Option(string text, string prefix, out int value)
+        {
+            value = 0;
+            return text.StartsWith(prefix, StringComparison.Ordinal) &&
+                Number(text.Substring(prefix.Length), out value) &&
+                text == prefix + value.ToString(CultureInfo.InvariantCulture);
+        }
+
+        private static string ShenArtifact(string[] parts, int id)
+        {
+            if (Known(GameData.Artifacts?[id]) is not string name ||
+                !Option(parts[4], "level=", out int level) || level is < 0 or > 20 ||
+                !Option(parts[5], "main=", out int main) || Known(GameData.ArtifactMainAttribution?[main]) is not string stat)
+                return null;
+            var text = $"{GameActions.GiveArtifact}  {name} (#{id})  ·  +{level}  ·  {stat}";
+            if (parts.Length == 6) return text;
+            if (!parts[6].StartsWith("sub=", StringComparison.Ordinal)) return null;
+            var rolls = parts[6].Substring(4).Split(',');
+            if (rolls.Length > ShenArtifacts.MaxCustomRolls) return null;
+            foreach (var group in rolls.GroupBy(s => s))
+            {
+                if (!Number(group.Key, out int sub) || sub <= 0 || group.Key[0] == '0' ||
+                    Known(GameData.ArtifactSubAttribution?[sub]) is not string label) return null;
+                text += "  ·  " + label + (group.Count() > 1 ? " × " + group.Count() : "");
+            }
+            return text;
         }
 
         private static string TranslateLine(string[] a, CommandLabels labels)
@@ -245,14 +298,25 @@ namespace GrasscutterTools.Modern
             return name == null ? result : result + " · " + name;
         }
 
+        private static string TeamMember(int full)
+        {
+            int id = QuickCommands.AvatarCatalogId(full);
+            return id == full ? null : Known(GameData.Avatars?[id]);
+        }
+
         private static string Team(string[] args)
         {
+            // GC and Luna add the base to every short number for both add and set.
+            // Unlike /give, 1002 here resolves to 10001002, not 10000002.
+            static string Member(int id) => TeamMember(id < 10_000_000 ? 10_000_000 + id : id);
+            if (args.Length == 4 && args[1] == "set" && Number(args[2], out int position) && position > 0 &&
+                Number(args[3], out int replacement) && Member(replacement) is string next)
+                return UiText.Commands.ReplaceTeamSlot(args[2], next) + "  " + UiText.Commands.Character + " #" + args[3];
             if (args.Length != 3) return null;
             if (args[1] == "add" && Number(args[2], out int avatar))
             {
-                var name = Known(GameData.Avatars?[QuickCommands.AvatarCatalogId(avatar)]);
-                return UiText.Commands.AddToTeam + "  ·  " +
-                    (name == null ? "" : name + "  ") + UiText.Commands.Character + " #" + args[2];
+                if (Member(avatar) is not string name) return null;
+                return UiText.Commands.AddToTeam + "  ·  " + name + "  " + UiText.Commands.Character + " #" + args[2];
             }
             if (args[1] != "remove") return null;
             var slot = args[2];
@@ -386,19 +450,8 @@ namespace GrasscutterTools.Modern
                     };
                     return talent == null ? null : $"{active}  ·  {talent} → Lv.{level}";
                 case "se" when a.Length == 2:
-                    var element = a[1] switch
-                    {
-                        "fire" => UiText.Commands.Pyro,
-                        "water" => UiText.Commands.Hydro,
-                        "wind" => UiText.Commands.Anemo,
-                        "ice" => UiText.Commands.Cryo,
-                        "rock" => UiText.Commands.Geo,
-                        "electro" => UiText.Commands.Electro,
-                        "grass" => UiText.Commands.Dendro,
-                        "white" => UiText.Commands.None,
-                        _ => null
-                    };
-                    return element == null ? null : UiText.Commands.TravelerElement + " → " + element;
+                    var choice = TravelerElements.ClassicOrder.FirstOrDefault(item => item.Argument == a[1]);
+                    return choice.Argument == null ? null : UiText.Commands.TravelerElement + " → " + CommandLabels.ElementName(choice.Element);
                 case "setstats" when a.Length is 3 or 4:
                     bool unlock = a[1] == "unlock";
                     bool locked = a[1] == "lock";
@@ -534,6 +587,18 @@ namespace GrasscutterTools.Modern
     internal sealed class CommandLabels
     {
         private static string T(string key) => Localization.LocalizationService.WorkbenchText(key);
+        internal static string ElementName(AvatarElement element) => element switch
+        {
+            AvatarElement.Pyro => UiText.Commands.Pyro,
+            AvatarElement.Hydro => UiText.Commands.Hydro,
+            AvatarElement.Anemo => UiText.Commands.Anemo,
+            AvatarElement.Cryo => UiText.Commands.Cryo,
+            AvatarElement.Geo => UiText.Commands.Geo,
+            AvatarElement.Electro => UiText.Commands.Electro,
+            AvatarElement.Dendro => UiText.Commands.Dendro,
+            _ => UiText.Commands.None
+        };
+
         public string Auto => T("Auto");
         public string Prompt => T("Command");
         public string History => T("History");

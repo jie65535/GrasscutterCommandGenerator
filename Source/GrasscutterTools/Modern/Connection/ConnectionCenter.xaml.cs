@@ -333,6 +333,8 @@ namespace GrasscutterTools.Modern
                     var result = await candidate.ProbeAsync(cancel);
                     cancel.ThrowIfCancellationRequested();
                     if (probe) { Notice(result); return; }
+                    await candidate.DiscoverAsync(cancel);
+                    cancel.ThrowIfCancellationRequested();
                     if (startup && Common.OC?.CanInvoke == true) return;
                     Activate(profile, null, candidate, startup: startup);
                     candidate = null;

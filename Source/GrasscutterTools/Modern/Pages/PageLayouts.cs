@@ -3,6 +3,7 @@
 
 using System.Linq;
 using GrasscutterTools.Game;
+using GrasscutterTools.Game.Mail;
 using GrasscutterTools.Modern;
 using static GrasscutterTools.Modern.PageEditor;
 
@@ -140,6 +141,7 @@ namespace GrasscutterTools.Pages
     {
         internal override void BuildEditor(PageEditor ui)
         {
+            ui.OpenCommandOnly(BtnPermAdd, BtmPermRemove, BtnPermList, BtnBan, BtnUnban);
             bool SpecificPermission() => NUDPermUID.Value > 0 && !string.IsNullOrWhiteSpace(CmbPerm.Text);
             ui.ButtonState(BtnPermAdd, () => UiText.Player.Grant, SpecificPermission);
             ui.ButtonState(BtmPermRemove, () => UiText.Player.Revoke, SpecificPermission);
@@ -171,12 +173,23 @@ namespace GrasscutterTools.Pages
                 () => ListMailItems.SelectedIndex >= 0);
             bool Everyone() => RbMailSendToAll.Checked;
             // Recipient 0 is a broadcast in the mail model, even in single-player mode.
-            ui.ButtonState(BtnSendMail, () => Everyone()
+            ui.LocalButton(BtnSendMail, () => AddMailToList(new Mail
+            {
+                Title = TxtMailTitle.Text.Trim(),
+                Sender = TxtMailSender.Text.Trim(),
+                Content = TxtMailContent.Text.Trim(),
+                Recipient = Everyone() ? 0 : (int)NUDMailRecipient.Value,
+                ItemList = MailItems.ToList(),
+                SendTime = System.DateTime.Now
+            }));
+            ui.ButtonState(BtnSendMail, () => !ui.UsesOpenCommand ? UiText.Common.Save : Everyone()
                     ? UiText.Player.PrepareMailForEveryone
                     : NUDMailRecipient.Value > 0
                         ? UiText.Player.PrepareMail + "  ·  UID " + NUDMailRecipient.Value
                         : UiText.Player.EnterAValidPlayerUID,
-                () => Everyone() || RbMailSendToPlayer.Checked && NUDMailRecipient.Value > 0);
+                () => (Everyone() || RbMailSendToPlayer.Checked && NUDMailRecipient.Value > 0) &&
+                    (ui.UsesOpenCommand || !string.IsNullOrWhiteSpace(TxtMailTitle.Text) &&
+                        !string.IsNullOrWhiteSpace(TxtMailSender.Text) && !string.IsNullOrWhiteSpace(TxtMailContent.Text)));
             ui.Tab(TPMailList,
                 Row(ListMailList),
                 Row(BtnRemoveMail, BtnClearMail));
@@ -207,6 +220,11 @@ namespace GrasscutterTools.Pages
         internal override ResourceListBox ResourceList => ListScenes;
     }
 
+    internal sealed class PageTeams : BasePage
+    {
+        public override string Text => UiText.Teams.Title;
+    }
+
     internal sealed class PageLandmarks : BasePage
     {
         public override string Text => Workbench.LandmarkTitle;
@@ -216,7 +234,14 @@ namespace GrasscutterTools.Pages
     {
         internal override void BuildEditor(PageEditor ui)
         {
-            ui.NodeMouseClick(TvSceneTags, TvSceneTags_NodeMouseClick);
+            ui.NodeMouseClick(TvSceneTags, (sender, args) =>
+            {
+                if (ui.UsesOpenCommand) TvSceneTags_NodeMouseClick(sender, args);
+            });
+            ui.OpenCommandOnly(BtnUnlockAll, BtnResetAll, RbOnSelectedCheck, RbOnSelectedUncheck,
+                ChkOnSceneSelectedEnter, RbOnDefaultSelectedCheck, RbOnDefaultSelectedUncheck);
+            ui.ShowWhen(LblRightButtonClickTip, () => ui.UsesOpenCommand);
+            ui.ShowWhen(LblDefaultTagTip, () => ui.UsesOpenCommand);
             ui.Section(0, UiText.Player.ScenesAndTags,
                 Row(TvSceneTags));
             ui.Section(1, UiText.Player.RegularTags,
@@ -256,6 +281,16 @@ namespace GrasscutterTools.Pages
 
         internal override void BuildEditor(PageEditor ui)
         {
+            ui.OpenCommandOnly(LnkAMOn, LnkAMOff, BtnAtClear, BtnAtReload, BtnAttackInfuse,
+                BtnAiwiReset, BtnAiwiReload, BtnAiwiClear);
+            ui.LocalButton(BtnSaveSpawnLog, () =>
+            {
+                if (ListEntity.SelectedIndex < 0) return;
+                if (TCSpawnSettings.SelectedTab == TPAttackModArgs) OnAttackModifierInputChanged(null, System.EventArgs.Empty);
+                else if (TCSpawnSettings.SelectedTab == TPAttackInfusedArgs) BtnAttackInfuse_Click(null, System.EventArgs.Empty);
+                else SpawnEntityInputChanged(null, System.EventArgs.Empty);
+                BtnSaveSpawnLog_Click(null, System.EventArgs.Empty);
+            });
             ui.Icons(ListEntity, id => GameData.Monsters[id] != ItemMap.EmptyName ? "Monster/" + id : null);
             ui.Click(LblClearSpawnLogs, LblClearSpawnLogs_Click);
             ui.Tab(TPSpawnItems,

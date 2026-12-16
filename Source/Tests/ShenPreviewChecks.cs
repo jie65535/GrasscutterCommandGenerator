@@ -39,6 +39,15 @@ namespace GrasscutterTools.Modern
             Preview(new GameOperation { Kind = OperationKind.Avatar, Id = 4100, Level = 80, Constellation = 6 },
                 GameActions.GiveAvatar, GameData.Avatars[4100], "Lv.80", "6");
             Preview(new GameOperation { Kind = OperationKind.Avatar, Id = 1002 }, GameData.Avatars[1002]);
+            var build = CommandPreview.FriendlyDetails("give @12345 15507 1 level=90 refinement=5 | " +
+                "artifact give @12345 20544 level=20 main=14001 sub=501224,501034,501094,501234,501224,501224,501224,501224,501224 | " +
+                "avatar skill @12345 10000033 8 9 10", labels, family);
+            Check(build != null && build.Contains("Lv.90") && build.Contains(GameData.Weapons[15507]) &&
+                build.Contains("+20") && build.Contains("× 6") && build.Contains("8/9/10"), "native upgrades");
+            var custom = "artifact give @12345 20544 level=20 main=14001 sub=" +
+                string.Join(",", Enumerable.Repeat("501024", 13));
+            Check(CommandPreview.FriendlyDetails(custom, labels, family)?.Contains("× 13") == true &&
+                CommandPreview.FriendlyDetails(custom + ",501024", labels, family) == null, "custom roll limit");
             Preview(new GameOperation { Kind = OperationKind.Scene, Id = 3 }, GameActions.Teleport, GameData.Scenes[3], "#3");
             Preview(new GameOperation { Kind = OperationKind.Teleport, Coordinates = new[] { "+1.0", "-2", "3" } },
                 "X=+1.0", "Y=-2", "Z=3");
@@ -65,6 +74,8 @@ namespace GrasscutterTools.Modern
                 "heal @0", "heal @0001", "heal @4294967296", "heal @1 extra", "heal @1 | ", "heal @1\nheal @2",
                 "avatar add @1 1002", "avatar add @1 10000002 1", "avatar level @1 10000002 1",
                 "avatar level @1 10000002 91", "talent unlock @1 10000002 7", "talent level @1 10000002 2",
+                "give @1 15507 1 level=90 refinement=6", "avatar skill @1 10000002 1 10 11",
+                "artifact give @1 20544 level=20 main=14001 sub=501224,unknown",
                 "quest add @1 12", "quest finish @1 1 extra", "dungeon @1 0", "dungeon @1 1 2",
                 "tp @1 1 ~ 3", "tp @1 1 NaN 2", "tp @1 1 2 3 0", "tp @1 scene 3 extra",
                 "weather @1 none", "weather @1 1", "heal @1 | weather @1 unknown"

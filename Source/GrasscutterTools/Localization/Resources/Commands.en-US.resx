@@ -135,4 +135,6 @@
   <data name="FinishBeforeSwitching" xml:space="preserve"><value>Wait for the current action to finish before switching layouts.</value></data>
   <data name="CheckBeforeRetry" xml:space="preserve"><value>Result unconfirmed. Check in the game before trying again.</value></data>
   <data name="RepeatUnconfirmedAction" xml:space="preserve"><value>The previous action may have taken effect. Run it again?</value></data>
+  <data name="ReplaceEntireTeam" xml:space="preserve"><value>Replace the entire team</value></data>
+  <data name="ReplaceTeamSlot" xml:space="preserve"><value>Replace slot {0} with {1}</value></data>
 </root>

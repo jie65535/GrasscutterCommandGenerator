@@ -33,12 +33,19 @@ namespace GrasscutterTools.Modern
         private readonly List<Action> bindings = new();
         private readonly List<Action> detach = new();
         private readonly F.ListBox resourceList;
+        private readonly Workbench workbench;
+        private readonly BasePage localDraftPage;
+        private readonly HashSet<F.Control> commandControls = new();
+        private readonly Dictionary<F.Button, Action> localButtons = new();
+        internal bool UsesOpenCommand => workbench?.Capabilities.UsesOpenCommand ?? true;
         private bool updating, pending, disposed;
         internal F.TextBox Capture { get; set; }
         internal Grid View { get; } = new Grid();
 
-        internal PageEditor(BasePage page)
+        internal PageEditor(BasePage page, Workbench workbench = null)
         {
+            this.workbench = workbench;
+            if (page is PageSpawn or PageSetProp) localDraftPage = page;
             resourceList = page.ResourceList;
             page.BuildEditor(this);
             int count = columns[1].Children.Count == 0 ? 1 : 2;
@@ -56,6 +63,10 @@ namespace GrasscutterTools.Modern
             }
             Refresh();
         }
+
+        internal void RefreshCapabilities() => Refresh();
+        internal void OpenCommandOnly(params F.Control[] controls) => commandControls.UnionWith(controls);
+        internal void LocalButton(F.Button button, Action save) => localButtons[button] = save;
 
         public void Dispose()
         {
@@ -115,7 +126,23 @@ namespace GrasscutterTools.Modern
         private void Change(Action write)
         {
             if (updating || disposed) return;
-            write();
+            if (localDraftPage != null && !UsesOpenCommand)
+            {
+                // These legacy controls publish on selection or text changes. Keep their
+                // synchronous draft separate from the last command in the shared dock.
+                var set = localDraftPage.SetCommand;
+                var get = localDraftPage.GetCommand;
+                string draft = null;
+                localDraftPage.SetCommand = (verb, args) => draft = (verb + " " + args).Trim();
+                localDraftPage.GetCommand = () => draft;
+                try { write(); }
+                finally
+                {
+                    localDraftPage.SetCommand = set;
+                    localDraftPage.GetCommand = get;
+                }
+            }
+            else write();
             Refresh();
         }
 
@@ -262,7 +289,7 @@ namespace GrasscutterTools.Modern
                         if (visible && visibility.TryGetValue(field, out var show)) visible = show();
                         element.Visibility = visible ? Visibility.Visible : Visibility.Collapsed;
                         col.Width = visible ? width : new GridLength(0);
-                        element.IsEnabled = field.Enabled &&
+                        element.IsEnabled = field.Enabled && (UsesOpenCommand || !commandControls.Contains(field)) &&
                             (state.Ready == null || state.Ready()) &&
                             (field != taskSave || taskIntervalValid);
                     });
@@ -351,8 +378,10 @@ namespace GrasscutterTools.Modern
                 case F.Label _ when clicks.ContainsKey(field):
                     var button = ActionButton(field.Text, () =>
                     {
+                        if (!UsesOpenCommand && commandControls.Contains(field)) return;
                         if (actions.TryGetValue(field, out var state) && !state.Ready()) return;
-                        if (field is F.IButtonControl action) action.PerformClick();
+                        if (!UsesOpenCommand && field is F.Button draft && localButtons.TryGetValue(draft, out var save)) save();
+                        else if (field is F.IButtonControl action) action.PerformClick();
                         else clicks[field](field, EventArgs.Empty);
                     }, field is F.Button);
                     bindings.Add(() => ((TextBlock)button.Content).Text = actions.TryGetValue(field, out var state)

@@ -52,10 +52,10 @@
                                         ToolTip="{Binding Labels.Stars}" AutomationProperties.Name="{Binding Labels.Stars}" Padding="8,3"/>
                                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
                                     <Button Click="Copy" Content="&#xE8C8;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.Copy}" AutomationProperties.Name="{Binding Labels.Copy}" Height="38"/>
-                                    <Button Click="Enqueue" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.Add}" AutomationProperties.Name="{Binding Labels.Add}" Height="38"/>
-                                    <Button Click="HotKey" Content="&#xE765;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.HotKey}" AutomationProperties.Name="{Binding Labels.HotKey}" Height="38"/>
+                                    <Button Click="Enqueue" Visibility="{Binding Actions}" Content="&#xE710;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.Add}" AutomationProperties.Name="{Binding Labels.Add}" Height="38"/>
+                                    <Button Click="HotKey" Visibility="{Binding Actions}" Content="&#xE765;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.HotKey}" AutomationProperties.Name="{Binding Labels.HotKey}" Height="38"/>
                                     <Button Click="Edit" Content="&#xE70F;" FontFamily="Segoe MDL2 Assets" ToolTip="{Binding Labels.Edit}" AutomationProperties.Name="{Binding Labels.Edit}" Height="38"/>
-                                    <Button Click="Generate" Content="{Binding Labels.Generate}" Margin="8,0,5,0" Padding="13,6" Background="{DynamicResource Selection}" Height="36"/>
+                                    <Button Click="Generate" Visibility="{Binding Actions}" Content="{Binding Labels.Generate}" Margin="8,0,5,0" Padding="13,6" Background="{DynamicResource Selection}" Height="36"/>
                                 </StackPanel>
                                 <Button Click="Generate" HorizontalContentAlignment="Stretch" ToolTip="{Binding Command}" Margin="3,0,6,0">
                                     <StackPanel>

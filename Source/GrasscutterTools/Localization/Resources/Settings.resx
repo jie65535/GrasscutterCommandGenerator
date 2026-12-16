@@ -70,4 +70,6 @@
   <data name="ManualUpdate" xml:space="preserve"><value>仅手动检查</value></data>
   <data name="ContinueInBackground" xml:space="preserve"><value>后台下载</value></data>
   <data name="UpdatedTo" xml:space="preserve"><value>已更新至</value></data>
+  <data name="QuickActions" xml:space="preserve"><value>常用操作点击后直接执行</value></data>
+  <data name="QuickActionsHint" xml:space="preserve"><value>连接后，点击发放、传送或应用天气即可执行。双击物品、武器或地标也能直接操作。浏览和修改参数不会执行。</value></data>
 </root>

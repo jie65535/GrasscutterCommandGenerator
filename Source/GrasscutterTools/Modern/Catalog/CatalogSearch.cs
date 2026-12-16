@@ -64,7 +64,7 @@ namespace GrasscutterTools.Modern
                 if (token.IsCancellationRequested) return;
                 searchIndex = index;
                 if (CatalogView.IsVisible && Filter.Text.Length != 0 && (Filter.IsKeyboardFocusWithin || selectedEntry == null))
-                    FilterResults();
+                    RefreshIndexedResults();
             }
             catch (OperationCanceledException) when (token.IsCancellationRequested) { }
             catch (Exception ex)
@@ -76,6 +76,12 @@ namespace GrasscutterTools.Modern
                 if (searchCancellation == cancellation) searchCancellation = null;
                 cancellation.Dispose();
             }
+        }
+
+        private void RefreshIndexedResults()
+        {
+            var visit = CaptureCatalog();
+            FilterResults(visit.Selection, visit, keepDetails: true);
         }
 
         private static string AvatarAlias(string query)
@@ -139,6 +145,7 @@ namespace GrasscutterTools.Modern
             var target = CatalogView.IsVisible ? Filter : EditorSlot.Content switch
             {
                 CommandLibrary library => library.Search,
+                TeamStudio teams => teams.SearchBox,
                 LoadoutPicker picker => picker.Query,
                 LoadoutStudio loadout => loadout.Search,
                 WeatherStudio weather => weather.Search,
@@ -164,7 +171,7 @@ namespace GrasscutterTools.Modern
             };
             CatalogView.PreviewKeyDown += (_, e) =>
             {
-                if (Keyboard.Modifiers != ModifierKeys.Control) return;
+                if (Keyboard.Modifiers != ModifierKeys.Control || avatarFilters.IsKeyboardFocusWithin) return;
                 if (e.Key == Key.Enter)
                 {
                     e.Handled = true;

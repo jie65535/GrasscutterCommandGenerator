@@ -17,6 +17,7 @@ namespace GrasscutterTools.Modern
         private sealed class Landmark
         {
             public string Name => Point.Name;
+            public string Hint => Name + "\n" + UiText.Travel.DoubleClickToTeleport;
             public override string ToString() => Name;
             public TravelPoint Point { get; set; }
             public string Search { get; set; }

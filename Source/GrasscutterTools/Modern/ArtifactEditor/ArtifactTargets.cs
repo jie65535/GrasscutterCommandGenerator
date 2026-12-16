@@ -76,18 +76,22 @@ namespace GrasscutterTools.Modern
             TargetLabel.Text = UiText.Artifacts.TargetTotal + (percent ? "  %" : "");
             AutomationProperties.SetName(TargetValue, selectedStat + " " + TargetLabel.Text);
 
-            // One initial roll and at most one increase per four levels. This is
-            // a bound for a single stat, not a feasibility check of the whole piece.
-            int maxLevel = build.Stars switch { 5 => 20, 4 => 16, 3 => 12, _ => 4 };
+            int maxLevel = ArtifactBuild.MaxLevel(build.Stars);
             int limit = 1 + Math.Min(maxLevel, Math.Max(0, build.Level - page.MinLevel)) / 4;
             var existing = build.Rolls.Where(r => Stat(r.Id) == selectedStat).ToArray();
             int replace = existing.Length;
             ApplyTarget.Content = replace > 0
                 ? UiText.Artifacts.ReplaceMatchingRows(replace)
                 : UiText.Artifacts.AddTheseRolls;
-            TargetScope.Text = $"{build.Stars}★  ·  " + UiText.Artifacts.UpToRollsForThisStatOther(limit);
-
             suggestion = null;
+            if (CustomRolls && CheckCustomRolls(true, 1, out limit) is string issue)
+            {
+                TargetScope.Text = issue;
+                TargetResult.Text = TargetDetails.Text = "";
+                ApplyTarget.IsEnabled = false;
+                return;
+            }
+            TargetScope.Text = $"{build.Stars}★  ·  " + UiText.Artifacts.UpToRollsForThisStatOther(limit);
             if (ArtifactRolls.TryTarget(TargetValue.Text, percent, out decimal target))
                 suggestion = ArtifactRolls.Nearest(ids, build.Stars, limit, target);
             ApplyTarget.IsEnabled = suggestion != null;

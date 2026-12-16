@@ -5,9 +5,49 @@
         UseLayoutRounding="True"
         FontSize="14" FontFamily="Segoe UI, Microsoft YaHei UI"
         Foreground="{DynamicResource Ink}" Background="{DynamicResource Paper}">
+    <UserControl.Resources>
+        <DataTemplate x:Key="CharacterCard">
+            <Button x:Name="Card" Click="Pick" Padding="0" Margin="2" ToolTip="{Binding Name}"
+                    HorizontalContentAlignment="Stretch" AutomationProperties.Name="{Binding Name}">
+                <Button.Template>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Frame" Background="Transparent" BorderThickness="2" CornerRadius="9" Padding="8,5"
+                                local:Motion.Pressed="{TemplateBinding IsPressed}" RenderTransformOrigin=".5,.5">
+                            <ContentPresenter/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Paper}"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource PortraitOutline}"/>
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Selection}"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Button.Template>
+                <DockPanel>
+                    <Border Width="41" Height="41" CornerRadius="9" Background="{DynamicResource Paper}" Margin="0,0,11,0">
+                        <Grid>
+                            <local:StudioIcon IconKey="{Binding IconKey}" Fallback="{Binding Fallback}"/>
+                            <Image Source="{Binding ElementIcon}" HorizontalAlignment="Left" VerticalAlignment="Bottom"
+                                   Margin="-3" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality"/>
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource Subtle}"
+                               VerticalAlignment="Center" DockPanel.Dock="Right" Margin="8,0,0,0"/>
+                    <TextBlock Text="{Binding Id}" FontFamily="Consolas" DockPanel.Dock="Right" Foreground="{DynamicResource Subtle}"
+                               VerticalAlignment="Center" FontSize="13" Margin="4,0,0,0"/>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                        <TextBlock Text="{Binding Stars}" Foreground="#CF9A48" FontSize="12"/>
+                    </StackPanel>
+                </DockPanel>
+            </Button>
+        </DataTemplate>
+    </UserControl.Resources>
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" Margin="2,0,2,12">
-            <Button x:Name="Resume" DockPanel.Dock="Right" Background="{DynamicResource Selection}" Margin="12,0,0,0" Visibility="Collapsed" MaxWidth="240"/>
             <TextBlock x:Name="Total" VerticalAlignment="Center" DockPanel.Dock="Right" Foreground="{DynamicResource Subtle}"/>
             <TextBlock x:Name="Heading" FontSize="19" FontWeight="SemiBold" TextWrapping="Wrap"/>
         </DockPanel>
@@ -16,39 +56,39 @@
             <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" Margin="12,0"
                        IsHitTestVisible="False" Foreground="{DynamicResource Subtle}"/>
         </Grid>
+        <local:AvatarFilters x:Name="AvatarFacetBar" DockPanel.Dock="Top" Margin="0,0,0,10"/>
         <Border Background="{DynamicResource Card}" CornerRadius="12" BorderBrush="{DynamicResource Line}" BorderThickness="1" Padding="6">
             <Grid>
-                <ListBox x:Name="Characters" Tag="3" ScrollViewer.CanContentScroll="False" Foreground="{DynamicResource Ink}" Background="Transparent"
-                         BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
-                         VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel">
-                    <ListBox.ItemsPanel>
-                        <ItemsPanelTemplate>
-                            <UniformGrid Columns="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}"/>
-                        </ItemsPanelTemplate>
-                    </ListBox.ItemsPanel>
+                <ListBox x:Name="Characters" Background="Transparent" BorderThickness="0"
+                         ScrollViewer.CanContentScroll="True" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         VirtualizingPanel.VirtualizationMode="Recycling" VirtualizingPanel.ScrollUnit="Pixel"
+                         VirtualizingPanel.CacheLength="0.25" IsTextSearchEnabled="False" IsTabStop="False">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Focusable" Value="False"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate>
                         <DataTemplate>
-                            <DockPanel>
-                                <Border Width="41" Height="41" CornerRadius="9" Background="{DynamicResource Paper}" Margin="0,0,11,0">
-                                    <local:StudioIcon IconKey="{Binding IconKey}" Fallback="{Binding Fallback}"/>
-                                </Border>
-                                <TextBlock Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="{DynamicResource Subtle}"
-                                           VerticalAlignment="Center" DockPanel.Dock="Right" Margin="8,0,0,0"/>
-                                <TextBlock Text="{Binding Id}" FontFamily="Consolas" DockPanel.Dock="Right" Foreground="{DynamicResource Subtle}"
-                                           VerticalAlignment="Center" Margin="8,0,0,0"/>
-                                <StackPanel VerticalAlignment="Center" ToolTip="{Binding Name}">
-                                    <TextBlock Text="{Binding Name}" FontSize="15" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
-                                    <DockPanel>
-                                        <TextBlock Text="{Binding Stars}" Foreground="#CF9A48" FontSize="12" Margin="0,0,6,0"/>
-                                        <TextBlock Text="{Binding State}" Foreground="{DynamicResource Accent}" FontSize="12" TextWrapping="Wrap"/>
-                                    </DockPanel>
-                                </StackPanel>
-                            </DockPanel>
+                            <ItemsControl ItemsSource="{Binding Cells}" ItemTemplate="{StaticResource CharacterCard}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Columns="{Binding Columns}" Rows="1"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>
-                <TextBlock x:Name="NoResults" VerticalAlignment="Center" HorizontalAlignment="Center"
-                           Foreground="{DynamicResource Subtle}" TextWrapping="Wrap" IsHitTestVisible="False"/>
+                <StackPanel x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock x:Name="NoResults" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                    <Button x:Name="Clear" Background="{DynamicResource Paper}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                </StackPanel>
             </Grid>
         </Border>
     </DockPanel>

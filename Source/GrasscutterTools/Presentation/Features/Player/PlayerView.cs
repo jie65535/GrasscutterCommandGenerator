@@ -25,6 +25,7 @@ namespace GrasscutterTools.Modern
         {
             var labels = new ComponentResourceManager(typeof(PageSetProp));
             var view = new PlayerView(player, id => labels.GetString(id + ".Text"), ChangeText);
+            bindings.Add(() => view.SetCommandAvailability(UsesOpenCommand));
             columns[0].Children.Add(view);
             detach.Add(view.Dispose);
         }
@@ -38,6 +39,9 @@ namespace GrasscutterTools.Presentation.Features.Player
         private readonly PlayerViewModel model;
         private readonly Action<Action> editText;
         private readonly ComboBox properties;
+        private readonly List<FrameworkElement> commandControls = new();
+        private readonly TextBlock prepareHint;
+        private bool commandsAvailable = true;
         private readonly Dictionary<int, string> states = PlayerActions.States();
         private bool disposed;
 
@@ -46,7 +50,8 @@ namespace GrasscutterTools.Presentation.Features.Player
             this.editText = editText;
             DataContext = model = new PlayerViewModel(player, states);
             var account = PageEditor.SectionCard(this, label("LblSetPropTitle"));
-            account.Children.Add(PlayerActions.Help(PlayerActions.PrepareHint));
+            prepareHint = PlayerActions.Help(PlayerActions.PrepareHint);
+            account.Children.Add(prepareHint);
             void Level(string key, PlayerNumber field) =>
                 Row(account, Caption(label("Lbl" + key)), Number("NUD" + key, field, label("Lbl" + key)));
             Level("WorldLevel", player.World);
@@ -71,6 +76,7 @@ namespace GrasscutterTools.Presentation.Features.Player
                 MakeButton("BtnPlayerPropertyOn", PlayerActions.Enable, () => model.SetBinary(true)),
                 MakeButton("BtnPlayerPropertyOff", PlayerActions.Disable, () => model.SetBinary(false)));
             ShowWhen(binary, nameof(model.Binary));
+            commandControls.Add(binary);
 
             var open = PageEditor.SectionCard(this, label("LblOpenState"), true);
             Row(open, StatePicker());
@@ -78,12 +84,21 @@ namespace GrasscutterTools.Presentation.Features.Player
             var remove = MakeButton("BtnUnsetOpenState", PlayerActions.Close, () => player.SetOpenState(false));
             apply.SetBinding(IsEnabledProperty, nameof(model.CanApplyState));
             remove.SetBinding(IsEnabledProperty, nameof(model.CanApplyState));
-            Row(open, apply, remove);
+            commandControls.Add(Row(open, apply, remove));
 
             var maps = PageEditor.SectionCard(this, PlayerActions.UnlockTitle, true);
-            Row(maps, MakeButton("BtnUnlockMap", label("BtnUnlockMap"), player.RevealMap),
-                MakeButton("BtnUnlockMapBarrier", label("BtnUnlockMapBarrier"), player.UnlockBoundaries));
-            Row(maps, MakeButton("BtnUnlockAll", label("BtnUnlockAll"), player.UnlockAll));
+            commandControls.Add(Row(maps, MakeButton("BtnUnlockMap", label("BtnUnlockMap"), player.RevealMap),
+                MakeButton("BtnUnlockMapBarrier", label("BtnUnlockMapBarrier"), player.UnlockBoundaries)));
+            commandControls.Add(Row(maps, MakeButton("BtnUnlockAll", label("BtnUnlockAll"), player.UnlockAll)));
+        }
+
+        internal void SetCommandAvailability(bool enabled)
+        {
+            if (commandsAvailable == enabled) return;
+            commandsAvailable = enabled;
+            prepareHint.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+            // Disable the command rows without replacing the per-field validation bindings.
+            foreach (var control in commandControls) control.IsEnabled = enabled;
         }
 
         private static void ShowWhen(FrameworkElement control, string property) =>
@@ -137,7 +152,11 @@ namespace GrasscutterTools.Presentation.Features.Player
                 MinHeight = 32, VerticalContentAlignment = VerticalAlignment.Center };
             AutomationProperties.SetAutomationId(box, id);
             Observe(() => box.IsChecked = model.Player.IsEnabled(key));
-            box.Click += (_, _) => model.Player.SetFlag(key, box.IsChecked == true);
+            commandControls.Add(box);
+            box.Click += (_, _) =>
+            {
+                if (box.IsEnabled) model.Player.SetFlag(key, box.IsChecked == true);
+            };
             return box;
         }
 
@@ -198,7 +217,11 @@ namespace GrasscutterTools.Presentation.Features.Player
         {
             var box = new TextBox();
             AutomationProperties.SetName(box, name);
-            var row = Stepper(box, delta => model.Player.Step(field, delta), out var minus, out var plus);
+            var row = Stepper(box, delta =>
+            {
+                if (commandsAvailable) model.Player.Step(field, delta);
+                else editText(() => model.Player.Step(field, delta));
+            }, out var minus, out var plus);
             var feedback = PlayerActions.Help("");
             feedback.Margin = new Thickness(1,4,1,0);
             AutomationProperties.SetLiveSetting(feedback, AutomationLiveSetting.Polite);
@@ -240,14 +263,14 @@ namespace GrasscutterTools.Presentation.Features.Player
             // A dropdown can consume the press and leave an unmatched mouse-up.
             box.PreviewMouseLeftButtonUp += (_, _) =>
             {
-                if (box.IsKeyboardFocused && box.IsMouseCaptured && box.IsMouseOver)
+                if (commandsAvailable && box.IsKeyboardFocused && box.IsMouseCaptured && box.IsMouseOver)
                     model.Edit(field, box.Text, true);
             };
             box.PreviewKeyDown += (_, e) =>
             {
                 if (e.Key != Key.Enter) return;
                 e.Handled = true;
-                if (!e.IsRepeat) model.Edit(field, box.Text, true);
+                if (commandsAvailable && !e.IsRepeat) model.Edit(field, box.Text, true);
             };
             return panel;
         }

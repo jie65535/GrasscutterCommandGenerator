@@ -53,13 +53,19 @@ namespace GrasscutterTools.Modern
             {
                 if (page is PageHome) continue;
                 var (title, hint) = HomeAction(page, page.Text, shen);
+                if (shen && page is PageHotKey or PageTasks or PageCustomCommands)
+                    hint = UiText.Catalog.LocalEditingOnlyUseTheAdminPanel;
+                if (shen && page is PageSetProp or PageManagement or PageSpawn or PageSceneTag or PageMail)
+                    hint = UiText.Catalog.YouCanBrowseOrEditHereThis;
                 string terms = page switch
                 {
                     PageGiveItem => "发物品|發物品|give item|give items|выдать предмет",
                     PageAvatar => "获取角色|取得角色|角色|characters|avatars|персонажи",
                     PageGiveWeapon => "武器|weapons|оружие",
                     PageGiveArtifact => "圣遗物|聖遺物|artifact|artifacts|артефакты",
+                    PageSpawn when shen => "monsters|монстры",
                     PageSpawn => "刷怪|生成魔物|召唤怪物|召喚怪物|spawn|monsters|монстры",
+                    PageTeams => "编队|編隊|配队|配隊|队伍|隊伍|上场|出队|teams|party|roster|squad|отряд|команда",
                     PageSetProp => "账号属性|帳號屬性|player properties|свойства игрока",
                     PageQuest => "任务|任務|quests|задания",
                     PageAchievement => "成就|achievements|достижения",
@@ -118,7 +124,7 @@ namespace GrasscutterTools.Modern
             void Section<T>(string name, string control, string terms) where T : BasePage
             {
                 var page = visiblePages.OfType<T>().FirstOrDefault();
-                if (page == null) return;
+                if (page == null || shen && page is PageSetProp) return;
                 Add(name, Icon(page), page.Text, () =>
                 {
                     form.SelectPage(page);
@@ -133,9 +139,8 @@ namespace GrasscutterTools.Modern
                 "无限体力|無限體力|体力不消耗|體力不消耗|不耗体力|不耗體力|无限耐力|無限耐力|免体力消耗|infinite stamina|unlimited stamina|no stamina cost|бесконечная выносливость");
             Section<PageSetProp>(UiText.Common.UnlimitedEnergy, "LblUnlimitedEnergy",
                 "无限能量|無限能量|无限大招|無限大招|infinite energy|unlimited energy|бесконечная энергия");
-            if (!shen)
-                Section<PageSetProp>(UiText.Common.FreezeGameTime, "ChkTimeFreeze",
-                    "时间冻结|時間凍結|冻结时间|凍結時間|锁定游戏时间|鎖定遊戲時間|恢复时间|恢復時間|freeze time|resume time|остановить время");
+            Section<PageSetProp>(UiText.Common.FreezeGameTime, "ChkTimeFreeze",
+                "时间冻结|時間凍結|冻结时间|凍結時間|锁定游戏时间|鎖定遊戲時間|恢复时间|恢復時間|freeze time|resume time|остановить время");
             if (!shen && visiblePages.OfType<PageWeather>().FirstOrDefault() is PageWeather weather)
             {
                 Add(WeatherStudio.GameTime, Icon(weather), WeatherStudio.Caption, () =>
@@ -212,7 +217,7 @@ namespace GrasscutterTools.Modern
             if (category != null || scope != 0 || subgroup != null) return;
             string term = IdQuery.Normalize(Filter.Text.Trim());
             if (term.Length == 0) return;
-            AddSpawnMatches(matches, term);
+            if (Capabilities.UsesOpenCommand) AddSpawnMatches(matches, term);
             if (term.All(char.IsDigit)) return;
             if (featureNames == null || indexedShen != IsShen)
             {

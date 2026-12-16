@@ -46,13 +46,12 @@ namespace GrasscutterTools.Modern
             TextWrapping = TextWrapping.Wrap, TextAlignment = TextAlignment.Center, IsHitTestVisible = false
         };
         private string category;
-        private readonly Dictionary<string, (string Query, int Scope, string Group, Entry Selection)> catalogVisits = new();
         private bool restoringCatalog;
         private int operation;
         private readonly ComponentResourceManager quests = new(typeof(PageQuest));
         private readonly ComponentResourceManager achievements = new(typeof(PageAchievement));
         private readonly Dictionary<string, (TextBox Input, int Min, int Max)> fields = new();
-        private readonly Dictionary<string, string> saved = new();
+        private readonly Dictionary<(string Item, string Field), string> catalogInputs = new();
 
         private void SetupLibrary()
         {
@@ -78,6 +77,7 @@ namespace GrasscutterTools.Modern
             searchLine.Children.Add(search);
             catalogLayout.Click += (_, _) =>
             {
+                pendingVisit = null;
                 useCards = !useCards;
                 catalogPrefs.Views[category ?? "Global"] = useCards;
                 catalogPrefs.Save();
@@ -156,7 +156,13 @@ namespace GrasscutterTools.Modern
                     AcceptSelection(e);
                     return;
                 }
-                int page = Math.Max(1, (int)(cards.ActualHeight / (category is nameof(PageGiveItem) or nameof(PageGiveWeapon) ? 114 : 131))) * cardColumns;
+                int rowHeight = category switch
+                {
+                    nameof(PageAvatar) => 98,
+                    nameof(PageGiveItem) or nameof(PageGiveWeapon) => 114,
+                    _ => 131
+                };
+                int page = Math.Max(1, (int)(cards.ActualHeight / rowHeight)) * cardColumns;
                 int delta = e.Key switch
                 {
                     Key.Right => 1, Key.Left => -1, Key.Up => -cardColumns, Key.Down => cardColumns,
@@ -171,7 +177,11 @@ namespace GrasscutterTools.Modern
             };
             cards.SizeChanged += (_, _) =>
             {
-                if (useCards && cardColumns != ColumnsForCards()) { RebuildCards(); ScrollToEntry(); }
+                if (useCards && cardColumns != ColumnsForCards())
+                {
+                    RebuildCards();
+                    if (pendingVisit == null) ScrollToEntry();
+                }
             };
 
             var inspector = (StackPanel)Parameters.Parent;
@@ -204,6 +214,12 @@ namespace GrasscutterTools.Modern
             actions.Children.Insert(0, actionGuidance);
             actions.Children.Add(Generate);
             inspectorLayout.Children.Add(actions);
+            // A scope that differs from the list selection stays visible while parameters scroll.
+            DockPanel.SetDock(avatarScopeHeader, Dock.Top);
+            avatarScopeIcon.SetResourceReference(Border.BackgroundProperty, "Paper");
+            avatarScopeHeader.Children.Add(avatarScopeIcon);
+            avatarScopeHeader.Children.Add(avatarScopeTitle);
+            inspectorLayout.Children.Add(avatarScopeHeader);
             inspectorLayout.Children.Add(scroller);
             frame.Child = inspectorLayout;
             var header = new DockPanel { Margin = new Thickness(0,0,0,12) };
@@ -217,6 +233,8 @@ namespace GrasscutterTools.Modern
             {
                 bool compact = frame.ActualWidth < 300 || frame.ActualHeight < 450;
                 SelectionName.FontSize = compact ? 17 : 20;
+                avatarScopeTitle.FontSize = compact ? 16 : 18;
+                avatarScopeHeader.MinHeight = compact ? 48 : 62;
                 catalogArt.Width = catalogArt.Height = compact ? 48 : 62;
                 frame.Padding = new Thickness(compact ? 14 : 20);
                 if (body.Parent is Border sheet) sheet.Padding = new Thickness(compact ? 12 : 16);
@@ -233,12 +251,13 @@ namespace GrasscutterTools.Modern
             header.Children.Add(catalogPin);
             header.Children.Add(catalogArt);
             header.Children.Add(new StackPanel { VerticalAlignment = VerticalAlignment.Center, Children = { SelectionType, SelectionName } });
-            inspector.Children.Insert(0, header);
+            catalogIdentity.Children.Add(header);
             catalogObjective.SetResourceReference(ForegroundProperty, "Ink");
-            inspector.Children.Insert(1, catalogObjective);
+            catalogIdentity.Children.Add(catalogObjective);
+            inspector.Children.Insert(0, catalogIdentity);
             var divider = new Border { Height = 1 };
             divider.SetResourceReference(Border.BackgroundProperty, "Line");
-            inspector.Children.Insert(2, divider);
+            inspector.Children.Insert(1, divider);
         }
 
         private void ToggleCatalogPin()
@@ -420,15 +439,17 @@ namespace GrasscutterTools.Modern
         {
             SetupLibrary();
             WireSearchShortcuts();
+            avatarFilters.Changed += () => FilterResults(selectedEntry, keepDetails: true);
             Filter.TextChanged += (_, _) => { if (!restoringCatalog) FilterResults(); };
             Results.SelectionChanged += (_, _) =>
             {
                 if (restoringCatalog) return;
+                pendingVisit = null;
                 if (category == nameof(PageAchievement) && Results.SelectedItem != null) awaitingAchievement = false;
                 ShowSelection();
             };
             Generate.Content = T("Make");
-            Generate.Click += (_, _) => MakeCommand();
+            WireCatalogActions();
             Filter.KeyDown += (_, e) =>
             {
                 if (e.Key == Key.Escape && Filter.Text.Length > 0)
@@ -446,7 +467,7 @@ namespace GrasscutterTools.Modern
             };
             CatalogView.KeyDown += (_, e) =>
             {
-                if (e.Key == Key.Enter)
+                if (e.Key == Key.Enter && !avatarFilters.IsKeyboardFocusWithin)
                 {
                     AcceptSelection(e);
                 }
@@ -459,7 +480,9 @@ namespace GrasscutterTools.Modern
             };
         }
 
-        internal void Search()
+        internal void Search() => ShowSearch(null);
+
+        private void ShowSearch(CatalogVisit resume)
         {
             if (current == null && CatalogView.IsVisible)
             {
@@ -481,7 +504,7 @@ namespace GrasscutterTools.Modern
             EditorSlot.Visibility = Visibility.Collapsed;
             CatalogView.Visibility = Visibility.Visible;
             Highlight();
-            OpenCatalog(null);
+            OpenCatalog(null, resume);
             EnterPage();
         }
 
@@ -500,17 +523,6 @@ namespace GrasscutterTools.Modern
                 nameof(PageGiveItem) or nameof(PageAvatar) or nameof(PageGiveWeapon) => true,
                 _ => false
             };
-        }
-
-        // Capture the outgoing view before hiding it. Saving the old page on the
-        // next OpenCatalog used to overwrite explicit destinations from Home.
-        private void RememberCatalog()
-        {
-            if (CatalogView.Visibility == Visibility.Visible && category != null)
-            {
-                catalogVisits[category] = (Filter.Text, scope, subgroup, selectedEntry);
-                if (category == nameof(PageAchievement)) ResetAchievementBatch();
-            }
         }
 
         private void PrepareCatalog()
@@ -565,12 +577,13 @@ namespace GrasscutterTools.Modern
             IndexCatalog();
         }
 
-        private void OpenCatalog(string key)
+        private void OpenCatalog(string key, CatalogVisit visit = null)
         {
             ServerHint.Visibility = Visibility.Collapsed;
             PrepareCatalog();
             category = key;
             catalogTools.Children.Clear();
+            if (key == nameof(PageAvatar)) catalogTools.Children.Add(avatarFilters);
             if (key == nameof(PageScene)) AddSceneTabs(catalogTools);
             if (key == nameof(PageQuest)) AddQuestFilters();
             if (key == nameof(PageGiveWeapon)) AddWeaponFilters();
@@ -579,16 +592,17 @@ namespace GrasscutterTools.Modern
                 awaitingAchievement = false;
                 AddAchievementToolbar();
             }
-            // A global search starts fresh. Page-specific searches survive round trips.
-            catalogVisits.TryGetValue(key ?? "", out var visit);
+            // A new search starts fresh. Back from a build restores only the search that opened it.
+            if (visit == null && !catalogVisits.TryGetValue(key ?? "", out visit)) visit = new CatalogVisit();
             scope = visit.Scope;
             subgroup = visit.Group;
+            if (key == nameof(PageAvatar)) avatarFilters.Restore(visit.AvatarFilters);
             useCards = ShowCardsByDefault(key);
             UpdateFilterPrompt();
             restoringCatalog = true;
             try { Filter.Text = visit.Query ?? ""; }
             finally { restoringCatalog = false; }
-            FilterResults(visit.Selection);
+            FilterResults(visit.Selection, visit);
             Filter.Focus();
             Filter.SelectAll();
         }
@@ -604,8 +618,9 @@ namespace GrasscutterTools.Modern
                 UiText.Common.AddToQueue;
         }
 
-        private void FilterResults(Entry previous = null)
+        private void FilterResults(Entry previous = null, CatalogVisit visit = null, bool keepDetails = false)
         {
+            pendingVisit = null;
             string input = Filter.Text.Trim();
             var query = IdQuery.Normalize(input);
             var list = category == nameof(PageGiveItem) && query.Length == 0 && subgroup == null && scope == 0
@@ -633,6 +648,8 @@ namespace GrasscutterTools.Modern
             if (category == null || category == nameof(PageQuest)) list = list.Where(ShowQuestEntry);
             if (category == nameof(PageGiveWeapon) && weaponQuality != 0)
                 list = list.Where(e => e.WeaponQuality == weaponQuality);
+            if (HasAvatarFilters)
+                list = list.Where(e => int.TryParse(e.Id, out int id) && avatarFilters.Matches(id));
             if (subgroup != null) list = list.Where(it => (category == null ? it.Category : it.Group) == subgroup);
             if (scope == 1) list = list.Where(it => catalogPrefs.Pinned.Contains(it.Key));
             if (scope == 2)
@@ -658,6 +675,7 @@ namespace GrasscutterTools.Modern
             foreach (var button in scopes) button.IsEnabled = !ReviewingMarks;
             var source = list.ToList();
             AddFeatureMatch(source);
+            int anchor = visit?.FirstVisible == null ? -1 : source.IndexOf(visit.FirstVisible);
             restoringCatalog = true;
             try
             {
@@ -673,22 +691,44 @@ namespace GrasscutterTools.Modern
                     // arms an unrelated row for Enter or Ctrl+Enter.
                     bool partial = numeric && !exact && !ReviewingMarks && source[0] is not Feature &&
                         source[0].Id != query;
-                    Results.SelectedIndex = restored >= 0 ? restored : partial ? -1 : 0;
+                    // A filter can hide a character whose action was "skills only". Do not
+                    // silently arm a different character's default grant in its place.
+                    bool choosingAvatar = HasAvatarFilters && query.Length == 0;
+                    Results.SelectedIndex = restored >= 0 ? restored : partial || choosingAvatar ? -1 : 0;
                     // Replacing ItemsSource can retain a deep scroll offset. Queue a
                     // reset on the viewport instead of forcing row layout during input.
-                    if (Results.SelectedIndex <= 0) Viewport(useCards ? cards : Results)?.ScrollToTop();
-                    else ScrollToEntry();
+                    if (anchor < 0 || Results.SelectedItem != visit.Selection)
+                    {
+                        if (Results.SelectedIndex <= 0) Viewport(useCards ? cards : Results)?.ScrollToTop();
+                        else ScrollToEntry();
+                    }
                 }
             }
             finally { restoringCatalog = false; }
-            ShowSelection();
+            if (!keepDetails || selectedEntry == null || selectedEntry != Results.SelectedItem) ShowSelection();
+            if (visit != null && selectedEntry == visit.Selection && source.Count != 0)
+                RestoreCatalogPosition(visit, source, anchor);
         }
 
         private readonly DockPanel inspectorLayout = new();
+        private readonly StackPanel catalogIdentity = new();
         private readonly TextBlock actionGuidance = new()
         {
             TextWrapping = TextWrapping.Wrap, FontSize = 12, Margin = new Thickness(0,0,0,6)
         };
+
+        internal ArtifactBuild BasicArtifactDraft { get; set; }
+
+        private void RefreshGrantCapabilities()
+        {
+            // Global search can cover an open editor during startup reconnection.
+            if (studio is ArtifactStudio artifacts) artifacts.RefreshCapabilities();
+            if (current == null && CatalogView.Visibility == Visibility.Visible &&
+                selectedEntry?.Page is PageGiveItem or PageGiveWeapon or PageAvatar)
+                ShowSelection();
+        }
+
+        private bool shenSkillsOnly;
 
         private void ShowSelection()
         {
@@ -698,13 +738,15 @@ namespace GrasscutterTools.Modern
                 ? VerticalAlignment.Top : VerticalAlignment.Stretch;
             actionGuidance.Text = UiText.Catalog.PrepareHereThenClickRunBelow;
             Parameters.Children.Clear();
+            ShowAvatarScope(AvatarScope.Selected);
+            shenSkillsOnly = false;
             sceneCoordinateAction = null;
             Generate.Content = T("Make");
             Generate.Visibility = Visibility.Visible;
             Generate.ToolTip = GameActions.ActionHint;
             fields.Clear();
             var item = Results.SelectedItem as Entry;
-            ((ScrollViewer)((StackPanel)Parameters.Parent).Parent).ScrollToTop();
+            CatalogDetails.ScrollToTop();
             if (loadedDestination != null && (category != nameof(PageScene) ||
                 item?.Kind != "Scene" || item.Id != loadedDestination.SceneId))
             {
@@ -751,6 +793,12 @@ namespace GrasscutterTools.Modern
             }
             if (item == null)
             {
+                if (HasAvatarFilters && string.IsNullOrWhiteSpace(Filter.Text) && Results.Items.Count != 0)
+                {
+                    SelectionName.Text = UiText.Builds.ChooseACharacter;
+                    Generate.Visibility = Visibility.Collapsed;
+                    return;
+                }
                 if (category == nameof(PageAchievement) && awaitingAchievement && Results.Items.Count != 0)
                 {
                     SelectionName.Text = UiText.Catalog.ChooseAnAchievement;
@@ -769,21 +817,25 @@ namespace GrasscutterTools.Modern
                 item = markedAchievements[0];
                 SelectionName.Text = markedCount.Text;
             }
-            void Field(string key, int min, int max, int initial)
+            void Field(string key, int min, int max, int initial, Panel host = null)
             {
-                // A large currency amount should never carry over to another item.
-                string id = item.Page.Name + key + (key == "Amount" ? item.Id : "");
+                var controls = (host ?? Parameters).Children;
+                var id = (item.Key, key);
                 string title = key == "Progress" ? achievements.GetString("BtnProgress.Text") : T(key);
                 var label = new TextBlock { Text = FieldHint(key, title, min, max), TextWrapping = TextWrapping.Wrap, Margin = new Thickness(0,10,0,5) };
                 if (item.Page is PageGiveWeapon) label.Margin = new Thickness(0,6,0,3);
                 label.SetResourceReference(ForegroundProperty, "Subtle");
-                Parameters.Children.Add(label);
-                var input = new TextBox { Text = saved.TryGetValue(id, out var value) ? value : initial.ToString(), Height = 35, TextAlignment = TextAlignment.Center };
+                controls.Add(label);
+                var input = new TextBox { Text = catalogInputs.TryGetValue(id, out var value) ? value : initial.ToString(), Height = 35, TextAlignment = TextAlignment.Center };
                 AutomationProperties.SetName(input, title);
                 input.TextChanged += (_, _) =>
                 {
-                    saved[id] = input.Text;
-                    if (key == "Amount") RefreshAction(item);
+                    catalogInputs[id] = input.Text;
+                    if (key == "Amount" && selectedEntry == item)
+                    {
+                        RefreshAction(item);
+                        RefreshCatalogQuickHint();
+                    }
                 };
                 fields.Add(key, (input, min, max));
                 var warning = RangeWarning(input, min, max);
@@ -807,7 +859,7 @@ namespace GrasscutterTools.Modern
                 if (compactAmount)
                 {
                     // Leave room for the level and refinement presets on smaller windows.
-                    Parameters.Children.Remove(label);
+                    controls.Remove(label);
                     label.VerticalAlignment = VerticalAlignment.Center;
                     label.Text = title;
                     label.ToolTip = FieldHint(key, title, min, max);
@@ -816,12 +868,12 @@ namespace GrasscutterTools.Modern
                     var inline = new DockPanel { Margin = new Thickness(0,6,0,0) };
                     inline.Children.Add(label);
                     inline.Children.Add(row);
-                    Parameters.Children.Add(inline);
+                    controls.Add(inline);
                 }
                 if (key == "Level" && item.Page is PageGiveItem)
                 {
                     // Most items only need a quantity. Keep a changed or invalid level visible on return.
-                    Parameters.Children.Remove(label);
+                    controls.Remove(label);
                     var level = new Expander
                     {
                         Header = label, Content = new StackPanel { Children = { row, warning } },
@@ -837,11 +889,11 @@ namespace GrasscutterTools.Modern
                     level.Expanded += (_, _) => UpdateLevelCaption();
                     input.TextChanged += (_, _) => UpdateLevelCaption();
                     input.Tag = level;
-                    Parameters.Children.Add(level);
+                    controls.Add(level);
                     return;
                 }
-                if (!compactAmount) Parameters.Children.Add(row);
-                Parameters.Children.Add(warning);
+                if (!compactAmount) controls.Add(row);
+                controls.Add(warning);
                 if (key == "Progress")
                 {
                     input.IsEnabledChanged += (_, _) => label.Visibility = row.Visibility = VisibleIf(input.IsEnabled);
@@ -884,7 +936,7 @@ namespace GrasscutterTools.Modern
                     preset.Click += (_, _) => input.Text = amount.ToString();
                     choices.Children.Add(preset);
                 }
-                Parameters.Children.Add(choices);
+                controls.Add(choices);
             }
 
             void Options(params string[] labels)
@@ -919,7 +971,7 @@ namespace GrasscutterTools.Modern
             {
                 Generate.IsEnabled = false;
                 Generate.Visibility = Visibility.Collapsed;
-                catalogObjective.Text = UnsupportedAction;
+                catalogObjective.Text = item.Page is PageGiveItem ? UiText.Catalog.UseEquipmentOrCharacterPage : UnsupportedAction;
                 catalogObjective.Visibility = Visibility.Visible;
                 return;
             }
@@ -942,43 +994,76 @@ namespace GrasscutterTools.Modern
             else if (item.Page is PageGiveItem)
             {
                 Field("Amount", 1, 1000000, 1);
-                if (!IsShen)
+                if (Capabilities.UsesOpenCommand)
                 {
                     Field("Level", 1, 21, 1);
                     if (category != null) AddItemTools((PageGiveItem)item.Page);
                 }
+                else actionGuidance.Text = UiText.Catalog.DirectItemOnly;
             }
             else if (item.Page is PageGiveWeapon)
             {
                 Field("Amount", 1, 100, 1);
-                if (!IsShen)
+                if (Capabilities.WeaponUpgrades)
                 {
                     Field("Level", 1, 90, 90);
                     Field("Refine", 1, 5, 5);
-                    if (category != null) AddAllWeapons();
+                    if (category != null && Capabilities.UsesOpenCommand) AddAllWeapons();
                 }
                 else actionGuidance.Text = UiText.Catalog.InitialLevelAndRefinement;
             }
             else if (item.Page is PageAvatar)
             {
-                Field("Level", 1, 90, 90);
-                Field("Constellation", 0, 6, 6);
-                if (IsShen)
+                void GrantFields(Panel host = null)
                 {
-                    actionGuidance.Text = UiText.Catalog.NewAvatarsOnlyLevelAndConstellationsAre;
-                    RefreshAction(item);
-                    return;
+                    Field("Level", 1, 90, 90, host);
+                    Field("Constellation", 0, 6, 6, host);
                 }
-                Field("Skill", 0, 16, 10);
-                var outfit = new Button
+                if (IsShen && Capabilities.AvatarSkills)
                 {
-                    Content = UiText.Catalog.CharacterLoadouts,
-                    Margin = new Thickness(0, 4, 0, 0), Padding = new Thickness(5,7,5,7)
-                };
-                outfit.SetResourceReference(BackgroundProperty, "Selection");
-                outfit.Click += (_, _) => OpenLoadout(int.Parse(item.Id));
-                Parameters.Children.Insert(0, outfit);
-                if (category != null) AddAvatarTools((PageAvatar)item.Page, outfit);
+                    var owned = new CheckBox
+                    {
+                        Content = UiText.Catalog.OwnedSkillsOnly,
+                        Margin = new Thickness(0, 6, 0, 4)
+                    };
+                    var grant = new StackPanel();
+                    var talents = new StackPanel();
+                    Parameters.Children.Add(owned);
+                    Parameters.Children.Add(grant);
+                    Parameters.Children.Add(talents);
+                    GrantFields(grant);
+                    Field("Skill", 0, 10, 10, talents);
+                    owned.Click += (_, _) =>
+                    {
+                        shenSkillsOnly = owned.IsChecked == true;
+                        grant.IsEnabled = !shenSkillsOnly;
+                        grant.Visibility = VisibleIf(!shenSkillsOnly);
+                        // Zero skips the optional talent command when granting a new avatar.
+                        talents.Children.Clear();
+                        fields.Remove("Skill");
+                        Field("Skill", shenSkillsOnly ? 1 : 0, 10, 10, talents);
+                        RefreshAction(item);
+                        RefreshCatalogQuickHint();
+                    };
+                }
+                else
+                {
+                    GrantFields();
+                    if (Capabilities.AvatarSkills) Field("Skill", 0, 16, 10);
+                    else actionGuidance.Text = UiText.Catalog.NewAvatarsOnlyLevelAndConstellationsAre;
+                }
+                if (Capabilities.AvatarSkills || Capabilities.BasicLoadouts)
+                {
+                    var outfit = new Button
+                    {
+                        Content = UiText.Catalog.CharacterLoadouts,
+                        Margin = new Thickness(0, 4, 0, 0), Padding = new Thickness(5,7,5,7)
+                    };
+                    outfit.SetResourceReference(BackgroundProperty, "Selection");
+                    outfit.Click += (_, _) => OpenLoadout(int.Parse(item.Id));
+                    Parameters.Children.Insert(0, outfit);
+                    if (category != null && Capabilities.UsesOpenCommand) AddAvatarTools((PageAvatar)item.Page, outfit);
+                }
             }
             else if (item.Page is PageScene scene)
             {
@@ -986,6 +1071,7 @@ namespace GrasscutterTools.Modern
                 if (category != null) AddSceneTools(scene, item);
             }
             RefreshAction(item);
+            RefreshCatalogQuickHint();
         }
 
         private void MakeCommand()
@@ -1000,7 +1086,7 @@ namespace GrasscutterTools.Modern
             var item = Results.SelectedItem as Entry;
             if (category == nameof(PageAchievement) && markedAchievements.Count != 0) item = markedAchievements[0];
             if (item == null || !int.TryParse(item.Id, out var id)) return;
-            if (!IsShen && item.Page is PageAvatar avatar && category != null && UseAvatarTools(avatar)) return;
+            if (Capabilities.UsesOpenCommand && item.Page is PageAvatar avatar && category != null && UseAvatarTools(avatar)) return;
             foreach (var field in fields.Values)
             {
                 if (!field.Input.IsEnabled) continue;
@@ -1021,19 +1107,24 @@ namespace GrasscutterTools.Modern
             catalogPrefs.Record(item.Key);
             if (item.Page is PageGiveItem items)
             {
-                if (!IsShen && category != null && UseItemTools(items, id, Value("Amount"), Value("Level"))) return;
+                if (Capabilities.UsesOpenCommand && category != null && UseItemTools(items, id, Value("Amount"), Value("Level"))) return;
                 PrepareAction(new GameOperation { Kind = OperationKind.Item, Id = id, Count = Value("Amount"),
-                    Level = IsShen ? 1 : Value("Level") });
+                    Level = Capabilities.UsesOpenCommand ? Value("Level") : 1 });
             }
             else if (item.Page is PageGiveWeapon weapon)
             {
-                if (!IsShen && category != null && allWeapons) weapon.GiveAll(Value("Amount"), Value("Level"), Value("Refine"));
+                if (Capabilities.UsesOpenCommand && category != null && allWeapons) weapon.GiveAll(Value("Amount"), Value("Level"), Value("Refine"));
                 else PrepareAction(new GameOperation { Kind = OperationKind.Weapon, Id = id, Count = Value("Amount"),
-                    Level = IsShen ? 1 : Value("Level"), Refinement = IsShen ? 1 : Value("Refine") });
+                    Level = Capabilities.WeaponUpgrades ? Value("Level") : 1,
+                    Refinement = Capabilities.WeaponUpgrades ? Value("Refine") : 1 });
+            }
+            else if (item.Page is PageAvatar && shenSkillsOnly)
+            {
+                PrepareAction(new GameOperation { Kind = OperationKind.AvatarSkills, Id = id, Skill = Value("Skill") });
             }
             else if (item.Page is PageAvatar)
                 PrepareAction(new GameOperation { Kind = OperationKind.Avatar, Id = id, Level = Value("Level"),
-                    Constellation = Value("Constellation"), Skill = Value("Skill") });
+                    Constellation = Value("Constellation"), Skill = Capabilities.AvatarSkills ? Value("Skill") : 0 });
             else if (item.Page is PageScene)
                 PrepareAction(new GameOperation { Id = id, Kind = item.Kind switch
                 {

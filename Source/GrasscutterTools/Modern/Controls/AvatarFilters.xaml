@@ -1,0 +1,66 @@
+<UserControl x:Class="GrasscutterTools.Modern.AvatarFilters" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:GrasscutterTools.Modern"
+             UseLayoutRounding="True" Focusable="False" Foreground="{DynamicResource Ink}">
+    <UserControl.Resources>
+        <Style TargetType="ToggleButton">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True"/>
+            <Setter Property="Height" Value="32"/>
+            <Setter Property="Margin" Value="1,1,1,2"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="250"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="ToggleButton">
+                        <Border x:Name="Tile" Background="{DynamicResource Paper}" BorderThickness="1"
+                                BorderBrush="Transparent" CornerRadius="8" RenderTransformOrigin=".5,.5"
+                                local:Motion.Pressed="{TemplateBinding IsPressed}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource Subtle}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Tile" Property="Background" Value="{DynamicResource Selection}"/>
+                                <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource Accent}"/>
+                                <Setter Property="Foreground" Value="{DynamicResource Accent}"/>
+                                <Setter Property="FontWeight" Value="SemiBold"/>
+                            </Trigger>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Tile" Property="BorderBrush" Value="{DynamicResource Ink}"/>
+                                <Setter TargetName="Tile" Property="BorderThickness" Value="2"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="7*"/>
+                <ColumnDefinition Width="7"/>
+                <ColumnDefinition Width="5*"/>
+            </Grid.ColumnDefinitions>
+            <UniformGrid x:Name="Elements" Rows="1"/>
+            <Border Grid.Column="1" Width="1" Height="20" Background="{DynamicResource Line}"/>
+            <UniformGrid x:Name="Weapons" Grid.Column="2" Rows="1"/>
+        </Grid>
+        <UniformGrid x:Name="Roles" Rows="1" Grid.Row="1" Grid.ColumnSpan="3"/>
+        <Button x:Name="Reset" Grid.Column="2" Width="31" Height="30" HorizontalAlignment="Right" Padding="0" Margin="3,0,0,0"
+                Background="{DynamicResource Paper}" FontFamily="Segoe MDL2 Assets" Content="&#xE777;"/>
+    </Grid>
+</UserControl>

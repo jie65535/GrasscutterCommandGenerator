@@ -135,4 +135,6 @@
   <data name="FinishBeforeSwitching" xml:space="preserve"><value>请等当前操作完成后再切换界面。</value></data>
   <data name="CheckBeforeRetry" xml:space="preserve"><value>结果未确认，请先在游戏内核对。</value></data>
   <data name="RepeatUnconfirmedAction" xml:space="preserve"><value>上次操作可能已经生效。确定要再执行一次吗？</value></data>
+  <data name="ReplaceEntireTeam" xml:space="preserve"><value>替换整支队伍</value></data>
+  <data name="ReplaceTeamSlot" xml:space="preserve"><value>将第 {0} 位换成{1}</value></data>
 </root>

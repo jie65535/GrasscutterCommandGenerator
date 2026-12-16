@@ -50,7 +50,7 @@ namespace GrasscutterTools.Modern
         private static DataTemplate LandmarkTemplate()
         {
             var row = new FrameworkElementFactory(typeof(DockPanel));
-            row.SetBinding(ToolTipProperty, new Binding(nameof(Landmark.Name)));
+            row.SetBinding(ToolTipProperty, new Binding(nameof(Landmark.Hint)));
             var icon = new FrameworkElementFactory(typeof(TextBlock), "KindIcon");
             icon.SetValue(TextBlock.FontFamilyProperty, new FontFamily("Segoe MDL2 Assets"));
             icon.SetValue(TextBlock.FontSizeProperty, 18d);
@@ -197,6 +197,7 @@ namespace GrasscutterTools.Modern
                 TabIndex = 4, IsSynchronizedWithCurrentItem = false
             }, "List", LandmarkTitle);
             list.SetResourceReference(ForegroundProperty, "Ink");
+            AutomationProperties.SetHelpText(list, UiText.Travel.DoubleClickToTeleport);
             TextSearch.SetTextPath(list, nameof(Landmark.Name));
             VirtualizingPanel.SetIsVirtualizing(list, true);
             VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
@@ -483,7 +484,32 @@ namespace GrasscutterTools.Modern
                 OpenWorldMap();
                 ApplyTravelPoint(place.Point, true);
             };
-            go.Click += (_, _) => Teleport();
+            void Go()
+            {
+                if (current is PageLandmarks && EditorSlot.Content == body && list.SelectedItem is Landmark)
+                    QuickAction(Teleport);
+            }
+            QuickInput.Bind(go, this, Go);
+            Action secondClick = null;
+            list.Unloaded += (_, _) => secondClick = null;
+            list.PreviewMouseDown += (_, e) =>
+            {
+                if (e.ClickCount != 1) return;
+                secondClick = null;
+                if (e.ChangedButton == MouseButton.Left && e.OriginalSource is DependencyObject source &&
+                    list.ContainerFromElement(source) is ListBoxItem { Content: Landmark first })
+                    secondClick = QuickInput.Capture(this, () => { if (list.SelectedItem == first) Go(); });
+            };
+            list.PreviewMouseDoubleClick += (_, e) =>
+            {
+                var activate = secondClick;
+                secondClick = null;
+                if (e.ChangedButton != MouseButton.Left || e.OriginalSource is not DependencyObject source ||
+                    list.ContainerFromElement(source) is not ListBoxItem { IsSelected: true, Content: Landmark place } ||
+                    place != list.SelectedItem) return;
+                e.Handled = true;
+                activate?.Invoke();
+            };
             queue.Click += (_, _) => QueueAction(Teleport);
             body.PreviewKeyDown += (_, e) =>
             {

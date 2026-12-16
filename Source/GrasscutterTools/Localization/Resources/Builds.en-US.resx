@@ -7,9 +7,7 @@
   <data name="AllTypes" xml:space="preserve"><value>All types</value></data>
   <data name="Apply" xml:space="preserve"><value>Apply</value></data>
   <data name="ArtifactPresets" xml:space="preserve"><value>Artifact presets</value></data>
-  <data name="BackToLoadoutEsc" xml:space="preserve"><value>Back to loadout  ·  Esc</value></data>
   <data name="Change" xml:space="preserve"><value>Change</value></data>
-  <data name="ChangeCharacter" xml:space="preserve"><value>Change character</value></data>
   <data name="CharacterExcluded" xml:space="preserve"><value>Character excluded</value></data>
   <data name="CharacterLoadout" xml:space="preserve"><value>Character loadout</value></data>
   <data name="CheckWhatYouWantPickABuild" xml:space="preserve"><value>Check what you want. Pick a build on the right.</value></data>
@@ -20,9 +18,7 @@
   <data name="CommandPreview" xml:space="preserve"><value>Command preview</value></data>
   <data name="Community" xml:space="preserve"><value>Community</value></data>
   <data name="CopyTheCommandForTheActiveCharacter" xml:space="preserve"><value>Copy the command for the active character. Requires CharacterBuilder and this build on the server.</value></data>
-  <data name="Current" xml:space="preserve"><value>Current</value></data>
   <data name="Customize" xml:space="preserve"><value>Customize</value></data>
-  <data name="Draft" xml:space="preserve"><value>Draft</value></data>
   <data name="DraftsOnlyAfterRunningTheCommandsEquip" xml:space="preserve"><value>Drafts only. After running the commands, equip the items in game.</value></data>
   <data name="EditLevelsAndGearImportSaveOr" xml:space="preserve"><value>Edit levels and gear, import, save or share builds.</value></data>
   <data name="EnterToChoose" xml:space="preserve"><value>Enter to choose</value></data>
@@ -48,7 +44,7 @@
   <data name="Random" xml:space="preserve"><value>Random</value></data>
   <data name="RandomMainStatOmitsSubstatsFromThe" xml:space="preserve"><value>Random main stat omits substats from the command.</value></data>
   <data name="RenameToSaveACopy" xml:space="preserve"><value>Rename to save a copy</value></data>
-  <data name="ReplaceTheFiveArtifactsAndKeepCharacter" xml:space="preserve"><value>Replace the five artifacts and keep character and weapon settings</value></data>
+  <data name="ApplyCommunityGear" xml:space="preserve"><value>Use these artifacts and the suggested weapon, if any. Keep your checkboxes, weapon level and refinement.</value></data>
   <data name="ReplaceTheInputPressF5To" xml:space="preserve"><value>Replace the input. Press F5 to run.</value></data>
   <data name="ReplaceThisLoadout" xml:space="preserve"><value>Replace this loadout?</value></data>
   <data name="Review" xml:space="preserve"><value>Review</value></data>
@@ -63,4 +59,28 @@
   <data name="UpdateCommunityBuildsImportsAndPersonalLoadouts" xml:space="preserve"><value>Update community builds? Imports and personal loadouts are kept.</value></data>
   <data name="UsableBuildsSkipped" xml:space="preserve"><value>{0} usable builds, {1} skipped.</value></data>
   <data name="WeaponMismatch" xml:space="preserve"><value>Weapon mismatch</value></data>
+  <data name="BasicSetup" xml:space="preserve"><value>Open-Shen gives basic gear. Recommended stats are for reference only. Already own the character? Uncheck “Include character”.</value></data>
+  <data name="BasicReview" xml:space="preserve"><value>Review basic gear</value></data>
+  <data name="BasicPrepare" xml:space="preserve"><value>Prepare basic gear</value></data>
+  <data name="BasicNoTalents" xml:space="preserve"><value>Talent levels unchanged</value></data>
+  <data name="BasicWeapon" xml:space="preserve"><value>Base weapon · Lv. 1 · R1</value></data>
+  <data name="BasicArtifacts" xml:space="preserve"><value>Artifacts +0 · Random stats</value></data>
+  <data name="BasicReference" xml:space="preserve"><value>Reference</value></data>
+  <data name="BasicUnsupported" xml:space="preserve"><value>Open-Shen cannot give this selection. Check the selected items.</value></data>
+  <data name="ShenReview" xml:space="preserve"><value>Review loadout</value></data>
+  <data name="ShenArtifacts" xml:space="preserve"><value>Artifacts · Build stats</value></data>
+  <data name="ShenTalentRange" xml:space="preserve"><value>In Customize, select talent level 1–10 or 0 to leave talents unchanged.</value></data>
+  <data name="ShenWeaponInvalid" xml:space="preserve"><value>Check the level and refinement for this weapon.</value></data>
+  <data name="ShenNeedsChanges" xml:space="preserve"><value>Adjust artifact stats</value></data>
+  <data name="RandomFill" xml:space="preserve"><value>The server may add random substats.</value></data>
+  <data name="LevelCap" xml:space="preserve"><value>This artifact can only reach +{0}.</value></data>
+  <data name="PartialStats" xml:space="preserve"><value>Stats may vary</value></data>
+  <data name="SkipArtifact" xml:space="preserve"><value>Try another build or uncheck incompatible artifacts in Review.</value></data>
+  <data name="TierMismatch" xml:space="preserve"><value>This {0}★ artifact cannot use the selected substats.</value></data>
+  <data name="UncheckPieces" xml:space="preserve"><value>Uncheck ({0})</value></data>
+  <data name="SeveralIncompatible" xml:space="preserve"><value>Artifacts that cannot be granted as shown: {0}.</value></data>
+  <data name="GrantNow" xml:space="preserve"><value>Give now</value></data>
+  <data name="ConfirmGrant" xml:space="preserve"><value>Confirm and give</value></data>
+  <data name="EquipAfterGrant" xml:space="preserve"><value>Equip the items in game after delivery.</value></data>
+  <data name="CheckDelivery" xml:space="preserve"><value>Review what you’ll receive before confirming.</value></data>
 </root>

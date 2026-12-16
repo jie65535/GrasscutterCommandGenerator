@@ -134,6 +134,8 @@ namespace GrasscutterTools.Pages
         })
         { Checked = item.IsEnabled };
 
+        internal bool LocalEditingOnly { get; set; }
+
         /// <summary>
         /// 列表选中项改变时触发
         /// </summary>
@@ -144,7 +146,7 @@ namespace GrasscutterTools.Pages
             var hotKeyItem = Common.KeyGo.Items[i];
             TxtTag.Text = hotKeyItem.Tag;
             TxtHotKey.Text = hotKeyItem.HotKey;
-            SetCommand(hotKeyItem.Commands);
+            if (!LocalEditingOnly) SetCommand(hotKeyItem.Commands);
         }
 
         /// <summary>

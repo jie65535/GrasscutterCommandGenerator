@@ -16,6 +16,7 @@ using System.Windows.Threading;
 using GrasscutterTools.Forms;
 using GrasscutterTools.Pages;
 using GrasscutterTools.Properties;
+using GrasscutterTools.Servers;
 using GrasscutterTools.Utils;
 using Strings = GrasscutterTools.Properties.Resources;
 
@@ -246,15 +247,20 @@ namespace GrasscutterTools.Modern
         internal void Notify(string message) => DockBar.Notify(message);
 
         private ServerFamily displayedFamily;
+        private ShenFeatures displayedFeatures;
 
         private void RefreshStatus()
         {
             connections?.CheckExpiry();
             bool connected = connections?.Connected ?? (Common.OC?.CanInvoke == true);
             DockBar.SetConnection(CurrentSession != null);
-            if (displayedFamily != Family)
+            if (displayedFamily != Family || displayedFeatures != Capabilities.Features)
             {
                 displayedFamily = Family;
+                displayedFeatures = Capabilities.Features;
+                RefreshGrantCapabilities();
+                if (current is PageTeams) teamStudio?.RefreshServer();
+                editor?.RefreshCapabilities();
                 if (links.TryGetValue(form.Pages[nameof(PageWeather)], out var weatherLink))
                     SetLinkCaption(form.Pages[nameof(PageWeather)], weatherLink);
                 if (current is PageHome) RefreshCardMode();
@@ -307,6 +313,8 @@ namespace GrasscutterTools.Modern
         private void RefreshConnection()
         {
             online = null;
+            RefreshLoadoutTarget();
+            RefreshCatalogQuickHint();
             RefreshStatus();
             DockBar.ResetStatus();
             if (SignIn.Visibility == Visibility.Visible) RefreshHeldAction();
@@ -335,6 +343,7 @@ namespace GrasscutterTools.Modern
             [nameof(PageCustomCommands)] = "\uE943", [nameof(PageHotKey)] = "\uE765", [nameof(PageGiveArtifact)] = "\uE734",
             [nameof(PageSetProp)] = "\uE9E9", [nameof(PageSpawn)] = "\uE710", [nameof(PageGiveItem)] = "\uE7B8",
             [nameof(PageAvatar)] = "\uE77B", [nameof(PageGiveWeapon)] = "\uE945", [nameof(PageScene)] = "\uE707",
+            [nameof(PageTeams)] = "\uE716",
             [nameof(PageLandmarks)] = "\uE81D",
             [nameof(PageSceneTag)] = "\uE8EC", [nameof(PageWeather)] = "\uE706", [nameof(PageTasks)] = "\uE895",
             [nameof(PageManagement)] = "\uE716", [nameof(PageMail)] = "\uE715", [nameof(PageQuest)] = "\uE73A",
@@ -415,6 +424,7 @@ namespace GrasscutterTools.Modern
 
         private BasePage suspendedPage;
         private IInputElement suspendedFocus;
+        private TeamStudio teamStudio;
         private PageEditor editor;
         internal bool EditingText => editor?.EditingText == true;
         private IDisposable studio;
@@ -431,6 +441,13 @@ namespace GrasscutterTools.Modern
             form.BindEditor(visible ? current : null);
             if (!visible) return;
 
+            if (current is PageTeams)
+            {
+                teamStudio ??= new TeamStudio(this);
+                EditorSlot.Content = teamStudio;
+                teamStudio.RefreshServer();
+                return;
+            }
             if (current is PageLandmarks)
             {
                 EditorSlot.Content = GetLandmarkPage();
@@ -445,7 +462,7 @@ namespace GrasscutterTools.Modern
             }
             studio = current switch
             {
-                PageGiveArtifact artifact => new ArtifactStudio(artifact),
+                PageGiveArtifact artifact => new ArtifactStudio(artifact, this),
                 PageWeather weather => new WeatherStudio(weather, (PageScene)form.Pages[nameof(PageScene)], this),
                 PageCustomCommands commands => new CommandLibrary(commands, form),
                 _ => null
@@ -454,7 +471,7 @@ namespace GrasscutterTools.Modern
                 EditorSlot.Content = studio;
             else
             {
-                editor = new PageEditor(current);
+                editor = new PageEditor(current, this);
                 if (current is PageProxy)
                 {
                     editor.Proxy.Banner.SetBinding(Border.BackgroundProperty,

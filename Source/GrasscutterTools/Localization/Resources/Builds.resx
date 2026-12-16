@@ -7,9 +7,7 @@
   <data name="AllTypes" xml:space="preserve"><value>全部类型</value></data>
   <data name="Apply" xml:space="preserve"><value>套用</value></data>
   <data name="ArtifactPresets" xml:space="preserve"><value>圣遗物方案</value></data>
-  <data name="BackToLoadoutEsc" xml:space="preserve"><value>返回当前配装  ·  Esc</value></data>
   <data name="Change" xml:space="preserve"><value>更换</value></data>
-  <data name="ChangeCharacter" xml:space="preserve"><value>切换角色</value></data>
   <data name="CharacterExcluded" xml:space="preserve"><value>不重复发放角色</value></data>
   <data name="CharacterLoadout" xml:space="preserve"><value>角色配装</value></data>
   <data name="CheckWhatYouWantPickABuild" xml:space="preserve"><value>勾选要获取的内容，点击右侧方案即可切换。</value></data>
@@ -20,9 +18,7 @@
   <data name="CommandPreview" xml:space="preserve"><value>命令预览</value></data>
   <data name="Community" xml:space="preserve"><value>社区配装</value></data>
   <data name="CopyTheCommandForTheActiveCharacter" xml:space="preserve"><value>复制插件命令。需要服务器安装 CharacterBuilder 并有同名方案，作用于当前出战角色。</value></data>
-  <data name="Current" xml:space="preserve"><value>当前</value></data>
   <data name="Customize" xml:space="preserve"><value>自定义</value></data>
-  <data name="Draft" xml:space="preserve"><value>草稿</value></data>
   <data name="DraftsOnlyAfterRunningTheCommandsEquip" xml:space="preserve"><value>仅加入队列。执行后发放物品，需在游戏中手动装备。</value></data>
   <data name="EditLevelsAndGearImportSaveOr" xml:space="preserve"><value>调整等级和装备，或导入、保存与分享方案。</value></data>
   <data name="EnterToChoose" xml:space="preserve"><value>回车选择</value></data>
@@ -48,7 +44,7 @@
   <data name="Random" xml:space="preserve"><value>随机</value></data>
   <data name="RandomMainStatOmitsSubstatsFromThe" xml:space="preserve"><value>随机主词条时，命令不含副词条。</value></data>
   <data name="RenameToSaveACopy" xml:space="preserve"><value>修改名称可另存一份</value></data>
-  <data name="ReplaceTheFiveArtifactsAndKeepCharacter" xml:space="preserve"><value>替换五件圣遗物，保留角色和武器设置</value></data>
+  <data name="ApplyCommunityGear" xml:space="preserve"><value>换用这套圣遗物和方案中指定的武器，保留勾选、等级和精炼。</value></data>
   <data name="ReplaceTheInputPressF5To" xml:space="preserve"><value>替换命令栏内容，按 F5 执行</value></data>
   <data name="ReplaceThisLoadout" xml:space="preserve"><value>覆盖同名方案吗？</value></data>
   <data name="Review" xml:space="preserve"><value>核对清单</value></data>
@@ -63,4 +59,28 @@
   <data name="UpdateCommunityBuildsImportsAndPersonalLoadouts" xml:space="preserve"><value>更新社区库？保留本地导入和个人方案。</value></data>
   <data name="UsableBuildsSkipped" xml:space="preserve"><value>可用方案 {0} 套，跳过 {1} 套。</value></data>
   <data name="WeaponMismatch" xml:space="preserve"><value>武器不匹配</value></data>
+  <data name="BasicSetup" xml:space="preserve"><value>Open-Shen 发放基础装备，方案属性仅供参考。已有角色可取消勾选「发放角色」。</value></data>
+  <data name="BasicReview" xml:space="preserve"><value>核对基础装备</value></data>
+  <data name="BasicPrepare" xml:space="preserve"><value>准备基础装备</value></data>
+  <data name="BasicNoTalents" xml:space="preserve"><value>不设置天赋等级</value></data>
+  <data name="BasicWeapon" xml:space="preserve"><value>初始武器 · Lv.1 · 精炼 1</value></data>
+  <data name="BasicArtifacts" xml:space="preserve"><value>圣遗物 +0 · 词条随机</value></data>
+  <data name="BasicReference" xml:space="preserve"><value>方案参考</value></data>
+  <data name="BasicUnsupported" xml:space="preserve"><value>所选内容无法在 Open-Shen 发放，请调整勾选项。</value></data>
+  <data name="ShenReview" xml:space="preserve"><value>核对配装</value></data>
+  <data name="ShenArtifacts" xml:space="preserve"><value>圣遗物 · 按方案发放</value></data>
+  <data name="ShenTalentRange" xml:space="preserve"><value>在「自定义」中将天赋设为 1–10 级，选 0 则不调整。</value></data>
+  <data name="ShenWeaponInvalid" xml:space="preserve"><value>这把武器无法按当前等级或精炼发放，请调整武器设置。</value></data>
+  <data name="ShenNeedsChanges" xml:space="preserve"><value>词条需要调整</value></data>
+  <data name="RandomFill" xml:space="preserve"><value>服务器可能会随机补充副属性。</value></data>
+  <data name="LevelCap" xml:space="preserve"><value>这件圣遗物最高只能强化到 +{0}。</value></data>
+  <data name="PartialStats" xml:space="preserve"><value>属性可能有变化</value></data>
+  <data name="SkipArtifact" xml:space="preserve"><value>换个方案，或在核对时取消勾选不兼容的圣遗物。</value></data>
+  <data name="TierMismatch" xml:space="preserve"><value>这件 {0} 星圣遗物用不了方案里的副属性。</value></data>
+  <data name="UncheckPieces" xml:space="preserve"><value>取消勾选（{0}）</value></data>
+  <data name="SeveralIncompatible" xml:space="preserve"><value>有 {0} 件圣遗物无法按方案发放。</value></data>
+  <data name="GrantNow" xml:space="preserve"><value>一键发放</value></data>
+  <data name="ConfirmGrant" xml:space="preserve"><value>确认发放</value></data>
+  <data name="EquipAfterGrant" xml:space="preserve"><value>发放后，请在游戏中穿戴装备。</value></data>
+  <data name="CheckDelivery" xml:space="preserve"><value>核对实际发放内容后再确认。</value></data>
 </root>

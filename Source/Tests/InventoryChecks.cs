@@ -44,7 +44,19 @@ namespace GrasscutterTools.Modern
             Check(CommandPreview.Friendly("team remove 2 @12345", labels).Contains("2"), "position");
             Check(CommandPreview.Friendly("team remove last", labels) != null, "last position");
             Check(CommandPreview.Friendly("team remove 1002", labels).Contains("1002"), "check slot");
-            Check(CommandPreview.Friendly("team add 1002", labels).Contains(Game.GameData.Avatars[1002]), "character");
+            foreach (var family in new[] { ServerFamily.Grasscutter, ServerFamily.LunaGC })
+            {
+                Check(CommandPreview.Friendly("team add 1002", labels, family) == null &&
+                    CommandPreview.Friendly("team add 4104", labels, family) == null, "do not mislabel /give IDs");
+                foreach (int id in Game.GameData.Avatars.Ids)
+                {
+                    int number = id % 1000;
+                    string name = Game.GameData.Avatars[id];
+                    Check(CommandPreview.Friendly("team add " + number, labels, family)?.Contains(name) == true &&
+                        CommandPreview.Friendly("team add " + (10_000_000 + number), labels, family)?.Contains(name) == true,
+                        "team member " + id);
+                }
+            }
             Check(CommandPreview.Friendly("team remove 1-3", labels) == null, "custom syntax stays literal");
 
             // Exercise both answers without an API client. Position the HWND before it opens.

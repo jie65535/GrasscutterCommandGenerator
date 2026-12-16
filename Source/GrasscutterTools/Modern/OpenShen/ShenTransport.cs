@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using Google.Protobuf;
 using Http2;
 using Http2.Hpack;
+using GrasscutterTools.Servers;
 
 namespace GrasscutterTools.Modern
 {
@@ -35,11 +36,18 @@ namespace GrasscutterTools.Modern
             secret = token;
         }
 
+        public Task<string> CallAsync(string method, string region, uint uid, string line, CancellationToken cancellationToken) =>
+            CallAsync(method, region, uid, line, bytes => Redact(Decode(method, uid, bytes)), cancellationToken);
+
+        public Task<ShenFeatures> ListCommandsAsync(string region, CancellationToken cancellationToken) =>
+            CallAsync("ListCommands", region, 0, null, ShenDiscovery.Decode, cancellationToken);
+
         // Each unary call owns its socket. Closing one cancels a blocked handshake
         // or read without retrying a command or interrupting another player's call.
-        public async Task<string> CallAsync(string method, string region, uint uid, string line, CancellationToken cancellationToken)
+        private async Task<T> CallAsync<T>(string method, string region, uint uid, string line,
+            Func<byte[], T> decode, CancellationToken cancellationToken)
         {
-            int seconds = method == "RunCommand" ? 25 : 10;
+            int seconds = method switch { "RunCommand" => 25, "ListCommands" => 3, _ => 10 };
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
             deadline.CancelAfter(TimeSpan.FromSeconds(seconds));
             using var client = new TcpClient(host.Contains(':') ? AddressFamily.InterNetworkV6 : AddressFamily.InterNetwork)
@@ -63,7 +71,7 @@ namespace GrasscutterTools.Modern
                 {
                     var payload = Encode(region, uid, line);
                     var bytes = await Exchange(connection, method, seconds, payload, deadline.Token).ConfigureAwait(false);
-                    return Redact(Decode(method, uid, bytes));
+                    return decode(bytes);
                 }
                 finally
                 {

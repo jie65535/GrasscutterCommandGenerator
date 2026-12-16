@@ -11,6 +11,7 @@ using System.Windows;
 using System.Windows.Controls;
 
 using Grpc.Core;
+using GrasscutterTools.Servers;
 
 namespace GrasscutterTools.Modern
 {
@@ -69,6 +70,18 @@ namespace GrasscutterTools.Modern
             var uid = new byte[] { 129, 194, 215, 47 }; // 100000001
             var entered = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
             int calls = 0;
+            int discoveries = 0;
+            static byte[] CommandEntry(string name, string path)
+            {
+                var record = new byte[] { 10, checked((byte)name.Length) }.Concat(Encoding.ASCII.GetBytes(name))
+                    .Concat(new byte[] { 34, checked((byte)path.Length) }).Concat(Encoding.ASCII.GetBytes(path)).ToArray();
+                return new byte[] { 10, checked((byte)record.Length) }.Concat(record).ToArray();
+            }
+            var upgrades = CommandEntry("give", "give <player> <item> [count] [lv=<level>] [asc=<ascension>] [r=<refinement>]");
+            var fullCatalog = upgrades
+                .Concat(CommandEntry("artifact", "artifact give <player> <item> [level=<level>] [main=<main>] [sub=<sub>]"))
+                .Concat(CommandEntry("avatar", "avatar skill <player> <avatar> <normal> <elemental> <burst>")).ToArray();
+            var gear = new System.Collections.Concurrent.ConcurrentQueue<string>();
             // A field with a multi-byte length crosses DATA frames and the initial HTTP/2 flow-control window.
             static byte[] LongReply(int length)
             {
@@ -102,6 +115,18 @@ namespace GrasscutterTools.Modern
                         ShenCheck(request.SequenceEqual(region), "ListServers request");
                         return Task.FromResult(new byte[] { 10, 12, 10, 4, 103, 97, 109, 101, 16, 1, 24, 6, 32, 12, 88, 1 });
                     })
+                    .AddMethod(Rpc("ListCommands"), (byte[] request, ServerCallContext context) =>
+                    {
+                        Auth(context);
+                        ShenCheck(request.SequenceEqual(region), "command list is scoped to the active region");
+                        return Interlocked.Increment(ref discoveries) switch
+                        {
+                            1 => throw new RpcException(new Status(StatusCode.Unimplemented, "legacy")),
+                            2 => Task.FromResult(fullCatalog),
+                            3 => Task.FromResult(upgrades),
+                            _ => throw new RpcException(new Status(StatusCode.PermissionDenied, "limited"))
+                        };
+                    })
                     .AddMethod(Rpc("GetPlayerStatus"), (byte[] request, ServerCallContext context) =>
                     {
                         Auth(context);
@@ -115,6 +140,11 @@ namespace GrasscutterTools.Modern
                         ShenCheck(request.Take(prefix.Length).SequenceEqual(prefix), "RunCommand target");
                         ShenCheck(request[prefix.Length] == request.Length - prefix.Length - 1, "RunCommand length");
                         var line = Encoding.UTF8.GetString(request, prefix.Length + 1, request.Length - prefix.Length - 1);
+                        if (gear.TryDequeue(out var expected))
+                        {
+                            ShenCheck(line == expected, "loadout RPC order and target");
+                            return new byte[] { 10, 2, 79, 75, 24, 1 };
+                        }
                         switch (line)
                         {
                             case "give @100000001 201 1600":
@@ -242,7 +272,7 @@ namespace GrasscutterTools.Modern
                 connections.KeyBox.Password = token;
                 await connections.Submit(false);
                 ShenCheck(connections.Connected && connections.Tool.Content is ShenStudio && Utils.Common.OC == null &&
-                    connections.SessionText.Text.Contains("test"),
+                    connections.SessionText.Text.Contains("test") && discoveries == 1 && Capabilities.Features == ShenFeatures.None,
                     "connect through workbench");
                 var accounts = new ServerVault().Accounts;
                 ShenCheck(accounts.Count == previousCount + 1 && connections.Saved.Children.Count == accounts.Count &&
@@ -270,6 +300,27 @@ namespace GrasscutterTools.Modern
                 var earlierQueue = form.CommandQueue.ToList();
                 var earlierLink = form.MergedQueueText;
                 form.CommandQueue.Clear();
+                var visits = catalogVisits.ToArray();
+                try { CheckShenGrantPages(); }
+                finally
+                {
+                    catalogVisits.Clear();
+                    foreach (var visit in visits) catalogVisits.Add(visit.Key, visit.Value);
+                }
+                ShowLoadout(new Loadout { AvatarId = 1033, IncludeAvatar = false });
+                for (int i = 0; i < 240 && !loadoutEditor.Generate.IsEnabled; i++) await Task.Delay(25);
+                loadoutEditor.Generate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                ShenCheck(loadoutEditor.ReviewTarget.Text == "UID 100000001" &&
+                    loadoutEditor.ArtifactGroup.Visibility == Visibility.Visible, "loadout review uses the active player");
+                loadoutEditor.Generate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var gearLines = form.CommandText.Split('|').Select(line => line.Trim()).ToArray();
+                ShenCheck(gearLines.Length == 6 && gearLines[0] == "give @100000001 15507 1" &&
+                    gearLines.Distinct().Count() == 6 && gearLines.All(line => line.StartsWith("give @100000001 ") &&
+                    line.EndsWith(" 1") && line.Split(' ').Length == 4) && form.PreviewOrigin?.Native == true &&
+                    calls == beforeWalk, "review prepares six native base items without sending");
+                foreach (var line in gearLines) gear.Enqueue(line);
+                ShenCheck(await form.InvokePreview() && gear.IsEmpty && calls == beforeWalk + 6 &&
+                    DockBar.Results.Items.Count == 6, "six separate loadout deliveries and receipts");
                 var baseline = calls;
                 form.NavigateTo<Pages.PageGiveItem>();
                 Filter.Text = "201";
@@ -277,7 +328,8 @@ namespace GrasscutterTools.Modern
                 fields["Amount"].Input.Text = "1600";
                 ShenCheck(!fields.ContainsKey("Level"), "hide unsupported item level");
                 MakeCommand();
-                ShenCheck(form.CommandText == "give @100000001 201 1600" && calls == baseline, "item targets Shen without sending");
+                ShenCheck(form.CommandText == "give @100000001 201 1600" && calls == baseline,
+                    $"item targets Shen without sending ({form.CommandText}, calls {calls}/{baseline})");
                 ShenCheck(await form.InvokePreview() && calls == baseline + 1, "send item via shared dock");
                 QueueSelection();
                 Search();
@@ -328,6 +380,101 @@ namespace GrasscutterTools.Modern
                 ShenCheck(!timerTarget() && calls == afterReconnect && !DockBar.PrepareUnsent.IsEnabled,
                     "old delayed actions and unsent requests cannot resume even for the same Open-Shen UID");
                 ShenCheck(!await form.InvokePreview() && calls == afterReconnect, "reconnect requires fresh selection");
+                ShenCheck(discoveries == 2 && Capabilities.WeaponUpgrades && Capabilities.AvatarSkills &&
+                    Capabilities.CustomArtifacts, "all available operations discovered after reconnect");
+                connections.CloseTool();
+                CheckShenArtifactEditor();
+                ShowLoadout(new Loadout { AvatarId = 1033, IncludeAvatar = false });
+                ShenCheck(loadoutEditor.Generate.IsEnabled, "recommended gear can be granted exactly: " +
+                    loadoutEditor.BasicHint.Text + " / " + loadoutEditor.Status.Text);
+                if (loadoutEditor.ReviewView.Visibility != Visibility.Visible)
+                    loadoutEditor.Generate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                loadoutEditor.Generate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var exact = form.CommandText.Split('|').Select(line => line.Trim()).ToArray();
+                ShenCheck(exact.Length == 6 && exact[0] == "give @100000001 15507 1 level=90 refinement=5" &&
+                    exact.Skip(1).All(line => line.StartsWith("artifact give @100000001 ") &&
+                        line.Contains(" level=20 main=") && line.Contains(" sub=")) &&
+                    form.PreviewOrigin?.Native == true && calls == afterReconnect,
+                    "the same selection uses all available stats after reconnect");
+                foreach (var line in exact) gear.Enqueue(line);
+                ShenCheck(await form.InvokePreview() && gear.IsEmpty && calls == afterReconnect + 6,
+                    "exact gear sent once per selected item");
+                int afterLoadout = calls;
+                var library = await CommunityBuilds.Bundled.Value;
+                int validSets = 0, exactGcSets = 0;
+                foreach (var preset in library.Sets)
+                {
+                    var plan = new Loadout { AvatarId = preset.Avatar, IncludeAvatar = false, Pieces = preset.Pieces };
+                    var beforeGrant = plan.Commands();
+                    if (preset.Pieces.All(p => Loadout.DeliveryNote(p) == null)) exactGcSets++;
+                    var prepared = plan.ShenCommands(ShenUid, Capabilities, out var problem);
+                    ShenCheck(plan.Commands().SequenceEqual(beforeGrant), "preserve bundled build " + preset.Name);
+                    ShenCheck(prepared.Length == preset.Pieces.Count || prepared.Length == 0 && problem != null,
+                        "validate the complete set or explain the offending piece: " + preset.Name);
+                    if (prepared.Length == 0) continue;
+                    validSets++;
+                    foreach (var piece in preset.Pieces)
+                    {
+                        var part = new Loadout { AvatarId = preset.Avatar, IncludeAvatar = false, Pieces = new() { piece } };
+                        var line = part.ShenCommands(ShenUid, Capabilities, out _).Single();
+                        ShenCheck(prepared.Contains(line), "unchanged when selected alone: " + preset.Name);
+                    }
+                }
+                Console.WriteLine($"GC bundled sets without random fill or level caps: {exactGcSets}/{library.Sets.Count}");
+                ShenCheck(validSets >= 439 && exactGcSets >= 438, "bundled preset coverage");
+                Console.WriteLine($"Open-Shen exact bundled sets: {validSets}/{library.Sets.Count} passed preflight");
+                form.NavigateTo<Pages.PageGiveWeapon>();
+                Filter.Text = "15507";
+                Results.SelectedItem = Results.Items.OfType<Entry>().First(it => it.Key == "Weapon/15507");
+                fields["Amount"].Input.Text = "1";
+                fields["Level"].Input.Text = "90";
+                fields["Refine"].Input.Text = "5";
+                MakeCommand();
+                const string bow = "give @100000001 15507 1 level=90 refinement=5";
+                ShenCheck(form.CommandText == bow && calls == afterLoadout, "upgraded weapon preview");
+                gear.Enqueue(bow);
+                ShenCheck(await form.InvokePreview() && gear.IsEmpty, "upgraded weapon delivery");
+
+                form.NavigateTo<Pages.PageAvatar>();
+                Filter.Text = "1033";
+                Results.SelectedItem = Results.Items.OfType<Entry>().First(it => it.Key == "Avatar/1033");
+                fields["Level"].Input.Text = "70";
+                fields["Constellation"].Input.Text = "4";
+                fields["Skill"].Input.Text = "9";
+                var only = Parameters.Children.OfType<CheckBox>().Single(c => Equals(c.Content, UiText.Catalog.OwnedSkillsOnly));
+                only.IsChecked = true;
+                only.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                ShenCheck(fields["Skill"].Min == 1 && fields["Skill"].Input.Text == "9" &&
+                    !fields["Level"].Input.IsEnabled && !fields["Constellation"].Input.IsEnabled,
+                    "talents only skips level and constellation and requires a positive skill level");
+                only.IsChecked = false;
+                only.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                ShenCheck(fields["Skill"].Min == 0 && fields["Skill"].Input.Text == "9" &&
+                    fields["Level"].Input.IsEnabled && fields["Level"].Input.Text == "70" &&
+                    fields["Constellation"].Input.Text == "4", "restore the new avatar settings");
+                only.IsChecked = true;
+                only.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                MakeCommand();
+                const string skill = "avatar skill @100000001 10000033 9 9 9";
+                ShenCheck(form.CommandText == skill && !fields["Level"].Input.IsEnabled, "existing avatar skips grant");
+                gear.Enqueue(skill);
+                ShenCheck(await form.InvokePreview() && gear.IsEmpty && calls == afterLoadout + 2, "native skills only");
+
+                form.NavigateTo<Pages.PageOpenCommand>();
+                connections.Disconnect.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await connections.Submit(false);
+                ShenCheck(discoveries == 3 && Capabilities.WeaponUpgrades &&
+                    !Capabilities.CustomArtifacts && !Capabilities.AvatarSkills && !await form.InvokePreview(),
+                    "partial permissions never inherit capabilities or a previous login's preview");
+                connections.CloseTool();
+                connections.Disconnect.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await connections.Submit(false);
+                ShenCheck(discoveries == 4 && IsShen && Capabilities.Features == ShenFeatures.None,
+                    "permission refusal leaves a basic connection");
+                connections.CloseTool();
+                await CheckShenQuickGrants(() => Volatile.Read(ref calls), gear);
+                catalogVisits.Clear();
+                foreach (var visit in visits) catalogVisits.Add(visit.Key, visit.Value);
                 form.CommandQueue.Clear();
                 foreach (var draft in earlierQueue) form.CommandQueue.Add(draft);
                 form.MergedQueueText = earlierLink;
@@ -337,6 +484,100 @@ namespace GrasscutterTools.Modern
             }
             finally { await server.ShutdownAsync(); }
             Console.WriteLine("Open-Shen RPC and WPF checks passed.");
+        }
+
+        private async Task CheckShenQuickGrants(Func<int> requests,
+            System.Collections.Concurrent.ConcurrentQueue<string> expected)
+        {
+            int baseline = requests();
+            var inputs = catalogInputs.ToArray();
+            void Click() => Generate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            async Task CheckDelivery(string command, int sent)
+            {
+                bool Delivered() => DockBar.Results.Items.Count == 1 &&
+                    DockBar.Results.Items[0] is ExecutionReceipt receipt && receipt.Command == command &&
+                    receipt.Reply == "OK" && !receipt.NeedsReview;
+                for (int i = 0; i < 200 && !Delivered(); ++i) await Task.Delay(20);
+                ShenCheck(Delivered() && expected.IsEmpty && requests() == baseline + sent,
+                    $"one successful quick delivery for {command}, RPCs {requests() - baseline}/{sent}");
+            }
+
+            try
+            {
+                ShenCheck(!AutoExecute && expected.IsEmpty, "quick actions start disabled");
+                DockBar.Close.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                catalogVisits.Remove(nameof(Pages.PageGiveItem));
+                form.NavigateTo<Pages.PageGiveItem>();
+                Filter.Text = "#201";
+                fields["Amount"].Input.Text = "11";
+                Click();
+                const string preview = "give @100000001 201 11";
+                ShenCheck(form.CommandText == preview && requests() == baseline, "default button prepares only");
+
+                SetQuickActions(true);
+                Filter.Text = "#202";
+                Results.SelectedIndex = -1;
+                Results.SelectedIndex = 0;
+                fields["Amount"].Input.Text = "17";
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                ShenCheck(AutoExecute && selectedEntry?.Key == "Item/202" && form.CommandText == preview &&
+                    requests() == baseline && actionGuidance.Text.Contains("100000001"),
+                    "enabling, selecting and changing the amount cannot grant items");
+
+                // Change only the active target between press and release, keeping the
+                // same client, catalog, item and input so no unrelated guard can mask it.
+                var stale = CaptureCatalogAction(selectedEntry, true);
+                var profile = connections.Active;
+                var uid = profile.Uid;
+                try
+                {
+                    profile.Uid = 100000002;
+                    stale();
+                }
+                finally { profile.Uid = uid; }
+                ShenCheck(form.CommandText == preview && requests() == baseline, "changed UID cancels the pending gesture");
+
+                const string item = "give @100000001 202 17";
+                expected.Enqueue(item);
+                int started = Environment.TickCount;
+                Click();
+                Click();
+                await CheckDelivery(item, 1);
+                // Also test a repeated click after the reply when the loopback
+                // round trip fits inside the user's configured double-click time.
+                if (unchecked((uint)(Environment.TickCount - started)) < System.Windows.Forms.SystemInformation.DoubleClickTime / 2)
+                    Click();
+
+                // Invoke the same deferred callback as the second mouse release.
+                fields["Amount"].Input.Text = "18";
+                const string row = "give @100000001 202 18";
+                expected.Enqueue(row);
+                var activate = CaptureCatalogAction(selectedEntry, true);
+                activate();
+                activate();
+                await CheckDelivery(row, 2);
+                ShenCheck(DockBar.LastAction.Visibility == Visibility.Visible &&
+                    DockBar.ActionBar.Visibility == Visibility.Collapsed, "collapse a confirmed quick action");
+                ShenCheck(!await form.InvokePreview() && DockBar.ActionBar.Visibility == Visibility.Visible &&
+                    requests() == baseline + 2, "F5 reveals a folded action without sending it again");
+
+                fields["Amount"].Input.Text = "19";
+                var pending = CaptureCatalogAction(selectedEntry, true);
+                SetQuickActions(false);
+                pending();
+                ShenCheck(!AutoExecute && form.CommandText == row, "disabling cancels deferred quick actions");
+                Click();
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);
+                ShenCheck(form.CommandText == "give @100000001 202 19" && requests() == baseline + 2,
+                    "disabled quick actions return to preview without an RPC");
+            }
+            finally
+            {
+                SetQuickActions(false);
+                form.NavigateTo<Pages.PageOpenCommand>();
+                catalogInputs.Clear();
+                foreach (var input in inputs) catalogInputs.Add(input.Key, input.Value);
+            }
         }
     }
 }

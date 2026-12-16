@@ -33,7 +33,7 @@ namespace GrasscutterTools.Modern
         private static int Group(BasePage p) => p switch
         {
             PageHome => -1,
-            PageGiveItem or PageAvatar or PageGiveWeapon or PageGiveArtifact or PageSetProp => 0,
+            PageGiveItem or PageAvatar or PageTeams or PageGiveWeapon or PageGiveArtifact or PageSetProp => 0,
             PageScene or PageLandmarks or PageSceneTag or PageWeather or PageSpawn or PageQuest or PageAchievement => 1,
             PageOpenCommand or PageProxy => 2,
             PageCustomCommands or PageHotKey or PageTasks => 3,
@@ -77,6 +77,7 @@ namespace GrasscutterTools.Modern
             Resources["Subtle"] = Paint(night ? "#B6C5D6" : Pick("#536783", "#4F6E64", "#745361"));
             Resources["Selection"] = Paint(night ? Pick("#405576", "#2E5A4D", "#674850") : Pick("#F8EBD3", "#D3EEE2", "#FBE1CA"));
             Resources["WarningText"] = Paint(night ? "#FFB5AA" : "#A43229");
+            Resources["PortraitOutline"] = Paint(night ? "#86C7FF" : "#205398");
             Resources["Accent"] = Paint(night ? "#F2CD8F" : Pick("#365E98", "#15775F", "#A15039"));
             if (string.IsNullOrEmpty(Settings.Default.CoverPath)) Cover.Background = SceneBrush(Scene);
         }
@@ -91,15 +92,28 @@ namespace GrasscutterTools.Modern
         {
             if (OnConnectionPage && connections?.InTool == true) { connections.CloseTool(); return; }
             if (DismissSignIn()) return;
+            if (current is PageTeams && teamStudio?.CloseOverlay() == true) return;
             if (current == null && CatalogView.IsVisible && EditorSlot.Content is LoadoutPicker or LoadoutStudio)
             {
                 EnterLoadout(EditorSlot.Content);
                 return;
             }
-            if (InLoadout && EditorSlot.Content is LoadoutPicker && loadoutEditor != null)
+            if (InLoadout && EditorSlot.Content is LoadoutStudio)
             {
-                EnterLoadout(loadoutEditor);
-                return;
+                if (loadoutFromPicker)
+                {
+                    PickLoadoutCharacter();
+                    return;
+                }
+                if (loadoutSearch != null)
+                {
+                    // Do not suspend the editor again when returning to the search results.
+                    EditorSlot.Content = null;
+                    ShowSearch(loadoutSearch);
+                    loadoutSearch = null;
+                    return;
+                }
+                // Character pages already have a history entry with their filters and scroll position.
             }
             if (current != null && visits.Count > 0) visits.RemoveAt(visits.Count - 1);
             form.SelectPage(visits.LastOrDefault() ?? form.Home);
@@ -313,6 +327,7 @@ namespace GrasscutterTools.Modern
             PageSetProp => "Item/104003",
             PageSpawn => "Monster/20010301",
             PageScene => "Item/108",
+            PageTeams => "Avatar/1005",
             PageLandmarks => "Item/109",
             PageSceneTag => "Item/117",
             PageQuest => "Item/150",

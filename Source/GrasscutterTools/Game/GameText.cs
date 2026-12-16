@@ -30,6 +30,7 @@ namespace GrasscutterTools.Game
 
         internal string ReadEquipmentBuilds() => ReadEntry("Resources/CharacterBuilder/foxievi-7.1.json");
         internal string ReadBuilds() => ReadEntry("Resources/CharacterBuilder/builds.json");
+        internal string ReadTeams() => ReadEntry("Resources/Teams.json");
 
         private string ReadEntry(string path)
         {

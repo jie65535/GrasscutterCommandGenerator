@@ -57,12 +57,17 @@
     </UserControl.Resources>
     <DockPanel>
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
-            <Button x:Name="ChangeAvatar" DockPanel.Dock="Right" Padding="12,6" Margin="10,0,0,0" Background="{DynamicResource Card}" Foreground="{DynamicResource Accent}" IsEnabled="False"/>
             <Button x:Name="QuickTab" Padding="12,7" Margin="0,0,4,0"/>
             <Button x:Name="DetailTab" Padding="12,7" Margin="0,0,4,0"/>
             <Button x:Name="ReviewTab" Padding="12,7" IsEnabled="False"/>
             <TextBlock x:Name="ModeHint" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center"
                        Margin="16,0,0,0" TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <DockPanel DockPanel.Dock="Top">
+            <Button x:Name="SkipIncompatible" DockPanel.Dock="Right" Padding="10,5" Margin="10,0,0,9"
+                    Background="{DynamicResource Selection}" Visibility="Collapsed"/>
+            <TextBlock x:Name="BasicHint" Margin="2,0,2,9" TextWrapping="Wrap" FontSize="13"
+                       VerticalAlignment="Center" Foreground="{DynamicResource Accent}" Visibility="Collapsed"/>
         </DockPanel>
         <DockPanel x:Name="SavedBar" DockPanel.Dock="Top" Margin="0,0,0,12" Visibility="Collapsed">
             <Button DockPanel.Dock="Right" x:Name="Delete" Background="{DynamicResource Card}" Margin="8,0,0,0"/>
@@ -120,6 +125,14 @@
                             <CheckBox Style="{StaticResource PickGear}" x:Name="GivePieces" DockPanel.Dock="Right" VerticalAlignment="Center" Padding="0"/>
                             <TextBlock x:Name="QuickPiecesTitle" FontSize="15" FontWeight="SemiBold" TextWrapping="Wrap"/>
                         </DockPanel>
+                        <Button x:Name="ReviewPieces" Visibility="Collapsed" HorizontalContentAlignment="Stretch"
+                                Background="{DynamicResource Paper}" Padding="9,7">
+                            <DockPanel>
+                                <TextBlock DockPanel.Dock="Right" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets"
+                                           FontSize="11" Margin="8,0,0,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="BasicPieces" TextWrapping="Wrap" FontSize="13"/>
+                            </DockPanel>
+                        </Button>
                         <StackPanel x:Name="PieceStrip"/>
                         <TextBlock x:Name="QuickStats" Margin="2,12,0,0" TextWrapping="Wrap" FontSize="13" Foreground="{DynamicResource Subtle}"/>
                     </StackPanel>
@@ -127,7 +140,7 @@
             </Border>
             <Border Grid.Column="1" Style="{DynamicResource Sheet}" Margin="6,0,0,0">
                 <DockPanel>
-                    <TextBlock x:Name="ChooseSet" DockPanel.Dock="Top" FontWeight="SemiBold" FontSize="17" Margin="2,0,0,12"/>
+                    <TextBlock x:Name="ChooseSet" DockPanel.Dock="Top" FontWeight="SemiBold" FontSize="17" Margin="2,0,0,12" TextWrapping="Wrap"/>
                     <Grid>
                         <ListBox x:Name="Choices" ScrollViewer.HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
                             <ListBox.ItemContainerStyle>
@@ -218,6 +231,7 @@
                             <StackPanel Margin="4,0"><TextBlock x:Name="WeaponLevelLabel" Style="{StaticResource Caption}"/><ComboBox x:Name="WeaponLevel"/></StackPanel>
                             <StackPanel Margin="4,0"><TextBlock x:Name="RefineLabel" Style="{StaticResource Caption}"/><ComboBox x:Name="Refinement"/></StackPanel>
                         </UniformGrid>
+                        <TextBlock x:Name="BasicWeaponHint" Style="{StaticResource Caption}" Visibility="Collapsed" Margin="0,5,0,0"/>
                     </StackPanel>
                 </ScrollViewer>
             </Border>
@@ -267,6 +281,14 @@
                 <ScrollViewer x:Name="ReviewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="0,0,4,0">
                         <StackPanel x:Name="ReviewRows"/>
+                        <Expander x:Name="ArtifactGroup" Visibility="Collapsed" Margin="0,0,0,6"
+                                  Foreground="{DynamicResource Ink}" HorizontalContentAlignment="Stretch">
+                            <Expander.Header>
+                                <TextBlock x:Name="ArtifactGroupLabel" TextWrapping="Wrap" Margin="5,6,0,6"
+                                           FontWeight="SemiBold" Foreground="{DynamicResource Ink}"/>
+                            </Expander.Header>
+                            <StackPanel x:Name="ArtifactRows" Margin="0,4,0,0"/>
+                        </Expander>
                         <Expander Margin="2,6,2,2">
                             <Expander.Header>
                                 <TextBlock Text="{Binding Text, ElementName=PreviewLabel}" Foreground="{DynamicResource Subtle}"/>

@@ -2,17 +2,16 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Input;
+using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using GrasscutterTools.Game;
 using GrasscutterTools.Utils;
-using Strings = GrasscutterTools.Properties.Resources;
 
 namespace GrasscutterTools.Modern
 {
@@ -21,9 +20,9 @@ namespace GrasscutterTools.Modern
         private sealed class Character
         {
             public int Id { get; set; }
-            public string State { get; set; }
             public string Name => GameData.Avatars[Id];
             public string IconKey => "Avatar/" + Id;
+            public BitmapImage ElementIcon => BuiltInImages.ElementForAvatar(Id);
             public BitmapImage Fallback { get; set; }
             public string Stars => int.TryParse(GameData.AvatarColors[Id], out int stars) && stars is > 0 and <= 5
                 ? new string('★', stars) : "";
@@ -31,7 +30,10 @@ namespace GrasscutterTools.Modern
         }
 
         private readonly Character[] entries;
-        private int current;
+        private Character[] matches;
+        private int columns;
+        internal int MatchCount => matches.Length;
+        internal int FirstMatch => matches.FirstOrDefault()?.Id ?? 0;
         internal event Action<int> Selected;
         internal event Action Cancelled;
 
@@ -41,7 +43,13 @@ namespace GrasscutterTools.Modern
         {
             InitializeComponent();
             StudioIcon.Attach(this);
-            Characters.SizeChanged += (_, _) => Characters.Tag = Math.Max(1, Math.Min(5, (int)(Characters.ActualWidth / 242)));
+            Characters.SizeChanged += (_, _) =>
+            {
+                int next = Math.Max(1, Math.Min(5, (int)(Characters.ActualWidth / 242)));
+                if (columns == next || Characters.ActualWidth <= 0) return;
+                columns = next;
+                ShowRows();
+            };
             Heading.Text = UiText.Builds.ChooseACharacter;
             TextField.SetHint(Query, Localization.LocalizationService.WorkbenchText("Filter"));
             NoResults.Text = Localization.LocalizationService.WorkbenchText("NoResults");
@@ -53,68 +61,96 @@ namespace GrasscutterTools.Modern
             Filter();
             Loaded += (_, _) => Query.Focus();
             Query.TextChanged += (_, _) => Filter();
-            Resume.Click += (_, _) => Cancelled?.Invoke();
-            RowActivation.Bind(Characters, () =>
+            AvatarFacetBar.Changed += Filter;
+            Clear.Content = UiText.Common.ClearFilters;
+            Clear.Click += (_, _) =>
             {
-                if (Characters.SelectedItem is Character item) Accept(item);
-            });
-            PreviewKeyDown += (_, e) =>
-            {
-                if (e.Key == Key.Escape) Cancelled?.Invoke();
-                else if (e.Key == Key.Enter && Characters.SelectedItem is Character selected && !Resume.IsKeyboardFocused)
-                    Accept(selected);
-                else if (Query.IsKeyboardFocused && Characters.Items.Count > 0 && e.Key is Key.Up or Key.Down)
-                {
-                    int next = Characters.SelectedIndex + (e.Key == Key.Up ? -1 : 1);
-                    Characters.SelectedIndex = Math.Max(0, Math.Min(next, Characters.Items.Count - 1));
-                    Characters.ScrollIntoView(Characters.SelectedItem);
-                }
-                else return;
-                e.Handled = true;
+                AvatarFacetBar.Restore(default);
+                if (Query.Text.Length == 0) Filter();
+                else Query.Clear();
+                Query.Focus();
             };
-        }
-
-        internal void ShowDrafts(LoadoutStudio editor)
-        {
-            current = editor?.CharacterId ?? 0;
-            Resume.Visibility = current == 0 ? Visibility.Collapsed : Visibility.Visible;
-            if (current != 0)
-            {
-                Resume.Content = new TextBlock
-                {
-                    Text = "←  " + GameData.Avatars[current],
-                    TextTrimming = TextTrimming.CharacterEllipsis, ToolTip = GameData.Avatars[current]
-                };
-                Resume.ToolTip = UiText.Builds.BackToLoadoutEsc;
-            }
-            var previous = editor == null ? new HashSet<int>() : new HashSet<int>(editor.DraftIds);
-            foreach (var item in entries)
-                item.State = item.Id == current ? UiText.Builds.Current
-                    : previous.Contains(item.Id) ? UiText.Builds.Draft : null;
-            if (Query.Text.Length > 0) Query.Clear();
-            else Filter();
+            PreviewKeyDown += Navigate;
         }
 
         private void Filter()
         {
             var query = Query.Text.Trim().ToLower();
+            if (query.Length == 8 && int.TryParse(query, out int full)) query = QuickCommands.AvatarCatalogId(full).ToString();
             bool initials = Encoding.Default.CodePage == 936 && query.Any(c => c is >= 'a' and <= 'z');
-            var matches = query.Length == 0 ? entries.OrderByDescending(c => c.Id == current)
-                    .ThenByDescending(c => c.State != null).ToArray() :
-                entries.Where(c => c.Id.ToString().Contains(query) || UIUtil.Contains(c.Name, query, initials))
+            var filtered = entries.Where(c => AvatarFacetBar.Matches(c.Id));
+            matches = query.Length == 0 ? filtered.ToArray() :
+                filtered.Where(c => c.Id.ToString().Contains(query) || UIUtil.Contains(c.Name, query, initials))
                     .OrderByDescending(c => c.Id.ToString() == query || string.Equals(c.Name, query, StringComparison.CurrentCultureIgnoreCase))
                     .ToArray();
-            Characters.ItemsSource = matches;
             Total.Text = matches.Length + " / " + entries.Length;
-            NoResults.Visibility = matches.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
-            if (matches.Length == 0) return;
-            Characters.SelectedIndex = 0;
-            Characters.ScrollIntoView(matches[0]);
+            Empty.Visibility = matches.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
+            ShowRows();
+            if (Characters.Items.Count != 0) Characters.ScrollIntoView(Characters.Items[0]);
         }
 
-        private void Accept(Character item)
+        // A flat UniformGrid measures every portrait. Let the virtualizing list recycle whole rows.
+        private void ShowRows()
         {
-            Selected?.Invoke(item.Id);
+            if (columns == 0) return;
+            Characters.ItemsSource = Enumerable.Range(0, (matches.Length + columns - 1) / columns)
+                .Select(row => new { Columns = columns, Cells = matches.Skip(row * columns).Take(columns).ToArray() })
+                .ToArray();
+        }
+
+        private void Pick(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button { DataContext: Character item } && matches.Contains(item)) Selected?.Invoke(item.Id);
+        }
+
+        private void Navigate(object sender, KeyEventArgs e)
+        {
+            if (Keyboard.Modifiers != ModifierKeys.None) return;
+            if (e.Key == Key.Escape)
+            {
+                e.Handled = true;
+                Cancelled?.Invoke();
+                return;
+            }
+            if (matches.Length == 0 || columns == 0) return;
+            if (Query.IsKeyboardFocused)
+            {
+                if (e.Key == Key.Enter) Selected?.Invoke(matches[0].Id);
+                else if (e.Key == Key.Down) FocusCard(0);
+                else return;
+            }
+            else if (Keyboard.FocusedElement is Button { DataContext: Character item })
+            {
+                int index = Array.IndexOf(matches, item);
+                int next = e.Key switch
+                {
+                    Key.Up => index - columns, Key.Down => index + columns,
+                    Key.Left => index - 1, Key.Right => index + 1,
+                    Key.Home => 0, Key.End => matches.Length - 1,
+                    _ => -1
+                };
+                if (next < 0 && e.Key == Key.Up) Query.Focus();
+                else if (next >= 0) FocusCard(Math.Min(next, matches.Length - 1));
+                else return;
+            }
+            else return;
+            e.Handled = true;
+        }
+
+        private void FocusCard(int index)
+        {
+            int row = index / columns;
+            Characters.ScrollIntoView(Characters.Items[row]);
+            Characters.UpdateLayout();
+            if (Characters.ItemContainerGenerator.ContainerFromIndex(row) is DependencyObject root) FocusCell(root);
+
+            bool FocusCell(DependencyObject node)
+            {
+                if (node is Button button && button.DataContext == matches[index]) return button.Focus();
+                for (int i = 0; i < VisualTreeHelper.GetChildrenCount(node); i++)
+                    if (FocusCell(VisualTreeHelper.GetChild(node, i))) return true;
+                return false;
+            }
         }
     }
 }

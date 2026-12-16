@@ -163,6 +163,9 @@ namespace GrasscutterTools.Modern
                 {
                     Text = UiText.Settings.SoftwareUpdate, VerticalAlignment = VerticalAlignment.Center
                 }, mode));
+                body.Children.Add(PreferenceToggle("QuickActions", UiText.Settings.QuickActions,
+                    () => Properties.Settings.Default.QuickActions, SetQuickActions));
+                body.Children.Add(PreferenceNote(UiText.Settings.QuickActionsHint));
                 body.Children.Add(PreferenceToggle("AutoCopy", AutoCopyDescription, () => form.AutoCopy, value =>
                 {
                     form.AutoCopy = value;

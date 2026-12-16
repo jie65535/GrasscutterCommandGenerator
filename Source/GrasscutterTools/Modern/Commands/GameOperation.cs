@@ -15,7 +15,8 @@ namespace GrasscutterTools.Modern
 {
     internal enum OperationKind
     {
-        Item, Weapon, Avatar, Scene, Teleport, Dungeon, Cutscene, QuestAdd, QuestFinish, QuestBoth, Heal, Weather
+        Item, Weapon, Artifact, Avatar, AvatarSkills, Scene, Teleport, Dungeon, Cutscene, QuestAdd, QuestFinish, QuestBoth, Heal, Weather,
+        TeamAdd, TeamReplace, TeamRemove, TeamSet, TeamRemoveLast
     }
 
     /// <summary>
@@ -28,12 +29,14 @@ namespace GrasscutterTools.Modern
         internal int Id, Count = 1, Level = 1, Refinement = 1, Constellation, Skill;
         internal string[] Coordinates;
         internal int? Map;
+        internal int TeamSlot;
+        internal int[] TeamMembers;
 
         /// <summary>Builds the ordered command lines for the selected server and recipient.</summary>
         /// <returns>An empty array when the target cannot represent the requested action.</returns>
         internal string[] Build(OperationTarget target)
         {
-            if (target.Family == ServerFamily.OpenShen) return ShenActions.Build(this, target.PlayerUid);
+            if (target.Capabilities.NativeOnly) return ShenActions.Build(this, target.PlayerUid, target.Capabilities);
             if (!target.UsesOpenCommand) return Array.Empty<string>();
             var lines = new List<string>();
             void Emit(string command, string args = "") => lines.Add(target.WithTarget($"{command} {args}"));
@@ -47,6 +50,17 @@ namespace GrasscutterTools.Modern
                     break;
                 case OperationKind.Avatar:
                     QuickCommands.Avatar(Emit, Id, Level, Constellation, Skill);
+                    break;
+                case OperationKind.TeamAdd:
+                case OperationKind.TeamReplace when TeamSlot > 0:
+                    int avatar = TeamActions.FullId(Id);
+                    if (avatar != 0) Emit("/team", Kind == OperationKind.TeamAdd ? $"add {avatar}" : $"set {TeamSlot} {avatar}");
+                    break;
+                case OperationKind.TeamRemove when TeamSlot > 0:
+                    Emit("/team", $"remove {TeamSlot}");
+                    break;
+                case OperationKind.TeamRemoveLast:
+                    Emit("/team", "remove last");
                     break;
                 case OperationKind.Scene:
                     if (target.HasSceneCommand) Emit("/scene", Id.ToString());
@@ -78,14 +92,15 @@ namespace GrasscutterTools.Modern
     {
         internal ServerFamily Family => connections?.Connected == true && connections.Active != null
             ? connections.Active.Family : form.ConnectedHttpFamily;
-        internal bool IsShen => Family == ServerFamily.OpenShen;
+        internal ServerCapabilities Capabilities => ActiveShen?.Capabilities ?? ServerCapabilities.For(Family);
+        internal bool IsShen => Capabilities.NativeOnly;
         internal uint ShenUid => IsShen ? connections.Active.Uid : 0;
         internal ShenClient ActiveShen => connections?.ActiveShen;
         internal object CurrentSession => (object)ActiveShen ?? (Common.OC?.CanInvoke == true ? Common.OC : null);
 
         internal void PrepareAction(GameOperation action)
         {
-            var target = IsShen ? new OperationTarget(Family, ShenUid) : FormMain.OpenCommandTarget(Family);
+            var target = IsShen ? new OperationTarget(Family, ShenUid, capabilities: Capabilities) : FormMain.OpenCommandTarget(Family);
             var lines = action.Build(target);
             if (lines.Length == 0)
             {
@@ -95,13 +110,27 @@ namespace GrasscutterTools.Modern
             form.PrepareLines(lines, CurrentSession);
         }
 
+        internal void PrepareShenArtifact(ArtifactBuild piece)
+        {
+            var session = ActiveShen;
+            if (session == null || !session.Capabilities.CustomArtifacts)
+            {
+                Notify(UnsupportedAction);
+                return;
+            }
+            var line = ShenArtifacts.Artifact(piece, ShenUid, out var error);
+            if (string.IsNullOrEmpty(line)) Notify(error ?? UnsupportedAction);
+            else form.PrepareLines(new[] { line }, session);
+        }
+
         private void UpdateServerHint()
         {
+            RefreshAutomationCapabilities();
             string hint = !IsShen ? null : current switch
             {
                 PageHotKey or PageTasks or PageCustomCommands =>
                     UiText.Catalog.LocalEditingOnlyUseTheAdminPanel,
-                PageGiveArtifact or PageManagement or PageSetProp or PageSpawn or PageSceneTag or PageMail =>
+                PageManagement or PageSetProp or PageSpawn or PageSceneTag or PageMail =>
                     UiText.Catalog.YouCanBrowseOrEditHereThis,
                 _ => null
             };

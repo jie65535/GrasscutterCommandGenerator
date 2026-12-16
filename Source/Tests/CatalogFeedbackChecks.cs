@@ -18,6 +18,7 @@ namespace GrasscutterTools.Modern
     {
         internal async Task RunCatalogFeedbackChecks()
         {
+            await CheckCatalogReturns();
             static void Check(bool ok, string name)
             {
                 if (!ok) throw new InvalidOperationException(name);
@@ -183,6 +184,100 @@ namespace GrasscutterTools.Modern
                 form.CommandQueue.Count == previousQueue, "Do not restore an old batch or revoke mode on another visit");
             await System.Windows.Threading.Dispatcher.Yield(DispatcherPriority.Loaded);
             Console.WriteLine("Catalog feedback checks passed");
+        }
+
+        private async Task CheckCatalogReturns()
+        {
+            static void Check(bool ok, string detail)
+            {
+                if (!ok) throw new InvalidOperationException("Catalog restore: " + detail);
+            }
+
+            var items = form.Pages[nameof(PageGiveItem)];
+            var weaponsPage = form.Pages[nameof(PageGiveWeapon)];
+            var avatars = form.Pages[nameof(PageAvatar)];
+            var visits = catalogVisits.ToArray();
+            var inputs = catalogInputs.ToArray();
+            var oldQuality = weaponQuality;
+            bool configured = catalogPrefs.Views.TryGetValue(items.Name, out bool oldMode);
+            string command = form.CommandText;
+            int queueSize = form.CommandQueue.Count;
+            try
+            {
+                form.SelectPage(form.Home);
+                catalogVisits.Clear();
+                catalogInputs.Clear();
+                weaponQuality = 0;
+                foreach (bool grid in new[] { false, true })
+                {
+                    catalogPrefs.Views[items.Name] = grid;
+                    form.SelectPage(items);
+                    Filter.Clear();
+                    FilterResults();
+                    await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                    var view = grid ? cards : Results;
+                    var selected = selectedEntry;
+                    var viewport = Viewport(view);
+                    viewport.ScrollToVerticalOffset(23);
+                    await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                    double offset = viewport.VerticalOffset;
+                    Check(offset > 0 && selected == selectedEntry, "scroll independently of selection");
+                    fields["Amount"].Input.Text = "863";
+                    ((Expander)fields["Level"].Input.Tag).IsExpanded = true;
+                    form.SelectPage(avatars);
+                    form.SelectPage(items);
+                    form.SelectPage(weaponsPage);
+                    form.SelectPage(items);
+                    await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                    Check(selectedEntry == selected && useCards == grid && Math.Abs(Viewport(view).VerticalOffset - offset) < 1,
+                        $"rapid page changes, grid {grid}, offset {offset} -> {Viewport(view).VerticalOffset}");
+                    Check(fields["Amount"].Input.Text == "863" && ((Expander)fields["Level"].Input.Tag).IsExpanded,
+                        "item input and expanded level");
+
+                    form.SelectPage(avatars);
+                    form.SelectPage(items);
+                    Filter.Text = "202";
+                    await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                    Check(selectedEntry?.Key == "Item/202" && Viewport(view).VerticalOffset == 0,
+                        "a new query supersedes the pending scroll");
+                    form.SelectPage(form.Home);
+                }
+
+                form.SelectPage(weaponsPage);
+                Filter.Text = "11509";
+                fields["Level"].Input.Text = "72";
+                fields["Refine"].Input.Text = "3";
+                form.SelectPage(avatars);
+                Filter.Text = "1002";
+                fields["Level"].Input.Text = "81";
+                fields["Constellation"].Input.Text = "4";
+                var level = fields["Level"].Input;
+                RefreshIndexedResults();
+                Check(fields["Level"].Input == level && selectedEntry?.Key == "Avatar/1002",
+                    "index refresh keeps the active form");
+                Filter.Text = "1003";
+                Check(selectedEntry?.Key == "Avatar/1003" && fields["Level"].Input.Text != "81",
+                    "another avatar does not inherit the previous level");
+                Filter.Text = "1002";
+                form.SelectPage(weaponsPage);
+                Check(Filter.Text == "11509" && fields["Level"].Input.Text == "72" && fields["Refine"].Input.Text == "3",
+                    "weapon query and upgrades");
+                form.SelectPage(avatars);
+                Check(Filter.Text == "1002" && fields["Level"].Input.Text == "81" && fields["Constellation"].Input.Text == "4",
+                    "avatar query and constellation");
+                Check(form.CommandText == command && form.CommandQueue.Count == queueSize, "navigation never prepares an action");
+            }
+            finally
+            {
+                form.SelectPage(form.Home);
+                if (configured) catalogPrefs.Views[items.Name] = oldMode;
+                else catalogPrefs.Views.Remove(items.Name);
+                catalogVisits.Clear();
+                foreach (var visit in visits) catalogVisits.Add(visit.Key, visit.Value);
+                catalogInputs.Clear();
+                foreach (var input in inputs) catalogInputs.Add(input.Key, input.Value);
+                weaponQuality = oldQuality;
+            }
         }
     }
 }

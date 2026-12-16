@@ -67,6 +67,8 @@ namespace GrasscutterTools.Modern
         private readonly List<(int Index, CommandDraft Draft)> removed = new();
         private readonly HashSet<CommandDraft> observed = new();
         private bool watching, adding, editing, busy;
+        private CommandOrigin acknowledged;
+        public string ReviewLast => UiText.Commands.ReviewDetails;
         public event PropertyChangedEventHandler PropertyChanged;
         public Visibility CommandVisibility => VisibleIf(editing);
         public Visibility SummaryVisibility => VisibleIf(!editing);
@@ -113,6 +115,7 @@ namespace GrasscutterTools.Modern
             PreviewAction.ToolTip = UiText.Commands.ReviewDetails;
             PreviewAction.Click += (_, _) => Toggle(Panel.Preview);
             WriteCommand.Content = UiText.Commands.EditCommands;
+            LastAction.Click += (_, _) => RevealLastAction();
             EditRaw.Click += StartEditing;
             RunText.Text = form.RunLabel;
             Auto.IsChecked = form.AutoCopy;
@@ -248,12 +251,43 @@ namespace GrasscutterTools.Modern
         }
 
         private ServerFamily PreviewSyntax => form.PreviewOrigin?.Syntax ?? ServerFamily.Grasscutter;
+        private bool Folded => acknowledged != null && acknowledged == form.PreviewOrigin && form.AutoExecute &&
+            !editing && acknowledged.Matches(form.CurrentSession);
+
+        // A transport reply can contain an error. Fold only an explicit OK for every
+        // step, and never replace another preview prepared while this one was in flight.
+        internal void QuickReply(CommandOrigin source)
+        {
+            if (form.PreviewOrigin != source || busy || active != Panel.None || editing ||
+                Receipts.Rows.Length == 0 || Receipts.Rows.Any(row => row.NeedsReview ||
+                    !string.Equals(row.Reply?.Trim(), "OK", StringComparison.OrdinalIgnoreCase))) return;
+            acknowledged = source;
+            ResetStatus();
+            if (Folded) Motion.Enter(LastAction, 3);
+        }
+
+        private void RevealLastAction()
+        {
+            acknowledged = null;
+            ResetStatus();
+            FocusInput();
+        }
+
+        internal void PreviewChanged()
+        {
+            acknowledged = null;
+            ResetStatus();
+        }
+
         internal void ResetStatus()
         {
             notice.Stop();
             var text = Command.Text;
             bool empty = string.IsNullOrWhiteSpace(text);
-            ActionBar.Visibility = VisibleIf(editing || !empty);
+            bool folded = Folded;
+            if (!folded) acknowledged = null;
+            LastAction.Visibility = VisibleIf(folded);
+            ActionBar.Visibility = VisibleIf(!folded && (editing || !empty));
             WriteCommand.Visibility = VisibleIf(!editing && empty);
             Auto.Visibility = CommandVisibility;
             CopyButton.Visibility = CommandVisibility;
@@ -281,7 +315,8 @@ namespace GrasscutterTools.Modern
                 Status.ToolTip = Status.Text = pendingMessage;
                 return;
             }
-            Status.Text = blocked != null ? blocked :
+            Status.Text = folded ? labels.Reply + "   ·   " + (summary ?? UiText.Commands.Replied) :
+                blocked != null ? blocked :
                 active == Panel.Permission && !editing && CommandReceipts.Matches(text, Receipts.Input)
                     ? UiText.Commands.ActionKeptRetryAfterAuthorization
                 : editing ? (empty ? form.KeyTips : CommandPreview.Describe(text, labels, PreviewSyntax))
@@ -410,6 +445,12 @@ namespace GrasscutterTools.Modern
 
         internal bool CanInvokeCurrent()
         {
+            // F5 must not silently repeat an action hidden behind the receipt.
+            if (Folded)
+            {
+                RevealLastAction();
+                return false;
+            }
             // Recheck against the actual input even when F5 comes from outside WPF.
             // A manually edited input is independent of the queue. Undoing that edit
             // restores the warning if it brings the old merged text back.

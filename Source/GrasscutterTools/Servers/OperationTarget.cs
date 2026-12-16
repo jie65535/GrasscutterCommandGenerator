@@ -17,12 +17,15 @@ namespace GrasscutterTools.Servers
         internal ServerFamily Family { get; }
         internal uint PlayerUid { get; }
         internal decimal? ConsoleUid { get; }
-        internal bool UsesOpenCommand => Family is ServerFamily.Grasscutter or ServerFamily.LunaGC;
-        internal bool HasSceneCommand => Family == ServerFamily.LunaGC;
+        internal ServerCapabilities Capabilities { get; }
+        internal bool UsesOpenCommand => Capabilities.UsesOpenCommand;
+        internal bool HasSceneCommand => Capabilities.SceneCommand;
 
-        internal OperationTarget(ServerFamily family, uint playerUid, decimal? consoleUid = null)
+        internal OperationTarget(ServerFamily family, uint playerUid, decimal? consoleUid = null,
+            ServerCapabilities? capabilities = null)
         {
             Family = family;
+            Capabilities = ServerCapabilities.For(family, capabilities?.Features ?? ShenFeatures.None);
             PlayerUid = playerUid;
             ConsoleUid = playerUid == 0 && family != ServerFamily.OpenShen ? consoleUid : null;
         }

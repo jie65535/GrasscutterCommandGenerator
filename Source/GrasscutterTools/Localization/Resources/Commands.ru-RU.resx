@@ -135,4 +135,6 @@
   <data name="FinishBeforeSwitching" xml:space="preserve"><value>Дождитесь завершения операции перед сменой интерфейса.</value></data>
   <data name="CheckBeforeRetry" xml:space="preserve"><value>Результат не подтверждён. Сначала проверьте его в игре.</value></data>
   <data name="RepeatUnconfirmedAction" xml:space="preserve"><value>Предыдущее действие могло выполниться. Повторить его?</value></data>
+  <data name="ReplaceEntireTeam" xml:space="preserve"><value>Заменить весь отряд</value></data>
+  <data name="ReplaceTeamSlot" xml:space="preserve"><value>Заменить персонажа в ячейке {0} на {1}</value></data>
 </root>

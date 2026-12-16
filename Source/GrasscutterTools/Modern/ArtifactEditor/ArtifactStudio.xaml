@@ -23,6 +23,8 @@
                 BorderBrush="{DynamicResource Line}" BorderThickness="1">
             <DockPanel>
                 <StackPanel DockPanel.Dock="Bottom" Margin="14,8,14,14">
+                    <TextBlock x:Name="BasicNotice" Visibility="Collapsed" TextWrapping="Wrap" FontSize="13"
+                               Margin="1,0,1,7" Foreground="{DynamicResource Accent}"/>
                     <TextBlock x:Name="NextStep" FontSize="13" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"
                                Margin="1,0,1,7" AutomationProperties.LiveSetting="Polite"/>
                     <Button x:Name="Generate" FontWeight="SemiBold" Foreground="#25344D" Background="#F1D49A" MinHeight="38"/>
@@ -88,7 +90,7 @@
                             <TextBlock x:Name="StarsLabel" Style="{StaticResource Section}"/>
                             <UniformGrid x:Name="Stars" Columns="5" Height="36"/>
                         </StackPanel>
-                        <StackPanel Grid.Column="1">
+                        <StackPanel Grid.Column="1" x:Name="LevelControls">
                             <TextBlock x:Name="LevelLabel" Style="{StaticResource Section}"/>
                             <DockPanel Height="36">
                                 <Button x:Name="MaxLevel" Content="MAX" FontSize="11" Padding="6,2" DockPanel.Dock="Right" Background="{DynamicResource Paper}" Margin="4,0,0,0"/>
@@ -98,7 +100,15 @@
                             </DockPanel>
                         </StackPanel>
                     </Grid>
-                    <DockPanel Margin="0,8,0,4">
+                    <CheckBox x:Name="RandomArtifact" Visibility="Collapsed" Margin="0,12,0,6">
+                        <TextBlock x:Name="RandomArtifactLabel" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <Button x:Name="PickInitial" Visibility="Collapsed" Margin="0,6,0,0" MinHeight="36"
+                            Background="{DynamicResource Paper}" HorizontalContentAlignment="Stretch"/>
+                    <CheckBox x:Name="EditPreset" Visibility="Collapsed" Margin="0,12,0,6">
+                        <TextBlock x:Name="EditPresetLabel" TextWrapping="Wrap"/>
+                    </CheckBox>
+                    <DockPanel x:Name="MainControls" Margin="0,8,0,4">
                         <Button x:Name="Clear" DockPanel.Dock="Right" FontSize="12" Padding="7,4"/>
                         <TextBlock x:Name="MainLabel" Style="{StaticResource Section}" Margin="2,0,0,0"/>
                     </DockPanel>

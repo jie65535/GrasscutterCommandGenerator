@@ -25,6 +25,7 @@ namespace GrasscutterTools.Modern
             public string Command { get; set; }
             public string Star { get; set; }
             public LibraryLabels Labels { get; set; }
+            public Visibility Actions { get; set; }
         }
 
         private readonly PageCustomCommands page;
@@ -36,6 +37,15 @@ namespace GrasscutterTools.Modern
         private Entry[] entries;
         private string original;
         private bool starred;
+        private bool usesOpenCommand = true;
+
+        internal void SetAutomationEnabled(bool enabled)
+        {
+            if (usesOpenCommand == enabled) return;
+            usesOpenCommand = enabled;
+            Pull.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
+            Reload();
+        }
 
         internal CommandLibrary(PageCustomCommands page, FormMain form)
         {
@@ -55,12 +65,12 @@ namespace GrasscutterTools.Modern
                 else if (e.Key == Key.Enter && Cards.Items.Count > 0)
                 {
                     e.Handled = true;
-                    page.SetCommand(((Entry)Cards.Items[0]).Command);
+                    OpenEntry((Entry)Cards.Items[0]);
                 }
             };
             Create.Click += (_, _) => ShowEditor(null);
             Save.Click += (_, _) => SaveDraft();
-            Pull.Click += (_, _) => Draft.Text = form.CommandText;
+            Pull.Click += (_, _) => { if (usesOpenCommand) Draft.Text = form.CommandText; };
             Delete.Click += (_, _) =>
             {
                 if (original == null || !page.RemoveEntry(original)) return;
@@ -95,6 +105,7 @@ namespace GrasscutterTools.Modern
             entries = page.LibraryEntries.Select(item => new Entry
             {
                 Name = item.Name, Command = item.Command, Labels = labels,
+                Actions = usesOpenCommand ? Visibility.Visible : Visibility.Collapsed,
                 Star = favorites.Contains(item.Name) ? "★" : "☆"
             }).ToArray();
             Filter();
@@ -136,10 +147,17 @@ namespace GrasscutterTools.Modern
             catch (ExternalException ex) { Status.Text = ex.Message; }
         }
 
-        private void Generate(object sender, RoutedEventArgs e) => page.SetCommand(Read(sender).Command);
+        private void OpenEntry(Entry entry)
+        {
+            if (usesOpenCommand) page.SetCommand(entry.Command);
+            else ShowEditor(entry);
+        }
+
+        private void Generate(object sender, RoutedEventArgs e) => OpenEntry(Read(sender));
 
         private void Enqueue(object sender, RoutedEventArgs e)
         {
+            if (!usesOpenCommand) return;
             foreach (string part in Read(sender).Command.Split('|'))
                 if (!string.IsNullOrWhiteSpace(part)) form.CommandQueue.Add(new CommandDraft { Text = part.Trim() });
             Status.Text = $"{labels.Queue}   ·   {form.CommandQueue.Count}";
@@ -147,6 +165,7 @@ namespace GrasscutterTools.Modern
 
         private void HotKey(object sender, RoutedEventArgs e)
         {
+            if (!usesOpenCommand) return;
             var entry = Read(sender);
             form.CommandText = entry.Command;
             form.NavigateTo<PageHotKey>()?.AddNewHotKey(entry.Name);
@@ -158,7 +177,7 @@ namespace GrasscutterTools.Modern
         {
             original = entry?.Name;
             Label.Text = original ?? "";
-            Draft.Text = entry?.Command ?? form.CommandText;
+            Draft.Text = entry?.Command ?? (usesOpenCommand ? form.CommandText : "");
             EditorTitle.Child = PageEditor.CardHeading(entry == null ? labels.CreateTitle : labels.Edit);
             Delete.Visibility = entry == null ? Visibility.Collapsed : Visibility.Visible;
             Browser.Visibility = Visibility.Collapsed;

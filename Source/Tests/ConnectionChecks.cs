@@ -411,6 +411,23 @@ namespace GrasscutterTools.Modern
                     Settings.Default.IsIncludeUID = true;
                     Settings.Default.Uid = 67890;
                     form.AutoCopy = false;
+                    SetQuickActions(true);
+                    try
+                    {
+                        remote.SetCommandBatch(new[] { "/give 202 x4 lv1" });
+                        Check(!server.Pending(), "ordinary previews stay manual even with quick actions enabled");
+                        QuickAction(() => { });
+                        Check(!server.Pending(), "invalid input never invokes the preceding preview");
+                        var fromButton = ReplyOnce(server, 200, "command", "fixture-player", "OK");
+                        QuickAction(() => remote.SetCommandBatch(new[] { "/give 202 x5 lv1" }));
+                        Check(await Task.WhenAny(fromButton, Task.Delay(3000)) == fromButton &&
+                            await fromButton == "give 202 x5 lv1", "explicit action uses authenticated GC player");
+                        for (int i = 0; i < 100 && DockBar.Results.Items[0] is ExecutionReceipt { Reply: null }; i++)
+                            await Task.Delay(20);
+                        Check(DockBar.Results.Items[0] is ExecutionReceipt { Reply: "OK" } && !server.Pending(),
+                            "the new action ran once and returned a receipt");
+                    }
+                    finally { SetQuickActions(false); }
                     var offline = CommandOrigin.Generated(null, new[] { "/give 201 @67890" });
                     Check(!offline.Matches(Common.OC) &&
                         !CommandOrigin.Combine(new[] { offline, CommandOrigin.Bind(Common.OC) }).Matches(Common.OC),

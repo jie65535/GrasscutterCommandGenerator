@@ -21,6 +21,7 @@ using System;
 using System.Linq;
 using System.Windows.Forms;
 
+using GrasscutterTools.Core.Operations;
 using GrasscutterTools.Game;
 using GrasscutterTools.Properties;
 using GrasscutterTools.Utils;
@@ -99,22 +100,19 @@ namespace GrasscutterTools.Pages
         }
 
         /// <summary>
-        /// 元素参数
-        /// </summary>
-        private readonly string[] Elements = { "white", "fire", "water", "wind", "ice", "rock", "electro", "grass" };
-
-        /// <summary>
         /// 切换元素下拉框选中项改变时触发
         /// </summary>
         private void CmbSwitchElement_SelectedIndexChanged(object sender, EventArgs e)
         {
-            SetTravellerElement(CmbSwitchElement.SelectedIndex);
+            int index = CmbSwitchElement.SelectedIndex;
+            if (index >= 0 && index < TravelerElements.ClassicOrder.Count)
+                SetTravellerElement(TravelerElements.ClassicOrder[index].Element);
         }
 
-        internal void SetTravellerElement(int index)
+        internal void SetTravellerElement(AvatarElement element)
         {
-            if (index < 0 || index >= Elements.Length) return;
-            SetCommand("/se", Elements[index]);
+            string argument = TravelerElements.ClassicOrder.FirstOrDefault(item => item.Element == element).Argument;
+            if (argument != null) SetCommand("/se", argument);
         }
 
         #endregion -- 切换主角元素 --

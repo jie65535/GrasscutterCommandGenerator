@@ -9,7 +9,7 @@ using System.Runtime.CompilerServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-
+using GrasscutterTools.Servers;
 
 namespace GrasscutterTools.Modern
 {
@@ -22,9 +22,11 @@ namespace GrasscutterTools.Modern
         private readonly string host;
         private IShenTransport transport;
         private bool disposed;
+        private volatile ShenFeatures features;
 
         internal Uri Endpoint { get; }
         internal string Region { get; }
+        internal ServerCapabilities Capabilities => ServerCapabilities.For(ServerFamily.OpenShen, features);
 
         internal ShenClient(string endpoint, string token, string region = "", string caFile = null)
         {
@@ -63,6 +65,24 @@ namespace GrasscutterTools.Modern
         internal Task<string> ProbeAsync(CancellationToken cancellationToken = default) =>
             Request("ListServers", 0, null, cancellationToken);
 
+        internal async Task DiscoverAsync(CancellationToken cancellationToken)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            ShenFeatures detected;
+            try
+            {
+                detected = await Request((channel, ct) => channel.ListCommandsAsync(Region, ct), cancellationToken)
+                    .ConfigureAwait(false);
+            }
+            catch (Exception ex) when (ex is not OperationCanceledException && ex is not ObjectDisposedException)
+            {
+                // Older servers or restricted tokens can still use the original actions.
+                detected = ShenFeatures.None;
+            }
+            cancellationToken.ThrowIfCancellationRequested();
+            features = detected;
+        }
+
         internal Task<string> PlayerStatusAsync(uint uid, CancellationToken cancellationToken = default) =>
             Request("GetPlayerStatus", uid != 0 ? uid : throw new ArgumentOutOfRangeException(nameof(uid)), null, cancellationToken);
 
@@ -73,7 +93,10 @@ namespace GrasscutterTools.Modern
             return Request("RunCommand", uid, command, cancellationToken);
         }
 
-        private async Task<string> Request(string method, uint uid, string line, CancellationToken cancellationToken)
+        private Task<string> Request(string method, uint uid, string line, CancellationToken cancellationToken) =>
+            Request((channel, ct) => channel.CallAsync(method, Region, uid, line, ct), cancellationToken);
+
+        private async Task<T> Request<T>(Func<IShenTransport, CancellationToken, Task<T>> invoke, CancellationToken cancellationToken)
         {
             CancellationTokenSource request;
             lock (gate)
@@ -89,7 +112,7 @@ namespace GrasscutterTools.Modern
                     ShenRuntime.EnsureLoaded();
                     ct.ThrowIfCancellationRequested();
                     var channel = GetTransport(ct);
-                    return await channel.CallAsync(method, Region, uid, line, ct).ConfigureAwait(false);
+                    return await invoke(channel, ct).ConfigureAwait(false);
                 }, ct).ConfigureAwait(false);
             }
         }
@@ -120,5 +143,6 @@ namespace GrasscutterTools.Modern
     internal interface IShenTransport
     {
         Task<string> CallAsync(string method, string region, uint uid, string line, CancellationToken cancellationToken);
+        Task<ShenFeatures> ListCommandsAsync(string region, CancellationToken cancellationToken);
     }
 }

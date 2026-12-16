@@ -1,0 +1,140 @@
+<!-- Grasscutter Tools
+     SPDX-License-Identifier: AGPL-3.0-or-later -->
+<UserControl x:Class="GrasscutterTools.Modern.TeamPicker" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:GrasscutterTools.Modern"
+             UseLayoutRounding="True" FontSize="14" FontFamily="Segoe UI, Microsoft YaHei UI"
+             Foreground="{DynamicResource Ink}" Background="{DynamicResource Paper}">
+    <UserControl.Resources>
+        <Style TargetType="RadioButton">
+            <Setter Property="Width" Value="36"/>
+            <Setter Property="Height" Value="36"/>
+            <Setter Property="Margin" Value="2,0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="FocusVisualStyle" Value="{DynamicResource TeamFocus}"/>
+            <Setter Property="KeyboardNavigation.AcceptsReturn" Value="True"/>
+            <Setter Property="IsTabStop" Value="False"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Grid RenderTransformOrigin=".5,.5" local:Motion.Pressed="{TemplateBinding IsPressed}">
+                            <Border x:Name="Frame" Background="{DynamicResource Paper}" CornerRadius="9" BorderThickness="2">
+                                <ContentPresenter/>
+                            </Border>
+                            <local:SelectionMark x:Name="Mark" Width="16" Height="16" Margin="0,-4,-3,0" Visibility="Collapsed"/>
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource Subtle}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter Property="IsTabStop" Value="True"/>
+                                <Setter TargetName="Frame" Property="BorderBrush" Value="{DynamicResource PortraitOutline}"/>
+                                <Setter TargetName="Frame" Property="Background" Value="{DynamicResource Selection}"/>
+                                <Setter TargetName="Mark" Property="Visibility" Value="Visible"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <LinearGradientBrush x:Key="Gold" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#996542"/>
+            <GradientStop Offset="1" Color="#F6CD89"/>
+        </LinearGradientBrush>
+        <LinearGradientBrush x:Key="Violet" StartPoint="0,0" EndPoint="1,1">
+            <GradientStop Offset="0" Color="#786199"/>
+            <GradientStop Offset="1" Color="#D1AFE9"/>
+        </LinearGradientBrush>
+        <DataTemplate x:Key="Portrait">
+            <Button Style="{DynamicResource TeamPortrait}" ToolTip="{Binding Hint}"
+                    AutomationProperties.Name="{Binding Name}" Click="Pick">
+                <StackPanel>
+                    <Border x:Name="Tint" Height="76" Background="{StaticResource Violet}" CornerRadius="7">
+                        <Grid>
+                            <local:StudioIcon IconKey="{Binding IconKey}" Stretch="Uniform"/>
+                            <Border Height="21" Width="21" Background="#BC1A2941" CornerRadius="11"
+                                    Visibility="{Binding Badge}" Margin="3" VerticalAlignment="Top" HorizontalAlignment="Left">
+                                <Image Source="{Binding Element}" RenderOptions.BitmapScalingMode="HighQuality" Margin="1"/>
+                            </Border>
+                            <Border VerticalAlignment="Bottom" CornerRadius="0,0,7,7">
+                                <Border.Background>
+                                    <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                        <GradientStop Offset="0" Color="#00121C37"/>
+                                        <GradientStop Offset="1" Color="#D9121C37"/>
+                                    </LinearGradientBrush>
+                                </Border.Background>
+                                <TextBlock Text="{Binding Stars}" FontSize="12" Margin="0,6,0,1" TextAlignment="Center"
+                                           Foreground="#FFE3A3"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" TextAlignment="Center"
+                               FontSize="13" FontWeight="SemiBold" Margin="2,3,2,2"/>
+                </StackPanel>
+            </Button>
+            <DataTemplate.Triggers>
+                <DataTrigger Binding="{Binding FiveStar}" Value="True">
+                    <Setter TargetName="Tint" Property="Background" Value="{StaticResource Gold}"/>
+                </DataTrigger>
+            </DataTemplate.Triggers>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Border Background="{DynamicResource Card}" CornerRadius="12" Padding="10">
+        <DockPanel>
+            <Grid DockPanel.Dock="Top" Margin="2,0,2,7">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*" MaxWidth="260"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="1.4*"/>
+                </Grid.ColumnDefinitions>
+                <Button x:Name="Cancel" Padding="9,3" Margin="0,0,10,0" Background="{DynamicResource Paper}"/>
+                <TextBlock x:Name="Heading" Grid.Column="1" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                           FontWeight="SemiBold" FontSize="16" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+                <StackPanel x:Name="Roster" Grid.Column="2" Orientation="Horizontal" Margin="7,0,10,0"/>
+                <Grid Grid.Column="3" Height="36">
+                    <TextBox x:Name="Query" local:TextField.Clearable="True" Padding="32,4,7,4"/>
+                    <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center"
+                               Margin="11,0" IsHitTestVisible="False" Foreground="{DynamicResource Subtle}"/>
+                </Grid>
+            </Grid>
+            <local:AvatarFilters x:Name="AvatarFacetBar" DockPanel.Dock="Top" Margin="1,0,1,5"/>
+            <Grid>
+                <ListBox x:Name="Characters" Background="Transparent" Foreground="{DynamicResource Ink}"
+                         BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                         ScrollViewer.CanContentScroll="True" VirtualizingPanel.VirtualizationMode="Recycling"
+                         VirtualizingPanel.ScrollUnit="Pixel" VirtualizingPanel.CacheLength="0.5"
+                         IsTabStop="False" IsTextSearchEnabled="False">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Focusable" Value="False"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem"><ContentPresenter/></ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                    <ListBox.ItemTemplate>
+                        <DataTemplate>
+                            <ItemsControl ItemsSource="{Binding Cells}" ItemTemplate="{StaticResource Portrait}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <UniformGrid Rows="1" Columns="{Binding Columns}"/>
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                            </ItemsControl>
+                        </DataTemplate>
+                    </ListBox.ItemTemplate>
+                </ListBox>
+                <StackPanel x:Name="Empty" HorizontalAlignment="Center" VerticalAlignment="Center" Visibility="Collapsed">
+                    <TextBlock x:Name="NoResults" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
+                    <Button x:Name="Clear" Background="{DynamicResource Paper}" HorizontalAlignment="Center" Margin="0,8,0,0"/>
+                </StackPanel>
+            </Grid>
+        </DockPanel>
+    </Border>
+</UserControl>

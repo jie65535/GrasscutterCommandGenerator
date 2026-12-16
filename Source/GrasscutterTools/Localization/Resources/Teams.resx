@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>队伍</value></data>
+  <data name="Mine" xml:space="preserve"><value>我的队伍</value></data>
+  <data name="Recommended" xml:space="preserve"><value>推荐队伍</value></data>
+  <data name="New" xml:space="preserve"><value>自由编队</value></data>
+  <data name="NewName" xml:space="preserve"><value>未命名队伍</value></data>
+  <data name="ContinueEditing" xml:space="preserve"><value>继续编辑</value></data>
+  <data name="Search" xml:space="preserve"><value>搜索队名或角色</value></data>
+  <data name="NoSaved" xml:space="preserve"><value>保存的队伍会显示在这里。</value></data>
+  <data name="NoMatch" xml:space="preserve"><value>没有找到匹配的队伍</value></data>
+  <data name="PickMember" xml:space="preserve"><value>选择队员</value></data>
+  <data name="ReplaceMember" xml:space="preserve"><value>替换{0}</value></data>
+  <data name="First" xml:space="preserve"><value>首发</value></data>
+  <data name="SetFirst" xml:space="preserve"><value>设为首发</value></data>
+  <data name="Add" xml:space="preserve"><value>添加角色</value></data>
+  <data name="AddFifth" xml:space="preserve"><value>添加第 5 人</value></data>
+  <data name="Change" xml:space="preserve"><value>换人</value></data>
+  <data name="Remove" xml:space="preserve"><value>移出方案</value></data>
+  <data name="Drag" xml:space="preserve"><value>拖动头像调整顺序</value></data>
+  <data name="Undo" xml:space="preserve"><value>撤销</value></data>
+  <data name="Save" xml:space="preserve"><value>保存队伍</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>另存为</value></data>
+  <data name="SaveTitle" xml:space="preserve"><value>保存队伍</value></data>
+  <data name="NameHint" xml:space="preserve"><value>队伍名称</value></data>
+  <data name="DefaultName" xml:space="preserve"><value>{0}的队伍</value></data>
+  <data name="Cancel" xml:space="preserve"><value>取消</value></data>
+  <data name="Delete" xml:space="preserve"><value>删除</value></data>
+  <data name="DeleteTitle" xml:space="preserve"><value>删除「{0}」？</value></data>
+  <data name="DeleteHint" xml:space="preserve"><value>仅删除保存的方案，游戏内队伍不受影响。</value></data>
+  <data name="Saved" xml:space="preserve"><value>队伍已保存</value></data>
+  <data name="Deleted" xml:space="preserve"><value>已删除保存的方案</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>已有同名队伍，请换个名字。</value></data>
+  <data name="Invalid" xml:space="preserve"><value>请填写队伍名称并选择至少一名角色。</value></data>
+  <data name="SaveError" xml:space="preserve"><value>无法保存，请检查文件是否可写。</value></data>
+  <data name="ReadError" xml:space="preserve"><value>无法读取队伍文件，原文件已保留。</value></data>
+  <data name="FileChanged" xml:space="preserve"><value>队伍文件已变更，请重新打开工具后再试。</value></data>
+  <data name="Hidden" xml:space="preserve"><value>部分队伍包含未知角色，已保留在本地。</value></data>
+  <data name="Empty" xml:space="preserve"><value>先选一位角色，或从推荐队伍开始。</value></data>
+  <data name="Suggestions" xml:space="preserve"><value>可替换为</value></data>
+  <data name="Local" xml:space="preserve"><value>编辑只影响本地方案</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>当前连接未提供编队操作，可在本地保存方案。</value></data>
+  <data name="Play" xml:space="preserve"><value>让{0}加入游戏队伍</value></data>
+  <data name="Leave" xml:space="preserve"><value>只移出队员</value></data>
+  <data name="Apply" xml:space="preserve"><value>替换整队</value></data>
+  <data name="ReplaceAll" xml:space="preserve"><value>用这 {0} 人替换游戏中的整队？</value></data>
+  <data name="Replaced" xml:space="preserve"><value>其他队员会离队，请确认已拥有所选角色。</value></data>
+  <data name="Slot" xml:space="preserve"><value>第 {0} 位</value></data>
+  <data name="Next" xml:space="preserve"><value>队尾</value></data>
+  <data name="ReplaceSlot" xml:space="preserve"><value>{0}替换第 {1} 位</value></data>
+  <data name="RemoveSlot" xml:space="preserve"><value>移出第 {0} 位</value></data>
+  <data name="SlotHint" xml:space="preserve"><value>选要替换的位置，或加到队尾。</value></data>
+  <data name="More" xml:space="preserve"><value>其他位置</value></data>
+  <data name="Confirm" xml:space="preserve"><value>确认</value></data>
+  <data name="Prepare" xml:space="preserve"><value>准备操作</value></data>
+  <data name="Changed" xml:space="preserve"><value>连接或目标已改变，请重新确认。</value></data>
+  <data name="Game" xml:space="preserve"><value>游戏中的队伍</value></data>
+  <data name="TeamLead" xml:space="preserve"><value>{0}首发</value></data>
+  <data name="Count" xml:space="preserve"><value>{0} 人</value></data>
+  <data name="JoinEnd" xml:space="preserve"><value>{0}加入队尾</value></data>
+  <data name="ReplaceHint" xml:space="preserve"><value>只换这一位，其他队员不变。</value></data>
+  <data name="AppendHint" xml:space="preserve"><value>队伍有空位时可加入队尾。</value></data>
+  <data name="LeaveTitle" xml:space="preserve"><value>从游戏队伍移出队员</value></data>
+  <data name="LeaveHint" xml:space="preserve"><value>选择游戏里要移出的位置。</value></data>
+  <data name="Keep" xml:space="preserve"><value>角色仍会保留，队伍至少留一人。</value></data>
+  <data name="RemoveLast" xml:space="preserve"><value>移出最后一位</value></data>
+  <data name="Last" xml:space="preserve"><value>最后一位</value></data>
+  <data name="Back" xml:space="preserve"><value>返回方案</value></data>
+  <data name="Roster" xml:space="preserve"><value>配队方案</value></data>
+  <data name="ChooseSlot" xml:space="preserve"><value>请选择位置</value></data>
+  <data name="EmptyGame" xml:space="preserve"><value>先在上方添加角色。</value></data>
+  <data name="SetParty" xml:space="preserve"><value>用这 {0} 人替换整队</value></data>
+</root>

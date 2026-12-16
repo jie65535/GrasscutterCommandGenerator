@@ -126,6 +126,7 @@ namespace GrasscutterTools.Modern
             Add("search", RunSpawnSearchChecks);
             Sync("preview", RunTeleportPreviewChecks);
             Sync("preview", RunShenActionChecks);
+            Sync("preview", RunShenDiscoveryChecks);
             Sync("preview", RunShenPreviewChecks);
             Sync("preview", RunAvatarIdChecks);
             Add("controls", RunNavigationChecks);
@@ -146,6 +147,10 @@ namespace GrasscutterTools.Modern
             Add("motion", RunMotionChecks);
             Add("controls", RunInteractionChecks);
             Add("catalog", RunCatalogFeedbackChecks);
+            Add("catalog", CheckAvatarFilters);
+            Sync("storage", CheckTeamData);
+            Sync("preview", CheckTeamCommands);
+            Add("pages", CheckTeamStudio);
             Add("server", RunVerificationWaitChecks);
             Add("motion", RunChoiceMotionChecks);
             Add("motion", RunScrollTrackChecks);

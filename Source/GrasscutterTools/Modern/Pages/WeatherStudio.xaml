@@ -93,8 +93,14 @@
                     CornerRadius="14" BorderThickness="1" Padding="13" Margin="7,0,0,0">
                 <DockPanel>
                     <Grid DockPanel.Dock="Top" Margin="0,0,0,8" Height="37">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
                         <TextBox x:Name="Search" local:TextField.Clearable="True" Padding="32,4,7,4" Background="{DynamicResource Paper}"/>
                         <TextBlock Text="&#xE721;" FontFamily="Segoe MDL2 Assets" Margin="12,0" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center" IsHitTestVisible="False"/>
+                        <Button x:Name="ApplyWeather" Grid.Column="1" Margin="8,0,0,0" Padding="11,4"
+                                IsEnabled="False" Style="{DynamicResource PrimaryAction}"/>
                     </Grid>
                     <DockPanel DockPanel.Dock="Bottom" Margin="6,8,6,0">
                         <TextBlock x:Name="MatchCount" DockPanel.Dock="Right" Foreground="{DynamicResource Subtle}" FontSize="12"/>

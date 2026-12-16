@@ -20,7 +20,8 @@ namespace GrasscutterTools.Modern
             Margin = new Thickness(10), Visibility = Visibility.Collapsed
         };
         private readonly Button retrySearch = new() { HorizontalAlignment = HorizontalAlignment.Center, Margin = new Thickness(0,12,0,0) };
-        private bool CanBroaden => scope != 0 || subgroup != null || category == nameof(PageGiveWeapon) && weaponQuality != 0;
+        private bool CanBroaden => scope != 0 || subgroup != null || HasAvatarFilters ||
+            category == nameof(PageGiveWeapon) && weaponQuality != 0;
 
         private void SetupEmptyResults(Grid host)
         {
@@ -35,6 +36,7 @@ namespace GrasscutterTools.Modern
                 {
                     scope = 0;
                     subgroup = null;
+                    if (HasAvatarFilters) avatarFilters.Restore(default);
                     if (category == nameof(PageGiveWeapon) && weaponQuality != 0)
                     {
                         weaponQuality = 0;
@@ -59,7 +61,7 @@ namespace GrasscutterTools.Modern
             if (!empty) return;
 
             bool hasQuery = !string.IsNullOrWhiteSpace(Filter.Text);
-            catalogEmpty.Text = !hasQuery && subgroup == null ? scope switch
+            catalogEmpty.Text = !hasQuery && subgroup == null && !HasAvatarFilters ? scope switch
             {
                 1 => UiText.Catalog.SelectOnAnEntryToSaveIt,
                 2 => UiText.Catalog.YourRecentlyUsedEntriesWillAppearHere,

@@ -28,7 +28,10 @@ namespace GrasscutterTools.Modern
         {
             var body = SectionCard(0, title);
             var heading = (DockPanel)body.Children[0];
-            var reset = ActionButton(actions[clear].Title(), clear.PerformClick);
+            var reset = ActionButton(actions[clear].Title(), () =>
+            {
+                if (UsesOpenCommand && actions[clear].Ready()) clear.PerformClick();
+            });
             reset.SetResourceReference(Control.ForegroundProperty, "WarningText");
             reset.Background = System.Windows.Media.Brushes.Transparent;
             reset.MinHeight = 26;
@@ -38,7 +41,7 @@ namespace GrasscutterTools.Modern
             AutomationProperties.SetAutomationId(reset, clear.Name);
             DockPanel.SetDock(reset, Dock.Right);
             heading.Children.Insert(0, reset);
-            bindings.Add(() => reset.IsEnabled = clear.Enabled && actions[clear].Ready());
+            bindings.Add(() => reset.IsEnabled = UsesOpenCommand && clear.Enabled && actions[clear].Ready());
 
             var (player, access) = FieldPair(body);
             void Field(StackPanel parent, F.Control source, string label)
@@ -114,7 +117,7 @@ namespace GrasscutterTools.Modern
                     : UiText.Player.NewAccountName,
                     deleting ? "DeleteAccountName" : "TxtAccountUserName");
                 if (!deleting) AddRows(body, new[] { Row(specifyUid, uid) });
-                bool Ready() => body.Visibility == Visibility.Visible && !string.IsNullOrWhiteSpace(name.Text) &&
+                bool Ready() => UsesOpenCommand && body.Visibility == Visibility.Visible && !string.IsNullOrWhiteSpace(name.Text) &&
                     (deleting || !specifyUid.Checked || uid.Value > 0);
                 var action = ActionButton(deleting ? remove : create, () =>
                 {

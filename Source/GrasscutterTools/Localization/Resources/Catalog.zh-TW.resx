@@ -51,7 +51,12 @@
   <data name="GrantAchievement" xml:space="preserve"><value>達成成就</value></data>
   <data name="Grid" xml:space="preserve"><value>網格</value></data>
   <data name="Hidden" xml:space="preserve"><value>篩選外</value></data>
-  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>按初始等級和精煉發放</value></data>
+  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>武器以 1 級、精煉 1 階發放，請在遊戲內強化和精煉。</value></data>
+  <data name="DirectItemOnly" xml:space="preserve"><value>物品直接放入背包，無法在角色身邊產生掉落物。</value></data>
+  <data name="UseEquipmentOrCharacterPage" xml:space="preserve"><value>請前往對應的角色、武器或聖遺物頁面發放。</value></data>
+  <data name="GiveBasicArtifact" xml:space="preserve"><value>發放 +0 聖遺物</value></data>
+  <data name="BasicArtifactNotice" xml:space="preserve"><value>Open-Shen 按所選套裝、部位和星級發放。詞條由伺服器產生，預設中的等級和詞條不會傳送。</value></data>
+  <data name="EditLocalStats" xml:space="preserve"><value>在本機編輯預設的等級和詞條</value></data>
   <data name="ItemSaved" xml:space="preserve"><value>物品紀錄已儲存</value></data>
   <data name="KeepQueryAndSearchAll" xml:space="preserve"><value>保留關鍵字，搜尋全部分類</value></data>
   <data name="KeepSearchAndClearFilters" xml:space="preserve"><value>保留關鍵字，取消篩選</value></data>
@@ -61,7 +66,7 @@
   <data name="MarkOnlyAsCompleteThisMaySkip" xml:space="preserve"><value>僅標記 {0} 完成，可能跳過這段劇情。</value></data>
   <data name="MarkQuestAsComplete" xml:space="preserve"><value>標記任務完成</value></data>
   <data name="NameIDPinyinOrTool" xml:space="preserve"><value>名稱、ID、拼音或功能</value></data>
-  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>僅新增角色。已擁有時停止，等級與命座分步設定。</value></data>
+  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>僅新增角色。已擁有時停止，天賦等級需在遊戲內提升。</value></data>
   <data name="NoCreaturesOrSceneObjectsFoundTry" xml:space="preserve"><value>沒有符合的生物或場景物件。試試部分名稱或完整編號。</value></data>
   <data name="Object" xml:space="preserve"><value>場景物件</value></data>
   <data name="OneOfEachItemWillNotBe" xml:space="preserve"><value>不會自動為每種物品保留一件。</value></data>
@@ -127,4 +132,30 @@
   <data name="FullAvatarID" xml:space="preserve"><value>完整角色編號</value></data>
   <data name="NoExactID" xml:space="preserve"><value>沒有完全相同的編號</value></data>
   <data name="SelectPartialID" xml:space="preserve"><value>這些結果只符合部分數字。請選取需要的項目，或繼續輸入編號。</value></data>
+  <data name="ArtifactInvalidPiece" xml:space="preserve"><value>請重新選擇聖遺物，編號與套裝、部位或星級不符。</value></data>
+  <data name="ArtifactLevelRange" xml:space="preserve"><value>{0} 星聖遺物可選等級為 +0 至 +{1}。</value></data>
+  <data name="ArtifactChooseMain" xml:space="preserve"><value>請為這個部位選擇可用的主屬性。</value></data>
+  <data name="ArtifactWrongTier" xml:space="preserve"><value>請更換副屬性 {0}，選擇 {1} 星聖遺物可用的數值。</value></data>
+  <data name="ArtifactStatConflict" xml:space="preserve"><value>主屬性已是「{0}」，請更換同名副屬性。</value></data>
+  <data name="ArtifactRollBudget" xml:space="preserve"><value>初始 {0} 次，強化 {1} 次。共需 {2} 次副屬性，已填 {3} 次。</value></data>
+  <data name="ArtifactDistinctStats" xml:space="preserve"><value>需要 {0} 種不同的副屬性，目前有 {1} 種。</value></data>
+  <data name="ArtifactInitial" xml:space="preserve"><value>初始副屬性</value></data>
+  <data name="ArtifactSubstats" xml:space="preserve"><value>副屬性</value></data>
+  <data name="ArtifactRandomBasic" xml:space="preserve"><value>僅發放 +0 隨機詞條</value></data>
+  <data name="OwnedSkillsOnly" xml:space="preserve"><value>已有角色，只調整天賦</value></data>
+  <data name="SetSkills" xml:space="preserve"><value>設定天賦</value></data>
+  <data name="BaseSkillLevels" xml:space="preserve"><value>三項基礎天賦統一設為所選等級，保留命座加成。</value></data>
+  <data name="ArtifactCustomRolls" xml:space="preserve"><value>滿級聖遺物可新增 1 至 {0} 次副屬性，目前共 {1} 次。</value></data>
+  <data name="ArtifactTooManyStats" xml:space="preserve"><value>最多選擇 4 種副屬性。</value></data>
+  <data name="GrantNow" xml:space="preserve"><value>立即發放</value></data>
+  <data name="QuickGrantItem" xml:space="preserve"><value>按下按鈕或連按兩下物品，立即發放給 {0}。</value></data>
+  <data name="QuickGrantWeapon" xml:space="preserve"><value>按下按鈕或連按兩下武器，立即發放給 {0}。</value></data>
+  <data name="QuickGrantAvatar" xml:space="preserve"><value>按下下方按鈕，立即將所選角色發放給 {0}。</value></data>
+  <data name="ManualCatalogAction" xml:space="preserve"><value>此操作不會自動執行。準備後請在底部核對並執行。</value></data>
+  <data name="ClearAvatarFilters" xml:space="preserve"><value>清除元素與定位篩選</value></data>
+  <data name="RoleOnField" xml:space="preserve"><value>站場</value></data>
+  <data name="RoleOffField" xml:space="preserve"><value>後台</value></data>
+  <data name="RoleSupport" xml:space="preserve"><value>增益</value></data>
+  <data name="RoleHeal" xml:space="preserve"><value>治療</value></data>
+  <data name="RoleShield" xml:space="preserve"><value>護盾</value></data>
 </root>

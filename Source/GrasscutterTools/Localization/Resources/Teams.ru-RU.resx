@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Title" xml:space="preserve"><value>Отряды</value></data>
+  <data name="Mine" xml:space="preserve"><value>Мои отряды</value></data>
+  <data name="Recommended" xml:space="preserve"><value>Примеры</value></data>
+  <data name="New" xml:space="preserve"><value>Свой отряд</value></data>
+  <data name="NewName" xml:space="preserve"><value>Без названия</value></data>
+  <data name="ContinueEditing" xml:space="preserve"><value>Продолжить правку</value></data>
+  <data name="Search" xml:space="preserve"><value>Отряд или персонаж</value></data>
+  <data name="NoSaved" xml:space="preserve"><value>Здесь появятся ваши отряды.</value></data>
+  <data name="NoMatch" xml:space="preserve"><value>Отряды не найдены</value></data>
+  <data name="PickMember" xml:space="preserve"><value>Выбрать персонажа</value></data>
+  <data name="ReplaceMember" xml:space="preserve"><value>Заменить · {0}</value></data>
+  <data name="First" xml:space="preserve"><value>Старт</value></data>
+  <data name="SetFirst" xml:space="preserve"><value>На старт</value></data>
+  <data name="Add" xml:space="preserve"><value>Добавить</value></data>
+  <data name="AddFifth" xml:space="preserve"><value>Добавить пятого</value></data>
+  <data name="Change" xml:space="preserve"><value>Заменить</value></data>
+  <data name="Remove" xml:space="preserve"><value>Убрать из плана</value></data>
+  <data name="Drag" xml:space="preserve"><value>Меняйте порядок перетаскиванием</value></data>
+  <data name="Undo" xml:space="preserve"><value>Отменить</value></data>
+  <data name="Save" xml:space="preserve"><value>Сохранить отряд</value></data>
+  <data name="SaveAs" xml:space="preserve"><value>Сохранить как</value></data>
+  <data name="SaveTitle" xml:space="preserve"><value>Сохранить отряд</value></data>
+  <data name="NameHint" xml:space="preserve"><value>Название отряда</value></data>
+  <data name="DefaultName" xml:space="preserve"><value>Отряд «{0}»</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Отмена</value></data>
+  <data name="Delete" xml:space="preserve"><value>Удалить</value></data>
+  <data name="DeleteTitle" xml:space="preserve"><value>Удалить «{0}»?</value></data>
+  <data name="DeleteHint" xml:space="preserve"><value>Удалится только сохранённый план. Отряд в игре не изменится.</value></data>
+  <data name="Saved" xml:space="preserve"><value>Отряд сохранён</value></data>
+  <data name="Deleted" xml:space="preserve"><value>План удалён</value></data>
+  <data name="Duplicate" xml:space="preserve"><value>Это название занято. Выберите другое.</value></data>
+  <data name="Invalid" xml:space="preserve"><value>Укажите название и выберите хотя бы одного персонажа.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Не удалось сохранить. Проверьте доступ к файлу.</value></data>
+  <data name="ReadError" xml:space="preserve"><value>Не удалось прочитать файл отрядов. Исходный файл сохранён.</value></data>
+  <data name="FileChanged" xml:space="preserve"><value>Файл отрядов изменён. Перезапустите GcTools и повторите попытку.</value></data>
+  <data name="Hidden" xml:space="preserve"><value>Отряды с неизвестными персонажами сохранены на этом устройстве.</value></data>
+  <data name="Empty" xml:space="preserve"><value>Выберите персонажа или готовый отряд.</value></data>
+  <data name="Suggestions" xml:space="preserve"><value>Варианты замены</value></data>
+  <data name="Local" xml:space="preserve"><value>Правки видны только здесь</value></data>
+  <data name="Unsupported" xml:space="preserve"><value>Это подключение не позволяет менять отряд в игре. План можно сохранить на устройстве.</value></data>
+  <data name="Play" xml:space="preserve"><value>{0} в отряд в игре</value></data>
+  <data name="Leave" xml:space="preserve"><value>Убрать из отряда</value></data>
+  <data name="Apply" xml:space="preserve"><value>Сменить отряд</value></data>
+  <data name="ReplaceAll" xml:space="preserve"><value>Заменить весь отряд в игре выбранным составом ({0})?</value></data>
+  <data name="Replaced" xml:space="preserve"><value>Остальные покинут отряд. Убедитесь, что у вас есть все выбранные персонажи.</value></data>
+  <data name="Slot" xml:space="preserve"><value>№{0}</value></data>
+  <data name="Next" xml:space="preserve"><value>В конец</value></data>
+  <data name="ReplaceSlot" xml:space="preserve"><value>{0} на место №{1}</value></data>
+  <data name="RemoveSlot" xml:space="preserve"><value>Убрать с места №{0}</value></data>
+  <data name="SlotHint" xml:space="preserve"><value>Выберите место для замены или добавьте в конец.</value></data>
+  <data name="More" xml:space="preserve"><value>Другое</value></data>
+  <data name="Confirm" xml:space="preserve"><value>Подтвердить</value></data>
+  <data name="Prepare" xml:space="preserve"><value>Подготовить</value></data>
+  <data name="Changed" xml:space="preserve"><value>Подключение или цель изменились. Подтвердите ещё раз.</value></data>
+  <data name="Game" xml:space="preserve"><value>Отряд в игре</value></data>
+  <data name="TeamLead" xml:space="preserve"><value>{0} на старте</value></data>
+  <data name="Count" xml:space="preserve"><value>{0} чел.</value></data>
+  <data name="JoinEnd" xml:space="preserve"><value>{0} в конец отряда</value></data>
+  <data name="ReplaceHint" xml:space="preserve"><value>Остальные останутся в отряде.</value></data>
+  <data name="AppendHint" xml:space="preserve"><value>В отряде нужно свободное место.</value></data>
+  <data name="LeaveTitle" xml:space="preserve"><value>Убрать персонажа из отряда в игре</value></data>
+  <data name="LeaveHint" xml:space="preserve"><value>Выберите место в отряде, которое нужно освободить.</value></data>
+  <data name="Keep" xml:space="preserve"><value>Персонаж останется у вас. В отряде должен быть хотя бы один участник.</value></data>
+  <data name="RemoveLast" xml:space="preserve"><value>Убрать последнего</value></data>
+  <data name="Last" xml:space="preserve"><value>Последнее</value></data>
+  <data name="Back" xml:space="preserve"><value>К плану</value></data>
+  <data name="Roster" xml:space="preserve"><value>План отряда</value></data>
+  <data name="ChooseSlot" xml:space="preserve"><value>Выберите место</value></data>
+  <data name="EmptyGame" xml:space="preserve"><value>Сначала добавьте персонажа выше.</value></data>
+  <data name="SetParty" xml:space="preserve"><value>Сменить отряд ({0})</value></data>
+</root>

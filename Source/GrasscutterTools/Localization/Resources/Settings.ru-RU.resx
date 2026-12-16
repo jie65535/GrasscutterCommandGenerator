@@ -70,4 +70,6 @@
   <data name="ManualUpdate" xml:space="preserve"><value>Проверять вручную</value></data>
   <data name="ContinueInBackground" xml:space="preserve"><value>Продолжить в фоне</value></data>
   <data name="UpdatedTo" xml:space="preserve"><value>Обновлено до</value></data>
+  <data name="QuickActions" xml:space="preserve"><value>Выполнять частые действия сразу</value></data>
+  <data name="QuickActionsHint" xml:space="preserve"><value>При подключении кнопки выдачи, телепортации и смены погоды сразу выполняют действие. Можно дважды щёлкнуть по предмету, оружию или месту. Просмотр и изменение значений ничего не отправляют.</value></data>
 </root>

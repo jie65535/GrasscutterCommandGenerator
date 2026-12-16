@@ -5,6 +5,7 @@ using System;
 using System.Collections.ObjectModel;
 using System.Drawing;
 using System.Linq;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using System.Windows.Forms.Integration;
 using GrasscutterTools.Modern;
@@ -58,7 +59,7 @@ namespace GrasscutterTools.Forms
         {
             boundPreview = text;
             origin = source;
-            workbench?.DockBar.ResetStatus();
+            workbench?.DockBar.PreviewChanged();
         }
 
         internal void PrepareLines(string[] commands, object endpoint)
@@ -85,6 +86,50 @@ namespace GrasscutterTools.Forms
 
         internal string MergedQueueText { get; set; }
         internal bool AutoCopy { get => ChkAutoCopy.Checked; set => ChkAutoCopy.Checked = value; }
+        internal bool AutoExecute => IsModern && Settings.Default.QuickActions && CurrentSession != null;
+
+        // Only explicit controls opt in. Never execute the text left in the dock when
+        // validation, a cancelled picker or a stale session produced no new command.
+        internal async void QuickAction(Action prepare)
+        {
+            if (collectedDrafts != null || !AutoExecute || ModifierKeys != Keys.None)
+            {
+                prepare();
+                return;
+            }
+            var session = CaptureOperationSession();
+            var commands = CollectGenerated(prepare);
+            if (commands.Length == 0) return;
+            if (!session.IsCurrent(CaptureOperationSession()))
+            {
+                workbench?.Notify(CommandDock.ChangedConnection);
+                return;
+            }
+            await ExecuteQuickAsync(commands, CollectedOrigin);
+        }
+
+        private string lastQuick;
+        private int lastQuickTick;
+
+        internal async Task<bool> ExecuteQuickAsync(string[] commands, CommandOrigin source)
+        {
+            if (!AutoExecute || confirming || !BtnInvokeOpenCommand.Enabled || commands.Length == 0 ||
+                source?.Matches(CurrentSession) != true) return false;
+            string text = string.Join(" | ", commands);
+            int now = Environment.TickCount;
+            if (lastQuick == text && unchecked((uint)(now - lastQuickTick)) < SystemInformation.DoubleClickTime)
+                return false;
+            lastQuick = text;
+            lastQuickTick = now;
+            var session = CaptureOperationSession();
+            FillLoadout(text, source);
+            if (CommandText != text || !AutoExecute || !session.IsCurrent(CaptureOperationSession()))
+                return false;
+            var dock = workbench.DockBar;
+            bool completed = await InvokePreview(quick: true);
+            if (completed && workbench?.DockBar == dock) dock.QuickReply(source);
+            return completed;
+        }
         internal void FillLoadout(string text, CommandOrigin source)
         {
             // A dialog confirmation never inherits the Ctrl/Alt execution modifiers.
@@ -216,7 +261,7 @@ namespace GrasscutterTools.Forms
             NavContainer.Hide();
             GrpCommand.Hide();
 
-            SetLandmarkRegistration(true);
+            SetModernRegistration(true);
             workbench = new Workbench(this);
             workbench.DockBar.TakeReceipts();
             modernHost = new ElementHost { Dock = DockStyle.Fill, Child = workbench };
@@ -266,7 +311,7 @@ namespace GrasscutterTools.Forms
             modernHost.Dispose();
             modernHost = null;
             workbench = null;
-            SetLandmarkRegistration(false);
+            SetModernRegistration(false);
             MinimumSize = classicMinimum;
             if (WindowState == FormWindowState.Normal)
             {

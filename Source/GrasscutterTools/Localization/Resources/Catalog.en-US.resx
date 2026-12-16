@@ -51,7 +51,12 @@
   <data name="GrantAchievement" xml:space="preserve"><value>Grant achievement</value></data>
   <data name="Grid" xml:space="preserve"><value>Grid</value></data>
   <data name="Hidden" xml:space="preserve"><value>Hidden</value></data>
-  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>Initial level and refinement</value></data>
+  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>Weapons start at level 1 and refinement rank 1. Upgrade and refine them in the game.</value></data>
+  <data name="DirectItemOnly" xml:space="preserve"><value>Items go straight to your inventory. Dropping them beside your character is unavailable.</value></data>
+  <data name="UseEquipmentOrCharacterPage" xml:space="preserve"><value>Use the Characters, Weapons or Artifacts page to give this item.</value></data>
+  <data name="GiveBasicArtifact" xml:space="preserve"><value>Give +0 artifact</value></data>
+  <data name="BasicArtifactNotice" xml:space="preserve"><value>Open-Shen uses the selected set, slot and rarity. The server rolls the stats. Custom levels and stats stay in your preset.</value></data>
+  <data name="EditLocalStats" xml:space="preserve"><value>Edit preset level and stats locally</value></data>
   <data name="ItemSaved" xml:space="preserve"><value>Item saved</value></data>
   <data name="KeepQueryAndSearchAll" xml:space="preserve"><value>Search all categories</value></data>
   <data name="KeepSearchAndClearFilters" xml:space="preserve"><value>Keep search and clear filters</value></data>
@@ -61,7 +66,7 @@
   <data name="MarkOnlyAsCompleteThisMaySkip" xml:space="preserve"><value>Mark only {0} as complete. This may skip its story.</value></data>
   <data name="MarkQuestAsComplete" xml:space="preserve"><value>Mark quest as complete</value></data>
   <data name="NameIDPinyinOrTool" xml:space="preserve"><value>Name, ID, pinyin or tool</value></data>
-  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>New avatars only. Level and constellations are separate steps.</value></data>
+  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>Stops if you already own the character. Upgrade talents in the game.</value></data>
   <data name="NoCreaturesOrSceneObjectsFoundTry" xml:space="preserve"><value>No creatures or scene objects found. Try part of a name or a full ID.</value></data>
   <data name="Object" xml:space="preserve"><value>Object</value></data>
   <data name="OneOfEachItemWillNotBe" xml:space="preserve"><value>One of each item will not be kept automatically.</value></data>
@@ -127,4 +132,30 @@
   <data name="FullAvatarID" xml:space="preserve"><value>Full character ID</value></data>
   <data name="NoExactID" xml:space="preserve"><value>No exact ID match</value></data>
   <data name="SelectPartialID" xml:space="preserve"><value>These results match only some digits. Select an entry or keep typing the ID.</value></data>
+  <data name="ArtifactInvalidPiece" xml:space="preserve"><value>Choose the artifact again. Its ID must match the set, slot and rarity.</value></data>
+  <data name="ArtifactLevelRange" xml:space="preserve"><value>Choose a level from +0 to +{1} for a {0}★ artifact.</value></data>
+  <data name="ArtifactChooseMain" xml:space="preserve"><value>Choose a main stat available for this slot.</value></data>
+  <data name="ArtifactWrongTier" xml:space="preserve"><value>Replace substat {0} with a value available for {1}★ artifacts.</value></data>
+  <data name="ArtifactStatConflict" xml:space="preserve"><value>{0} is the main stat. Choose a different substat.</value></data>
+  <data name="ArtifactRollBudget" xml:space="preserve"><value>{0} starting rolls + {1} upgrades. Enter {2} rolls in total. You have {3}.</value></data>
+  <data name="ArtifactDistinctStats" xml:space="preserve"><value>Choose {0} distinct substats. You have {1}.</value></data>
+  <data name="ArtifactInitial" xml:space="preserve"><value>Starting substats</value></data>
+  <data name="ArtifactSubstats" xml:space="preserve"><value>Substats</value></data>
+  <data name="ArtifactRandomBasic" xml:space="preserve"><value>Give a +0 artifact with random stats</value></data>
+  <data name="OwnedSkillsOnly" xml:space="preserve"><value>Already owned · Talents only</value></data>
+  <data name="SetSkills" xml:space="preserve"><value>Set talents</value></data>
+  <data name="BaseSkillLevels" xml:space="preserve"><value>Set all three base talents to the selected level. Constellation bonuses stay in place.</value></data>
+  <data name="ArtifactCustomRolls" xml:space="preserve"><value>Max-level artifacts take 1–{0} substat rolls. You have {1}.</value></data>
+  <data name="ArtifactTooManyStats" xml:space="preserve"><value>Choose up to 4 different substats.</value></data>
+  <data name="GrantNow" xml:space="preserve"><value>Give now</value></data>
+  <data name="QuickGrantItem" xml:space="preserve"><value>Click the button or double-click an item to give it to {0} immediately.</value></data>
+  <data name="QuickGrantWeapon" xml:space="preserve"><value>Click the button or double-click a weapon to give it to {0} immediately.</value></data>
+  <data name="QuickGrantAvatar" xml:space="preserve"><value>Click the button to give the selected character to {0} immediately.</value></data>
+  <data name="ManualCatalogAction" xml:space="preserve"><value>Auto-run is off for this action. Review and run it below.</value></data>
+  <data name="ClearAvatarFilters" xml:space="preserve"><value>Clear element and role filters</value></data>
+  <data name="RoleOnField" xml:space="preserve"><value>On-field</value></data>
+  <data name="RoleOffField" xml:space="preserve"><value>Off-field</value></data>
+  <data name="RoleSupport" xml:space="preserve"><value>Buff</value></data>
+  <data name="RoleHeal" xml:space="preserve"><value>Heal</value></data>
+  <data name="RoleShield" xml:space="preserve"><value>Shield</value></data>
 </root>

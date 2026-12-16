@@ -17,11 +17,68 @@ namespace GrasscutterTools.Modern
 {
     internal partial class Workbench
     {
+        private enum AvatarScope { Selected, All, Traveler, Active }
+
+        private readonly DockPanel avatarScopeHeader = new()
+        {
+            Visibility = Visibility.Collapsed, Margin = new Thickness(0, 0, 0, 12)
+        };
+        private readonly Border avatarScopeIcon = new()
+        {
+            Width = 48, Height = 44, CornerRadius = new CornerRadius(11),
+            VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0, 0, 10, 0)
+        };
+        private readonly TextBlock avatarScopeTitle = new()
+        {
+            FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap, VerticalAlignment = VerticalAlignment.Center
+        };
+
+        // Keep the selected character's portrait, pin and ID together, out of view
+        // for operations whose recipient is determined by the game.
+        private void ShowAvatarScope(AvatarScope scope)
+        {
+            bool selected = scope == AvatarScope.Selected;
+            catalogIdentity.Visibility = VisibleIf(selected);
+            avatarScopeHeader.Visibility = VisibleIf(!selected);
+            if (selected)
+            {
+                avatarScopeIcon.Child = null;
+                avatarScopeTitle.Text = "";
+                return;
+            }
+
+            avatarScopeTitle.Text = scope switch
+            {
+                AvatarScope.All => UiText.Catalog.TargetAllCharacters,
+                AvatarScope.Traveler => UiText.Catalog.TargetTraveler,
+                _ => UiText.Catalog.TargetActiveCharacter
+            };
+            if (scope == AvatarScope.Traveler)
+            {
+                avatarScopeIcon.Child = new Grid
+                {
+                    Children =
+                    {
+                        new StudioIcon { IconKey = "Avatar/1005", Width = 30, Height = 30, Margin = new Thickness(0, 0, 15, 8) },
+                        new StudioIcon { IconKey = "Avatar/1007", Width = 30, Height = 30, Margin = new Thickness(15, 8, 0, 0) }
+                    }
+                };
+            }
+            else
+            {
+                var symbol = Symbol(Icons[scope == AvatarScope.All ? nameof(PageTeams) : nameof(PageAvatar)], 24);
+                symbol.SetResourceReference(ForegroundProperty, "Accent");
+                avatarScopeIcon.Child = symbol;
+            }
+        }
+
         // Keep actions on the current inspector. Changing selection always returns to
         // giving one character, so bulk operations cannot carry into global search.
         private sealed class AvatarInspector : StackPanel
         {
             public Action<PageAvatar> GenerateAction { get; set; }
+            public AvatarScope Scope { get; set; }
+            public bool GrantSelected => Scope == AvatarScope.Selected;
         }
 
         private bool UseAvatarTools(PageAvatar page)
@@ -142,21 +199,22 @@ namespace GrasscutterTools.Modern
                 UiText.Catalog.Stats
             };
 
-            var active = UiText.Catalog.TargetActiveCharacter;
-            var all = UiText.Catalog.TargetAllCharacters;
             var reset = UiText.Catalog.Reset;
             string Label(string name) => avatarLabels.GetString(name + ".Text");
-            void SetTarget(string target, string action)
+            void SetTarget(AvatarScope scope, string action)
             {
-                // The selected row does not necessarily identify the recipient.
-                // Keep the scope visible beside the action even after scrolling.
-                actionGuidance.Text = target;
+                if (inspector.Scope != scope)
+                {
+                    inspector.Scope = scope;
+                    ShowAvatarScope(scope);
+                }
                 Generate.Content = action;
+                RefreshCatalogQuickHint();
             }
 
             void GiveAll()
             {
-                SetTarget(all, titles[1]);
+                SetTarget(AvatarScope.All, titles[1]);
                 // v1.2.1 has no constellation argument for /givechar, but /give avatars accepts one.
                 TextBox constellation;
                 if (fields.TryGetValue("Constellation", out var field)) constellation = field.Input;
@@ -177,16 +235,15 @@ namespace GrasscutterTools.Modern
 
             void Element()
             {
-                SetTarget(UiText.Catalog.TargetTraveler, titles[2]);
-                var elements = Enumerable.Range(0, 8).Select(i =>
-                    avatarLabels.GetString("CmbSwitchElement.Items" + (i == 0 ? "" : i.ToString()))).ToArray();
-                int element = -1;
+                SetTarget(AvatarScope.Traveler, titles[2]);
+                var elements = new TravelerElementPicker();
                 Generate.IsEnabled = false;
-                extra.Children.Add(AvatarChoices(elements, 2, element, index =>
+                elements.Changed += element =>
                 {
-                    element = index;
+                    Generate.Content = titles[2] + " → " + CommandLabels.ElementName(element);
                     Generate.IsEnabled = true;
-                }));
+                };
+                extra.Children.Add(elements);
                 var link = new Button
                 {
                     Content = UiText.Catalog.RequiresSwitchElement,
@@ -206,14 +263,13 @@ namespace GrasscutterTools.Modern
                 else extra.Children.Add(link);
                 inspector.GenerateAction = target =>
                 {
-                    if (element < 0) return;
-                    target.SetTravellerElement(element);
+                    if (elements.Selected is AvatarElement element) target.SetTravellerElement(element);
                 };
             }
 
             void Talent()
             {
-                SetTarget(active, UiText.Catalog.SetTalent);
+                SetTarget(AvatarScope.Active, UiText.Catalog.SetTalent);
                 string[] keys = { "n", "e", "q", "all" };
                 int talent = 0;
                 extra.Children.Add(AvatarChoices(new[] { Label("LnkTalentNormalATK"), Label("LnkTalentE"),
@@ -235,7 +291,7 @@ namespace GrasscutterTools.Modern
                 {
                     string action = value < 0 ? UiText.Catalog.ResetConst :
                         UiText.Catalog.SetConst + " C" + value;
-                    SetTarget(everyone ? all : active, everyone ? action + " · " + UiText.Common.All : action);
+                    SetTarget(everyone ? AvatarScope.All : AvatarScope.Active, everyone ? action + " · " + UiText.Common.All : action);
                 }
                 extra.Children.Add(AvatarChoices(new[] { Label("LnkSetConst"), Label("LnkSetAllConst") }, 2, 0,
                     index => { everyone = index == 1; Refresh(); }));
@@ -274,7 +330,7 @@ namespace GrasscutterTools.Modern
                 void Refresh()
                 {
                     if (dropdown.SelectedItem is not SetStatsCommand.Stat stat) return;
-                    SetTarget(active, choices[(int)action] + " · " + stat.ArgName);
+                    SetTarget(AvatarScope.Active, choices[(int)action] + " · " + stat.ArgName);
                     numbers.Visibility = VisibleIf(action != PageAvatar.StatAction.Unlock);
                     unit.Text = stat.ArgName + (stat.Percent ? "  %" : "") + "   ·   0 – 100000000";
                     tip.Text = stat.Tip;
@@ -304,7 +360,7 @@ namespace GrasscutterTools.Modern
                 switch (mode)
                 {
                     case 0:
-                        SetTarget(UiText.Catalog.TargetSelectedCharacter, GameActions.GiveAvatar);
+                        SetTarget(AvatarScope.Selected, GameActions.GiveAvatar);
                         break;
                     case 1: GiveAll(); break;
                     case 2: Element(); break;

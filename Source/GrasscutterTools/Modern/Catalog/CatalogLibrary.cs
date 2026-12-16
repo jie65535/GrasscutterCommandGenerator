@@ -76,7 +76,10 @@ namespace GrasscutterTools.Modern
             public string Key => Document.Key;
             public string Picture => this is Feature ? null : Key;
             public string Kind => Document.Kind;
-            public bool CompactTile => owner.category is nameof(PageGiveItem) or nameof(PageGiveWeapon);
+            public bool AvatarTile => owner.category == nameof(PageAvatar);
+            public System.Windows.Media.Imaging.BitmapImage ElementIcon =>
+                AvatarTile && int.TryParse(Id, out int id) ? BuiltInImages.ElementForAvatar(id) : null;
+            public bool CompactTile => AvatarTile || owner.category is nameof(PageGiveItem) or nameof(PageGiveWeapon);
             public int WeaponQuality { get; }
             public string QualityLabel => WeaponQuality == 0 ? "" : WeaponQuality == 3 ? "≤3★" : WeaponQuality + "★";
             public string QualityColor => WeaponQuality switch

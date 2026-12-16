@@ -22,6 +22,11 @@ namespace GrasscutterTools.Modern
     internal partial class ArtifactStudio : UserControl, IDisposable
     {
         private readonly PageGiveArtifact page;
+        private readonly Workbench owner;
+        private bool native, basic;
+        private bool Exact => native && !basic && RandomArtifact.IsChecked != true;
+        private bool CustomRolls => Exact && ShenArtifacts.IsMaxLevel(build);
+        private int LevelCap => Exact ? ArtifactBuild.MaxLevel(build.Stars) : page.MaxLevel;
         private ArtifactBuild build;
         private readonly Dictionary<int, Button> slotButtons = new();
         private readonly Dictionary<int, StudioIcon> slotIcons = new();
@@ -39,31 +44,38 @@ namespace GrasscutterTools.Modern
         private static string RandomMain => UiText.Artifacts.RandomMainStat;
         private static string MainName(int id) => id == 0 ? RandomMain : GameData.ArtifactMainAttribution[id];
 
-        internal ArtifactStudio(PageGiveArtifact page)
+        internal ArtifactStudio(PageGiveArtifact page, Workbench owner = null)
         {
             this.page = page;
+            this.owner = owner;
+            native = owner?.Capabilities.NativeOnly == true;
+            basic = owner?.Capabilities.CustomArtifacts == false;
             InitializeComponent();
             StudioIcon.Attach(this);
             SetLabel.Text = UiText.Artifacts.ChooseASetAndSlot;
             StarsLabel.Text = UiText.Artifacts.Rarity;
-            LevelLabel.Text = UiText.Artifacts.Level + $"  ·  {page.MinLevel}–{page.MaxLevel}";
             MainLabel.Text = UiText.Artifacts.MainStat;
-            SubLabel.Text = UiText.Artifacts.SubstatsOptional;
             ValueLabel.Text = UiText.Artifacts.ValuePerRoll;
             CountLabel.Text = UiText.Artifacts.Rolls;
             RandomHint.Text = UiText.Artifacts.ToAddYourOwnSubstatsOpenRandom;
             Clear.Content = UiText.Artifacts.ResetStats;
-            Clear.ToolTip = UiText.Artifacts.RandomizeTheMainStatAndClearSubstats;
-            Generate.Content = UiText.Artifacts.PrepareArtifact;
+            RandomArtifactLabel.Text = UiText.Catalog.ArtifactRandomBasic;
+            RandomArtifact.Checked += (_, _) => Render(false);
+            RandomArtifact.Unchecked += (_, _) => Render(false);
+            PickInitial.Click += (_, _) => Choose(UiText.Catalog.ArtifactInitial, InitialOptions(), id =>
+            {
+                build.SourceId = id;
+                Render(true);
+            });
+            EditPresetLabel.Text = UiText.Catalog.EditLocalStats;
+            EditPreset.Checked += (_, _) => Render(false);
+            EditPreset.Unchecked += (_, _) => Render(false);
             Generate.ToolTip = GameActions.ActionHint;
             Presets.Content = UiText.Artifacts.SaveLoad;
             CancelEdit.Content = UiText.Common.Cancel;
             Save.Content = UiText.Artifacts.SaveCurrent;
-            Count.ToolTip = CountLabel.Text + "   ·   1 – 1000";
             AutomationProperties.SetName(Count, CountLabel.Text);
-            AutomationProperties.SetName(Level, LevelLabel.Text);
-            Level.ToolTip = $"{page.MinLevel} – {page.MaxLevel}";
-            build = page.ReadBuild();
+            build = ReadDraft();
             stats = GameData.ArtifactSubAttribution.Ids.GroupBy(Stat).ToDictionary(g => g.Key, g => g.ToArray());
             selectedStat = stats.Keys.First();
             SelectSet(build.SetId, false);
@@ -75,18 +87,21 @@ namespace GrasscutterTools.Modern
                 build.Level = n;
                 Render(true);
             });
+            Level.TextChanged += (_, _) =>
+            {
+                if (Exact) UpdatePreparation();
+            };
             BindNumber(Count, CountMinus, CountPlus, 1, 1000, _ => { });
             Count.TextChanged += (_, _) => UpdateRollPreview();
-            MaxLevel.Click += (_, _) => { build.Level = page.MaxLevel; Render(true); };
+            MaxLevel.Click += (_, _) => { build.Level = LevelCap; Render(true); };
             PickSet.Click += (_, _) => ChooseSet();
             PickMain.Click += (_, _) => Choose(MainLabel.Text, PrimaryOptions(), id =>
             {
                 build.MainId = id;
                 if (id == 0) ResetEdit();
                 Render(true);
-            }, hint: UiText.Artifacts.StatsForThisSlotComeFirstRandom);
-            PickStat.Click += (_, _) => Choose(SubLabel.Text, stats.Select(kv =>
-                new Choice(kv.Value[0], kv.Key)), id =>
+            }, hint: Exact ? null : UiText.Artifacts.StatsForThisSlotComeFirstRandom);
+            PickStat.Click += (_, _) => Choose(SubLabel.Text, StatOptions(), id =>
             {
                 TargetValue.Clear();
                 selectedStat = Stat(id);
@@ -94,6 +109,7 @@ namespace GrasscutterTools.Modern
                 Render(false);
             });
             PickValue.Click += (_, _) => Choose(selectedStat, stats[selectedStat]
+                .Where(id => !Exact || ShenArtifacts.SubAllowed(build, id))
                 .OrderByDescending(id => id / 100000 == build.Stars)
                 .Select(id => new Choice(id, Value(id), id / 100000 == build.Stars ? $"{build.Stars}★   ·   {id}" : id.ToString())), id =>
             {
@@ -109,7 +125,7 @@ namespace GrasscutterTools.Modern
             };
             AddRoll.Click += (_, _) =>
             {
-                if (build.MainId == 0) return;
+                if (build.MainId == 0 || !AddRoll.IsEnabled) return;
                 var roll = new ArtifactBuild.Roll { Id = selectedRoll, Count = ReadNumber(Count, 1, 1000, 1) };
                 bool update = editing >= 0;
                 if (editing < 0) build.Rolls.Add(roll);
@@ -122,7 +138,20 @@ namespace GrasscutterTools.Modern
             CancelEdit.Click += (_, _) => { ResetEdit(); Render(false); };
             Generate.Click += (_, _) =>
             {
-                page.ApplyBuild(build);
+                if (CapabilitiesChanged)
+                {
+                    RefreshCapabilities();
+                    return;
+                }
+                if (!Generate.IsEnabled) return;
+                if (Exact)
+                {
+                    if (!int.TryParse(Level.Text, out var level) || level != build.Level) return;
+                    owner.PrepareShenArtifact(build.Copy());
+                }
+                else if (native)
+                    owner.PrepareAction(new GameOperation { Kind = OperationKind.Artifact, Id = build.ItemId });
+                else page.ApplyBuild(build);
                 if (Keyboard.Modifiers == ModifierKeys.None)
                     NextStep.Text = UiText.Artifacts.ReadyReviewTheActionBelowThenPress;
             };
@@ -130,6 +159,25 @@ namespace GrasscutterTools.Modern
             Presets.Click += (_, _) => OpenPresets();
             SetupPicker();
             SetupTargets();
+            Render(false);
+        }
+
+        private ArtifactBuild ReadDraft() =>
+            native && owner.BasicArtifactDraft != null ? owner.BasicArtifactDraft.Copy() : page.ReadBuild();
+
+        private bool CapabilitiesChanged => owner != null &&
+            (native != owner.Capabilities.NativeOnly || basic != !owner.Capabilities.CustomArtifacts);
+
+        internal void RefreshCapabilities()
+        {
+            if (disposed || !CapabilitiesChanged) return;
+            if (Picker.Visibility == Visibility.Visible) HidePicker();
+            native = owner.Capabilities.NativeOnly;
+            basic = !owner.Capabilities.CustomArtifacts;
+            build = ReadDraft();
+            SelectSet(build.SetId, false);
+            EditPreset.IsChecked = false;
+            RandomArtifact.IsChecked = false;
             Render(false);
         }
 
@@ -169,6 +217,7 @@ namespace GrasscutterTools.Modern
                 button.Click += (_, _) =>
                 {
                     build.Stars = star;
+                    if (native && build.SourceId != build.ItemId) build.SourceId = 0;
                     if (editing < 0) SelectRoll();
                     Render(true);
                 };
@@ -182,18 +231,23 @@ namespace GrasscutterTools.Modern
             return Math.Min(max, Math.Max(min, n));
         }
 
-        private static void BindNumber(TextBox box, Button minus, Button plus, int min, int max, Action<int> commit)
+        private void BindNumber(TextBox box, Button minus, Button plus, int min, int max, Action<int> commit)
         {
             void UpdateButtons()
             {
                 bool valid = int.TryParse(box.Text, out var value);
                 minus.IsEnabled = !valid || value > min;
-                plus.IsEnabled = !valid || value < max;
+                plus.IsEnabled = !valid || value < (box == Level ? LevelCap : max);
             }
             box.TextChanged += (_, _) => UpdateButtons();
             UpdateButtons();
             void Set(int offset)
             {
+                if (Exact && offset == 0)
+                {
+                    if (int.TryParse(box.Text, out var value)) commit(value);
+                    return;
+                }
                 int n = Math.Max(min, Math.Min(max, ReadNumber(box, min, max, min) + offset));
                 box.Text = n.ToString();
                 commit(n);
@@ -212,7 +266,21 @@ namespace GrasscutterTools.Modern
         private void UpdateRollPreview()
         {
             if (build.MainId == 0 || selectedRoll == 0) return;
-            if (!int.TryParse(Count.Text, out var count) || count < 1 || count > 1000)
+            bool valid = int.TryParse(Count.Text, out var count) && count is >= 1 and <= 1000;
+            AddRoll.IsEnabled = !Exact || valid && ShenArtifacts.SubAllowed(build, selectedRoll);
+            CountPlus.IsEnabled = !valid || count < 1000;
+            if (CustomRolls)
+            {
+                string issue = CheckCustomRolls(false, count, out int remaining);
+                CountPlus.IsEnabled = remaining > 0 && count < remaining;
+                if (issue != null)
+                {
+                    AddRoll.IsEnabled = false;
+                    RollPreview.Text = issue;
+                    return;
+                }
+            }
+            if (!valid)
             {
                 RollPreview.Text = UiText.Artifacts.EnterAWholeNumberFrom1To;
                 return;
@@ -230,6 +298,34 @@ namespace GrasscutterTools.Modern
                 : $"{selectedStat}  {value}  ×  {count}{total}";
         }
 
+        // Manual edits replace one row. A target value replaces every tier of the selected stat.
+        private string CheckCustomRolls(bool replaceStat, int count, out int remaining)
+        {
+            var groups = new HashSet<int> { selectedRoll / 10 % 100 };
+            long used = 0;
+            for (int i = 0; i < build.Rolls.Count; i++)
+            {
+                var roll = build.Rolls[i];
+                if (replaceStat ? Stat(roll.Id) == selectedStat : i == editing) continue;
+                groups.Add(roll.Id / 10 % 100);
+                used += roll.Count;
+            }
+            remaining = (int)Math.Max(0, ShenArtifacts.MaxCustomRolls - used);
+            if (remaining == 0) return UiText.Artifacts.SelectASubstatToEditItUse;
+            if (groups.Count > 4) return UiText.Catalog.ArtifactTooManyStats;
+            return count < 1 || count > remaining
+                ? UiText.Catalog.ArtifactCustomRolls(ShenArtifacts.MaxCustomRolls, used + count) : null;
+        }
+
+        private IEnumerable<Choice> StatOptions()
+        {
+            foreach (var stat in stats)
+            {
+                int id = Exact ? stat.Value.FirstOrDefault(candidate => ShenArtifacts.SubAllowed(build, candidate)) : stat.Value[0];
+                if (id != 0) yield return new Choice(id, stat.Key);
+            }
+        }
+
         private void SelectSet(int setId, bool publish)
         {
             build.SetId = setId;
@@ -237,6 +333,7 @@ namespace GrasscutterTools.Modern
                 build.Slot = GameData.Artifacts.Ids.First(id => id / 1000 == setId) / 10 % 10;
             var available = build.AvailableStars(build.Slot);
             if (!available.Contains(build.Stars)) build.Stars = available.Max();
+            if (publish && native && build.SourceId != build.ItemId) build.SourceId = 0;
             ResetEdit();
             if (publish) Render(true);
         }
@@ -271,6 +368,17 @@ namespace GrasscutterTools.Modern
         private void Render(bool publish)
         {
             if (disposed) return;
+            if (Exact && editing < 0 && !ShenArtifacts.SubAllowed(build, selectedRoll))
+            {
+                var availableStat = StatOptions().FirstOrDefault();
+                if (availableStat != null)
+                {
+                    matching = false;
+                    TargetValue.Clear();
+                    selectedStat = Stat(availableStat.Id);
+                    SelectRoll();
+                }
+            }
             PartType.Text = slotLabels[build.Slot - 1];
             PartName.Text = build.PartName;
             PieceArt.Fallback = BuiltInImages.Artifact(build.Slot);
@@ -279,8 +387,21 @@ namespace GrasscutterTools.Modern
             ItemNumber.Text = "ID " + build.ItemId;
             Rarity.Text = new string('★', build.Stars);
             Level.Text = build.Level.ToString();
-            MaxLevel.IsEnabled = build.Level < page.MaxLevel;
-            Enhancement.Text = "+" + (build.Level - page.MinLevel);
+            LevelLabel.Text = UiText.Artifacts.Level + $"  ·  {page.MinLevel}–{LevelCap}";
+            Level.ToolTip = $"{page.MinLevel} – {LevelCap}";
+            AutomationProperties.SetName(Level, LevelLabel.Text);
+            MaxLevel.IsEnabled = build.Level != LevelCap;
+            LevelPlus.IsEnabled = build.Level < LevelCap;
+            bool basicGrant = native && !Exact;
+            bool showStats = !basicGrant || basic && EditPreset.IsChecked == true;
+            RandomArtifact.Visibility = native && !basic ? Visibility.Visible : Visibility.Collapsed;
+            EditPreset.Visibility = basic ? Visibility.Visible : Visibility.Collapsed;
+            PickInitial.Visibility = Exact ? Visibility.Visible : Visibility.Collapsed;
+            if (Exact) SetChoice(PickInitial, InitialLabel(build.ItemId));
+            LevelControls.Visibility = MainControls.Visibility = PickMain.Visibility =
+                RollHint.Visibility = RollRows.Visibility = showStats ? Visibility.Visible : Visibility.Collapsed;
+            Generate.Content = basicGrant ? UiText.Catalog.GiveBasicArtifact : UiText.Artifacts.PrepareArtifact;
+            Enhancement.Text = showStats ? "+" + (build.Level - page.MinLevel) : "+0";
             Hero.Background = new LinearGradientBrush(Color.FromRgb(28, 39, 64), build.Stars switch
             {
                 5 => Color.FromRgb(166, 108, 54),
@@ -307,26 +428,35 @@ namespace GrasscutterTools.Modern
             }
 
             SetChoice(PickSet, GroupName.Text);
-            SetChoice(PickMain, MainName(build.MainId));
+            var random = build.MainId == 0;
+            string main = Exact && random ? UiText.Catalog.ArtifactChooseMain : MainName(build.MainId);
+            SetChoice(PickMain, main);
             SetChoice(PickStat, selectedStat);
             SetChoice(PickValue, Value(selectedRoll));
             PickValue.ToolTip = $"{selectedStat} {Value(selectedRoll)}  ·  {selectedRoll}";
-            var random = build.MainId == 0;
-            Hero.ToolTip = LoadoutStats.Detail(build);
-            PrimaryStat.Text = random ? RandomMain : MainLabel.Text + "    " + MainName(build.MainId);
+            Hero.ToolTip = !showStats ? UiText.Catalog.BasicArtifactNotice :
+                Exact && random ? main : LoadoutStats.Detail(build);
+            PrimaryStat.Text = !showStats ? UiText.Artifacts.TheGameWillRollAllStats :
+                random ? main : MainLabel.Text + "    " + main;
             AddRoll.Content = editing < 0 ? UiText.Artifacts.AddSubstat
                                           : UiText.Artifacts.UpdateSubstat;
             CancelEdit.Visibility = editing < 0 ? Visibility.Collapsed : Visibility.Visible;
-            RandomInfo.Visibility = random ? Visibility.Visible : Visibility.Collapsed;
-            SubEditor.Visibility = random ? Visibility.Collapsed : Visibility.Visible;
+            SubLabel.Text = Exact ? UiText.Catalog.ArtifactSubstats : UiText.Artifacts.SubstatsOptional;
+            if (CustomRolls) SubLabel.Text += $"  ·  {build.Rolls.Sum(roll => (long)roll.Count)}/{ShenArtifacts.MaxCustomRolls}";
+            Count.ToolTip = CountLabel.Text + $"   ·   1 – {(CustomRolls ? ShenArtifacts.MaxCustomRolls : 1000)}";
+            RandomInfo.Visibility = !Exact && showStats && random ? Visibility.Visible : Visibility.Collapsed;
+            SubEditor.Visibility = showStats && !random ? Visibility.Visible : Visibility.Collapsed;
             SubEditor.IsEnabled = !random;
+            PickValue.IsEnabled = !Exact || stats[selectedStat].Any(id => ShenArtifacts.SubAllowed(build, id));
             Clear.IsEnabled = !random || build.Rolls.Count > 0;
+            Clear.ToolTip = Exact ? UiText.Artifacts.ResetStats : UiText.Artifacts.RandomizeTheMainStatAndClearSubstats;
             RenderTarget();
-            Generate.IsEnabled = Presets.IsEnabled = editing < 0 && !matching;
+            RandomArtifact.IsEnabled = Presets.IsEnabled = EditPreset.IsEnabled = editing < 0 && !matching;
+            UpdatePreparation();
             UpdateRollPreview();
             RollRows.Children.Clear();
             for (int i = 0; i < build.Rolls.Count; i++) RenderRoll(i);
-            RollHint.Text = (random, build.Rolls.Count > 0) switch
+            RollHint.Text = Exact && (random || build.Rolls.Count == 0) ? "" : (random, build.Rolls.Count > 0) switch
             {
                 (true, true) => UiText.Artifacts.SubstatsBelowAreInactiveUntilYouPick,
                 (true, false) => UiText.Artifacts.TheGameWillRollAllStats,
@@ -337,7 +467,34 @@ namespace GrasscutterTools.Modern
                 : editing >= 0
                 ? UiText.Artifacts.UpdateOrCancelYourEditFirst
                 : UiText.Artifacts.ReviewTheArtifactThenPrepareItBelow;
-            if (publish) page.ApplyBuild(build);
+            // Saving a local preset on Open-Shen must never publish a GC command
+            // or overwrite the custom artifact left in the classic editor.
+            if (!publish) return;
+            if (native) owner.BasicArtifactDraft = build.Copy();
+            else page.ApplyBuild(build);
+        }
+
+        private void UpdatePreparation()
+        {
+            string error = null;
+            if (Exact)
+            {
+                if (!int.TryParse(Level.Text, out int level)) error = UiText.Catalog.ArtifactLevelRange(build.Stars, LevelCap);
+                else
+                {
+                    var draft = build;
+                    if (level != build.Level)
+                    {
+                        draft = build.Copy();
+                        draft.Level = level;
+                    }
+                    error = ShenArtifacts.Validate(draft, owner.ShenUid);
+                }
+            }
+            Generate.IsEnabled = Presets.IsEnabled && error == null;
+            BasicNotice.Text = native && !Exact ? UiText.Catalog.BasicArtifactNotice : error;
+            BasicNotice.Visibility = string.IsNullOrEmpty(BasicNotice.Text) ? Visibility.Collapsed : Visibility.Visible;
+            NextStep.Visibility = error == null || editing >= 0 || matching ? Visibility.Visible : Visibility.Collapsed;
         }
 
         private void RenderRoll(int index)
@@ -433,7 +590,7 @@ namespace GrasscutterTools.Modern
                 {
                     build.Slot = id / 10 % 10;
                     build.Stars = id / 100 % 10;
-                    build.SourceId = 0;
+                    build.SourceId = Exact ? id : 0;
                     id /= 1000;
                 }
                 SelectSet(id, true);
@@ -450,7 +607,7 @@ namespace GrasscutterTools.Modern
                 .OrderByDescending(g => g.Key / 10 % 10 == build.Stars);
             foreach (var group in matches)
             {
-                int id = group.Last();
+                int id = Exact && byId ? requested : group.Last();
                 if (id <= 0 || GameData.ArtifactCats[id / 1000] == ItemMap.EmptyName) continue;
                 string note = byId && requested != id ? $"{requested} → {id}" : $"{id / 100 % 10}★   ID {id}";
                 yield return PieceChoice(id, GameData.Artifacts[id] + "  ·  " + GameData.ArtifactCats[id / 1000], id,
@@ -460,13 +617,22 @@ namespace GrasscutterTools.Modern
 
         private static IEnumerable<Choice> Entries(ItemMap map) => map.Ids.Select(id => new Choice(id, map[id]));
 
+        private static string InitialLabel(int id) => UiText.Catalog.ArtifactInitial + $"   ×{id % 10}";
+
+        private IEnumerable<Choice> InitialOptions()
+        {
+            int group = build.ItemId / 10;
+            return GameData.Artifacts.Ids.Where(id => id / 10 == group)
+                .Select(id => new Choice(id, InitialLabel(id)));
+        }
+
         private IEnumerable<Choice> PrimaryOptions()
         {
             // Keep every ID reachable, including custom main stats for private servers.
-            yield return new Choice(0, RandomMain, "—");
+            if (!Exact) yield return new Choice(0, RandomMain, "—");
             int group = build.Slot switch { 1 => 15, 5 => 10, _ => build.Slot + 10 };
             foreach (var item in Entries(GameData.ArtifactMainAttribution).OrderByDescending(it => it.Id / 1000 == group))
-                yield return item;
+                if (!Exact || ShenArtifacts.MainAllowed(build, item.Id)) yield return item;
         }
 
         private Choice[] choices;
@@ -573,7 +739,7 @@ namespace GrasscutterTools.Modern
                         return;
                     }
                     build = presets[index].Copy();
-                    build.Level = Math.Max(page.MinLevel, Math.Min(page.MaxLevel, build.Level));
+                    if (!Exact) build.Level = Math.Max(page.MinLevel, Math.Min(page.MaxLevel, build.Level));
                     ResetEdit();
                     Render(true);
                     NextStep.Text = UiText.Artifacts.Loaded + "  ·  " + build.Name;

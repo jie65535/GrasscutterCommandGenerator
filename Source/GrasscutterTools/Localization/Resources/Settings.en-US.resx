@@ -70,4 +70,6 @@
   <data name="ManualUpdate" xml:space="preserve"><value>Check manually</value></data>
   <data name="ContinueInBackground" xml:space="preserve"><value>Continue in background</value></data>
   <data name="UpdatedTo" xml:space="preserve"><value>Updated to</value></data>
+  <data name="QuickActions" xml:space="preserve"><value>Run common actions immediately</value></data>
+  <data name="QuickActionsHint" xml:space="preserve"><value>When connected, use the grant, teleport or weather buttons to act immediately. You can also double-click an item, weapon or landmark. Browsing and editing values never send anything.</value></data>
 </root>

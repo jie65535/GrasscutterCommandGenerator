@@ -8,6 +8,7 @@ using System.Linq;
 using System.Windows;
 using GrasscutterTools.Forms;
 using GrasscutterTools.Game;
+using GrasscutterTools.Servers;
 using GrasscutterTools.Utils;
 using Newtonsoft.Json;
 using Strings = GrasscutterTools.Properties.Resources;
@@ -20,6 +21,8 @@ namespace GrasscutterTools.Modern
 
         private LoadoutPicker loadoutPicker;
         private LoadoutStudio loadoutEditor;
+        private bool loadoutFromPicker;
+        private CatalogVisit loadoutSearch;
         private bool InLoadout => EditorSlot.Visibility == Visibility.Visible &&
             EditorSlot.Content is LoadoutPicker or LoadoutStudio;
 
@@ -47,11 +50,12 @@ namespace GrasscutterTools.Modern
         {
             if (loadoutPicker == null)
             {
+                // Start parsing bundled builds while the player is still choosing a character.
+                _ = CommunityBuilds.Bundled.Value;
                 loadoutPicker = new LoadoutPicker();
                 loadoutPicker.Selected += SelectLoadoutCharacter;
                 loadoutPicker.Cancelled += GoBack;
             }
-            loadoutPicker.ShowDrafts(loadoutEditor);
             EnterLoadout(loadoutPicker);
             loadoutPicker.Query.Focus();
         }
@@ -70,26 +74,62 @@ namespace GrasscutterTools.Modern
             });
         }
 
+        private OperationTarget LoadoutTarget => IsShen
+            ? new OperationTarget(Family, ShenUid, capabilities: Capabilities)
+            : FormMain.OpenCommandTarget(Family);
+
+        private void RefreshLoadoutTarget() =>
+            loadoutEditor?.SetDeliveryTarget(CurrentSession, LoadoutTarget, form.AutoExecute);
+
+        private async void PrepareLoadout(string[] commands, bool fill)
+        {
+            var editor = loadoutEditor;
+            var target = LoadoutTarget;
+            if (!editor.MatchesDelivery(CurrentSession, target, form.AutoExecute) ||
+                IsShen && (ActiveShen == null || !target.AcceptsNativeBatch(commands)))
+            {
+                RefreshLoadoutTarget();
+                editor.ReviewChanges();
+                Notify(CommandDock.ChangedConnection);
+                return;
+            }
+
+            var source = editor.DeliveryOrigin ?? CommandOrigin.Generated(null, commands);
+            if (!fill) DockBar.AppendDrafts(commands, source);
+            else if (form.AutoExecute)
+            {
+                editor.SetDelivering(true);
+                try { await form.ExecuteQuickAsync(commands, source); }
+                finally { editor.SetDelivering(false); }
+            }
+            else
+            {
+                form.FillLoadout(string.Join(" | ", commands), source);
+                DockBar.Prepared();
+            }
+        }
+
         private void ShowLoadout(Loadout start)
         {
             try
             {
                 if (loadoutEditor == null)
                 {
-                    loadoutEditor = new LoadoutStudio(start);
-                    loadoutEditor.ChooseCharacter += PickLoadoutCharacter;
-                    loadoutEditor.Prepared += (commands, fill) =>
+                    loadoutEditor = new LoadoutStudio(start, ActiveShen, ShenUid);
+                    loadoutEditor.KeyDown += (_, e) =>
                     {
-                        var source = CommandOrigin.Generated(CurrentSession is ShenClient ? null : CurrentSession, commands);
-                        if (fill)
-                        {
-                            form.FillLoadout(string.Join(" | ", commands), source);
-                            DockBar.Prepared();
-                        }
-                        else DockBar.AppendDrafts(commands, source);
+                        if (e.Key != System.Windows.Input.Key.Escape) return;
+                        e.Handled = true;
+                        GoBack();
                     };
+                    loadoutEditor.Prepared += PrepareLoadout;
                 }
                 else loadoutEditor.SwitchCharacter(start.AvatarId, start);
+                if (loadoutEditor.CharacterId != start.AvatarId) return;
+                RefreshLoadoutTarget();
+                // The same editor can be opened from the character catalog, quick search or the picker.
+                loadoutFromPicker = InLoadout && EditorSlot.Content is LoadoutPicker;
+                loadoutSearch = category == null && CatalogView.Visibility == Visibility.Visible ? CaptureCatalog() : null;
                 EnterLoadout(loadoutEditor);
             }
             catch (Exception ex)
@@ -126,13 +166,88 @@ namespace GrasscutterTools.Modern
         // Match the artifact editor when opening a preset saved for a different server version.
         internal static int PieceLevel(ArtifactBuild piece) => Math.Min(20, piece.Level);
 
+        /// <summary>Warn when GC can grant a piece but its final stats are not guaranteed.</summary>
+        internal static string DeliveryNote(ArtifactBuild piece)
+        {
+            int cap = ArtifactBuild.MaxLevel(piece.Stars);
+            if (PieceLevel(piece) > cap) return UiText.Builds.LevelCap(cap);
+            if (piece.MainId == 0) return null;
+            var target = piece.ForDelivery();
+            return target.Rolls.Sum(r => (long)r.Count) < target.ItemId % 10 + PieceLevel(target) / 4
+                ? UiText.Builds.RandomFill : null;
+        }
+
+        internal static string ShenIssue(ArtifactBuild piece, string error)
+        {
+            if (error == null) return null;
+            return piece.Rolls.Any(roll => roll.Id / 100000 != piece.Stars)
+                ? UiText.Builds.TierMismatch(piece.Stars) : error;
+        }
+
         internal string[] Commands()
         {
             var result = new List<string>();
             void Add(string command, string args) => result.Add((command + " " + args).Trim());
             if (IncludeAvatar) QuickCommands.Avatar(Add, AvatarId, Level, Constellation, Skill);
             if (WeaponId != 0) QuickCommands.Weapon(Add, WeaponId, 1, WeaponLevel, Refinement);
-            foreach (var piece in Pieces) result.Add(PieceCommand(piece));
+            foreach (var piece in Pieces) result.Add(PieceCommand(piece.ForDelivery()));
+            return result.ToArray();
+        }
+
+        internal string[] ShenCommands(uint uid) =>
+            ShenCommands(uid, ServerCapabilities.For(ServerFamily.OpenShen), out _);
+
+        /// <summary>Reject the whole selection if an advertised operation cannot represent the build.</summary>
+        internal string[] ShenCommands(uint uid, ServerCapabilities caps, out string error)
+        {
+            error = null;
+            if (uid == 0 || !caps.NativeOnly) return Array.Empty<string>();
+            if (IncludeAvatar && caps.AvatarSkills && Skill is < 0 or > 10)
+            {
+                error = UiText.Builds.ShenTalentRange;
+                return Array.Empty<string>();
+            }
+            if (!Available) return Array.Empty<string>();
+            var target = new OperationTarget(ServerFamily.OpenShen, uid, capabilities: caps);
+            var result = new List<string>();
+            bool Add(GameOperation action)
+            {
+                var lines = action.Build(target);
+                result.AddRange(lines);
+                return lines.Length > 0;
+            }
+
+            if (IncludeAvatar && !Add(new GameOperation
+            {
+                Kind = OperationKind.Avatar, Id = AvatarId, Level = Level, Constellation = Constellation,
+                Skill = caps.AvatarSkills ? Skill : 0
+            })) return Array.Empty<string>();
+            if (WeaponId != 0 && !Add(new GameOperation
+            {
+                Kind = OperationKind.Weapon, Id = WeaponId,
+                Level = caps.WeaponUpgrades ? WeaponLevel : 1,
+                Refinement = caps.WeaponUpgrades ? Refinement : 1
+            }))
+            {
+                error = UiText.Builds.ShenWeaponInvalid;
+                return Array.Empty<string>();
+            }
+            foreach (var piece in Pieces)
+            {
+                if (!caps.CustomArtifacts)
+                {
+                    if (!Add(new GameOperation { Kind = OperationKind.Artifact, Id = piece.ItemId }))
+                        return Array.Empty<string>();
+                    continue;
+                }
+                var line = ShenArtifacts.Artifact(piece.ForDelivery(), uid, out var problem);
+                if (string.IsNullOrEmpty(line))
+                {
+                    error = piece.PartName + "  ·  " + (ShenIssue(piece, problem) ?? UiText.Builds.BasicUnsupported);
+                    return Array.Empty<string>();
+                }
+                result.Add(line);
+            }
             return result.ToArray();
         }
 

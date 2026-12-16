@@ -1,0 +1,237 @@
+<!-- Grasscutter Tools
+     SPDX-License-Identifier: AGPL-3.0-or-later -->
+<UserControl x:Class="GrasscutterTools.Modern.TeamStudio" x:ClassModifier="internal"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:GrasscutterTools.Modern"
+             Foreground="{DynamicResource Ink}" UseLayoutRounding="True"
+             FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14">
+    <UserControl.Resources>
+        <!-- Keyboard navigation adds a guide outside the persistent selection outline. -->
+        <Style x:Key="TeamFocus" TargetType="Control">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Control">
+                        <Rectangle Margin="-2" RadiusX="11" RadiusY="11" Stroke="{DynamicResource Ink}"
+                                   StrokeThickness="1" StrokeDashArray="2,2" IsHitTestVisible="False"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="TeamPortrait" TargetType="Button">
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Margin" Value="3"/>
+            <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+            <Setter Property="Background" Value="{DynamicResource Paper}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Line}"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource TeamFocus}"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Frame" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                                CornerRadius="9" BorderThickness="2" RenderTransformOrigin=".5,.5"
+                                local:Motion.Pressed="{TemplateBinding IsPressed}">
+                            <ContentPresenter/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Selection}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource Subtle}"/>
+                </Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True">
+                    <Setter Property="Background" Value="{DynamicResource Selection}"/>
+                    <Setter Property="BorderBrush" Value="{DynamicResource PortraitOutline}"/>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+        <DataTemplate x:Key="LibraryRow">
+            <Grid Margin="4,3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <ItemsControl VerticalAlignment="Center">
+                    <ItemsControl.Style>
+                        <Style TargetType="ItemsControl">
+                            <Setter Property="ItemsSource" Value="{Binding Icons}"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=ListBox}}" Value="True">
+                                    <Setter Property="ItemsSource" Value="{Binding Leader}"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </ItemsControl.Style>
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Background="{DynamicResource Paper}" Width="30" Height="30"
+                                    CornerRadius="15" Margin="0,0,-7,0">
+                                <local:StudioIcon Width="28" Height="28" IconKey="{Binding}"/>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <StackPanel Grid.Column="1" Margin="14,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold" FontSize="13" TextTrimming="CharacterEllipsis"/>
+                    <TextBlock Text="{Binding Summary}" Foreground="{DynamicResource Subtle}" FontSize="11" TextTrimming="CharacterEllipsis"/>
+                </StackPanel>
+            </Grid>
+        </DataTemplate>
+    </UserControl.Resources>
+    <Grid>
+        <Grid x:Name="Editor">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="33*" MinWidth="200" MaxWidth="330"/>
+                <ColumnDefinition Width="12"/>
+                <ColumnDefinition Width="68*"/>
+            </Grid.ColumnDefinitions>
+            <Border Background="{DynamicResource Card}" CornerRadius="14" Padding="10">
+                <DockPanel>
+                    <StackPanel DockPanel.Dock="Top">
+                        <Border CornerRadius="9" Background="{DynamicResource Paper}" Padding="3">
+                            <UniformGrid Columns="2">
+                                <Button x:Name="Recommended" Padding="2,7" FontSize="13"/>
+                                <Button x:Name="Mine" Padding="2,7" FontSize="13"/>
+                            </UniformGrid>
+                        </Border>
+                        <Grid x:Name="FilterBox" Margin="0,9,0,8">
+                            <TextBox x:Name="Query" local:TextField.Clearable="True" Padding="9,5" MinHeight="32"/>
+                            <TextBlock x:Name="Hint" Foreground="{DynamicResource Subtle}" FontSize="12"
+                                       Margin="10,0" VerticalAlignment="Center" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+                        </Grid>
+                        <Button x:Name="NewTeam" Padding="4,6" Margin="0,0,0,8" Background="Transparent"
+                                BorderBrush="{DynamicResource Line}" FontWeight="SemiBold"/>
+                    </StackPanel>
+                    <Grid>
+                        <ListBox x:Name="Library" Background="Transparent" BorderThickness="0" Padding="0"
+                                 ScrollViewer.HorizontalScrollBarVisibility="Disabled" ScrollViewer.VerticalScrollBarVisibility="Auto"
+                                 ScrollViewer.CanContentScroll="True" VirtualizingStackPanel.IsVirtualizing="True"
+                                 VirtualizingStackPanel.VirtualizationMode="Recycling"
+                                 ItemTemplate="{StaticResource LibraryRow}" HorizontalContentAlignment="Stretch">
+                            <ListBox.ItemContainerStyle>
+                                <Style TargetType="ListBoxItem">
+                                    <Setter Property="ToolTip" Value="{Binding Names}"/>
+                                    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                                    <Setter Property="Margin" Value="0,0,0,4"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="ListBoxItem">
+                                                <Border x:Name="Tile" CornerRadius="9" Padding="2,4" Background="Transparent">
+                                                    <ContentPresenter/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="Tile" Property="Background" Value="{DynamicResource Paper}"/>
+                                                    </Trigger>
+                                                    <Trigger Property="IsSelected" Value="True">
+                                                        <Setter TargetName="Tile" Property="Background" Value="{DynamicResource Selection}"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </ListBox.ItemContainerStyle>
+                        </ListBox>
+                        <TextBlock x:Name="NoRows" TextWrapping="Wrap" TextAlignment="Center" VerticalAlignment="Center"
+                                   Margin="8" FontSize="13" Foreground="{DynamicResource Subtle}" IsHitTestVisible="False"/>
+                    </Grid>
+                </DockPanel>
+            </Border>
+            <Border Grid.Column="2" CornerRadius="14" Background="{DynamicResource Card}" Padding="15,12">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <DockPanel x:Name="Plan">
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,7">
+                            <Button x:Name="Save" DockPanel.Dock="Right" Padding="13,5" Background="{DynamicResource Selection}"/>
+                            <Button x:Name="Undo" DockPanel.Dock="Right" Margin="0,0,6,0" Padding="6,5" FontSize="13"/>
+                            <TextBlock x:Name="Heading" FontSize="19" FontWeight="SemiBold" VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis" Margin="0,0,6,0"/>
+                        </DockPanel>
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                            <StackPanel>
+                                <DockPanel x:Name="Meta" Margin="0,0,0,6">
+                                    <Button x:Name="Extra" DockPanel.Dock="Right" Padding="6,3" FontSize="12"/>
+                                    <TextBlock x:Name="RosterTitle" FontWeight="SemiBold" Margin="0,0,9,0" VerticalAlignment="Center"/>
+                                    <TextBlock x:Name="DragHint" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center"
+                                               TextTrimming="CharacterEllipsis" FontSize="12"/>
+                                </DockPanel>
+                                <UniformGrid x:Name="Cards" Columns="4" Rows="1" Margin="-3,0"/>
+                                <TextBlock x:Name="Empty" HorizontalAlignment="Center" Margin="0,15,0,0"
+                                           TextAlignment="Center" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap"/>
+                                <DockPanel x:Name="EditButtons" Margin="0,9,0,0">
+                                    <WrapPanel DockPanel.Dock="Right" HorizontalAlignment="Right">
+                                        <Button x:Name="Swap" Padding="10,5" Margin="0,0,7,4" Background="{DynamicResource Paper}"/>
+                                        <Button x:Name="First" Padding="10,5" Margin="0,0,7,4" Background="{DynamicResource Paper}"/>
+                                        <Button x:Name="Remove" Padding="8,5" Margin="0,0,0,4"/>
+                                    </WrapPanel>
+                                    <TextBlock x:Name="MemberTitle" FontSize="15" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"
+                                               FontWeight="SemiBold" Margin="0,0,5,4"/>
+                                </DockPanel>
+                                <WrapPanel x:Name="Suggestions" Margin="0,6,0,3"/>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </DockPanel>
+                    <Border x:Name="GameBox" Grid.Row="1" Margin="0,5,0,0" BorderBrush="{DynamicResource Line}" BorderThickness="0,1,0,0">
+                        <StackPanel x:Name="Bottom" Margin="0,7,0,0">
+                            <TextBlock x:Name="Status" FontSize="12" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap"
+                                       Margin="0,0,0,6" AutomationProperties.LiveSetting="Polite">
+                                <TextBlock.Style>
+                                    <Style TargetType="TextBlock">
+                                        <Style.Triggers>
+                                            <Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </TextBlock.Style>
+                            </TextBlock>
+                            <DockPanel x:Name="GameHeader">
+                                <Button x:Name="Leave" DockPanel.Dock="Right" Padding="5,3" FontSize="13" Margin="5,0,0,0"/>
+                                <local:StudioIcon x:Name="Joining" Width="32" Height="32" Margin="0,0,7,0"/>
+                                <TextBlock x:Name="GameTitle" FontWeight="SemiBold" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                            </DockPanel>
+                            <UniformGrid x:Name="Positions" Rows="1"/>
+                            <DockPanel x:Name="Outcome">
+                                <Button x:Name="Deploy" DockPanel.Dock="Right" FontWeight="SemiBold" Padding="11,7" Margin="6,0,0,0"
+                                        Foreground="#18263E" Background="#F5D496"/>
+                                <TextBox x:Name="OtherSlot" VerticalAlignment="Center" Width="55" MaxLength="4" HorizontalContentAlignment="Center"
+                                         Margin="0,0,6,0" Padding="5,4" Visibility="Collapsed"/>
+                                <TextBlock x:Name="OutcomeHint" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap"/>
+                            </DockPanel>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </Border>
+        </Grid>
+        <Border x:Name="Curtain" Background="#60121D34" Visibility="Collapsed" CornerRadius="14" Padding="10"
+                KeyboardNavigation.TabNavigation="Cycle">
+            <Border Background="{DynamicResource Card}" CornerRadius="14" MaxWidth="455" Padding="20,14"
+                    VerticalAlignment="Center">
+                <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel>
+                        <TextBlock x:Name="Prompt" FontWeight="SemiBold" TextWrapping="Wrap" FontSize="18" Margin="0,0,0,6"/>
+                        <TextBlock x:Name="Description" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" Margin="0,0,0,8"/>
+                        <TextBox x:Name="TeamName" Padding="8,5" MaxLength="24"/>
+                        <TextBlock x:Name="Problem" Foreground="{DynamicResource Subtle}" Margin="0,5,0,2" TextWrapping="Wrap"/>
+                        <WrapPanel HorizontalAlignment="Right" Margin="0,4,0,0">
+                            <Button x:Name="Delete" Padding="9,6" Margin="0,0,5,3"/>
+                            <Button x:Name="Cancel" Padding="9,6" Margin="0,0,5,3"/>
+                            <Button x:Name="SaveAs" Padding="9,6" Margin="0,0,5,3" Background="{DynamicResource Paper}"/>
+                            <Button x:Name="Confirm" Padding="13,6" Margin="0,0,0,3" FontWeight="SemiBold"
+                                    Foreground="#18263E" Background="#F5D496"/>
+                        </WrapPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Border>
+        <ContentControl x:Name="PickHost" Visibility="Collapsed" VerticalContentAlignment="Stretch"
+                        HorizontalContentAlignment="Stretch"/>
+    </Grid>
+</UserControl>

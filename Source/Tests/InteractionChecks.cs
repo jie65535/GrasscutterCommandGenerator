@@ -27,6 +27,13 @@ namespace GrasscutterTools.Modern
                 button.RaiseEvent(new KeyEventArgs(Keyboard.PrimaryDevice, PresentationSource.FromVisual(button),
                     Environment.TickCount, Key.Space) { RoutedEvent = keyEvent });
 
+            // ButtonBase reads physical input even for synthetic key events.
+            static async Task WaitForIdleInput()
+            {
+                for (int i = 0; i < 100 && (Mouse.LeftButton == MouseButtonState.Pressed ||
+                    Keyboard.Modifiers.HasFlag(ModifierKeys.Alt) || Mouse.Captured != null); i++) await Task.Delay(20);
+            }
+
             int clicks = 0;
             var action = new Button { Content = "Action", Width = 260, Height = 40 };
             action.Click += (_, _) => clicks++;
@@ -44,14 +51,23 @@ namespace GrasscutterTools.Modern
                 var hover = Part(action, "Hover");
                 var focus = Part(field, "Underline");
                 var size = action.RenderSize;
-                Space(action, Keyboard.KeyDownEvent);
-                Check(action.IsPressed && Motion.GetPressed(face) && clicks == 0 && face.RenderTransform.HasAnimatedProperties,
-                    "Pressed feedback precedes the action");
+                // Avoid holding a real mouse capture across an animation frame on the user's desktop.
+                var held = new Border { Width = size.Width, Height = size.Height };
+                fixture.Children.Add(held);
+                fixture.UpdateLayout();
+                Motion.SetPressed(held, true);
                 await Task.Delay(160);
-                Check(face.RenderTransform is ScaleTransform { ScaleX: < 1 and > .98 } && action.RenderSize == size,
-                    "Long press holds without resizing the target");
+                Check(held.RenderTransform is ScaleTransform { ScaleX: < 1 and > .98 }, "Long press holds");
+                Motion.SetPressed(held, false);
+                fixture.Children.Remove(held);
+                await WaitForIdleInput();
+                Space(action, Keyboard.KeyDownEvent);
+                Check(action.IsPressed && Motion.GetPressed(face) && clicks == 0 &&
+                    face.RenderTransform.HasAnimatedProperties && action.RenderSize == size,
+                    "Pressed feedback precedes the action without resizing the target");
                 Space(action, Keyboard.KeyUpEvent);
-                Check(clicks == 1 && !action.IsPressed && !Motion.GetPressed(face), "Space release invokes once");
+                Check(clicks == 1 && !action.IsPressed && !Motion.GetPressed(face),
+                    $"Space release invokes once (clicks={clicks}, pressed={action.IsPressed}, face={Motion.GetPressed(face)}, mouse={Mouse.LeftButton}, captured={action.IsMouseCaptured})");
                 for (int i = 0; i < 6; i++)
                 {
                     Space(action, Keyboard.KeyDownEvent);
@@ -78,10 +94,11 @@ namespace GrasscutterTools.Modern
                 await Task.Delay(100);
                 Check(face.RenderTransform.Value.IsIdentity && hover.Opacity == 0 && first.RenderTransform.Value.IsIdentity &&
                     second.Opacity == 0 && focus.RenderTransform.Value.IsIdentity, "Interrupted layers stop cleanly");
+                await WaitForIdleInput();
                 Space(action, Keyboard.KeyDownEvent);
                 Space(action, Keyboard.KeyUpEvent);
                 Check(clicks == 8 && !face.RenderTransform.HasAnimatedProperties && face.RenderTransform.Value.IsIdentity,
-                    "Disabled motion does not delay input");
+                    $"Disabled motion does not delay input (clicks={clicks}, pressed={action.IsPressed}, mouse={Mouse.LeftButton})");
                 overlay.Dispose();
 
                 form.NavigateTo<PageGiveItem>();

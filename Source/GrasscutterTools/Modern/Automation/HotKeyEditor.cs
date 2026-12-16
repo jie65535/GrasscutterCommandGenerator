@@ -69,7 +69,9 @@ namespace GrasscutterTools.Modern
                 string label = UiText.Common.EnableGlobalHotkeys;
                 ((TextBlock)toggle.Content).Text = label;
                 AutomationProperties.SetName(toggle, label);
-                info.Visibility = list.Visibility = source.Items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+                toggle.IsEnabled = global.Enabled && (usesOpenCommand || global.Checked);
+                list.Visibility = source.Items.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
+                info.Visibility = usesOpenCommand ? list.Visibility : Visibility.Collapsed;
                 empty.Visibility = source.Items.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
                 while (list.Items.Count > source.Items.Count) list.Items.RemoveAt(list.Items.Count - 1);
                 for (int i = 0; i < source.Items.Count; i++)
@@ -78,7 +80,10 @@ namespace GrasscutterTools.Modern
                     {
                         int index = i;
                         var check = new CheckBox { VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(0,0,9,0) };
-                        check.Click += (_, _) => Change(() => source.Items[index].Checked = check.IsChecked == true);
+                        check.Click += (_, _) => Change(() =>
+                        {
+                            if (usesOpenCommand || check.IsChecked != true) source.Items[index].Checked = check.IsChecked == true;
+                        });
                         var command = new TextBlock { TextTrimming = TextTrimming.CharacterEllipsis, FontSize = 12 };
                         command.SetResourceReference(TextBlock.ForegroundProperty, "Subtle");
                         var details = new StackPanel { Children = { new TextBlock { TextWrapping = TextWrapping.Wrap }, command } };
@@ -88,6 +93,7 @@ namespace GrasscutterTools.Modern
                     var row = (DockPanel)list.Items[i];
                     var enabled = (CheckBox)row.Children[0];
                     enabled.IsChecked = entry.Checked;
+                    enabled.IsEnabled = usesOpenCommand || entry.Checked;
                     AutomationProperties.SetName(enabled, entry.Text);
                     var title = entry.Text + "  ·  " + entry.SubItems[1].Text;
                     var labels = ((StackPanel)row.Children[1]).Children;
@@ -167,10 +173,14 @@ namespace GrasscutterTools.Modern
             void UpdateActions()
             {
                 var item = Existing();
-                var draft = command();
+                var draft = usesOpenCommand ? command() : item?.Commands;
                 bool exists = item != null;
+                body.IsEnabled = usesOpenCommand || exists;
+                shortcutName.IsReadOnly = !usesOpenCommand;
+                // Updating an enabled binding immediately registers the replacement with Windows.
+                shortcutKeys.IsEnabled = usesOpenCommand || item?.IsEnabled == false;
                 showAction(draft, exists && item.Commands == draft);
-                apply.IsEnabled = !string.IsNullOrWhiteSpace(draft);
+                apply.IsEnabled = shortcutKeys.IsEnabled && !string.IsNullOrWhiteSpace(draft);
                 ((TextBlock)apply.Content).Text = exists ? UiText.Common.Update : UiText.Automation.Add;
                 delete.IsEnabled = exists;
             }
@@ -192,6 +202,7 @@ namespace GrasscutterTools.Modern
             }
             void Apply()
             {
+                if (!usesOpenCommand && Existing()?.IsEnabled != false) return;
                 string name = shortcutName.Text.Trim();
                 if (name.Length == 0)
                 {
@@ -205,7 +216,7 @@ namespace GrasscutterTools.Modern
                     Tell(error, true);
                     return;
                 }
-                var text = command();
+                var text = usesOpenCommand ? command() : Existing()?.Commands;
                 if (string.IsNullOrWhiteSpace(text))
                 {
                     Tell(UiText.Automation.ChooseEditCommandsBelowAndEnterA, true);

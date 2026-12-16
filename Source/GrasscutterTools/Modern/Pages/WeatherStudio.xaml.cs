@@ -20,9 +20,16 @@ using Strings = GrasscutterTools.Properties.Resources;
 
 namespace GrasscutterTools.Modern
 {
+    internal partial class Workbench
+    {
+        internal (string Query, int Scene, int? Weather) WeatherFilters;
+    }
+
     internal partial class WeatherStudio : UserControl, IDisposable
     {
         private readonly List<Entry> entries = new();
+        private readonly Workbench owner;
+        private bool disposed;
         private Button selectedTile;
 
         private sealed class Entry
@@ -39,14 +46,22 @@ namespace GrasscutterTools.Modern
         internal static string LocalWeather => UiText.Travel.LocalWeather;
 
         public WeatherStudio(PageWeather page, PageScene scenePage, Workbench workbench = null)
-            : this(page, scenePage, workbench?.Family ?? ServerFamily.Grasscutter, action => workbench?.PrepareAction(action))
+            : this(page, scenePage, workbench?.Family ?? ServerFamily.Grasscutter, action => workbench?.PrepareAction(action), workbench)
         {
         }
 
-        internal WeatherStudio(PageWeather page, PageScene scenePage, ServerFamily family, Action<GameOperation> prepare)
+        internal WeatherStudio(PageWeather page, PageScene scenePage, ServerFamily family, Action<GameOperation> prepare,
+            Workbench workbench = null)
         {
             InitializeComponent();
+            owner = workbench;
             bool shen = family == ServerFamily.OpenShen;
+            void Apply(Action generate)
+            {
+                if (disposed) return;
+                if (owner == null) generate();
+                else if (owner.Family == family && owner.EditorSlot.Content == this) owner.QuickAction(generate);
+            }
             void ChangeClimate(int index)
             {
                 if (shen)
@@ -58,7 +73,7 @@ namespace GrasscutterTools.Modern
             var names = Strings.ClimateType.Split(',');
             names[0] = shen ? UiText.Travel.Restore : UiText.Travel.Clear;
             for (int i = 0; i < names.Length && i < Skies.Length; i++)
-                ClimateTiles.Children.Add(Tile(i, names[i], ChangeClimate));
+                ClimateTiles.Children.Add(Tile(i, names[i], index => Apply(() => ChangeClimate(index))));
 
             if (shen)
             {
@@ -97,17 +112,29 @@ namespace GrasscutterTools.Modern
             NoMatch.Text = Localization.LocalizationService.WorkbenchText("NoResults");
             AutomationProperties.SetName(Search, TextField.GetHint(Search));
 
-            Query.Click += (_, _) => { Mark(null); page.SetCommand("/weather"); };
-            Lock.Click += (_, _) => { Mark(null); page.GenerateLock(true); };
-            Unlock.Click += (_, _) => { Mark(null); page.GenerateLock(false); };
-            FreezeTime.Click += (_, _) => { Mark(null); scenePage.GenerateTimeLock(true); };
-            ResumeTime.Click += (_, _) => { Mark(null); scenePage.GenerateTimeLock(false); };
+            void Bind(Button button, Action generate) =>
+                QuickInput.Bind(button, owner, () => Apply(generate));
+            Bind(Query, () => page.SetCommand("/weather"));
+            Bind(Lock, () => page.GenerateLock(true));
+            Bind(Unlock, () => page.GenerateLock(false));
+            Bind(FreezeTime, () => scenePage.GenerateTimeLock(true));
+            Bind(ResumeTime, () => scenePage.GenerateTimeLock(false));
+
+            // Browsing, filtering and restoring a selection never change the weather.
+            ApplyWeather.Content = UiText.Travel.ApplyWeather;
+            QuickInput.Bind(ApplyWeather, owner, () =>
+            {
+                if (WeatherList.SelectedItem is Entry item)
+                    Apply(() => page.SetCommand("/weather", item.Id.ToString()));
+            });
+            var filters = owner?.WeatherFilters ?? default;
+            Search.Text = filters.Query ?? "";
             Search.TextChanged += (_, _) => Filter();
             Search.KeyDown += (_, e) =>
             {
                 if (e.Key == Key.Escape && Search.Text.Length > 0)
                     Search.Clear();
-                else if (e.Key == Key.Enter && WeatherList.Items.Count > 0)
+                else if (e.Key == Key.Enter && Keyboard.Modifiers == ModifierKeys.None && WeatherList.Items.Count > 0)
                 {
                     WeatherList.SelectedIndex = 0;
                     WeatherList.ScrollIntoView(WeatherList.SelectedItem);
@@ -118,9 +145,8 @@ namespace GrasscutterTools.Modern
             Scenes.SelectionChanged += (_, _) => { if (Scenes.SelectedIndex >= 0) Filter(); };
             WeatherList.SelectionChanged += (_, _) =>
             {
-                if (WeatherList.SelectedItem is not Entry item) return;
-                Mark(null, keepRow: true);
-                page.SetCommand("/weather", item.Id.ToString());
+                ApplyWeather.IsEnabled = WeatherList.SelectedItem is Entry;
+                if (ApplyWeather.IsEnabled) Mark(null, keepRow: true);
             };
 
             var groups = GameData.Weathers.OrderByDescending(group => group.Key == "3").ToList();
@@ -136,7 +162,13 @@ namespace GrasscutterTools.Modern
             }
             SceneTotal.Text = groups.Count.ToString();
             Scenes.ItemsSource = scenes;
-            Scenes.SelectedIndex = 0;
+            Scenes.SelectedIndex = filters.Scene >= 0 && filters.Scene < scenes.Count ? filters.Scene : 0;
+            if (filters.Weather is int weatherId &&
+                WeatherList.Items.OfType<Entry>().FirstOrDefault(item => item.Id == weatherId) is Entry saved)
+            {
+                WeatherList.SelectedItem = saved;
+                WeatherList.ScrollIntoView(saved);
+            }
         }
 
         private void Filter()
@@ -182,7 +214,7 @@ namespace GrasscutterTools.Modern
                 Background = new LinearGradientBrush(skyLight, sky, 78)
             };
             AutomationProperties.SetName(button, name);
-            button.Click += (_, _) => { Mark(button); apply(index); };
+            QuickInput.Bind(button, owner, () => { Mark(button); apply(index); });
             return button;
         }
 
@@ -236,6 +268,10 @@ namespace GrasscutterTools.Modern
 
         public void Dispose()
         {
+            if (disposed) return;
+            disposed = true;
+            if (owner != null && Scenes.SelectedIndex >= 0)
+                owner.WeatherFilters = (Search.Text, Scenes.SelectedIndex, (WeatherList.SelectedItem as Entry)?.Id);
             Scenes.ItemsSource = null;
             WeatherList.ItemsSource = null;
         }
