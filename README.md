@@ -1,124 +1,114 @@
-# Grasscutter Tools
+<p align="center"><strong>English</strong> · <a href="README_zh-cn.md">简体中文</a> · <a href="README_zh-tw.md">繁體中文</a> · <a href="README_ru-RU.md">Русский</a></p>
 
-[![GitHub license](https://img.shields.io/github/license/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/blob/main/LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/stargazers)
-[![Github All Releases](https://img.shields.io/github/downloads/jie65535/GrasscutterCommandGenerator/total.svg)](https://github.com/jie65535/GrasscutterCommandGenerator/releases)
-[![GitHub release](https://img.shields.io/github/v/release/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest)
-[![Build](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml/badge.svg)](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
-[![QQ Group](https://pub.idqqimg.com/wpa/images/group.png)](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=fBizzp6RwJsIY7gFlmd4L-WG0V3aF8X3&authKey=mTjf%2B7jCIZess1HTRi05e5yi%2FHKA1auMwE8%2FJ960PFWk8WMATST654gWPi4OTHTZ&noverify=0&group_code=835489603)
+<h1 align="center">
+  <img src="Doc/Home/Banner.webp" alt="Grasscutter Tools" width="100%">
+</h1>
 
-English | [简体中文](README_zh-cn.md) | [繁體中文](README_zh-tw.md) | [Русский](README_ru-RU.md)
+<p align="center"><strong>An open-source GM toolkit for a certain anime game</strong></p>
 
-## Commands Generator
+<p align="center">
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/jie65535/GrasscutterCommandGenerator?style=flat-square"></a>
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/jie65535/GrasscutterCommandGenerator/total?style=flat-square"></a>
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/jie65535/GrasscutterCommandGenerator/build.yml?branch=main&amp;style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/jie65535/GrasscutterCommandGenerator?style=flat-square"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-366ea6?style=flat-square">
+</p>
 
-Please download the latest committed automated build from [Action](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml), or a release from [Releases](https://github.com/jie65535/GrasscutterCommandGenerator/releases) (may be behind)
+<p align="center">
+  <strong><a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest">Download</a></strong> · <a href="https://gitee.com/jie65535/GrasscutterCommandGenerator/releases">Gitee mirror</a> · <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases">Release notes</a> · <a href="https://github.com/jie65535/GrasscutterCommandGenerator/issues">Issues</a>
+</p>
 
-Support 简体中文, 繁體中文, English and Русский languages.
+GcTools (Grasscutter Tools) is a Windows desktop app for players and server hosts. Connect to run actions without memorizing commands, or work offline to prepare commands and edit server files.
 
-> **Warning**: app look may be different rather than on screenshots. It may also contain translation errors and a lack of certain resources. **We're welcome everyone to contribute to their [improvement](/Source/GrasscutterTools/Resources/en-us)**
+![GcTools home screen with search, shortcuts and data tools](Doc/Home/en-US.webp)
 
-## Remote command
+## Features
 
-The server require [gc-opencommand-plugin](https://github.com/jie65535/gc-opencommand-plugin) support
-
-![OpenCommand](Doc/Screenshots/OpenCommand.gif)
-
-> If you cannot connect to the server, please make sure the server address is correct.
->
-> It is recommended to configure the server to HTTP mode, as shown in the figure(config.json):
-> ![ConfigHttp](Doc/Screenshots/ConfigHttp.png)
-> 
-> You can visit http://127.0.0.1/status/server with a browser to test whether the service is working properly.
->
-> If you are not using port `80`, specify the port number to access in the url: http://127.0.0.1:443
-
-## Update log
-
-### v1.14 - v1.19
-Game data continuously updated to version 6.5
-
-### GrasscutterTools-v1.13
-![Proxy](Doc/Screenshots-en/22-Proxy.png)
-
-![SceneTag](Doc/Screenshots-en/23-SceneTag.png)
-
-![Weather](Doc/Screenshots-en/24-Weather.png)
-
-![Settings](Doc/Screenshots-en/25-Settings.png)
-
-### GrasscutterTools-v1.11
-![HotKey](Doc/Screenshots-en/21-HotKey.png)
-
-Commandline Usages:
-```bash
-GcTools.exe -help
-GcTools.exe -version
-GcTools.exe -c "cmd arg"
-GcTools.exe -c "cmd1 arg" && GcTools -c "cmd2 arg1 arg2"
-GcTools.exe -host http://127.0.0.1:443 -token 123456 -c "cmd1 arg1 arg2 | cmd2 | cmd3 arg"
-```
-
-### GrasscutterTools-v1.10
-![Cutscene](Doc/Screenshots-en/7-ChangeScene.png)
-
-![Activity Editor](Doc/Screenshots-en/20-ActivityEditor.png)
-
-### GrasscutterTools-v1.9
-![Achievement Page](Doc/Screenshots-en/19-AchievementPage.png)
-
-### GrasscutterTools-v1.8
-![Task page](Doc/Screenshots-en/18-TaskPage.png)
-
-### GrasscutterTools-v1.7.3
-![Gadget](Doc/Screenshots-en/6-SpawnEntity.png)
-
-Added [AttackModifier](https://github.com/NotThorny/AttackModifier), [AttackInfusedWithItem](https://github.com/snoobi-seggs/AttackInfusedWithItem), [SwitchElementTraveller](https://github.com/Penelopeep/SwitchElementTraveller) plugins command generation
-
-![AttackInfusedWithItem Gif](Doc/Screenshots/AttackMod.gif)
-
-### GrasscutterTools-v1.7.2
-![Shop Editor](Doc/Screenshots-en/17-ShopEditor.png)
-
-### GrasscutterTools-v1.7.1
- - Gadgets(CHS Only)
-
-### GrasscutterTools-v1.7.0
-
-![Run Commands](Doc/Screenshots/RunMultipleCommands.png)
-
-![Drop Editor](Doc/Screenshots-en/15-DropEditor.png)
-
-![Mail Editor](Doc/Screenshots-en/16-MailEditor.png)
-
----
-
+- **Remote commands.** Sign in with an in-game code or console token, run actions individually or in batches, and review server replies.
+- **Characters and inventory.** Give characters, weapons and materials. Set levels, constellations and talents, customize artifact stats or try a community build.
+- **Players and world.** Change player attributes, world level and unlocks. Spawn enemies and objects, teleport by coordinates or landmark, and adjust the weather and time.
+- **Quests and achievements.** Find, accept and finish quests. Grant or revoke achievements in batches and adjust progress.
+- **Server administration.** Create accounts, manage permissions and bans, and send mail with attachments to individual players or the entire server.
+- **Automation.** Save custom commands, assign hotkeys and schedule actions with a repeat count and interval.
+- **Data tools.** Browse localized game text and edit banners, shops, drops and events. Load the saved files on the server to apply changes.
 
 ## Screenshots
 
-![Logo](Doc/Screenshots/GrasscutterLogo.png)
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="Doc/Home/Characters.webp"><img src="Doc/Home/Characters.webp" alt="Characters" width="100%"></a><br>Characters</td>
+    <td width="50%" align="center"><a href="Doc/Home/Loadouts.webp"><img src="Doc/Home/Loadouts.webp" alt="Loadouts" width="100%"></a><br>Loadouts</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="Doc/Home/Artifacts.webp"><img src="Doc/Home/Artifacts.webp" alt="Artifacts" width="100%"></a><br>Artifacts</td>
+    <td width="50%" align="center"><a href="Doc/Home/Landmarks.webp"><img src="Doc/Home/Landmarks.webp" alt="Landmarks" width="100%"></a><br>Landmarks</td>
+  </tr>
+</table>
 
-![Home](Doc/Screenshots-en/0-Home.png)
+## Server support
 
-![Custom Commands Screenshot](Doc/Screenshots-en/1-CustomCommands.png)
+| Server | Connection |
+| --- | --- |
+| Grasscutter | Connect through OpenCommand with an in-game code or a console token. |
+| LunaGC / LunaGC-Renewed | Select **LunaGC / LunaGC-Renewed** and connect through OpenCommand. Available commands vary by fork. |
+| Open-Shen (experimental) | Requires a gRPC admin address, admin token and target UID. Supports a subset of actions. |
 
-![Custom Artifact Screenshot](Doc/Screenshots-en/2-CustomArtifact.png)
+If commands already work, keep your current plugin. For a new Grasscutter, LunaGC or LunaGC-Renewed server, try the same [OpenCommand plugin](https://github.com/jie65535/gc-opencommand-plugin/releases/latest). Stop the server, place the downloaded `.jar` file in its `plugins` folder and restart it. Select **Test address** in GcTools to check that it detects OpenCommand.
 
-![Custom Weapon Screenshort](Doc/Screenshots-en/3-CustomWeapon.png)
+## Quick start
 
-![Give Item Screenshort](Doc/Screenshots-en/4-GiveItem.png)
+Download the release `.exe` and run it on Windows with .NET Framework 4.8. To switch back to the original interface, select **Classic** in the lower left.
 
-![Give Avatar Screenshort](Doc/Screenshots-en/5-GiveAvatar.png)
+**Sign in with an in-game code**
 
-![Spawn Entity Screenshort](Doc/Screenshots-en/6-SpawnEntity.png)
+1. Enter the game. Once your character can move, select **Connect to a server** in the upper right of Grasscutter Tools.
+2. Select the server type, enter the OpenCommand address and select **Test address**. If you run the server on this PC, try the default address first.
+3. Select **In-game code**, enter the UID shown at the bottom right of the game screen and select **Send code**. Enter the four digits you receive in the game to finish signing in.
+4. Press **Ctrl + K**, search for “Sweet Flower” and prepare one item. Press **F5** if the action is waiting to run. If auto-run is enabled, check your inventory before sending anything again.
 
-![Change Scene Screenshort](Doc/Screenshots-en/7-ChangeScene.png)
+## FAQ
 
-![Management](Doc/Screenshots-en/9-Manage.png)
+<details>
+<summary>Why can I play but not connect with Grasscutter Tools?</summary>
 
-![GachaBannerEditor](Doc/Screenshots-en/10-GachaBannerEditor.png)
+The game and OpenCommand can use different addresses. Look for OpenCommand and its version in the test result. If you only see a player count, check that the server loaded the plugin or ask the host for the OpenCommand address and port.
 
-![Text Map Browser](Doc/Screenshots-en/11-TextMapBrowser.png)
+</details>
 
-![Remote Screenshort](Doc/Screenshots-en/12-Remote.png)
+<details>
+<summary>Why do I get a permission error after signing in?</summary>
 
-![Quest Screenshort](Doc/Screenshots-en/13-Quest.png)
+The code verifies your identity. The server determines which actions you can run. If you run the server yourself, follow **How to grant access** when it appears. Otherwise, ask the host to check your permissions.
+
+</details>
+
+## Development and contributions
+
+<details>
+<summary>Build and test on Windows</summary>
+
+Use Visual Studio 2022 with the .NET Framework 4.8 developer pack. In a Developer Command Prompt, run these commands from the repository root.
+
+```bat
+msbuild Source/GrasscutterTools.sln /restore /t:Build /p:Configuration=Release
+msbuild Source/Tests/ReleaseResources.proj
+msbuild Source/Tests/Workbench.proj /p:Configuration=Release
+```
+
+In a Debug build, use the resource tool to refresh game data from `ExcelBinOutput` and `TextMap`. Review changes in [Resources](Source/GrasscutterTools/Resources) before rebuilding.
+
+[Automated builds](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
+
+</details>
+
+[Report a bug or suggest a feature](https://github.com/jie65535/GrasscutterCommandGenerator/issues) or [submit a pull request](https://github.com/jie65535/GrasscutterCommandGenerator/pulls) for code and translation changes. Include the server type, plugin version and steps to reproduce a bug. Remove tokens, verification codes and private addresses from screenshots.
+
+## Acknowledgements
+
+Thanks to the developers, translators, testers and community members who share builds and game data.
+
+[Grasscutter](https://github.com/Grasscutters/Grasscutter) · [LunaGC-Renewed](https://github.com/Merprose2/LunaGC-Renewed) · [Open-Shen](https://github.com/KingRainbow44/Open-Shen) · [OpenCommand](https://github.com/jie65535/gc-opencommand-plugin) · [CharacterBuilder](https://github.com/Penelopeep/CharacterBuilder) · [CharacterBuilderUpdate](https://github.com/kaedari1/CharacterBuilderUpdate) · [BetterGI](https://github.com/babalae/better-genshin-impact) · [genshin-db](https://github.com/theBowja/genshin-db) · [DeepSeek](https://www.deepseek.com/) · [OpenAI Codex (Astra)](https://openai.com/codex/)
+
+## License
+
+Grasscutter Tools is distributed under the [GNU Affero General Public License v3.0](LICENSE).

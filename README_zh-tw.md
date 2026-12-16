@@ -1,128 +1,114 @@
-# Grasscutter Tools
+<p align="center"><a href="README.md">English</a> · <a href="README_zh-cn.md">简体中文</a> · <strong>繁體中文</strong> · <a href="README_ru-RU.md">Русский</a></p>
 
-[![GitHub license](https://img.shields.io/github/license/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/blob/main/LICENSE)
-[![GitHub stars](https://img.shields.io/github/stars/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/stargazers)
-[![Github All Releases](https://img.shields.io/github/downloads/jie65535/GrasscutterCommandGenerator/total.svg)](https://github.com/jie65535/GrasscutterCommandGenerator/releases)
-[![GitHub release](https://img.shields.io/github/v/release/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest)
-[![Build](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml/badge.svg)](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
-[![QQ Group](https://pub.idqqimg.com/wpa/images/group.png)](http://qm.qq.com/cgi-bin/qm/qr?_wv=1027&k=fBizzp6RwJsIY7gFlmd4L-WG0V3aF8X3&authKey=mTjf%2B7jCIZess1HTRi05e5yi%2FHKA1auMwE8%2FJ960PFWk8WMATST654gWPi4OTHTZ&noverify=0&group_code=835489603)
+<h1 align="center">
+  <img src="Doc/Home/Banner.webp" alt="Grasscutter Tools" width="100%">
+</h1>
 
-[English](README.md) | [简体中文](README_zh-cn.md) | 繁體中文 | [Русский](README_ru-RU.md) 
+<p align="center"><strong>為某款動漫遊戲打造的開源 GM 工具</strong></p>
 
-## 指令產生工具
+<p align="center">
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/jie65535/GrasscutterCommandGenerator?style=flat-square"></a>
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/jie65535/GrasscutterCommandGenerator/total?style=flat-square"></a>
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/jie65535/GrasscutterCommandGenerator/build.yml?branch=main&amp;style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/jie65535/GrasscutterCommandGenerator?style=flat-square"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-366ea6?style=flat-square">
+</p>
 
-請從 [Action](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml) 中下載最新提交的自動構建版本，或者從 [Releases](https://github.com/jie65535/GrasscutterCommandGenerator/releases) 中下載發布版本（可能落後）
+<p align="center">
+  <strong><a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest">下載程式</a></strong> · <a href="https://gitee.com/jie65535/GrasscutterCommandGenerator/releases">Gitee 鏡像</a> · <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases">更新記錄</a> · <a href="https://github.com/jie65535/GrasscutterCommandGenerator/issues">回報問題</a>
+</p>
 
-本工具支援 简体中文、繁體中文、English 及 Русский 上述語言。
+GcTools（Grasscutter Tools）是一款適用於 Windows 的圖形化 GM 工具。連線後，選擇角色、物品或地點即可執行操作，無須查閱指令參數。離線時也能產生指令、編輯伺服器設定檔。
 
-> **Warning**: 程式中的實際外觀可能會與截圖中的內容不同。其中也可能包含翻譯錯誤及缺乏特定資源。**我們歡迎各位為此工具做出貢獻並[改進](/Source/GrasscutterTools/Resources/zh-tw)**
+![GcTools 首頁，包含全域搜尋、常用功能與資料工具](Doc/Home/zh-TW.webp)
 
-## 遠端控制
+## 功能特色
 
-伺服器需要安裝 [gc-opencommand-plugin](https://github.com/jie65535/gc-opencommand-plugin) 插件
+- **遠端執行**　使用遊戲內驗證碼或主控台權杖登入，直接執行操作並查看回覆，也可以加入佇列批次執行。
+- **角色與物品**　取得角色、武器和素材，調整等級、命之座和天賦，自訂聖遺物詞條或使用社群配裝。
+- **帳號與世界**　設定玩家屬性、世界等級和開放狀態，生成怪物與物件，依座標或旅行地標傳送，調整天氣與時間。
+- **任務與成就**　搜尋、接取及完成任務，批次授予或撤銷成就，調整成就進度。
+- **伺服器管理**　建立帳號、管理權限與封鎖名單，寄送附有物品的郵件給指定玩家或全服玩家。
+- **常用指令與自動化**　儲存自訂指令、設定快捷鍵，依時間間隔和次數執行排程工作。
+- **資料工具**　瀏覽多語言遊戲文字，編輯祈願卡池、商店、掉落物與活動設定。儲存後需由伺服器載入新檔案。
 
-![OpenCommand](Doc/Screenshots-tw/OpenCommand.gif)
+## 介面預覽
 
-> 如果你無法連接至伺服器，請確認輸入的伺服器位址是否正確。
->
-> 建議將伺服器調整為HTTP模式，如下圖所示(config.json):
-> ![ConfigHttp](Doc/Screenshots-tw/ConfigHttp.png)
-> 
-> 你可藉由任何瀏覽器輸入網址 http://127.0.0.1/status/server 以測試伺服器是否正常運作。
->
-> 如果你並非使用`80`端口, 則須在網址後輸入指定端口: http://127.0.0.1:443
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="Doc/Home/Characters.webp"><img src="Doc/Home/Characters.webp" alt="角色管理" width="100%"></a><br>角色管理</td>
+    <td width="50%" align="center"><a href="Doc/Home/Loadouts.webp"><img src="Doc/Home/Loadouts.webp" alt="角色配裝" width="100%"></a><br>角色配裝</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="Doc/Home/Artifacts.webp"><img src="Doc/Home/Artifacts.webp" alt="聖遺物編輯" width="100%"></a><br>聖遺物編輯</td>
+    <td width="50%" align="center"><a href="Doc/Home/Landmarks.webp"><img src="Doc/Home/Landmarks.webp" alt="旅行地標" width="100%"></a><br>旅行地標</td>
+  </tr>
+</table>
 
-## 更新日誌
+## 伺服器支援
 
-### v1.14 - v1.19
-遊戲資料持續更新至 6.5 版本
+| 伺服器 | 連線方式 |
+| --- | --- |
+| Grasscutter | 透過 OpenCommand 連線，使用遊戲內驗證碼或主控台權杖登入 |
+| LunaGC / LunaGC-Renewed | 同樣使用 OpenCommand，請選擇「LunaGC / LunaGC-Renewed」。可用指令依分支而異 |
+| Open-Shen（實驗性） | 使用 gRPC 管理位址、管理權杖及目標 UID，目前僅支援部分操作 |
 
-### GrasscutterTools-v1.13
-![Proxy](Doc/Screenshots/22-Proxy.png)
+能正常執行指令就不用重裝外掛。自行架設伺服器時，Grasscutter、LunaGC 和 LunaGC-Renewed 都可以先試用同一個 [OpenCommand 外掛](https://github.com/jie65535/gc-opencommand-plugin/releases/latest)。停止伺服器後，將下載的 `.jar` 檔放進伺服器的 `plugins` 資料夾。重新啟動後，在工具裡點選「檢測位址」，確認是否找到 OpenCommand。
 
-![SceneTag](Doc/Screenshots/23-SceneTag.png)
+## 快速開始
 
-![Weather](Doc/Screenshots/24-Weather.png)
+執行環境為 Windows 和 .NET Framework 4.8。下載發行版中的 `.exe` 檔案，按兩下即可啟動。預設使用新版介面，點選左下角的「經典版」可切回原本的介面。
 
-![Settings](Doc/Screenshots/25-Settings.png)
+**使用遊戲內驗證碼登入**
 
-### GrasscutterTools-v1.11
-![HotKey](Doc/Screenshots/21-HotKey.png)
+1. 進入遊戲，等角色可以移動後，點選工具右上角的「連線伺服器」。
+2. 選擇伺服器類型，填入 OpenCommand 位址，點選「檢測位址」。若伺服器就在這台電腦上，可先試用預設位址。
+3. 選擇「遊戲內驗證碼」，填入遊戲右下角的 UID，點選「傳送驗證碼」。輸入遊戲裡收到的四位數字，完成驗證。
+4. 按 **Ctrl + K** 搜尋「甜甜花」，選取物品，將數量設為 1。準備好後按 **F5** 執行，再到遊戲背包中確認。若已開啟自動執行，無須重複操作。
 
-Commandline Usages:
-```bash
-GcTools.exe -help
-GcTools.exe -version
-GcTools.exe -c "cmd arg"
-GcTools.exe -c "cmd1 arg" && GcTools -c "cmd2 arg1 arg2"
-GcTools.exe -host http://127.0.0.1:443 -token 123456 -c "cmd1 arg1 arg2 | cmd2 | cmd3 arg"
+## 常見問題
+
+<details>
+<summary>能進入遊戲，為什麼工具無法連線？</summary>
+
+登入遊戲和執行指令可能使用不同位址。檢測結果中應能看到 OpenCommand 和版本號。若只顯示線上人數，請確認伺服器已載入外掛，或向管理員詢問外掛位址和連接埠。
+
+</details>
+
+<details>
+<summary>已通過驗證，為什麼還是顯示權限不足？</summary>
+
+驗證碼用來確認身分，可執行的操作由伺服器決定。若是自己架設的伺服器，工具顯示「查看授權方法」時，可依照提示為目前的 UID 授權。使用他人的伺服器時，請聯絡管理員確認權限。
+
+</details>
+
+## 開發與貢獻
+
+<details>
+<summary>在 Windows 上建置與測試</summary>
+
+安裝 Visual Studio 2022 與 .NET Framework 4.8 開發人員套件，開啟開發人員命令提示字元，在專案根目錄執行下列命令。
+
+```bat
+msbuild Source/GrasscutterTools.sln /restore /t:Build /p:Configuration=Release
+msbuild Source/Tests/ReleaseResources.proj
+msbuild Source/Tests/Workbench.proj /p:Configuration=Release
 ```
 
-### GrasscutterTools-v1.10
-![Cutscene](Doc/Screenshots-tw/7-ChangeScene.png)
+更新遊戲資料時，以 Debug 組態啟動資源工具，讀取 `ExcelBinOutput` 和 `TextMap`。確認 [Resources](Source/GrasscutterTools/Resources) 中的變更後再重新建置。
 
-![Activity Editor](Doc/Screenshots-tw/20-ActivityEditor.png)
+[自動建置](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
 
-### GrasscutterTools-v1.9
-![Achievement Page](Doc/Screenshots-tw/19-AchievementPage.png)
+</details>
 
-### GrasscutterTools-v1.8
-![Task page](Doc/Screenshots-tw/18-TaskPage.png)
+歡迎透過 [Issues](https://github.com/jie65535/GrasscutterCommandGenerator/issues) 回報問題或提出建議，也可以提交 [Pull Request](https://github.com/jie65535/GrasscutterCommandGenerator/pulls) 改善程式碼與翻譯。回報時請附上伺服器類型、外掛版本與重現步驟，截圖請遮住權杖、驗證碼和私人位址。
 
-### GrasscutterTools-v1.7.3
-![Spawns](Doc/Screenshots-tw/6-SpawnEntity.png)
+## 致謝
 
-![AttackMod](Doc/Screenshots-tw/6.1-AttackMod.png)
+感謝所有參與開發、翻譯、測試及分享遊戲資料的社群成員。
 
-![AttackInfuse](Doc/Screenshots-tw/6.2-AttackInfuse.png)
+[Grasscutter](https://github.com/Grasscutters/Grasscutter) · [LunaGC-Renewed](https://github.com/Merprose2/LunaGC-Renewed) · [Open-Shen](https://github.com/KingRainbow44/Open-Shen) · [OpenCommand](https://github.com/jie65535/gc-opencommand-plugin) · [CharacterBuilder](https://github.com/Penelopeep/CharacterBuilder) · [CharacterBuilderUpdate](https://github.com/kaedari1/CharacterBuilderUpdate) · [BetterGI](https://github.com/babalae/better-genshin-impact) · [genshin-db](https://github.com/theBowja/genshin-db) · [DeepSeek](https://www.deepseek.com/) · [OpenAI Codex (Astra)](https://openai.com/codex/)
 
-新增 [攻擊修改](https://github.com/NotThorny/AttackModifier)、[攻擊注入](https://github.com/snoobi-seggs/AttackInfusedWithItem)、[主角切換元素](https://github.com/Penelopeep/SwitchElementTraveller)等插件指令產生
+## 授權條款
 
-![AttackInfusedWithItem Gif](Doc/Screenshots-tw/AttackMod.gif)
-
-### GrasscutterTools-v1.7.2
-![Shop Editor](Doc/Screenshots-tw/17-ShopEditor.png)
-
-### GrasscutterTools-v1.7.1
- - 新增 Gadgets
-
-### GrasscutterTools-v1.7.0
-
-![Run Commands](Doc/Screenshots-tw/RunMultipleCommands.png)
-
-![Drop Editor](Doc/Screenshots-tw/15-DropEditor.png)
-
-![Mail Editor](Doc/Screenshots-tw/16-MailEditor.png)
-
----
-
-
-## 工具截圖
-
-![Logo](Doc/Screenshots-tw/GrasscutterLogo.png)
-
-![Home](Doc/Screenshots-tw/0-Home.png)
-
-![Custom Commands Screenshot](Doc/Screenshots-tw/1-CustomCommands.png)
-
-![Custom Artifact Screenshot](Doc/Screenshots-tw/2-CustomArtifact.png)
-
-![Custom Weapon Screenshort](Doc/Screenshots-tw/3-CustomWeapon.png)
-
-![Give Item Screenshort](Doc/Screenshots-tw/4-GiveItem.png)
-
-![Give Avatar Screenshort](Doc/Screenshots-tw/5-GiveAvatar.png)
-
-![Spawn Entity Screenshort](Doc/Screenshots-tw/6-SpawnEntity.png)
-
-![Change Scene Screenshort](Doc/Screenshots-tw/7-ChangeScene.png)
-
-![Management](Doc/Screenshots-tw/9-Manage.png)
-
-![GachaBannerEditor](Doc/Screenshots-tw/10-GachaBannerEditor.png)
-
-![Text Map Browser](Doc/Screenshots-tw/11-TextMapBrowser.png)
-
-![Remote Screenshort](Doc/Screenshots-tw/12-Remote.png)
-
-![Quest Screenshort](Doc/Screenshots-tw/13-Quest.png)
+本專案採用 [GNU Affero General Public License v3.0](LICENSE)。

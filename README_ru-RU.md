@@ -1,130 +1,114 @@
-# Grasscutter Tools
+<p align="center"><a href="README.md">English</a> · <a href="README_zh-cn.md">简体中文</a> · <a href="README_zh-tw.md">繁體中文</a> · <strong>Русский</strong></p>
 
-[![GitHub лицензия](https://img.shields.io/github/license/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/blob/main/LICENSE)
-[![GitHub звёзды](https://img.shields.io/github/stars/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/stargazers)
-[![Github ВСЕ выпуски](https://img.shields.io/github/downloads/jie65535/GrasscutterCommandGenerator/total.svg)](https://github.com/jie65535/GrasscutterCommandGenerator/releases)
-[![GitHub release](https://img.shields.io/github/v/release/jie65535/GrasscutterCommandGenerator)](https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest)
-[![Build](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml/badge.svg)](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
+<h1 align="center">
+  <img src="Doc/Home/Banner.webp" alt="Grasscutter Tools" width="100%">
+</h1>
 
-[English](README.md) | [简体中文](README_zh-cn.md) | [繁體中文](README_zh-tw.md) | Русский - Перевод [Юрий Дворецкий](https://github.com/yurikenjx) (с исправлениями от [EgorBron](https://github.com/EgorBron)) 
+<p align="center"><strong>Открытый набор GM-инструментов для одной аниме-игры</strong></p>
 
-## Генератор команд (GCG)
+<p align="center">
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest"><img alt="Release" src="https://img.shields.io/github/v/release/jie65535/GrasscutterCommandGenerator?style=flat-square"></a>
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases"><img alt="Downloads" src="https://img.shields.io/github/downloads/jie65535/GrasscutterCommandGenerator/total?style=flat-square"></a>
+  <a href="https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml"><img alt="Build" src="https://img.shields.io/github/actions/workflow/status/jie65535/GrasscutterCommandGenerator/build.yml?branch=main&amp;style=flat-square"></a>
+  <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/jie65535/GrasscutterCommandGenerator?style=flat-square"></a>
+  <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-366ea6?style=flat-square">
+</p>
 
-Пожалуйста, загрузите последнюю подтвержденную автоматизированную сборку из [Action](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml) или выпуск из [Releases](https://github.com/jie65535/GrasscutterCommandGenerator/releases) (может отставать)
+<p align="center">
+  <strong><a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases/latest">Скачать</a></strong> · <a href="https://gitee.com/jie65535/GrasscutterCommandGenerator/releases">Gitee</a> · <a href="https://github.com/jie65535/GrasscutterCommandGenerator/releases">Версии</a> · <a href="https://github.com/jie65535/GrasscutterCommandGenerator/issues">Ошибки</a>
+</p>
 
-GCG поддерживает 简体中文 (китайский упр.), 繁體中文 (китайский трад.), English (английский) и Русский языки.
+GcTools (Grasscutter Tools) — приложение для Windows, которое позволяет выполнять действия на сервере без ручного ввода команд. Составлять команды и редактировать файлы сервера можно и без подключения.
 
-> **Warning**: вид приложения может отличаться от скриншотов. Также в нём могут присутствовать ошибки в переводе и отсутсвие некоторых ресурсов. **Мы приглашаем всех сделать вклад в их [улучшение](/Source/GrasscutterTools/Resources/ru-ru)**
+![Главная страница GcTools с поиском, избранными действиями и редакторами данных](Doc/Home/ru-RU.webp)
 
-## Удаленная команда (OpenCommand)
+## Возможности
 
-Чтобы использовать команды прямо из GCG, серверу требуется плагин [gc-opencommand-plugin](https://github.com/jie65535/gc-opencommand-plugin).
+- **Удалённые команды.** Войдите по коду из игры или с помощью токена консоли. Выполняйте действия по одному или ставьте их в очередь и просматривайте ответы сервера.
+- **Персонажи и предметы.** Выдавайте героев, оружие и материалы. Настраивайте уровни, созвездия, таланты и свойства артефактов или выбирайте готовые сборки.
+- **Игрок и мир.** Меняйте параметры игрока и уровень мира, открывайте игровые функции, создавайте монстров и объекты. Телепортируйтесь по координатам или ориентирам, меняйте погоду и время.
+- **Задания и достижения.** Находите, принимайте и завершайте задания. Выдавайте и отзывайте достижения группами, меняйте прогресс.
+- **Управление сервером.** Создавайте аккаунты, настраивайте права и блокировки, отправляйте письма с вложениями одному игроку или всему серверу.
+- **Автоматизация.** Сохраняйте свои команды, назначайте горячие клавиши и задавайте интервал и число повторов.
+- **Редакторы.** Ищите игровые тексты на разных языках, редактируйте баннеры, магазины, добычу и события. Загрузите сохранённые файлы на сервер, чтобы применить изменения.
 
-![Open Command](Doc/Screenshots/OpenCommand.gif)
+## Интерфейс
 
-> Если вы не можете подключиться к серверу, проверьте правильность написания его URL-адреса.
->
-> Рекомендуется изменить секцию HTTP в конфиге как на скриншоте ниже (конфиг - файл config.json):
->
-> ![ConfigHttp](Doc/Screenshots/ConfigHttp.png)
->
-> Для проверки можете посетить http://127.0.0.1/status/server в браузере, чтобы проверить работоспособность OpenCommand.
->
-> Если вы не указали порт `80` в конфиге, вам нужно указать свой порт в URL-адресе (например, http://127.0.0.1:443)
+<table>
+  <tr>
+    <td width="50%" align="center"><a href="Doc/Home/Characters.webp"><img src="Doc/Home/Characters.webp" alt="Персонажи" width="100%"></a><br>Персонажи</td>
+    <td width="50%" align="center"><a href="Doc/Home/Loadouts.webp"><img src="Doc/Home/Loadouts.webp" alt="Сборки героев" width="100%"></a><br>Сборки героев</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><a href="Doc/Home/Artifacts.webp"><img src="Doc/Home/Artifacts.webp" alt="Артефакты" width="100%"></a><br>Артефакты</td>
+    <td width="50%" align="center"><a href="Doc/Home/Landmarks.webp"><img src="Doc/Home/Landmarks.webp" alt="Ориентиры" width="100%"></a><br>Ориентиры</td>
+  </tr>
+</table>
 
+## Поддерживаемые серверы
 
-## Лог обновлений
+| Сервер | Что нужно для подключения |
+| --- | --- |
+| Grasscutter | Вход через OpenCommand по коду из игры или токену консоли. |
+| LunaGC / LunaGC-Renewed | Выберите «LunaGC / LunaGC-Renewed» и подключитесь через OpenCommand. Доступные команды зависят от сборки. |
+| Open-Shen (экспериментальная поддержка) | Адрес службы управления gRPC, токен и UID игрока. Доступна часть функций. |
 
-### v1.14 - v1.19
-Игровые данные постоянно обновляются до версии 6.5
+Если команды уже работают, переустанавливать плагин не нужно. Для Grasscutter, LunaGC и LunaGC-Renewed попробуйте один и тот же [плагин OpenCommand](https://github.com/jie65535/gc-opencommand-plugin/releases/latest). Остановите сервер, поместите скачанный файл `.jar` в папку `plugins` сервера и запустите его снова. В GcTools нажмите «Проверить адрес» и убедитесь, что программа нашла OpenCommand.
 
-### GrasscutterTools-v1.13
-![Proxy](Doc/Screenshots-en/22-Proxy.png)
+## Быстрый старт
 
-![SceneTag](Doc/Screenshots-en/23-SceneTag.png)
+Для запуска нужны Windows и .NET Framework 4.8. Скачайте и запустите файл `.exe`. В версии 2.0 по умолчанию открывается новый интерфейс. Чтобы вернуться к прежнему, нажмите «Классика» в левом нижнем углу.
 
-![Weather](Doc/Screenshots-en/24-Weather.png)
+**Вход по коду из игры**
 
-![Settings](Doc/Screenshots-en/25-Settings.png)
+1. Войдите в игру и дождитесь загрузки мира.
+2. Откройте «Подключение», выберите тип сервера и укажите адрес OpenCommand. Нажмите «Проверить адрес».
+3. Выберите «Код из игры», введите свой UID и нажмите «Получить код». Введите четыре цифры из сообщения в игре.
+4. Нажмите **Ctrl + K** и найдите «Цветок-сахарок». Укажите количество 1 и нажмите «Выдать предмет». Если действие ожидает запуска, нажмите **F5**. Проверьте инвентарь в игре.
 
-### GrasscutterTools-v1.11
-![HotKey](Doc/Screenshots-en/21-HotKey.png)
+## Частые вопросы
 
-Commandline Usages:
-```bash
-GcTools.exe -help
-GcTools.exe -version
-GcTools.exe -c "cmd arg"
-GcTools.exe -c "cmd1 arg" && GcTools -c "cmd2 arg1 arg2"
-GcTools.exe -host http://127.0.0.1:443 -token 123456 -c "cmd1 arg1 arg2 | cmd2 | cmd3 arg"
+<details>
+<summary>Что делать, если адрес не проходит проверку?</summary>
+
+Если сервер работает на вашем компьютере, убедитесь, что он запущен и плагин OpenCommand загружен. Попробуйте адрес по умолчанию. Если вы играете на чужом сервере, уточните у администратора адрес и порт OpenCommand. Они могут отличаться от тех, что вы используете для входа в игру.
+
+</details>
+
+<details>
+<summary>Почему после входа не хватает прав?</summary>
+
+Код подтверждает, что вы вошли в свой игровой аккаунт. Доступ к действиям определяет сервер. На своём сервере откройте подсказку «Как выдать права», когда она появится. На чужом сервере обратитесь к администратору.
+
+</details>
+
+## Разработка и участие в проекте
+
+<details>
+<summary>Сборка и тестирование в Windows</summary>
+
+Установите Visual Studio 2022 и пакет разработчика .NET Framework 4.8. Откройте командную строку разработчика в корне репозитория и выполните следующие команды.
+
+```bat
+msbuild Source/GrasscutterTools.sln /restore /t:Build /p:Configuration=Release
+msbuild Source/Tests/ReleaseResources.proj
+msbuild Source/Tests/Workbench.proj /p:Configuration=Release
 ```
 
-### GrasscutterTools-v1.10
-![Cutscene](Doc/Screenshots-ru/12-Scenes.png)
+Чтобы обновить игровые данные, запустите сборку Debug и загрузите `ExcelBinOutput` и `TextMap` в разделе ресурсов. Проверьте изменения в папке [Resources](Source/GrasscutterTools/Resources) и пересоберите проект.
 
-![Activity Editor](Doc/Screenshots-ru/20-ActivityEditor.png)
+[Автоматические сборки](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
 
-### GrasscutterTools-v1.9
-![Achievement Page](Doc/Screenshots-ru/19-AchievementPage.png)
+</details>
 
-### GrasscutterTools-v1.8
-![Task page](Doc/Screenshots-ru/18-TaskPage.png)
+Сообщайте об ошибках и предлагайте улучшения в [Issues](https://github.com/jie65535/GrasscutterCommandGenerator/issues). Укажите тип сервера, версию плагина и шаги для воспроизведения ошибки. Скройте токены, коды подтверждения и частные адреса. Исправления и переводы можно прислать через [Pull Request](https://github.com/jie65535/GrasscutterCommandGenerator/pulls).
 
-### GrasscutterTools-v1.7.3
-![Улучшенный спавн](Doc/Screenshots-ru/5-Spawn.png)
+## Благодарности
 
-Добавлена поддержка генерации команд для плагинов [AttackModifier](https://github.com/NotThorny/AttackModifier), [AttackInfusedWithItem](https://github.com/snoobi-seggs/AttackInfusedWithItem), [SwitchElementTraveller](https://github.com/Penelopeep/SwitchElementTraveller).
+Русский перевод — [Юрий Дворецкий](https://github.com/yurikenjx), с исправлениями от [EgorBron](https://github.com/EgorBron).
 
-![AttackInfusedWithItem Gif](Doc/Screenshots/AttackMod.gif)
+[Grasscutter](https://github.com/Grasscutters/Grasscutter) · [LunaGC-Renewed](https://github.com/Merprose2/LunaGC-Renewed) · [Open-Shen](https://github.com/KingRainbow44/Open-Shen) · [OpenCommand](https://github.com/jie65535/gc-opencommand-plugin) · [CharacterBuilder](https://github.com/Penelopeep/CharacterBuilder) · [CharacterBuilderUpdate](https://github.com/kaedari1/CharacterBuilderUpdate) · [BetterGI](https://github.com/babalae/better-genshin-impact) · [genshin-db](https://github.com/theBowja/genshin-db) · [DeepSeek](https://www.deepseek.com/) · [OpenAI Codex (Astra)](https://openai.com/codex/)
 
-### GrasscutterTools-v1.7.2
-![Редактор магазина](Doc/Screenshots-ru/13-Shop.png)
+## Лицензия
 
-### GrasscutterTools-v1.7.1
- - Гаджеты (пока что только на китайском)
-
-### GrasscutterTools-v1.7.0
-
-![Запуск нескольких команд](Doc/Screenshots/RunMultipleCommands.png)
-
-![Редактор дропа](Doc/Screenshots-ru/15-Drops.png)
-
-![Редактор писем](Doc/Screenshots-ru/10-Mail.png)
-
----
-
-## Скриншоты
-
-![Логитип](Doc/Screenshots/GrasscutterLogo.png)
-
-![Главная](Doc/Screenshots-ru/1-Home.png)
-
-![OpenCommand](Doc/Screenshots-ru/2-Opencommand.png)
-
-![Кастомные команды](Doc/Screenshots-ru/3-Custom.png)
-
-![Артефакты](Doc/Screenshots-ru/4-Artifacts.png)
-
-![Спавн сущностей](Doc/Screenshots-ru/5-Spawn.png)
-
-![Выдача предметов](Doc/Screenshots-ru/6-Give.png)
-
-![Выдача персонажей](Doc/Screenshots-ru/7-Character.png)
-
-![Выдача оружий](Doc/Screenshots-ru/8-Weapons.png)
-
-![Управление аккаунтами](Doc/Screenshots-ru/9-Accounts.png)
-
-![Почта](Doc/Screenshots-ru/10-Mail.png)
-
-![Квесты](Doc/Screenshots-ru/11-Quests.png)
-
-![Сцены](Doc/Screenshots-ru/12-Scenes.png)
-
-![Редактор магазина](Doc/Screenshots-ru/13-Shop.png)
-
-![Редактор баннеров](Doc/Screenshots-ru/14-Gachas.png)
-
-![Редактор дропа](Doc/Screenshots-ru/14-Drops.png)
-
-![Браузер текстов](Doc/Screenshots-ru/16-Textmaps.png)
+Проект распространяется на условиях [GNU Affero General Public License v3.0](LICENSE).
