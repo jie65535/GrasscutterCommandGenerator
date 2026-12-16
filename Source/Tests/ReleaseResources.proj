@@ -1,0 +1,59 @@
+<Project DefaultTargets="CheckReleaseResources" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <UsingTask TaskName="CheckEmbeddedTranslations" TaskFactory="RoslynCodeTaskFactory"
+             AssemblyFile="$(MSBuildToolsPath)\Microsoft.Build.Tasks.Core.dll">
+    <ParameterGroup>
+      <Executable Required="true" />
+      <Sources Required="true" ParameterType="Microsoft.Build.Framework.ITaskItem[]" />
+    </ParameterGroup>
+    <Task>
+      <Using Namespace="System.Globalization" />
+      <Using Namespace="System.IO" />
+      <Using Namespace="System.Reflection" />
+      <Using Namespace="System.Resources" />
+      <Using Namespace="System.Xml.Linq" />
+      <Using Namespace="System.Linq" />
+      <Using Namespace="System.Security.Cryptography" />
+      <Code Type="Fragment" Language="cs"><![CDATA[
+        // Loading bytes prevents external satellite files from masking a packaging error.
+        var bytes = File.ReadAllBytes(Executable);
+        using (var sha = SHA256.Create())
+        {
+            if (bytes.Length < 48 || System.Text.Encoding.ASCII.GetString(bytes, bytes.Length - 48, 16) != "GcTools.SHA256.1" ||
+                !sha.ComputeHash(bytes, 0, bytes.Length - 48).SequenceEqual(bytes.Skip(bytes.Length - 32)))
+                Log.LogError("The release executable has no valid update checksum.");
+        }
+        var app = Assembly.Load(bytes);
+        System.Runtime.CompilerServices.RuntimeHelpers.RunModuleConstructor(app.ManifestModule.ModuleHandle);
+        int count = 0;
+        foreach (var source in Sources)
+        {
+            var parts = source.GetMetadata("Filename").Split('.');
+            var culture = parts.Length == 1 ? CultureInfo.InvariantCulture : CultureInfo.GetCultureInfo(parts[1]);
+            var manager = new ResourceManager("GrasscutterTools.Localization.Resources." + parts[0], app);
+            var resources = manager.GetResourceSet(culture, true, false);
+            if (resources == null)
+            {
+                Log.LogError("Missing embedded language file {0}", source);
+                continue;
+            }
+            foreach (var row in XDocument.Load(source.GetMetadata("FullPath"), LoadOptions.PreserveWhitespace).Root.Elements("data"))
+            {
+                string key = (string)row.Attribute("name");
+                if (resources.GetString(key) != (string)row.Element("value"))
+                    Log.LogError("Packaged text differs from {0} for {1}", source, key);
+                count++;
+            }
+        }
+        Log.LogMessage(Microsoft.Build.Framework.MessageImportance.High,
+            "Checked {0} entries in {1} embedded UI resource files ({2} bytes).", count, Sources.Length, new FileInfo(Executable).Length);
+      ]]></Code>
+    </Task>
+  </UsingTask>
+  <Target Name="CheckReleaseResources">
+    <ItemGroup>
+      <Translation Include="..\GrasscutterTools\Localization\Resources\*.resx" />
+    </ItemGroup>
+    <CheckEmbeddedTranslations Executable="$(MSBuildThisFileDirectory)..\GrasscutterTools\bin\Release\GrasscutterTools.exe"
+                               Sources="@(Translation)" />
+  </Target>
+</Project>

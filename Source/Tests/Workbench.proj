@@ -1,0 +1,26 @@
+<Project DefaultTargets="RunWorkbenchChecks" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Import the test entry point only into the isolated test build. -->
+  <ItemGroup Condition="'$(MSBuildProjectExtension)' == '.csproj'">
+    <Reference Include="UIAutomationProvider" />
+    <Compile Include="$(MSBuildThisFileDirectory)*Checks.cs" />
+  </ItemGroup>
+  <Target Name="RunWorkbenchChecks">
+    <PropertyGroup>
+      <FixtureMode Condition="'$(Configuration)' == 'Release'">Release</FixtureMode>
+      <FixtureMode Condition="'$(FixtureMode)' == ''">Debug</FixtureMode>
+      <FixtureDir Condition="'$(FixtureMode)' == 'Release'">WorkbenchReleaseChecks</FixtureDir>
+      <FixtureDir Condition="'$(FixtureDir)' == ''">WorkbenchChecks</FixtureDir>
+    </PropertyGroup>
+    <!-- Use /restore in the same invocation as Build so fresh NuGet-generated
+         package paths are evaluated even when this checkout has never built. -->
+    <Exec Command="&quot;$(MSBuildBinPath)\MSBuild.exe&quot; ../GrasscutterTools/GrasscutterTools.csproj /nologo /v:m /restore /t:Build /p:ShenTestServer=true /p:MSBuildProjectExtensionsPath=&quot;$(MSBuildThisFileDirectory)../GrasscutterTools/obj/$(FixtureDir)Packages/&quot; /p:Configuration=$(FixtureMode) /p:OutputType=Exe /p:StartupObject=GrasscutterTools.Forms.FormMain /p:CustomAfterMicrosoftCommonTargets=&quot;$(MSBuildThisFileFullPath)&quot; /p:IntermediateOutputPath=obj/$(FixtureDir)/ /p:OutDir=bin/$(FixtureDir)/" />
+    <!-- Omit Checks for the full suite. /p:Checks=list prints names and groups.
+         /p:Checks=controls+RunCatalogIndexChecks runs a subset in a fresh fixture. -->
+    <PropertyGroup>
+      <FixtureTimeout Condition="'$(SoakRounds)' == ''">120000</FixtureTimeout>
+      <FixtureTimeout Condition="'$(SoakRounds)' != ''">1800000</FixtureTimeout>
+    </PropertyGroup>
+    <Exec Command="GrasscutterTools.exe" WorkingDirectory="../GrasscutterTools/bin/$(FixtureDir)"
+          EnvironmentVariables="GCT_WORKBENCH_CHECKS=$(Checks);GCT_SOAK_ROUNDS=$(SoakRounds)" Timeout="$(FixtureTimeout)" />
+  </Target>
+</Project>
