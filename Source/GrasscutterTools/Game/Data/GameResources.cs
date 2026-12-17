@@ -24,6 +24,7 @@ using System.Globalization;
 using System.IO;
 using System.Linq;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using GrasscutterTools.Game.CutScene;
 using GrasscutterTools.Game.Data.Excels;
@@ -54,6 +55,8 @@ namespace GrasscutterTools.Game.Data
         public Dictionary<int, MainQuestData> MainQuestData { get; set; }
 
         public Dictionary<int, QuestData> QuestData { get; set; }
+
+        private readonly Dictionary<int, long> questChapterTitles;
 
         public Dictionary<int, MaterialData> MaterialData { get; set; }
 
@@ -100,6 +103,8 @@ namespace GrasscutterTools.Game.Data
                 property.SetValue(this, data, null);
             }
 
+            questChapterTitles = LoadQuestDefinitions(resourcesDirPath, MainQuestData, QuestData);
+
             var illegalWeaponIds = new SparseSet(
                 "10000-10008, 11411, 11506-11508, 12505, 12506, 12508, 12509," +
                 "13503, 13506, 14411, 14503, 14508, 15504-15506, 20001");
@@ -128,6 +133,51 @@ namespace GrasscutterTools.Game.Data
 
             foreach (var id in AvatarData.Keys.Where(id => id < 10000002 || id >= 11000000).ToList())
                 AvatarData.Remove(id);
+        }
+
+        private sealed class QuestChapter
+        {
+            [JsonProperty("id")]
+            public int Id { get; set; }
+
+            [JsonProperty("chapterTitleTextMapHash")]
+            public long TitleHash { get; set; }
+        }
+
+        // Excel omits many subquests. BinOutput has the complete records and
+        // short objective hashes; filenames may be hashes rather than quest IDs.
+        internal static Dictionary<int, long> LoadQuestDefinitions(string root,
+            IDictionary<int, MainQuestData> main, IDictionary<int, QuestData> sub)
+        {
+            var chapters = new Dictionary<int, long>();
+            var chapterPath = Path.Combine(root, "ExcelBinOutput", "ChapterExcelConfigData.json");
+            if (File.Exists(chapterPath))
+                foreach (var chapter in JsonConvert.DeserializeObject<List<QuestChapter>>(File.ReadAllText(chapterPath)))
+                    chapters.Add(chapter.Id, chapter.TitleHash);
+
+            var directory = Path.Combine(root, "BinOutput", "Quest");
+            if (!Directory.Exists(directory)) return chapters; // Older Excel-only dumps still work.
+            var parents = new Dictionary<int, MainQuestData>();
+            var children = new Dictionary<int, QuestData>();
+            foreach (var path in Directory.EnumerateFiles(directory, "*.json").OrderBy(it => it, StringComparer.Ordinal))
+            {
+                var parent = JsonConvert.DeserializeObject<MainQuestData>(File.ReadAllText(path));
+                if (parent == null || parent.Id <= 0 || parents.ContainsKey(parent.Id))
+                    throw new InvalidDataException("Invalid or duplicate main quest: " + path);
+                parents.Add(parent.Id, parent);
+                foreach (var quest in parent.SubQuests ?? Enumerable.Empty<QuestData>())
+                {
+                    if (quest.Id <= 0 || children.ContainsKey(quest.Id) ||
+                        (quest.MainId != 0 && quest.MainId != parent.Id))
+                        throw new InvalidDataException("Invalid or duplicate subquest in " + path);
+                    quest.MainId = parent.Id;
+                    children.Add(quest.Id, quest);
+                }
+            }
+            // Validate all definitions before changing either destination.
+            foreach (var pair in parents) main[pair.Key] = pair.Value;
+            foreach (var pair in children) sub[pair.Key] = pair.Value;
+            return chapters;
         }
 
         private static object LoadDataFile(Type type, string path)
@@ -176,19 +226,28 @@ namespace GrasscutterTools.Game.Data
         internal static string FillQuestName(string existing, string title, string description)
         {
             const string separator = " - ";
-            const string missing = "[N/A] ";
             if (existing == ItemMap.EmptyName)
                 return title + separator + description;
-
-            int split = existing.IndexOf(separator, StringComparison.Ordinal);
-            if (split >= 0 && existing.StartsWith(missing, StringComparison.Ordinal)
-                && !title.StartsWith(missing, StringComparison.Ordinal))
-                existing = title + existing.Substring(split);
-
-            split = existing.LastIndexOf(separator + missing, StringComparison.Ordinal);
-            if (split >= 0 && !description.StartsWith(missing, StringComparison.Ordinal))
-                existing = existing.Substring(0, split + separator.Length) + description;
+            const string missing = @"(?:\[N/A\] \d+|\?\?\?)";
+            if (!Regex.IsMatch(title, "^" + missing + "$"))
+                existing = Regex.Replace(existing, "^" + missing + "(?= - )", _ => title);
+            if (!Regex.IsMatch(description, "^" + missing + "$"))
+                existing = Regex.Replace(existing, " - " + missing + "$", _ => separator + description);
             return existing;
+        }
+
+        internal static string QuestName(string existing, QuestData quest, MainQuestData parent,
+            IReadOnlyDictionary<int, long> chapters, TextMapData texts)
+        {
+            var title = texts.GetText((parent?.TitleTextMapHash ?? 0).ToString());
+            if (!texts.TryGetText(quest.DescTextMapHash.ToString(), out var description)
+                && quest.StepDescTextMapHash != 0)
+                description = texts.GetText(quest.StepDescTextMapHash.ToString());
+            if (existing == ItemMap.EmptyName && parent != null &&
+                chapters.TryGetValue(parent.ChapterId, out var chapterHash) &&
+                texts.TryGetText(chapterHash.ToString(), out var chapter))
+                title = chapter + " · " + title;
+            return FillQuestName(existing, title, description);
         }
 
         private void WriteWeather(string path, ItemMapGroup previous = null)
@@ -487,15 +546,10 @@ namespace GrasscutterTools.Game.Data
                     {
                         var name = previous[id];
                         if (QuestData.TryGetValue(id, out var it)
-                            && (name == ItemMap.EmptyName || name.Contains("[N/A]")))
+                            && (name == ItemMap.EmptyName || name.Contains("[N/A]") || name.Contains("???")))
                         {
-                            var titleHash = MainQuestData.TryGetValue(it.MainId, out var mainQuest)
-                                ? mainQuest.TitleTextMapHash : 0;
-                            // Older dumps include a short objective alongside a much longer step description.
-                            if (!TextMapData.TryGetText(it.DescTextMapHash.ToString(), out var desc)
-                                && it.StepDescTextMapHash != 0)
-                                desc = TextMapData.GetText(it.StepDescTextMapHash.ToString());
-                            name = FillQuestName(name, TextMapData.GetText(titleHash.ToString()), desc);
+                            MainQuestData.TryGetValue(it.MainId, out var mainQuest);
+                            name = QuestName(name, it, mainQuest, questChapterTitles, TextMapData);
                         }
                         sb.AppendFormat("{0}:{1}", id, name).AppendLine();
                     }

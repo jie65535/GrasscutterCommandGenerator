@@ -1,0 +1,680 @@
+{
+  "repository": "https://gitlab.com/Dimbreath/animegamedata2.git",
+  "commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "inputs": {
+    "ExcelBinOutput/AchievementExcelConfigData.json": {
+      "git_blob": "3be58cdddb93e06f5195e3bd22c0166ce8192d70",
+      "sha256_lf": "040eb7c49de113f4e5954519df01f3cf2be56152a70ef0e8027ec3c83a65e198"
+    },
+    "ExcelBinOutput/ActivityExcelConfigData.json": {
+      "git_blob": "14606695c5c568e3b954d832a77c93e38317ce4f",
+      "sha256_lf": "7c6a733b4f3f3697e3324f8ae7d280968c9ddf4f1ec1e7732f2f2643143c200d"
+    },
+    "ExcelBinOutput/AvatarExcelConfigData.json": {
+      "git_blob": "2815eb849ed80c8b80fbf72be650c02dd0dcaf7c",
+      "sha256_lf": "f4dc5e642ebc12e67521d37545c2269cda847b2c3db81c1609f2a9129f603b02"
+    },
+    "ExcelBinOutput/CutsceneExcelConfigData.json": {
+      "git_blob": "038164854c6188830b79d04bf0c9414283649a4a",
+      "sha256_lf": "d4453956d649e20386313ad9756fb832628308d5a83035f46634b289d98961f5"
+    },
+    "ExcelBinOutput/DungeonExcelConfigData.json": {
+      "git_blob": "d0e6a1bb4565454104f401a8d6e102dd30fe1527",
+      "sha256_lf": "5aeaeebd591d9cf1463695bd3435e4968a76c7595aa63cb41591fc0290b566f7"
+    },
+    "ExcelBinOutput/EquipAffixExcelConfigData.json": {
+      "git_blob": "4abca79a2768437ca4eea5d3e6c3fa67c7e03baf",
+      "sha256_lf": "3a4341bc5432f2a947fcc3e1ea2c2e0619c193a077b46f9aca9aadb004db87a3"
+    },
+    "ExcelBinOutput/GadgetExcelConfigData.json": {
+      "git_blob": "7e0bdc81b5eb6d68956dc9650d56308abf798acb",
+      "sha256_lf": "55f03b60b8319d122297f4176a9f4295324e014fd20909c12843d76f343aca00"
+    },
+    "ExcelBinOutput/GatherExcelConfigData.json": {
+      "git_blob": "fda4eeaca64a8e473ed7e8e1e49248fdac455dc2",
+      "sha256_lf": "4109b6123208aca472b5d4f96cd74d2c418c0a4873124e3673492f8004d6bb41"
+    },
+    "ExcelBinOutput/HomeWorldBgmExcelConfigData.json": {
+      "git_blob": "9659e4ab9e41e1d8925998aa5759c3c0edc978b8",
+      "sha256_lf": "99315b8a24a4f80ec58263c6e1629826ad2f459c6ef3b4ceee6da15f94415aa4"
+    },
+    "ExcelBinOutput/HomeWorldFurnitureExcelConfigData.json": {
+      "git_blob": "e66c9ac5380e5e34891cb42267799df58ded4d24",
+      "sha256_lf": "09d749d1fef01e22f19e8816a4dedbfe8624814b866156ef6fda68403295bd44"
+    },
+    "ExcelBinOutput/MainQuestExcelConfigData.json": {
+      "git_blob": "7495b89bd22655b675de1ee6e5944a0e5468422b",
+      "sha256_lf": "11c8b439012b056b70e125c0cc1d1485fe07e8dc1360b60d155ea7d3926da0ae"
+    },
+    "ExcelBinOutput/MaterialExcelConfigData.json": {
+      "git_blob": "88d02f912924eaa61adc5845d93cf4ab33f55558",
+      "sha256_lf": "8dead080fbf022741031a0533da5b99dcff376c716de80303b99333f32308fb2"
+    },
+    "ExcelBinOutput/MonsterDescribeExcelConfigData.json": {
+      "git_blob": "12e947672d4930aea35220efddb4a91fd6570c33",
+      "sha256_lf": "bf0094f3f2d184ebb87ac986417212bd362166a75f3e4c58ca6fbd5fe5f0bd44"
+    },
+    "ExcelBinOutput/MonsterExcelConfigData.json": {
+      "git_blob": "6f67dd7f0eb587508389bac75548e3afa23089be",
+      "sha256_lf": "bae9ba69adbc93f03ff9e38bc8252dcad75bd90536072d8b4dbfd43269fb0380"
+    },
+    "ExcelBinOutput/NewActivityExcelConfigData.json": {
+      "git_blob": "2fb74feecdeb28a20150adef2b507c61cc1c6ac2",
+      "sha256_lf": "ad4a1e274f2f9f70b9e44580e82fc43ad73061f8c691ccc1410ac3641626b659"
+    },
+    "ExcelBinOutput/QuestExcelConfigData.json": {
+      "git_blob": "0788265f3a267a22abf2c7e33f04705704a04b0d",
+      "sha256_lf": "c8561299f543456573b0fa16404e210bcd2ecf84ce5006eb63dd4b2845137a87"
+    },
+    "ExcelBinOutput/ReliquaryExcelConfigData.json": {
+      "git_blob": "f49785477a76807d4d33116aed648a1e12934c65",
+      "sha256_lf": "d6e1f015be51a052e19e4aba7b049e2a2cff18b72c5d5bed92329efc36220df9"
+    },
+    "ExcelBinOutput/ReliquarySetExcelConfigData.json": {
+      "git_blob": "133a3e9b27104327083db85bc6e2a6ea6d77575c",
+      "sha256_lf": "580c561bb9bc5d408db486ad1f93a9641696b210de1175aca29e13bd38c9991d"
+    },
+    "ExcelBinOutput/SceneExcelConfigData.json": {
+      "git_blob": "7f725a2b518de10face3d2ff0b72970bf5564016",
+      "sha256_lf": "61974e74039335e3805446fdabc158e3179ac6425dbfa487cafd0048fa0f0033"
+    },
+    "ExcelBinOutput/SceneTagConfigData.json": {
+      "git_blob": "02555c48f416829ac6c9732a54011995b36bb105",
+      "sha256_lf": "a8c5ad1bc00e273536acebfcf377b2d891274a3aa321aea31406d4ad103677c5"
+    },
+    "ExcelBinOutput/WeaponExcelConfigData.json": {
+      "git_blob": "579d532ef5675ce0155c3e15a5f26b8f33b48e7b",
+      "sha256_lf": "c7f7b7fb24a4b17da6c085486e43f8021b12df53d93e97fcbeba55165bd8f397"
+    },
+    "ExcelBinOutput/WeatherExcelConfigData.json": {
+      "git_blob": "e09680089ef0ce74fddbfaf126da33858431a1c8",
+      "sha256_lf": "dd40210fbc3e81bff12bda52fabd57bbd532e6e559565ab1a231093d35b342fa"
+    },
+    "TextMap/TextMapCHS.json": {
+      "git_blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "sha256_lf": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668"
+    },
+    "TextMap/TextMapCHT.json": {
+      "git_blob": "425e67094ea6e93623dc6ef87e757aeb12c447ad",
+      "sha256_lf": "ebc6adf991e7533d224190931bc8096b8179968809af83d5c83ca2288a2ced72"
+    },
+    "TextMap/TextMapEN.json": {
+      "git_blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "sha256_lf": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3"
+    },
+    "TextMap/TextMapRU_0.json": {
+      "git_blob": "42fb5dc2af1c95e3322997ba2bdf47fd3911e8fc",
+      "sha256_lf": "df55e3c8158ab6fe9fe2a46972b9c5577e0372c52f5842699ccf763720c1c1f7"
+    },
+    "TextMap/TextMapRU_1.json": {
+      "git_blob": "66b6e0025fced13916743b98b7666af3d61d265b",
+      "sha256_lf": "b93280c4d82c003f9a9b5bb7e0d3b9c5c11c2d7b5ea08235cd516a57143f3b40"
+    },
+    "TextMap/TextMap_MediumCHS.json": {
+      "git_blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "sha256_lf": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a"
+    },
+    "TextMap/TextMap_MediumCHT.json": {
+      "git_blob": "065e16a8c3c36fe7f563b40cad5725a99a3bc415",
+      "sha256_lf": "a1102fccb4495b61a54006ce62c9be762892e7f2fcd09ae8acccc085911a0d15"
+    },
+    "TextMap/TextMap_MediumEN.json": {
+      "git_blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "sha256_lf": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510"
+    },
+    "TextMap/TextMap_MediumRU_0.json": {
+      "git_blob": "3c578bb4be54ed3361cd7c20ac1e19186e450309",
+      "sha256_lf": "526afdf91b6e05667a6def08b60eda85ceac3e2573dbe2ddd5b47b218b9a5903"
+    },
+    "TextMap/TextMap_MediumRU_1.json": {
+      "git_blob": "56e6bac5764c708218c1edfee416c85d69ead2e6",
+      "sha256_lf": "4755886164a77f3100019b269445895a756898eecc105e652677ef3a76bf7757"
+    }
+  },
+  "changes": {
+    "zh-cn/Gadget.txt": {
+      "filled_names": 20,
+      "examples": [
+        {
+          "id": 77111016,
+          "before": "[N/A] 3138406544",
+          "after": "「渐褪的余晖」"
+        },
+        {
+          "id": 77204229,
+          "before": "[N/A] 3763891128",
+          "after": "乐镇风铃-「呖呖雀语」"
+        },
+        {
+          "id": 77204230,
+          "before": "[N/A] 2588701016",
+          "after": "持剑石像-「残缺美学」"
+        },
+        {
+          "id": 77215102,
+          "before": "[N/A] 950928056",
+          "after": "「改进版鳄鳄炮炮」"
+        },
+        {
+          "id": 77215103,
+          "before": "[N/A] 2479535064",
+          "after": "机关模型-「标准调式」"
+        }
+      ]
+    },
+    "zh-cn/Monsters.txt": {
+      "filled_names": 1502,
+      "examples": [
+        {
+          "id": 20010102,
+          "before": "Slime_Grass_02_SimplifiedAI - [N/A] 3939161705",
+          "after": "Slime_Grass_02_SimplifiedAI - 草史莱姆"
+        },
+        {
+          "id": 20010303,
+          "before": "Slime_Wind_02 - [N/A] 1483301073",
+          "after": "Slime_Wind_02 - 风史莱姆"
+        },
+        {
+          "id": 20010305,
+          "before": "Slime_Wind_02 - [N/A] 40095737",
+          "after": "Slime_Wind_02 - 风史莱姆"
+        },
+        {
+          "id": 20010306,
+          "before": "Slime_Wind_02_SimplifiedAI - [N/A] 3841033801",
+          "after": "Slime_Wind_02_SimplifiedAI - 风史莱姆"
+        },
+        {
+          "id": 20010404,
+          "before": "Slime_Wind_03 - [N/A] 2691071841",
+          "after": "Slime_Wind_03 - 大型风史莱姆"
+        }
+      ]
+    },
+    "zh-tw/Gadget.txt": {
+      "filled_names": 20,
+      "examples": [
+        {
+          "id": 77111016,
+          "before": "[N/A] 3138406544",
+          "after": "「漸褪的餘暉」"
+        },
+        {
+          "id": 77204229,
+          "before": "[N/A] 3763891128",
+          "after": "樂鎮風鈴-「嚦嚦雀語」"
+        },
+        {
+          "id": 77204230,
+          "before": "[N/A] 2588701016",
+          "after": "持劍石像-「殘缺美學」"
+        },
+        {
+          "id": 77215102,
+          "before": "[N/A] 950928056",
+          "after": "「改良版鱷鱷炮炮」"
+        },
+        {
+          "id": 77215103,
+          "before": "[N/A] 2479535064",
+          "after": "機關模型-「標準音調」"
+        }
+      ]
+    },
+    "zh-tw/Monsters.txt": {
+      "filled_names": 1553,
+      "examples": [
+        {
+          "id": 20010102,
+          "before": "Slime_Grass_02_SimplifiedAI - [N/A] 3939161705",
+          "after": "Slime_Grass_02_SimplifiedAI - 草史萊姆"
+        },
+        {
+          "id": 20010303,
+          "before": "Slime_Wind_02 - [N/A] 1483301073",
+          "after": "Slime_Wind_02 - 風史萊姆"
+        },
+        {
+          "id": 20010305,
+          "before": "Slime_Wind_02 - [N/A] 40095737",
+          "after": "Slime_Wind_02 - 風史萊姆"
+        },
+        {
+          "id": 20010306,
+          "before": "Slime_Wind_02_SimplifiedAI - [N/A] 3841033801",
+          "after": "Slime_Wind_02_SimplifiedAI - 風史萊姆"
+        },
+        {
+          "id": 20010404,
+          "before": "Slime_Wind_03 - [N/A] 2691071841",
+          "after": "Slime_Wind_03 - 大型風史萊姆"
+        }
+      ]
+    },
+    "zh-tw/Quest.txt": {
+      "filled_names": 1,
+      "examples": [
+        {
+          "id": 2230204,
+          "before": "這本小說真厲害 - [N/A] 4128942926",
+          "after": "這本小說真厲害 - 將書帶去飛雲商會"
+        }
+      ]
+    },
+    "en-us/Monsters.txt": {
+      "filled_names": 1574,
+      "examples": [
+        {
+          "id": 20010102,
+          "before": "Slime_Grass_02_SimplifiedAI - [N/A] 3939161705",
+          "after": "Slime_Grass_02_SimplifiedAI - Dendro Slime"
+        },
+        {
+          "id": 20010303,
+          "before": "Slime_Wind_02 - [N/A] 1483301073",
+          "after": "Slime_Wind_02 - Anemo Slime"
+        },
+        {
+          "id": 20010305,
+          "before": "Slime_Wind_02 - [N/A] 40095737",
+          "after": "Slime_Wind_02 - Anemo Slime"
+        },
+        {
+          "id": 20010306,
+          "before": "Slime_Wind_02_SimplifiedAI - [N/A] 3841033801",
+          "after": "Slime_Wind_02_SimplifiedAI - Anemo Slime"
+        },
+        {
+          "id": 20010404,
+          "before": "Slime_Wind_03 - [N/A] 2691071841",
+          "after": "Slime_Wind_03 - Large Anemo Slime"
+        }
+      ]
+    },
+    "en-us/Quest.txt": {
+      "filled_names": 1,
+      "examples": [
+        {
+          "id": 2230204,
+          "before": "This Novel Is Amazing! - [N/A] 4128942926",
+          "after": "This Novel Is Amazing! - Take the book to Feiyun Commerce Guild"
+        }
+      ]
+    },
+    "ru-ru/Monsters.txt": {
+      "filled_names": 1574,
+      "examples": [
+        {
+          "id": 20010102,
+          "before": "Slime_Grass_02_SimplifiedAI - [N/A] 3939161705",
+          "after": "Slime_Grass_02_SimplifiedAI - Дендро слайм"
+        },
+        {
+          "id": 20010303,
+          "before": "Slime_Wind_02 - [N/A] 1483301073",
+          "after": "Slime_Wind_02 - Анемо слайм"
+        },
+        {
+          "id": 20010305,
+          "before": "Slime_Wind_02 - [N/A] 40095737",
+          "after": "Slime_Wind_02 - Анемо слайм"
+        },
+        {
+          "id": 20010306,
+          "before": "Slime_Wind_02_SimplifiedAI - [N/A] 3841033801",
+          "after": "Slime_Wind_02_SimplifiedAI - Анемо слайм"
+        },
+        {
+          "id": 20010404,
+          "before": "Slime_Wind_03 - [N/A] 2691071841",
+          "after": "Slime_Wind_03 - Большой Анемо слайм"
+        }
+      ]
+    },
+    "ru-ru/Quest.txt": {
+      "filled_names": 1,
+      "examples": [
+        {
+          "id": 2230204,
+          "before": "Потрясающий роман - [N/A] 4128942926",
+          "after": "Потрясающий роман - Отнесите книгу в торговую гильдию «Фэйюнь»"
+        }
+      ]
+    },
+    "Icons/IconIndex.txt": {
+      "added_icons": 12127,
+      "by_kind": {
+        "Artifact": 2,
+        "Item": 10555,
+        "Monster": 1558,
+        "Weapon": 12
+      }
+    }
+  },
+  "catalog_audit": {
+    "zh-cn/Achievement": {
+      "ids": 1924,
+      "upstream_ids": 1924,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-cn/Activity": {
+      "ids": 432,
+      "upstream_ids": 415,
+      "unresolved_before": 2,
+      "unresolved_after": 2
+    },
+    "zh-cn/Artifact": {
+      "ids": 3590,
+      "upstream_ids": 3590,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-cn/ArtifactCat": {
+      "ids": 68,
+      "upstream_ids": 68,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-cn/Avatar": {
+      "ids": 126,
+      "upstream_ids": 126,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-cn/Cutscene": {
+      "ids": 478,
+      "upstream_ids": 478,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-cn/Dungeon": {
+      "ids": 2478,
+      "upstream_ids": 2478,
+      "unresolved_before": 246,
+      "unresolved_after": 246
+    },
+    "zh-cn/Gadget": {
+      "ids": 32646,
+      "upstream_ids": 32646,
+      "unresolved_before": 4484,
+      "unresolved_after": 4464
+    },
+    "zh-cn/Item": {
+      "ids": 13348,
+      "upstream_ids": 13348,
+      "unresolved_before": 6,
+      "unresolved_after": 6
+    },
+    "zh-cn/Monsters": {
+      "ids": 3574,
+      "upstream_ids": 3574,
+      "unresolved_before": 2789,
+      "unresolved_after": 1287
+    },
+    "zh-cn/Quest": {
+      "ids": 24416,
+      "upstream_ids": 17814,
+      "unresolved_before": 650,
+      "unresolved_after": 650
+    },
+    "zh-cn/Scene": {
+      "ids": 2488,
+      "upstream_ids": 2488,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-cn/Weapon": {
+      "ids": 268,
+      "upstream_ids": 268,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-tw/Achievement": {
+      "ids": 1924,
+      "upstream_ids": 1924,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-tw/Activity": {
+      "ids": 432,
+      "upstream_ids": 415,
+      "unresolved_before": 2,
+      "unresolved_after": 2
+    },
+    "zh-tw/Artifact": {
+      "ids": 3590,
+      "upstream_ids": 3590,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-tw/ArtifactCat": {
+      "ids": 68,
+      "upstream_ids": 68,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-tw/Avatar": {
+      "ids": 126,
+      "upstream_ids": 126,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-tw/Cutscene": {
+      "ids": 478,
+      "upstream_ids": 478,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-tw/Dungeon": {
+      "ids": 2478,
+      "upstream_ids": 2478,
+      "unresolved_before": 246,
+      "unresolved_after": 246
+    },
+    "zh-tw/Gadget": {
+      "ids": 32646,
+      "upstream_ids": 32646,
+      "unresolved_before": 4484,
+      "unresolved_after": 4464
+    },
+    "zh-tw/Item": {
+      "ids": 13348,
+      "upstream_ids": 13348,
+      "unresolved_before": 6,
+      "unresolved_after": 6
+    },
+    "zh-tw/Monsters": {
+      "ids": 3574,
+      "upstream_ids": 3574,
+      "unresolved_before": 2946,
+      "unresolved_after": 1393
+    },
+    "zh-tw/Quest": {
+      "ids": 17814,
+      "upstream_ids": 17814,
+      "unresolved_before": 2758,
+      "unresolved_after": 2757
+    },
+    "zh-tw/Scene": {
+      "ids": 2488,
+      "upstream_ids": 2488,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "zh-tw/Weapon": {
+      "ids": 268,
+      "upstream_ids": 268,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "en-us/Achievement": {
+      "ids": 1924,
+      "upstream_ids": 1924,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "en-us/Activity": {
+      "ids": 432,
+      "upstream_ids": 415,
+      "unresolved_before": 2,
+      "unresolved_after": 2
+    },
+    "en-us/Artifact": {
+      "ids": 3590,
+      "upstream_ids": 3590,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "en-us/ArtifactCat": {
+      "ids": 68,
+      "upstream_ids": 68,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "en-us/Avatar": {
+      "ids": 126,
+      "upstream_ids": 126,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "en-us/Cutscene": {
+      "ids": 478,
+      "upstream_ids": 478,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "en-us/Dungeon": {
+      "ids": 2478,
+      "upstream_ids": 2478,
+      "unresolved_before": 246,
+      "unresolved_after": 246
+    },
+    "en-us/Gadget": {
+      "ids": 32646,
+      "upstream_ids": 32646,
+      "unresolved_before": 4453,
+      "unresolved_after": 4453
+    },
+    "en-us/Item": {
+      "ids": 13348,
+      "upstream_ids": 13348,
+      "unresolved_before": 6,
+      "unresolved_after": 6
+    },
+    "en-us/Monsters": {
+      "ids": 3574,
+      "upstream_ids": 3574,
+      "unresolved_before": 2982,
+      "unresolved_after": 1408
+    },
+    "en-us/Quest": {
+      "ids": 17814,
+      "upstream_ids": 17814,
+      "unresolved_before": 2758,
+      "unresolved_after": 2757
+    },
+    "en-us/Scene": {
+      "ids": 2488,
+      "upstream_ids": 2488,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "en-us/Weapon": {
+      "ids": 268,
+      "upstream_ids": 268,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "ru-ru/Achievement": {
+      "ids": 1924,
+      "upstream_ids": 1924,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "ru-ru/Activity": {
+      "ids": 432,
+      "upstream_ids": 415,
+      "unresolved_before": 2,
+      "unresolved_after": 2
+    },
+    "ru-ru/Artifact": {
+      "ids": 3590,
+      "upstream_ids": 3590,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "ru-ru/ArtifactCat": {
+      "ids": 68,
+      "upstream_ids": 68,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "ru-ru/Avatar": {
+      "ids": 126,
+      "upstream_ids": 126,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "ru-ru/Cutscene": {
+      "ids": 478,
+      "upstream_ids": 478,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "ru-ru/Dungeon": {
+      "ids": 2478,
+      "upstream_ids": 2478,
+      "unresolved_before": 246,
+      "unresolved_after": 246
+    },
+    "ru-ru/Gadget": {
+      "ids": 32646,
+      "upstream_ids": 32646,
+      "unresolved_before": 4453,
+      "unresolved_after": 4453
+    },
+    "ru-ru/Item": {
+      "ids": 13348,
+      "upstream_ids": 13348,
+      "unresolved_before": 6,
+      "unresolved_after": 6
+    },
+    "ru-ru/Monsters": {
+      "ids": 3574,
+      "upstream_ids": 3574,
+      "unresolved_before": 2982,
+      "unresolved_after": 1408
+    },
+    "ru-ru/Quest": {
+      "ids": 17814,
+      "upstream_ids": 17814,
+      "unresolved_before": 2758,
+      "unresolved_after": 2757
+    },
+    "ru-ru/Scene": {
+      "ids": 2488,
+      "upstream_ids": 2488,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "ru-ru/Weapon": {
+      "ids": 268,
+      "upstream_ids": 268,
+      "unresolved_before": 0,
+      "unresolved_after": 0
+    },
+    "SceneTag.txt": {
+      "ids": 1253,
+      "upstream_ids": 1253
+    },
+    "Weather.txt": {
+      "ids": 1981,
+      "upstream_ids": 1981
+    }
+  },
+  "missing_catalog_ids": {},
+  "filled_names": 6246,
+  "added_icons": 12127
+}

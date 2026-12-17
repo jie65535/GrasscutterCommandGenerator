@@ -111,6 +111,9 @@ namespace GrasscutterTools.Modern
             Add("startup", RunHomeChecks);
             Add("workflow", RunWorkflowChecks);
             Sync("catalog", RunInventoryChecks);
+            Sync("catalog", RunGameResourceChecks);
+            Sync("catalog", RunQuestImportChecks);
+            Add("catalog", RunFullQuestCatalogChecks);
             Add("catalog", RunQuestActionChecks);
             Add("catalog", RunArtifactChecks);
             Sync("catalog", RunArtifactRollChecks);
@@ -155,6 +158,7 @@ namespace GrasscutterTools.Modern
             Add("motion", RunChoiceMotionChecks);
             Add("motion", RunScrollTrackChecks);
             Add("motion", RunScrollMotionChecks);
+            Add("controls", RunTouchScrollChecks);
             Add("controls", RunRowActivationChecks);
             Sync("editors", RunStudioFilterChecks);
             Add("pages", RunLandmarkPageChecks);
