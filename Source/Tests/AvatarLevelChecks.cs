@@ -65,11 +65,19 @@ namespace GrasscutterTools.Modern
                     Click(plus);
                     Check(level.Text == expected.ToString(), "other plus steps remain one level");
                 }
-                foreach (var (start, expected) in new[] { (1, 1), (90, 89), (95, 94), (100, 99) })
+                foreach (var (start, expected) in new[] { (1, 1), (90, 89), (95, 90), (100, 95) })
                 {
                     level.Text = start.ToString();
+                    Check(AutomationProperties.GetName(minus).EndsWith(start is 95 or 100 ? "− 5" : "− 1", StringComparison.Ordinal),
+                        "minus step accessibility");
                     Click(minus);
-                    Check(level.Text == expected.ToString(), "minus behavior and lower clamp remain unchanged");
+                    Check(level.Text == expected.ToString(), "100 → 95 → 90 and lower clamp");
+                }
+                level.Text = "100";
+                foreach (int expected in new[] { 95, 90, 89 })
+                {
+                    Click(minus);
+                    Check(level.Text == expected.ToString(), "consecutive minus steps");
                 }
                 foreach (int target in new[] { 95, 100 })
                 {

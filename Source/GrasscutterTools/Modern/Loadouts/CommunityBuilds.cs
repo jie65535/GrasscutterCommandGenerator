@@ -67,6 +67,10 @@ namespace GrasscutterTools.Modern
 
         internal static string AvatarKey(int id)
         {
+            // Prototypes reuse normal portraits. Their library key must retain
+            // identity instead of colliding with another character's icon name.
+            if (CatalogTraits.Character(id) is { Formal: false } prototype)
+                return "Avatar_" + prototype.FullId.ToString(CultureInfo.InvariantCulture);
             const string prefix = "UI_AvatarIcon_";
             var icon = OnlineIcons.AssetName("Avatar/" + id);
             return icon?.StartsWith(prefix, StringComparison.Ordinal) == true ? icon.Substring(prefix.Length) : null;

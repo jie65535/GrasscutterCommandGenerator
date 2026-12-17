@@ -71,8 +71,7 @@ namespace GrasscutterTools.Modern
             string kind = key.Substring(0, slash);
             if (kind == "Avatar" && id >= 10000000)
             {
-                int n = id % 1000;
-                key = "Avatar/" + (n < 100 ? 1000 + n : 4000 + n);
+                key = "Avatar/" + Game.QuickCommands.AvatarCatalogId(id);
             }
             if (kind == "Artifact")
             {

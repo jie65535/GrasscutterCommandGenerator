@@ -1,0 +1,70 @@
+{
+  "repository": "https://gitlab.com/Dimbreath/animegamedata2.git",
+  "commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "inputs": {
+    "ExcelBinOutput/AvatarExcelConfigData.json": {
+      "git_blob": "2815eb849ed80c8b80fbf72be650c02dd0dcaf7c",
+      "sha256_lf": "f4dc5e642ebc12e67521d37545c2269cda847b2c3db81c1609f2a9129f603b02"
+    },
+    "ExcelBinOutput/MaterialExcelConfigData.json": {
+      "git_blob": "88d02f912924eaa61adc5845d93cf4ab33f55558",
+      "sha256_lf": "8dead080fbf022741031a0533da5b99dcff376c716de80303b99333f32308fb2"
+    },
+    "ExcelBinOutput/WeaponExcelConfigData.json": {
+      "git_blob": "579d532ef5675ce0155c3e15a5f26b8f33b48e7b",
+      "sha256_lf": "c7f7b7fb24a4b17da6c085486e43f8021b12df53d93e97fcbeba55165bd8f397"
+    },
+    "TextMap/TextMapCHS.json": {
+      "git_blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "sha256_lf": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668"
+    },
+    "TextMap/TextMapCHT.json": {
+      "git_blob": "425e67094ea6e93623dc6ef87e757aeb12c447ad",
+      "sha256_lf": "ebc6adf991e7533d224190931bc8096b8179968809af83d5c83ca2288a2ced72"
+    },
+    "TextMap/TextMapEN.json": {
+      "git_blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "sha256_lf": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3"
+    },
+    "TextMap/TextMapRU_0.json": {
+      "git_blob": "42fb5dc2af1c95e3322997ba2bdf47fd3911e8fc",
+      "sha256_lf": "df55e3c8158ab6fe9fe2a46972b9c5577e0372c52f5842699ccf763720c1c1f7"
+    },
+    "TextMap/TextMapRU_1.json": {
+      "git_blob": "66b6e0025fced13916743b98b7666af3d61d265b",
+      "sha256_lf": "b93280c4d82c003f9a9b5bb7e0d3b9c5c11c2d7b5ea08235cd516a57143f3b40"
+    },
+    "TextMap/TextMap_MediumCHS.json": {
+      "git_blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "sha256_lf": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a"
+    },
+    "TextMap/TextMap_MediumCHT.json": {
+      "git_blob": "065e16a8c3c36fe7f563b40cad5725a99a3bc415",
+      "sha256_lf": "a1102fccb4495b61a54006ce62c9be762892e7f2fcd09ae8acccc085911a0d15"
+    },
+    "TextMap/TextMap_MediumEN.json": {
+      "git_blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "sha256_lf": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510"
+    },
+    "TextMap/TextMap_MediumRU_0.json": {
+      "git_blob": "3c578bb4be54ed3361cd7c20ac1e19186e450309",
+      "sha256_lf": "526afdf91b6e05667a6def08b60eda85ceac3e2573dbe2ddd5b47b218b9a5903"
+    },
+    "TextMap/TextMap_MediumRU_1.json": {
+      "git_blob": "56e6bac5764c708218c1edfee416c85d69ead2e6",
+      "sha256_lf": "4755886164a77f3100019b269445895a756898eecc105e652677ef3a76bf7757"
+    }
+  },
+  "avatars": 171,
+  "formal": 126,
+  "unofficial": 45,
+  "weapons": 291,
+  "weapon_types": {
+    "WEAPON_SWORD_ONE_HAND": 11,
+    "WEAPON_CLAYMORE": 12,
+    "WEAPON_POLE": 13,
+    "WEAPON_CATALYST": 14,
+    "WEAPON_BOW": 15,
+    "WEAPON_CROSSBOW": 16
+  }
+}

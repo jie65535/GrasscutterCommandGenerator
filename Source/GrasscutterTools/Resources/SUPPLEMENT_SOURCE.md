@@ -84,6 +84,53 @@ converter also merges BinOutput definitions, with an Excel-only compatibility
 fallback for older dumps. This data update does not establish server support
 for every quest ID.
 
+## Complete avatar catalog and weapon families
+
+The 2026-12-18 avatar import includes all **171** records in the same pinned
+`AvatarExcelConfigData`: 126 normal obtainable characters and 45 test, trial,
+TPS, UGC or other prototypes. A character is in the default **Official
+characters** selection when its catalog ID has a `MATERIAL_AVATAR` reward.
+`useType: AVATAR_FORMAL` alone is insufficient: the source also assigns it to
+TPS Travelers, trial copies and UGC prototypes. The two checkboxes are
+independent; both selected show all 171, and both cleared show no characters.
+Prototype entries are excluded from the gacha prize list.
+
+Existing character IDs, order and curated names are preserved. New entries
+use their exact TextMap hashes, with marked CHS fallback when needed. The
+two active TPS Travelers also carry a searchable `TPS` suffix because their
+source names are simply Traveler. Full prototype IDs such as `11000134` stay
+distinct from `10000134`; commands, previews, teams and portraits retain that
+distinction. The sorted full avatar ID set has SHA-256
+`1a4b4682a8dbd69c8026fe684775f176eeaeb602e64d649bf845336fb1664179`
+(one decimal ID and LF per line), checked against all four embedded catalogs.
+Community build keys for prototypes use `Avatar_FULLID` because their portraits
+can be shared with normal characters. Plain-text imports prefer the normal
+character when a trial copy has the same translated name.
+
+`CatalogTraits.json` records the source weapon family for every avatar and
+all 291 source weapons, including excluded test equipment. The weapon
+catalog itself retains its existing exclusions and 268 entries. Weapon
+families come from `weaponType`, not item-ID prefixes or suggested equipment.
+`WEAPON_CROSSBOW` is a separate **Crossbow / 弩** family: weapon `10011` and
+avatars `10000134`, `10000135`, `11000047`, `11000134`, `11000135` use it.
+Weapon `10012` is a one-handed sword placeholder despite being the initial
+equipment of TPS Travelers; prototype `11000048` uses bows. The catalog,
+character filters and loadout weapon matching all use these source traits.
+45 portrait mappings were added from the source icon fields without replacing
+existing overrides. `AvatarCatalogSupplement.json` records input hashes and
+coverage. No character/weapon textures or raw data dump are included.
+
+```text
+python Source/GrasscutterTools/Tools/build_avatar_catalog.py PATH_TO_DATA
+python Source/GrasscutterTools/Tools/build_avatar_catalog.py PATH_TO_DATA --write
+```
+
+The importer validates the pinned Git blobs, imports the complete ID set and
+is repeatable. The Debug converter also retains all avatars and exports their
+weapon families; run the importer afterward to retain its audit report and
+searchable TPS suffixes. Listing a prototype does not establish that a server
+supports granting or using it.
+
 `GameDataSupplement.json` records the source Git blob IDs, normalized input
 SHA-256 hashes, per-catalog audit counts and examples. The importer validates
 each input against the pinned commit, including CRLF checkouts and split/Medium

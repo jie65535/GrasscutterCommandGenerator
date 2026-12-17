@@ -16,7 +16,14 @@ namespace GrasscutterTools.Game
 
         // GC and Luna expand only 1001–1099 as short avatar IDs. 4100+ is a material
         // ID in the catalog, so expand it only when the user is granting a character.
-        internal static int AvatarId(int id) => id is >= 4100 and <= 4999 ? 10_000_000 + id - 4000 : id;
+        internal static int AvatarId(int id) => id == 1001 || id is >= 4100 and <= 4999 ? AvatarFullId(id) : id;
+
+        internal static int AvatarFullId(int id) => id switch
+        {
+            >= 1001 and <= 1099 => 10_000_000 + id - 1000,
+            >= 4100 and <= 4999 => 10_000_000 + id - 4000,
+            _ => id
+        };
 
         internal static int AvatarCatalogId(int id) => id switch
         {

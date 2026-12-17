@@ -60,7 +60,15 @@ namespace GrasscutterTools.Modern
                     };
                     Check(act.All(id => GameData.Quests[id].StartsWith(chapter + " · ", StringComparison.Ordinal)),
                         language + " localized chapter searchable on every step");
-                    Catalog(GameData.Avatars.Ids, 126, language + " avatars");
+                    Catalog(GameData.Avatars.Ids, 171, language + " avatars");
+                    using (var sha = SHA256.Create())
+                    {
+                        var ids = string.Concat(GameData.Avatars.Ids.Select(QuickCommands.AvatarFullId).OrderBy(id => id)
+                            .Select(id => id.ToString(CultureInfo.InvariantCulture) + "\n"));
+                        var hash = BitConverter.ToString(sha.ComputeHash(Encoding.ASCII.GetBytes(ids))).Replace("-", "");
+                        Check(hash.Equals("1a4b4682a8dbd69c8026fe684775f176eeaeb602e64d649bf845336fb1664179",
+                            StringComparison.OrdinalIgnoreCase), language + " every source avatar ID is embedded");
+                    }
                     Catalog(GameData.Weapons.Ids, 268, language + " weapons");
                     Check(GameData.Monsters[20010102] == "Slime_Grass_02_SimplifiedAI - " + slime,
                         language + " localized variant preserves its internal search alias");

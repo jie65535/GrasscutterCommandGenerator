@@ -131,8 +131,6 @@ namespace GrasscutterTools.Game.Data
             foreach (var id in MaterialData.Keys.Where(id => illegalItemIds.Contains(id)).ToList())
                 MaterialData.Remove(id);
 
-            foreach (var id in AvatarData.Keys.Where(id => id < 10000002 || id >= 11000000).ToList())
-                AvatarData.Remove(id);
         }
 
         private sealed class QuestChapter
@@ -348,7 +346,9 @@ namespace GrasscutterTools.Game.Data
                     // Avatar
                     File.WriteAllLines(
                         Path.Combine(dir, "Avatar.txt"),
-                        avatars.Select(it => $"{it.Id}:{TextMapData.GetText(it.NameTextMapHash.ToString())}"),
+                        avatars.Select(it => $"{it.Id}:{TextMapData.GetText(it.NameTextMapHash.ToString())}")
+                            .Concat(AvatarData.Values.Where(it => !avatars.Any(material => material.Id == QuickCommands.AvatarCatalogId(it.Id)))
+                                .Select(it => $"{QuickCommands.AvatarCatalogId(it.Id)}:{TextMapData.GetText(it.NameTextMapHash.ToString())}")),
                         Encoding.UTF8);
 
                     #endregion Avatar
@@ -643,6 +643,17 @@ namespace GrasscutterTools.Game.Data
                     Path.Combine(projectResourcesDir, "WeaponColor.txt"),
                     WeaponData.Values.Select(it => $"{it.Id}:{(it.RankLevel >= 5 ? "yellow" : it.RankLevel >= 4 ? "purple" : "blue")}"),
                     Encoding.UTF8);
+
+                var formalIds = new HashSet<int>(avatars.Select(it => it.Id));
+                File.WriteAllText(Path.Combine(projectResourcesDir, "CatalogTraits.json"), JsonConvert.SerializeObject(new
+                {
+                    Avatars = AvatarData.Values.ToDictionary(it => QuickCommands.AvatarCatalogId(it.Id), it => new CatalogTraits.Avatar
+                    {
+                        FullId = it.Id, Formal = formalIds.Contains(QuickCommands.AvatarCatalogId(it.Id)),
+                        WeaponType = CatalogTraits.ParseWeaponType(it.WeaponType), Stars = (int)it.QualityType
+                    }),
+                    Weapons = WeaponData.Values.ToDictionary(it => it.Id, it => CatalogTraits.ParseWeaponType(it.WeaponType))
+                }, Formatting.Indented), Encoding.UTF8);
             }
             finally
             {
