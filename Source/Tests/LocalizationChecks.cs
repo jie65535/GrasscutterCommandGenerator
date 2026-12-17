@@ -77,8 +77,9 @@ namespace GrasscutterTools.Modern
                 Check(((Button)commands.FindName("Create")).Content.ToString().Contains(UiText.Commands.NewCommand),
                     "command editor binding " + language);
                 form.NavigateTo<PageSettings>();
-                Check(form.Bounds == bounds && form.CommandQueue.SequenceEqual(queue) &&
-                    form.CommandText == "/tp 1.25 10 -2.5", "window, queue and draft " + language);
+                Check(form.Bounds == bounds, $"window {language}: expected {bounds}, got {form.Bounds}");
+                Check(form.CommandQueue.SequenceEqual(queue), "queue " + language);
+                Check(form.CommandText == "/tp 1.25 10 -2.5", "draft " + language);
                 var shell = (Workbench)form.Controls.OfType<System.Windows.Forms.Integration.ElementHost>().Single().Child;
                 Check(shell.connections.Address.Text == address && shell.connections.PlayerId.Text == "45678",
                     "connection draft " + language);

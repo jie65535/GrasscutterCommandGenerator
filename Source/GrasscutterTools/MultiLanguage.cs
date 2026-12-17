@@ -52,7 +52,15 @@ namespace GrasscutterTools
             if (form != null)
             {
                 System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(formType);
-                resources.ApplyResources(form, "$this");
+                if (form is Form window)
+                {
+                    // Runtime language changes must not reapply the designer's ClientSize or
+                    // AutoScaleDimensions: even a maximized form caches that smaller client area.
+                    if (resources.GetString("$this.Text") is string title) window.Text = title;
+                    if (resources.GetObject("$this.ImeMode") is ImeMode ime) window.ImeMode = ime;
+                }
+                else
+                    resources.ApplyResources(form, "$this");
                 Loading(form, resources);
             }
         }

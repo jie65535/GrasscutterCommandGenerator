@@ -175,6 +175,7 @@ namespace GrasscutterTools.Modern
             Sync("storage", RunSettingsRecoveryChecks);
             // Changing the language can rebuild the workbench. Always run it last.
             Add("localization", RunLocalizationChecks);
+            Add("localization", RunLanguageLayoutChecks);
 
             var filter = Environment.GetEnvironmentVariable("GCT_WORKBENCH_CHECKS") ?? "";
             var selected = new HashSet<string>(filter.Split(new[] { '+', ',', ' ' }, StringSplitOptions.RemoveEmptyEntries),
