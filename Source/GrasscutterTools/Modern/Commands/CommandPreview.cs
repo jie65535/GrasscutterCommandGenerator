@@ -156,7 +156,7 @@ namespace GrasscutterTools.Modern
                     if (a.Length == 4)
                         return a[0] == "avatar" && a[1] == "add" ? GameActions.GiveAvatar + "  " + avatar : null;
                     if (!Id(a[4], out int value)) return null;
-                    if (a[0] == "avatar" && a[1] == "level" && value is >= 2 and <= 90)
+                    if (a[0] == "avatar" && a[1] == "level" && value is >= 2 and <= 100)
                         return UiText.Commands.SetLevel + $"  {avatar} → Lv.{value}";
                     if (a[0] == "talent" && a[1] == "unlock" && value <= 6)
                         return UiText.Commands.UnlockConstellations +

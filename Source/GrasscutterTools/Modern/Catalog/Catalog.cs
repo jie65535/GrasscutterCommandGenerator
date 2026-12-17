@@ -843,12 +843,20 @@ namespace GrasscutterTools.Modern
                 foreach (int step in new[] { -1, 1 })
                 {
                     var adjust = new Button { Content = step < 0 ? "−" : "+", Width = 36, FontSize = 16, Padding = new Thickness(0) };
-                    AutomationProperties.SetName(adjust, $"{title}  {adjust.Content} 1");
+                    bool avatarLevel = key == "Level" && item.Page is PageAvatar;
+                    int Delta(long n) => avatarLevel && step > 0 && n is 90 or 95 ? 5 : step;
+                    void UpdateAdjustmentName()
+                    {
+                        long n = int.TryParse(input.Text, out var currentValue) ? currentValue : initial;
+                        AutomationProperties.SetName(adjust, $"{title}  {adjust.Content} {Math.Abs(Delta(n))}");
+                    }
+                    UpdateAdjustmentName();
+                    if (avatarLevel && step > 0) input.TextChanged += (_, _) => UpdateAdjustmentName();
                     adjust.SetResourceReference(BackgroundProperty, "Paper");
                     adjust.Click += (_, _) =>
                     {
                         long n = int.TryParse(input.Text, out var currentValue) ? currentValue : initial;
-                        input.Text = Math.Max(min, Math.Min(max, n + step)).ToString();
+                        input.Text = Math.Max(min, Math.Min(max, n + Delta(n))).ToString();
                     };
                     DockPanel.SetDock(adjust, step < 0 ? Dock.Left : Dock.Right);
                     row.Children.Add(adjust);
@@ -906,6 +914,7 @@ namespace GrasscutterTools.Modern
                     "Amount" when item.Page is PageGiveItem && item.Id is "223" or "224" => new[] { 1, 10, 90, 180 },
                     "Amount" when max == 100 => new[] { 1, 5, 10, 100 },
                     "Amount" => new[] { 1, 10, 100, 999 },
+                    "Level" when item.Page is PageAvatar => new[] { 1, 70, 80, 90, 95, 100 },
                     "Level" when max == 90 => new[] { 1, 70, 80, 90 },
                     "Constellation" => new[] { 0, 1, 2, 6 },
                     "Refine" => new[] { 1, 2, 3, 4, 5 },
@@ -1016,7 +1025,7 @@ namespace GrasscutterTools.Modern
             {
                 void GrantFields(Panel host = null)
                 {
-                    Field("Level", 1, 90, 90, host);
+                    Field("Level", 1, 100, 90, host);
                     Field("Constellation", 0, 6, 6, host);
                 }
                 if (IsShen && Capabilities.AvatarSkills)

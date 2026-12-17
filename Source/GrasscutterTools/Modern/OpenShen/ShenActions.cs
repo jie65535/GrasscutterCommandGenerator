@@ -41,7 +41,7 @@ namespace GrasscutterTools.Modern
                 case OperationKind.AvatarSkills:
                     // Material IDs use two ranges, e.g. 1002 and 4100. The command takes an avatar ID.
                     if (op.Count != 1 || id is not (>= 1002 and <= 1099 or >= 4100 and <= 4999) || !Known(GameData.Avatars, id) ||
-                        op.Level is < 1 or > 90 || op.Constellation is < 0 or > 6 || op.Skill is < 0 or > 10) break;
+                        op.Level is < 1 or > 100 || op.Constellation is < 0 or > 6 || op.Skill is < 0 or > 10) break;
                     int avatar = 10_000_000 + id % 1000;
                     string skill = $"avatar skill {target} {avatar} {op.Skill} {op.Skill} {op.Skill}";
                     if (op.Kind == OperationKind.AvatarSkills) return new[] { skill };

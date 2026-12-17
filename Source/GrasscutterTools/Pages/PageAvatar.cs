@@ -35,6 +35,7 @@ namespace GrasscutterTools.Pages
         public PageAvatar()
         {
             InitializeComponent();
+            NUDAvatarLevel.Maximum = 100;
         }
 
         public override void OnLoad()
