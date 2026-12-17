@@ -29,6 +29,15 @@ class AvatarCatalogChecks(unittest.TestCase):
         self.assertEqual(traits["4134"]["WeaponType"], 16)
         self.assertEqual(traits["11000048"]["WeaponType"], 15)
 
+    def test_playable_manekins_are_formal_without_material_rewards(self):
+        rows = [{"id": id, "weaponType": "WEAPON_SWORD_ONE_HAND", "qualityType": "QUALITY_ORANGE_SP"}
+                for id in [10000117, 10000118, 11000117, 11000118]]
+        traits = catalog.avatar_traits(rows, [])
+        self.assertTrue(traits["4117"]["Formal"])
+        self.assertTrue(traits["4118"]["Formal"])
+        self.assertFalse(traits["11000117"]["Formal"])
+        self.assertFalse(traits["11000118"]["Formal"])
+
     def test_import_preserves_names_and_order_and_is_repeatable(self):
         class Source:
             commit = "fixture"

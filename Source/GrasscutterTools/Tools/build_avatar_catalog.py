@@ -12,6 +12,9 @@ WEAPON_TYPES = {"WEAPON_SWORD_ONE_HAND": 11, "WEAPON_CLAYMORE": 12,
                 "WEAPON_POLE": 13, "WEAPON_CATALYST": 14, "WEAPON_BOW": 15,
                 "WEAPON_CROSSBOW": 16}
 
+# The playable Manekin and Manekina have no MATERIAL_AVATAR acquisition item.
+OFFICIAL_WITHOUT_REWARD = {10000117, 10000118}
+
 
 def catalog_id(full):
     if 10000001 <= full <= 10000099:
@@ -23,10 +26,10 @@ def catalog_id(full):
 
 def avatar_traits(avatars, materials):
     # A normal obtainable character has a MATERIAL_AVATAR reward. Test, trial,
-    # TPS and UGC prototypes also say AVATAR_FORMAL, so useType alone is insufficient.
+    # TPS and other prototypes also say AVATAR_FORMAL, so useType alone is insufficient.
     rewards = {r["id"] for r in materials if r.get("materialType") == "MATERIAL_AVATAR"}
     return {str(catalog_id(row["id"])): {
-        "FullId": row["id"], "Formal": catalog_id(row["id"]) in rewards,
+        "FullId": row["id"], "Formal": catalog_id(row["id"]) in rewards or row["id"] in OFFICIAL_WITHOUT_REWARD,
         "WeaponType": WEAPON_TYPES[row["weaponType"]],
         "Stars": {"QUALITY_PURPLE": 4, "QUALITY_ORANGE": 5,
                   "QUALITY_ORANGE_SP": 5}[row["qualityType"]]

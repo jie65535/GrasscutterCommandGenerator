@@ -53,14 +53,14 @@ namespace GrasscutterTools.Modern
                         "weapon icons stay usable at " + width);
                 }
                 Check(bar.IsVisible && !bar.Active && Has(1005) && Has(1007), "unfiltered travelers");
-                Check(Results.Items.OfType<Entry>().Count() == 126 && !Has(4134) &&
+                Check(Results.Items.OfType<Entry>().Count() == 128 && Has(4117) && Has(4118) && !Has(4134) &&
                     bar.Kinds.Children.OfType<CheckBox>().Count() == 2 &&
                     bar.Selection.Includes(AvatarFilters.Kind.Formal) && !bar.Selection.Includes(AvatarFilters.Kind.Unofficial),
                     "two checkboxes default to formal only");
                 Toggle(bar.Kinds, AvatarFilters.Kind.Unofficial);
                 Check(Results.Items.OfType<Entry>().Count() == 171 && Has(4134) && Has(11000134) && Has(1001), "all source avatars");
                 Toggle(bar.Kinds, AvatarFilters.Kind.Formal);
-                Check(Results.Items.OfType<Entry>().Count() == 45 && !Has(1002) && Has(11000047), "unofficial only");
+                Check(Results.Items.OfType<Entry>().Count() == 43 && !Has(4117) && !Has(4118) && !Has(1002) && Has(11000047), "unofficial only");
                 Toggle(bar.Weapons, 16);
                 Check(Results.Items.OfType<Entry>().Count() == 5 && Has(4134) && Has(4135) && Has(11000134) &&
                     !Has(11000048), "crossbow is distinct from bow and sword");
@@ -99,15 +99,18 @@ namespace GrasscutterTools.Modern
                 var formalCheck = (System.Windows.Forms.CheckBox)classic.Controls.Find("FormalAvatars", true).Single();
                 var unofficialCheck = (System.Windows.Forms.CheckBox)classic.Controls.Find("UnofficialAvatars", true).Single();
                 var classicList = (System.Windows.Forms.ComboBox)classic.Controls.Find("CmbAvatar", true).Single();
-                Check(classicList.Items.Count == 126, "classic formal default");
+                Check(classicList.Items.Count == 128 && classicList.Items.Contains(GameData.Avatars[4117]) &&
+                    classicList.Items.Contains(GameData.Avatars[4118]), "classic formal default includes both Manekins");
                 unofficialCheck.Checked = true;
                 Check(classicList.Items.Count == 171, "classic all avatars");
                 formalCheck.Checked = false;
-                Check(classicList.Items.Count == 45, "classic unofficial only");
+                Check(classicList.Items.Count == 43 && !classicList.Items.Contains(GameData.Avatars[4117]) &&
+                    !classicList.Items.Contains(GameData.Avatars[4118]), "classic unofficial excludes both Manekins");
                 formalCheck.Checked = true;
                 unofficialCheck.Checked = false;
 
-                foreach (int id in GameData.Avatars.Ids.Where(id => CatalogTraits.Formal(id) && id is not (1005 or 1007)))
+                // Travelers and Manekins use configurable elements and roles.
+                foreach (int id in GameData.Avatars.Ids.Where(id => CatalogTraits.Formal(id) && id is not (1005 or 1007 or 4117 or 4118)))
                     Check(AvatarTags.Element(id) != AvatarElement.Unknown && AvatarTags.Roles(id) != AvatarRole.None,
                         "missing metadata for " + id);
                 Toggle(bar.Weapons, 15);

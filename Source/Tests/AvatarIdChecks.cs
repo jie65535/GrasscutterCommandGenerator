@@ -18,8 +18,9 @@ namespace GrasscutterTools.Modern
             }
 
             var labels = new CommandLabels();
-            Check(GameData.Avatars.Ids.Count(CatalogTraits.Formal) == 126 &&
-                GameData.Avatars.Ids.Count(id => !CatalogTraits.Formal(id)) == 45, "complete formal and prototype catalogs");
+            Check(GameData.Avatars.Ids.Count(CatalogTraits.Formal) == 128 &&
+                GameData.Avatars.Ids.Count(id => !CatalogTraits.Formal(id)) == 43, "complete formal and prototype catalogs");
+            Check(CatalogTraits.Formal(4117) && CatalogTraits.Formal(4118), "both playable Manekins are formal");
             Check(GameData.Avatars.Ids.Select(CommunityBuilds.AvatarKey).Distinct(StringComparer.OrdinalIgnoreCase).Count() ==
                 GameData.Avatars.Count, "shared prototype portraits cannot collide in build libraries");
             Check(GameData.AvatarColors.Count == 126 && GameData.AvatarColors.Ids.All(CatalogTraits.Formal),
@@ -28,7 +29,7 @@ namespace GrasscutterTools.Modern
             {
                 var traits = CatalogTraits.Character(id);
                 Check(traits != null && traits.Stars is 4 or 5, "rarity of " + id);
-                if (traits.Formal) Check(GameData.AvatarColors[id] is "4" or "5", "prize rarity of " + id);
+                if (traits.Formal && id is not (4117 or 4118)) Check(GameData.AvatarColors[id] is "4" or "5", "prize rarity of " + id);
                 else Check(GameData.AvatarColors[id] == ItemMap.EmptyName, "prototype excluded from prizes " + id);
                 int full = traits.FullId;
                 int commandId = id is >= 1002 and <= 1099 ? id : full;

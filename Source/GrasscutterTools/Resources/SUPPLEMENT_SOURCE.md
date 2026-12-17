@@ -87,13 +87,16 @@ for every quest ID.
 ## Complete avatar catalog and weapon families
 
 The 2026-12-18 avatar import includes all **171** records in the same pinned
-`AvatarExcelConfigData`: 126 normal obtainable characters and 45 test, trial,
-TPS, UGC or other prototypes. A character is in the default **Official
-characters** selection when its catalog ID has a `MATERIAL_AVATAR` reward.
+`AvatarExcelConfigData`: 128 official characters and 43 test, trial,
+TPS or other prototypes. A character is in the default **Official
+characters** selection when its catalog ID has a `MATERIAL_AVATAR` reward,
+or is the playable Manekin (`10000117`) or Manekina (`10000118`). These two
+official characters have no acquisition material and are explicitly included.
 `useType: AVATAR_FORMAL` alone is insufficient: the source also assigns it to
-TPS Travelers, trial copies and UGC prototypes. The two checkboxes are
+TPS Travelers and trial copies. The two checkboxes are
 independent; both selected show all 171, and both cleared show no characters.
-Prototype entries are excluded from the gacha prize list.
+The existing 126-character gacha prize list is preserved; neither prototypes
+nor the two Manekins are added to it by changing the character filter.
 
 Existing character IDs, order and curated names are preserved. New entries
 use their exact TextMap hashes, with marked CHS fallback when needed. The
