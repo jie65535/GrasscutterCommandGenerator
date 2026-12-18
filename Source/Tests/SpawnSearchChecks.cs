@@ -33,6 +33,10 @@ namespace GrasscutterTools.Modern
                 Check(!Results.Items.OfType<Feature>().Any(), "ignore partial internal names");
                 Filter.Text = "slime_grass_02_simplifiedai";
                 Check(selectedEntry is Feature && selectedEntry.Name.Contains("20010102"), "complete internal alias");
+                Check(HasSpawnAlias("Slime_Grass_02_SimplifiedAI - Dendro Slime", "slime_grass_02_simplifiedai") &&
+                    !HasSpawnAlias("Slime_Grass_02_SimplifiedAI - Dendro Slime", "Slime_Grass_02") &&
+                    !HasSpawnAlias("Dendro Slime - variant", "Dendro Slime"),
+                    "localized metadata keeps complete internal aliases without accepting ordinary prefixes");
                 Filter.Text = "SceneObj_Beyond_Test";
                 var variants = Results.Items.OfType<Feature>().ToArray();
                 Check(variants.Length == 2 && variants[0].Name.Contains("80000000") &&

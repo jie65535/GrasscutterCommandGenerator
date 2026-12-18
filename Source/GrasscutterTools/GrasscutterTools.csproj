@@ -160,6 +160,10 @@
     <Compile Include="Game\Activity\NewActivityItem.cs" />
     <Compile Include="Game\CutScene\CutSceneItem.cs" />
     <Compile Include="Game\AvatarTags.cs" />
+    <Compile Include="Game\CatalogTraits.cs" />
+    <EmbeddedResource Include="Resources\CatalogTraits.json">
+      <LogicalName>GrasscutterTools.CatalogTraits</LogicalName>
+    </EmbeddedResource>
     <Compile Include="Game\Data\Excels\AvatarData.cs" />
     <Compile Include="Game\Data\Excels\AchievementData.cs" />
     <Compile Include="Game\Data\Excels\DungeonData.cs" />

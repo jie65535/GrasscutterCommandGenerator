@@ -111,6 +111,9 @@ namespace GrasscutterTools.Modern
             Add("startup", RunHomeChecks);
             Add("workflow", RunWorkflowChecks);
             Sync("catalog", RunInventoryChecks);
+            Sync("catalog", RunGameResourceChecks);
+            Sync("catalog", RunQuestImportChecks);
+            Add("catalog", RunFullQuestCatalogChecks);
             Add("catalog", RunQuestActionChecks);
             Add("catalog", RunArtifactChecks);
             Sync("catalog", RunArtifactRollChecks);
@@ -129,6 +132,7 @@ namespace GrasscutterTools.Modern
             Sync("preview", RunShenDiscoveryChecks);
             Sync("preview", RunShenPreviewChecks);
             Sync("preview", RunAvatarIdChecks);
+            Add("catalog", RunAvatarLevelChecks);
             Add("controls", RunNavigationChecks);
             Add("controls", RunPointerChecks);
             Add("pages", RunManagementChecks);
@@ -155,6 +159,7 @@ namespace GrasscutterTools.Modern
             Add("motion", RunChoiceMotionChecks);
             Add("motion", RunScrollTrackChecks);
             Add("motion", RunScrollMotionChecks);
+            Add("controls", RunTouchScrollChecks);
             Add("controls", RunRowActivationChecks);
             Sync("editors", RunStudioFilterChecks);
             Add("pages", RunLandmarkPageChecks);
@@ -170,6 +175,7 @@ namespace GrasscutterTools.Modern
             Sync("storage", RunSettingsRecoveryChecks);
             // Changing the language can rebuild the workbench. Always run it last.
             Add("localization", RunLocalizationChecks);
+            Add("localization", RunLanguageLayoutChecks);
 
             var filter = Environment.GetEnvironmentVariable("GCT_WORKBENCH_CHECKS") ?? "";
             var selected = new HashSet<string>(filter.Split(new[] { '+', ',', ' ' }, StringSplitOptions.RemoveEmptyEntries),

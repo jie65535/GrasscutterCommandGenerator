@@ -202,8 +202,6 @@ namespace GrasscutterTools.Forms
             }
             if (workbench?.CloseTools() == false) return;
             var page = currentPage ?? Home;
-            var bounds = Bounds;
-            var minimum = MinimumSize;
             var preview = CommandText;
             var source = PreviewOrigin;
             changingLanguage = true;
@@ -215,8 +213,6 @@ namespace GrasscutterTools.Forms
                 MultiLanguage.LoadLanguage(this, GetType());
                 Reload();
                 Home.SyncLanguage();
-                MinimumSize = minimum;
-                if (WindowState == FormWindowState.Normal) Bounds = bounds;
                 CommandText = preview;
                 BindPreview(preview, source);
                 if (IsModern)

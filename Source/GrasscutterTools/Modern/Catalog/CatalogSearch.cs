@@ -136,6 +136,8 @@ namespace GrasscutterTools.Modern
             string query = item.Kind == "Dungeon" && DungeonNames.Find(Filter.Text.Trim())?.Contains(item.Group) == true
                 ? Filter.Text : "";
             catalogVisits[item.Page.Name] = (query, 0, null, item);
+            if (item.Kind == "Avatar" && int.TryParse(item.Id, out int avatar) && !CatalogTraits.Formal(avatar))
+                catalogVisits[item.Page.Name].AvatarFilters = default(AvatarFilters.State).Toggle(AvatarFilters.Kind.Unofficial);
             form.SelectPage(item.Page);
         }
 

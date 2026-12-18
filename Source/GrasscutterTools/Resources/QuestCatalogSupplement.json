@@ -1,0 +1,317 @@
+{
+  "repository": "https://gitlab.com/Dimbreath/animegamedata2.git",
+  "commit": "663f2f3ea151be236d223b7fc3860df101edfac4",
+  "main_quest_files": 4572,
+  "source_subquests": 34553,
+  "bin_input_manifest_sha256": "426c2005b73dc3c2f156a15dad0a262a035ca280e5368d3cd119fc452c51560d",
+  "source_subquest_ids_sha256": "e9d0acaa9affd3c51bfe503257db6411f3e2058a17a767e0713d0eba22f18e6e",
+  "inputs": {
+    "ExcelBinOutput/ChapterExcelConfigData.json": {
+      "git_blob": "464044c6fe8eb0d7044901d49840afca641d269b",
+      "sha256_lf": "1059f3ce1aac778e22a339b299a3c5cbf4b0a50ee472db7bc368892049f97eee"
+    },
+    "ExcelBinOutput/MainQuestExcelConfigData.json": {
+      "git_blob": "7495b89bd22655b675de1ee6e5944a0e5468422b",
+      "sha256_lf": "11c8b439012b056b70e125c0cc1d1485fe07e8dc1360b60d155ea7d3926da0ae"
+    },
+    "ExcelBinOutput/QuestExcelConfigData.json": {
+      "git_blob": "0788265f3a267a22abf2c7e33f04705704a04b0d",
+      "sha256_lf": "c8561299f543456573b0fa16404e210bcd2ecf84ce5006eb63dd4b2845137a87"
+    },
+    "TextMap/TextMapCHS.json": {
+      "git_blob": "f51b9d637cb615e374dd27d239548228a82d8765",
+      "sha256_lf": "ed5db1ac801d70ebeb171058d4294b8f3492a5e5fae336d43acd9fdbd176b668"
+    },
+    "TextMap/TextMapCHT.json": {
+      "git_blob": "425e67094ea6e93623dc6ef87e757aeb12c447ad",
+      "sha256_lf": "ebc6adf991e7533d224190931bc8096b8179968809af83d5c83ca2288a2ced72"
+    },
+    "TextMap/TextMapEN.json": {
+      "git_blob": "d71c9956fc50cfc26056b529a2fd6e8ed5471fbf",
+      "sha256_lf": "501e94db6a108fef0aef519c6f4515340f8be611d0b864d4d949ceecada73ba3"
+    },
+    "TextMap/TextMapRU_0.json": {
+      "git_blob": "42fb5dc2af1c95e3322997ba2bdf47fd3911e8fc",
+      "sha256_lf": "df55e3c8158ab6fe9fe2a46972b9c5577e0372c52f5842699ccf763720c1c1f7"
+    },
+    "TextMap/TextMapRU_1.json": {
+      "git_blob": "66b6e0025fced13916743b98b7666af3d61d265b",
+      "sha256_lf": "b93280c4d82c003f9a9b5bb7e0d3b9c5c11c2d7b5ea08235cd516a57143f3b40"
+    },
+    "TextMap/TextMap_MediumCHS.json": {
+      "git_blob": "0a70bb5cd3eff69376de8241b721f4bb3623897f",
+      "sha256_lf": "fdfaba76a406fd19eb9ee14184d158f74e412508d613cca9ffd36736bc55d89a"
+    },
+    "TextMap/TextMap_MediumCHT.json": {
+      "git_blob": "065e16a8c3c36fe7f563b40cad5725a99a3bc415",
+      "sha256_lf": "a1102fccb4495b61a54006ce62c9be762892e7f2fcd09ae8acccc085911a0d15"
+    },
+    "TextMap/TextMap_MediumEN.json": {
+      "git_blob": "38bf79933e757bce7b6ea01f9e14936883048445",
+      "sha256_lf": "4da4ef5ed2b449768765783d386db72407da618000331aaf4ff021f89243e510"
+    },
+    "TextMap/TextMap_MediumRU_0.json": {
+      "git_blob": "3c578bb4be54ed3361cd7c20ac1e19186e450309",
+      "sha256_lf": "526afdf91b6e05667a6def08b60eda85ceac3e2573dbe2ddd5b47b218b9a5903"
+    },
+    "TextMap/TextMap_MediumRU_1.json": {
+      "git_blob": "56e6bac5764c708218c1edfee416c85d69ead2e6",
+      "sha256_lf": "4755886164a77f3100019b269445895a756898eecc105e652677ef3a76bf7757"
+    }
+  },
+  "languages": {
+    "zh-cn": {
+      "before": 24416,
+      "after": 34553,
+      "added": 10137,
+      "filled_names": 568,
+      "missing_source_ids": [],
+      "chapter_1706_subquests": 87,
+      "added_examples": [
+        {
+          "id": 30356,
+          "name": "女神像解锁$HIDDEN - [N/A] 0"
+        },
+        {
+          "id": 30357,
+          "name": "女神像解锁$HIDDEN - [N/A] 0"
+        },
+        {
+          "id": 30358,
+          "name": "女神像解锁$HIDDEN - [N/A] 0"
+        }
+      ],
+      "filled_examples": [
+        {
+          "id": 80001,
+          "before": "测试任务底层功能$UNRELEASED - [N/A] 183115589",
+          "after": "测试任务底层功能$UNRELEASED - （test）完成对话开启挑战$UNRELEASED"
+        },
+        {
+          "id": 80002,
+          "before": "测试任务底层功能$UNRELEASED - [N/A] 3773539053",
+          "after": "测试任务底层功能$UNRELEASED - （test）隐藏任务判断挑战成功或失败（不存档）$UNRELEASED"
+        },
+        {
+          "id": 80003,
+          "before": "测试任务底层功能$UNRELEASED - [N/A] 1267567381",
+          "after": "测试任务底层功能$UNRELEASED - （test）挑战完成后领奖环节$UNRELEASED"
+        }
+      ]
+    },
+    "zh-tw": {
+      "before": 17814,
+      "after": 34553,
+      "added": 16739,
+      "filled_names": 46,
+      "missing_source_ids": [],
+      "chapter_1706_subquests": 87,
+      "added_examples": [
+        {
+          "id": 30331,
+          "name": "女神像解鎖 - [N/A] 0"
+        },
+        {
+          "id": 30332,
+          "name": "女神像解鎖 - [N/A] 0"
+        },
+        {
+          "id": 30333,
+          "name": "女神像解鎖 - [N/A] 0"
+        }
+      ],
+      "filled_examples": [
+        {
+          "id": 80025,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)兰纳罗移动功能测试$UNRELEASED"
+        },
+        {
+          "id": 80026,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)兰纳罗对话功能测试$UNRELEASED"
+        },
+        {
+          "id": 80027,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)隐藏scenepoint$UNRELEASED"
+        }
+      ]
+    },
+    "en-us": {
+      "before": 17814,
+      "after": 34553,
+      "added": 16739,
+      "filled_names": 46,
+      "missing_source_ids": [],
+      "chapter_1706_subquests": 87,
+      "added_examples": [
+        {
+          "id": 30331,
+          "name": "Goddess Statue Unlocked - [N/A] 0"
+        },
+        {
+          "id": 30332,
+          "name": "Goddess Statue Unlocked - [N/A] 0"
+        },
+        {
+          "id": 30333,
+          "name": "Goddess Statue Unlocked - [N/A] 0"
+        }
+      ],
+      "filled_examples": [
+        {
+          "id": 80025,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)兰纳罗移动功能测试$UNRELEASED"
+        },
+        {
+          "id": 80026,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)兰纳罗对话功能测试$UNRELEASED"
+        },
+        {
+          "id": 80027,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)隐藏scenepoint$UNRELEASED"
+        }
+      ]
+    },
+    "ru-ru": {
+      "before": 17814,
+      "after": 34553,
+      "added": 16739,
+      "filled_names": 46,
+      "missing_source_ids": [],
+      "chapter_1706_subquests": 87,
+      "added_examples": [
+        {
+          "id": 30331,
+          "name": "[CHS] - 女神像解锁$HIDDEN - [N/A] 0"
+        },
+        {
+          "id": 30332,
+          "name": "[CHS] - 女神像解锁$HIDDEN - [N/A] 0"
+        },
+        {
+          "id": 30333,
+          "name": "[CHS] - 女神像解锁$HIDDEN - [N/A] 0"
+        }
+      ],
+      "filled_examples": [
+        {
+          "id": 80025,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)兰纳罗移动功能测试$UNRELEASED"
+        },
+        {
+          "id": 80026,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)兰纳罗对话功能测试$UNRELEASED"
+        },
+        {
+          "id": 80027,
+          "before": "[CHS] - 测试任务底层功能$UNRELEASED - [N/A] 0",
+          "after": "[CHS] - 测试任务底层功能$UNRELEASED - [CHS] - (test)隐藏scenepoint$UNRELEASED"
+        }
+      ]
+    }
+  },
+  "added_localized_rows": 60354,
+  "filled_localized_names": 706,
+  "chapter_1706": {
+    "main_ids": [
+      7033,
+      7034
+    ],
+    "sub_ids": [
+      703301,
+      703302,
+      703303,
+      703304,
+      703305,
+      703306,
+      703307,
+      703308,
+      703309,
+      703310,
+      703311,
+      703312,
+      703313,
+      703314,
+      703315,
+      703316,
+      703317,
+      703318,
+      703319,
+      703320,
+      703321,
+      703322,
+      703323,
+      703324,
+      703325,
+      703326,
+      703327,
+      703328,
+      703329,
+      703330,
+      703331,
+      703332,
+      703333,
+      703334,
+      703335,
+      703336,
+      703337,
+      703338,
+      703339,
+      703340,
+      703341,
+      703342,
+      703343,
+      703344,
+      703345,
+      703346,
+      703347,
+      703348,
+      703349,
+      703350,
+      703351,
+      703352,
+      703353,
+      703354,
+      703355,
+      703356,
+      703357,
+      703358,
+      703359,
+      703360,
+      703361,
+      703401,
+      703402,
+      703403,
+      703404,
+      703405,
+      703406,
+      703407,
+      703408,
+      703409,
+      703410,
+      703411,
+      703412,
+      703413,
+      703414,
+      703415,
+      703416,
+      703417,
+      703418,
+      703419,
+      703420,
+      703421,
+      703422,
+      703423,
+      703424,
+      703425,
+      703426
+    ]
+  }
+}

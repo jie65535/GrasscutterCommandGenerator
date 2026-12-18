@@ -62,14 +62,27 @@ namespace GrasscutterTools.Modern
             if (remaining > 0) Find(GameData.Gadgets, true);
         }
 
-        // Only the complete label before a known metadata suffix is an alias.
+        // Localized variants retain the same complete internal alias as the
+        // original " - [N/A] hash" label. Ordinary name prefixes are not aliases.
         private static bool HasSpawnAlias(string name, string query)
         {
             int n = query.Length;
             if (n >= name.Length) return false;
+            if (name[n] == ' ' && string.CompareOrdinal(name, n, " - ", 0, 3) == 0)
+            {
+                if (string.CompareOrdinal(name, n, " - [N/A] ", 0, 9) == 0) return true;
+                bool underscore = false;
+                for (int i = 0; i < n; i++)
+                {
+                    char ch = name[i];
+                    if (ch == '_') underscore = true;
+                    else if (ch is not (>= 'A' and <= 'Z') and not (>= 'a' and <= 'z') and not (>= '0' and <= '9'))
+                        return false;
+                }
+                return underscore;
+            }
             return name[n] switch
             {
-                ' ' => string.CompareOrdinal(name, n, " - [N/A] ", 0, 9) == 0,
                 '-' when name.Length == n + 5 => name.EndsWith("-家园物件", StringComparison.Ordinal)
                     || name.EndsWith("-家園物件", StringComparison.Ordinal),
                 _ => false

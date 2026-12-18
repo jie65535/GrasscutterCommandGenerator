@@ -20,9 +20,11 @@ namespace GrasscutterTools.Modern
             var result = new CommunityBuilds();
             var names = new ItemMap(Properties.Resources.ResourceManager.GetString("Avatar", CultureInfo.GetCultureInfo("en-US")));
             var aliases = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
-            for (int i = 0; i < names.Ids.Length; i++)
+            foreach (int i in Enumerable.Range(0, names.Ids.Length).OrderByDescending(i => CatalogTraits.Formal(names.Ids[i])))
             {
                 string name = names.Names[i];
+                // A trial copy can have exactly the same name as the normal character.
+                if (aliases.ContainsKey(name)) continue;
                 aliases[name] = names.Ids[i];
                 var last = name.Split(' ').Last();
                 if (last is "Kazuha" or "Heizou" or "Mizuki" or "Itto" or "Kokomi" or "Ayato" or "Ayaka")
@@ -88,7 +90,7 @@ namespace GrasscutterTools.Modern
 
         private static bool ValidWeapon(int avatar, int weapon) =>
             GameData.Weapons.Ids.Contains(weapon) &&
-            (LoadoutWeapons.Type(avatar) == 0 || LoadoutWeapons.Type(avatar) == weapon / 1000);
+            (LoadoutWeapons.Type(avatar) == 0 || LoadoutWeapons.Type(avatar) == CatalogTraits.Weapon(weapon));
 
         private static bool ValidTextTitle(string title) => title.Length is > 0 and <= 90 &&
             title.All(c => char.IsLetterOrDigit(c) || " -_/.()+'✦".Contains(c));

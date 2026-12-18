@@ -26,5 +26,8 @@ namespace GrasscutterTools.Game.Data.Excels
     {
         [JsonProperty("rankLevel")]
         public int RankLevel { get; set; }
+
+        [JsonProperty("weaponType")]
+        public string WeaponType { get; set; }
     }
 }

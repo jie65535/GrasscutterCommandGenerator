@@ -50,10 +50,11 @@ namespace GrasscutterTools.Modern
                     CommandPreview.Friendly("team add 4104", labels, family) == null, "do not mislabel /give IDs");
                 foreach (int id in Game.GameData.Avatars.Ids)
                 {
-                    int number = id % 1000;
+                    int full = Game.CatalogTraits.Character(id).FullId;
+                    int number = full is >= 10_000_001 and <= 10_000_999 ? full - 10_000_000 : full;
                     string name = Game.GameData.Avatars[id];
                     Check(CommandPreview.Friendly("team add " + number, labels, family)?.Contains(name) == true &&
-                        CommandPreview.Friendly("team add " + (10_000_000 + number), labels, family)?.Contains(name) == true,
+                        CommandPreview.Friendly("team add " + full, labels, family)?.Contains(name) == true,
                         "team member " + id);
                 }
             }

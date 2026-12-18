@@ -133,7 +133,7 @@ namespace GrasscutterTools.Modern
                     return ShenArtifact(a, piece);
                 case "avatar" when a.Length == 7 && a[1] == "skill" && Id(a[3], out int skillAvatar):
                     int skillId = QuickCommands.AvatarCatalogId(skillAvatar);
-                    if (skillId == skillAvatar || Known(GameData.Avatars?[skillId]) is not string owner ||
+                    if (skillAvatar < 10_000_000 || Known(GameData.Avatars?[skillId]) is not string owner ||
                         !a.Skip(4).All(x => Id(x, out int n) && n <= 10)) return null;
                     return UiText.Catalog.SetSkills + $"  {owner} → {a[4]}/{a[5]}/{a[6]}";
                 case "give" when a.Length == 4 && Id(a[2], out int item) && Id(a[3], out int count):
@@ -152,11 +152,11 @@ namespace GrasscutterTools.Modern
                     if (a.Length is not (4 or 5) || !Id(a[3], out int full)) return null;
                     int catalogId = QuickCommands.AvatarCatalogId(full);
                     string avatar = Known(GameData.Avatars?[catalogId]);
-                    if (full == catalogId || avatar == null) return null;
+                    if (full < 10_000_000 || avatar == null) return null;
                     if (a.Length == 4)
                         return a[0] == "avatar" && a[1] == "add" ? GameActions.GiveAvatar + "  " + avatar : null;
                     if (!Id(a[4], out int value)) return null;
-                    if (a[0] == "avatar" && a[1] == "level" && value is >= 2 and <= 90)
+                    if (a[0] == "avatar" && a[1] == "level" && value is >= 2 and <= 100)
                         return UiText.Commands.SetLevel + $"  {avatar} → Lv.{value}";
                     if (a[0] == "talent" && a[1] == "unlock" && value <= 6)
                         return UiText.Commands.UnlockConstellations +
@@ -301,7 +301,7 @@ namespace GrasscutterTools.Modern
         private static string TeamMember(int full)
         {
             int id = QuickCommands.AvatarCatalogId(full);
-            return id == full ? null : Known(GameData.Avatars?[id]);
+            return full < 10_000_000 ? null : Known(GameData.Avatars?[id]);
         }
 
         private static string Team(string[] args)

@@ -39,6 +39,9 @@ namespace GrasscutterTools.Modern
             Preview(new GameOperation { Kind = OperationKind.Avatar, Id = 4100, Level = 80, Constellation = 6 },
                 GameActions.GiveAvatar, GameData.Avatars[4100], "Lv.80", "6");
             Preview(new GameOperation { Kind = OperationKind.Avatar, Id = 1002 }, GameData.Avatars[1002]);
+            foreach (int level in new[] { 91, 95, 100 })
+                Preview(new GameOperation { Kind = OperationKind.Avatar, Id = 1002, Level = level },
+                    GameData.Avatars[1002], "Lv." + level);
             var build = CommandPreview.FriendlyDetails("give @12345 15507 1 level=90 refinement=5 | " +
                 "artifact give @12345 20544 level=20 main=14001 sub=501224,501034,501094,501234,501224,501224,501224,501224,501224 | " +
                 "avatar skill @12345 10000033 8 9 10", labels, family);
@@ -73,7 +76,7 @@ namespace GrasscutterTools.Modern
                 "give @1 202 0", "give @1 202 1000001", "give @1 11101 1 r5", "give @1 202 1 @2",
                 "heal @0", "heal @0001", "heal @4294967296", "heal @1 extra", "heal @1 | ", "heal @1\nheal @2",
                 "avatar add @1 1002", "avatar add @1 10000002 1", "avatar level @1 10000002 1",
-                "avatar level @1 10000002 91", "talent unlock @1 10000002 7", "talent level @1 10000002 2",
+                "avatar level @1 10000002 101", "talent unlock @1 10000002 7", "talent level @1 10000002 2",
                 "give @1 15507 1 level=90 refinement=6", "avatar skill @1 10000002 1 10 11",
                 "artifact give @1 20544 level=20 main=14001 sub=501224,unknown",
                 "quest add @1 12", "quest finish @1 1 extra", "dungeon @1 0", "dungeon @1 1 2",

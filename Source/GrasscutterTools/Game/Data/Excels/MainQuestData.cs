@@ -17,10 +17,18 @@
  *
  **/
 
+using System.Collections.Generic;
+using Newtonsoft.Json;
+
 namespace GrasscutterTools.Game.Data.Excels
 {
     [ResourceType("MainQuestExcelConfigData.json")]
     internal class MainQuestData : GameResource
     {
+        [JsonProperty("chapterId")]
+        public int ChapterId { get; set; }
+
+        [JsonProperty("subQuests")]
+        public List<QuestData> SubQuests { get; set; }
     }
 }
