@@ -37,13 +37,13 @@ namespace GrasscutterTools.Modern
             Require(Resource("ShenNotices"), "Http2DotNet", "Http2DotNet.Hpack", "Google.Protobuf",
                 "System.Memory", "System.Buffers", "System.Numerics.Vectors", "System.Runtime.CompilerServices.Unsafe",
                 "System.Threading.Tasks.Extensions", "Microsoft.Extensions.Logging.Abstractions");
-            Require(Resource("Pinyin"), "mozillazg", mit);
-            Require(Resource("TravelLicense"), "GNU GENERAL PUBLIC LICENSE", "END OF TERMS AND CONDITIONS");
-            Require(Resource("DomainNamesSource"), "theBowja", mit);
-
             using var archive = new ZipArchive(Resource("GameText"), ZipArchiveMode.Read);
-            var viewpoints = archive.Entries.Single(e => e.FullName.Replace('\\', '/') == "Resources/Travel/Viewpoints.md");
-            Require(viewpoints.Open(), "2026 Asta", mit);
+            Stream Packed(string path) => archive.Entries.Single(e => e.FullName.Replace('\\', '/') == "Resources/" + path).Open();
+            Require(Packed("Search/Pinyin.txt"), "mozillazg", mit);
+            Require(Packed("Travel/LICENSE.txt"), "GNU GENERAL PUBLIC LICENSE", "END OF TERMS AND CONDITIONS");
+            Require(Packed("Travel/SOURCE.md"), "BetterGI", "Landmarks.tsv");
+            Require(Packed("Travel/Domains.md"), "theBowja", mit);
+            Require(Packed("Travel/Viewpoints.md"), "2026 Asta", mit);
         }
 
         internal async Task RunStudioLayoutChecks()

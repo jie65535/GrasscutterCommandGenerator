@@ -171,7 +171,7 @@ namespace GrasscutterTools.Modern
             var path = Settings.Default.BannersJsonPath;
             if (!File.Exists(path) || !Read(path))
             {
-                LoadDocument(Encoding.UTF8.GetString(Strings.Banners), "");
+                LoadDocument(GameText.ReadDefaultBanners(), "");
                 ShowWishes(true);
             }
         }

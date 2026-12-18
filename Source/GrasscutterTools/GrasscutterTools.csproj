@@ -873,29 +873,8 @@
     <Compile Include="Modern\**\*.cs" />
     <Compile Include="Core\**\*.cs;Servers\**\*.cs;Presentation\**\*.cs;Localization\*.cs" />
     <Page Include="Presentation\**\*.xaml" />
-    <EmbeddedResource Include="Resources\Travel\Domains.md">
-      <LogicalName>GrasscutterTools.DomainNamesSource</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Gacha\WishHistory.json">
-      <LogicalName>GrasscutterTools.WishHistory</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Travel\Landmarks.tsv">
-      <LogicalName>GrasscutterTools.TravelLandmarks</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Travel\SOURCE.md">
-      <LogicalName>GrasscutterTools.TravelSource</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Travel\LICENSE.txt">
-      <LogicalName>GrasscutterTools.TravelLicense</LogicalName>
-    </EmbeddedResource>
     <EmbeddedResource Include="Resources\Icons\Thumbnails.zip">
       <LogicalName>GrasscutterTools.Thumbnails</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Search\Pinyin.txt">
-      <LogicalName>GrasscutterTools.Pinyin</LogicalName>
-    </EmbeddedResource>
-    <EmbeddedResource Include="Resources\Icons\IconIndex.txt">
-      <LogicalName>GrasscutterTools.IconIndex</LogicalName>
     </EmbeddedResource>
     <Resource Include="Resources\Images\Backgrounds\*.jpg" />
     <Resource Include="Resources\Images\ArtifactSlots\*.png" />
@@ -912,9 +891,13 @@
   <Import Project="Shen.targets" />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="Localization\Localization.targets" />
-  <!-- Package only the large tables. Leave UI strings and language-specific fallbacks in resx. -->
+  <!-- Pack data files once. Keep UI strings in localized resx files. -->
   <ItemGroup>
     <GameTable Include="Resources\Travel\Waypoints.tsv;Resources\Travel\Waypoints.md;Resources\Travel\Viewpoints.tsv;Resources\Travel\Viewpoints.md" />
+    <GameTable Include="Resources\Travel\Landmarks.tsv;Resources\Travel\Domains.md;Resources\Travel\SOURCE.md;Resources\Travel\LICENSE.txt" />
+    <GameTable Include="Resources\Icons\IconIndex.txt;Resources\Search\Pinyin.txt" />
+    <GameTable Include="Resources\Banners.json;Resources\Gacha\WishHistory.json;Resources\SceneTag.txt" />
+    <GameTable Include="Resources\zh-cn\Weather.txt;Resources\en-us\Weather.txt" />
     <GameTableName Include="Achievement;Activity;Artifact;ArtifactSubAttribution;Cutscene;Dungeon;Gadget;Item;Monsters;Quest;Scene" />
     <GameTable Include="Resources\CharacterBuilder\builds.json;Resources\CharacterBuilder\foxievi-7.1.json" />
     <GameTable Include="Resources\Teams.json" />

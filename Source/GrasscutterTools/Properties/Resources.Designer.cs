@@ -337,16 +337,6 @@ namespace GrasscutterTools.Properties {
         }
         
         /// <summary>
-        ///   查找 System.Byte[] 类型的本地化资源。
-        /// </summary>
-        internal static byte[] Banners {
-            get {
-                object obj = ResourceManager.GetObject("Banners", resourceCulture);
-                return ((byte[])(obj));
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 浏览器打开失败，你可以通过以下链接手动访问： 的本地化字符串。
         /// </summary>
         internal static string BrowserOpenFailedTip {
@@ -1019,44 +1009,6 @@ namespace GrasscutterTools.Properties {
         }
         
         /// <summary>
-        ///   查找类似 // 3
-        ///101:Hdj
-        ///102:JadeChamber (Default)
-        ///103:JadeChamber
-        ///104:Hdj
-        ///105:Fhj
-        ///107:KlinSeal (Default)
-        ///111:Ruinup
-        ///112:QLFightPlatform
-        ///113:Lmboss_01 (Default)
-        ///114:FlowerZone_01
-        ///115:FlowerZone_02
-        ///116:Lmboss_02
-        ///117:LYDS_01 (Default)
-        ///118:LYDS_02
-        ///119:Zyj
-        ///124:WinterCamp
-        ///125:Hguan01 (Default)
-        ///126:Hguan02
-        ///127:Hguan03
-        ///128:RBQyg_01
-        ///129:RBQyg_02
-        ///130:RBQyg_03
-        ///131:RBQyg_04
-        ///133:RBQyg_Stage
-        ///134:TongqueTemple_Old (Default)
-        ///135:TongqueTemple_New
-        ///139:HZD01 (Default)
-        ///140:HZD02
-        ///141:CYJY_Phase1_ON (Default)        /// [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string SceneTag {
-            get {
-                return ResourceManager.GetString("SceneTag", resourceCulture);
-            }
-        }
-        
-        /// <summary>
         ///   查找类似 请先选中任意项！ 的本地化字符串。
         /// </summary>
         internal static string SelectAnyItem {
@@ -1325,42 +1277,6 @@ namespace GrasscutterTools.Properties {
             }
         }
         
-        /// <summary>
-        ///   查找类似 // 1
-        ///2139:LP_Fog_Light
-        ///2140:LP_Fog_Heavy
-        ///2141:LP_Fog_Light
-        ///2142:LP_Fog_Light
-        ///2143:LP_Fog_Light
-        ///4206:Dq_HeGuan_Doom
-        ///4207:Dq_HeGuan_DoomHeavy
-        ///4208:Dq_HeGuan_DoomHeavyest
-        ///// 3
-        ///1:Md_General
-        ///2:Md_WindDragon
-        ///3:Md_City_Storm
-        ///4:Monster_LupiBoreas
-        ///1000:Md_General
-        ///1001:Md_General
-        ///1002:Md_General
-        ///1003:Md_General
-        ///1004:Md_General
-        ///1005:Md_General
-        ///1006:Md_City_General
-        ///1007:Md_WindDragon
-        ///1008:Md_City_Fenghuajie
-        ///1009:Md_General
-        ///1010:ActivityArena_Fire
-        ///1011:ActivityArena_Sunny
-        ///1012:Md_General
-        ///1013: [字符串的其余部分被截断]&quot;; 的本地化字符串。
-        /// </summary>
-        internal static string Weather {
-            get {
-                return ResourceManager.GetString("Weather", resourceCulture);
-            }
-        }
-
         internal static string DropRangeTip {
             get {
                 return ResourceManager.GetString("DropRangeTip", resourceCulture);

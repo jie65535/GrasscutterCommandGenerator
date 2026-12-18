@@ -10,7 +10,7 @@ using GrasscutterTools.Properties;
 
 namespace GrasscutterTools.Game
 {
-    /// <summary>Reads the current language's tables directly from the embedded zip.</summary>
+    /// <summary>Reads shared and localized tables from the embedded zip. Dispose readers before the archive.</summary>
     internal sealed class GameText : IDisposable
     {
         private readonly ZipArchive archive;
@@ -26,17 +26,37 @@ namespace GrasscutterTools.Game
 
         internal string Read(string name) => ReadEntry(folder + name + ".txt");
 
+        // Both Chinese locales share one table. Russian uses the English weather profiles.
+        internal string ReadWeather() => ReadEntry(folder.StartsWith("Resources/zh-", StringComparison.Ordinal)
+            ? "Resources/zh-cn/Weather.txt" : "Resources/en-us/Weather.txt");
+
+        internal string ReadSceneTags() => ReadEntry("Resources/SceneTag.txt");
+        internal StreamReader OpenIconIndex() => OpenEntry("Resources/Icons/IconIndex.txt");
+        internal StreamReader OpenPinyin() => OpenEntry("Resources/Search/Pinyin.txt");
+        internal string ReadWishHistory() => ReadEntry("Resources/Gacha/WishHistory.json");
+
+        internal static string ReadDefaultBanners()
+        {
+            using var tables = new GameText();
+            return tables.ReadEntry("Resources/Banners.json");
+        }
+
         internal string ReadTravel(string name) => ReadEntry("Resources/Travel/" + name + ".tsv");
 
         internal string ReadEquipmentBuilds() => ReadEntry("Resources/CharacterBuilder/foxievi-7.1.json");
         internal string ReadBuilds() => ReadEntry("Resources/CharacterBuilder/builds.json");
         internal string ReadTeams() => ReadEntry("Resources/Teams.json");
 
-        private string ReadEntry(string path)
+        private StreamReader OpenEntry(string path)
         {
             var entry = archive.GetEntry(path) ?? archive.GetEntry(path.Replace('/', '\\'))
                 ?? throw new InvalidDataException(path);
-            using var reader = new StreamReader(entry.Open(), Encoding.UTF8, true, 16384);
+            return new StreamReader(entry.Open(), Encoding.UTF8, true, 16384);
+        }
+
+        private string ReadEntry(string path)
+        {
+            using var reader = OpenEntry(path);
             return reader.ReadToEnd();
         }
 

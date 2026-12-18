@@ -12,6 +12,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
+using GrasscutterTools.Game;
 using GrasscutterTools.Utils;
 
 namespace GrasscutterTools.Modern
@@ -53,8 +54,8 @@ namespace GrasscutterTools.Modern
         private static Dictionary<string, string> ReadIndex()
         {
             var entries = new Dictionary<string, string>();
-            using var input = typeof(OnlineIcons).Assembly.GetManifestResourceStream("GrasscutterTools.IconIndex");
-            using var reader = new StreamReader(input);
+            using var tables = new GameText();
+            using var reader = tables.OpenIconIndex();
             while (reader.ReadLine() is string line)
             {
                 int at = line.IndexOf('=');

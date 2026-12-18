@@ -40,7 +40,7 @@ namespace GrasscutterTools.Game
             Monsters = new ItemMapGroup(tables.Read("Monsters"));
             Gadgets = new ItemMapGroup(tables.Read("Gadget"));
             Scenes = new ItemMap(tables.Read("Scene"));
-            SceneTags = new ItemMapGroup(Resources.SceneTag);
+            SceneTags = new ItemMapGroup(tables.ReadSceneTags());
             Dungeons = new ItemMap(tables.Read("Dungeon"));
             Weapons = new ItemMap(Resources.Weapon);
             WeaponColors = new ItemMap(Resources.WeaponColor);
@@ -48,7 +48,7 @@ namespace GrasscutterTools.Game
             GachaBannerTitles = ToDictionary(Resources.GachaBannerTitle);
             Quests = new ItemMap(tables.Read("Quest"));
             ShopType = new ItemMap(Resources.ShopType);
-            Weathers = new ItemMapGroup(Resources.Weather);
+            Weathers = new ItemMapGroup(tables.ReadWeather());
         }
 
         private static List<KeyValuePair<string, string>> ToDictionary(string file)

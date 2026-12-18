@@ -276,9 +276,6 @@
   <data name="GachaBannerTitle" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\zh-cn\GachaBannerTitle.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
-  <data name="Banners" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\Banners.json;System.Byte[], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
-  </data>
   <data name="All" xml:space="preserve">
     <value>全部</value>
   </data>
@@ -348,9 +345,6 @@
   <data name="StopProxy" xml:space="preserve">
     <value>关闭代理</value>
   </data>
-  <data name="SceneTag" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\SceneTag.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
-  </data>
   <data name="PageSceneTagTitle" xml:space="preserve">
     <value>场景项</value>
   </data>
@@ -362,9 +356,6 @@
   </data>
   <data name="PageSettingsTitle" xml:space="preserve">
     <value>设置</value>
-  </data>
-  <data name="Weather" type="System.Resources.ResXFileRef, System.Windows.Forms">
-    <value>..\Resources\zh-cn\Weather.txt;System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089;utf-8</value>
   </data>
   <data name="PageWeatherTitle" xml:space="preserve">
     <value>天气</value>

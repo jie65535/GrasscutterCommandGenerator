@@ -38,6 +38,8 @@ namespace GrasscutterTools.Modern
                     Thread.CurrentThread.CurrentUICulture = CultureInfo.GetCultureInfo(language);
                     Properties.Resources.Culture = Thread.CurrentThread.CurrentUICulture;
                     GameData.LoadResources();
+                    Check(GameData.Weathers[2139] == (language is "zh-CN" or "zh-TW"
+                        ? "(test)策划岛海岛天气预研-岛A-轻雾" : "LP_Fog_Light"), language + " shared weather table");
                     Catalog(GameData.Monsters.AllIds.ToArray(), 3574, language + " monsters");
                     Catalog(GameData.Gadgets.AllIds.ToArray(), 32646, language + " gadgets");
                     Catalog(GameData.Items.AllIds.ToArray(), 13348, language + " inventory");

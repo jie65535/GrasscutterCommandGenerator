@@ -4,7 +4,6 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
-using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -37,7 +36,8 @@ namespace GrasscutterTools.Modern
 
         private static CatalogIndex BuildSearchIndex(CatalogDocument[] documents, CancellationToken token)
         {
-            using var reader = new StreamReader(typeof(Workbench).Assembly.GetManifestResourceStream("GrasscutterTools.Pinyin"));
+            using var tables = new GameText();
+            using var reader = tables.OpenPinyin();
             ItemMap Names(string kind, string culture) =>
                 new(Strings.ResourceManager.GetString(kind, CultureInfo.GetCultureInfo(culture)));
             var names = new Dictionary<string, (ItemMap Chinese, ItemMap English)>();

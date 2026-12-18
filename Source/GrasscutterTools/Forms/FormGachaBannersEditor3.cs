@@ -22,7 +22,6 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.IO;
 using System.Linq;
-using System.Text;
 using System.Windows.Forms;
 
 using GrasscutterTools.Game;
@@ -80,11 +79,11 @@ namespace GrasscutterTools.Forms
                 var path = Settings.Default.BannersJsonPath;
                 if (File.Exists(path) && ReadBanners(path))
                     TxtBannersJsonPath.Text = document.FileName;
-                else LoadBanners(Encoding.UTF8.GetString(Resources.Banners));
+                else LoadBanners(GameText.ReadDefaultBanners());
             }
             catch (Exception ex)
             {
-                LoadBanners(Encoding.UTF8.GetString(Resources.Banners));
+                LoadBanners(GameText.ReadDefaultBanners());
                 MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
@@ -143,7 +142,7 @@ namespace GrasscutterTools.Forms
 
                 var content = File.ReadAllText(path);
                 if (string.IsNullOrEmpty(content))
-                    content = Encoding.UTF8.GetString(Resources.Banners);
+                    content = GameText.ReadDefaultBanners();
                 if (!LoadBanners(content))
                 {
                     TxtBannersJsonPath.Text = document.FileName;

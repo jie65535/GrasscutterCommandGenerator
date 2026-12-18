@@ -2,13 +2,11 @@
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
 using System;
-using System.IO;
 using System.Linq;
-using System.Text;
 using System.Windows;
 using System.Windows.Automation;
+using GrasscutterTools.Game;
 using Newtonsoft.Json.Linq;
-using Strings = GrasscutterTools.Properties.Resources;
 
 namespace GrasscutterTools.Modern
 {
@@ -83,9 +81,8 @@ namespace GrasscutterTools.Modern
             if (!visible) { BrowseWishes.Focus(); return; }
             if (wishes == null)
             {
-                using var data = typeof(GachaStudio).Assembly.GetManifestResourceStream("GrasscutterTools.WishHistory");
-                using var reader = new StreamReader(data);
-                wishes = JArray.Parse(reader.ReadToEnd()).Cast<JObject>().Select(x => new Wish(x)).ToArray();
+                using var tables = new GameText();
+                wishes = JArray.Parse(tables.ReadWishHistory()).Cast<JObject>().Select(x => new Wish(x)).ToArray();
                 FilterWishes();
             }
             PreviewWish();
@@ -139,7 +136,7 @@ namespace GrasscutterTools.Modern
             if (create)
             {
                 // The public data is a roster, not a server configuration. Use our own rules and schedule ID.
-                var sample = GachaDocument.Read(Encoding.UTF8.GetString(Strings.Banners), _ => true)
+                var sample = GachaDocument.Read(GameText.ReadDefaultBanners(), _ => true)
                     .OfType<JObject>().First(x => (int)x["gachaType"] == wish.Type);
                 sample["comment"] = wish.Phase + " " + wish.Stars;
                 if (wish.Panel != null) sample["prefabPath"] = wish.Panel;

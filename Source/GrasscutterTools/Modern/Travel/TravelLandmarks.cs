@@ -42,8 +42,8 @@ namespace GrasscutterTools.Modern
         private List<Landmark> ReadLandmarks()
         {
             if (travelDirectory != null) return travelDirectory;
-            using var stream = typeof(Workbench).Assembly.GetManifestResourceStream("GrasscutterTools.TravelLandmarks");
-            using var reader = new StreamReader(stream ?? throw new InvalidDataException());
+            using var tables = new GameText();
+            using var reader = new StringReader(tables.ReadTravel("Landmarks"));
             var aliases = new Dictionary<(string, string), string[]>();
             while (reader.ReadLine() is string line)
             {
@@ -51,7 +51,6 @@ namespace GrasscutterTools.Modern
                 aliases.Add((old[0], old[1]), old.Skip(5).ToArray());
             }
 
-            using var tables = new GameText();
             var result = new List<Landmark>();
             var seen = new HashSet<(string, string)>();
             foreach (var table in new[] { "Waypoints", "Viewpoints" })
