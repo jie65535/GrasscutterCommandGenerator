@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using GrasscutterTools.OpenCommand;
-using GrasscutterTools.Game;
 using GrasscutterTools.Properties;
 using GrasscutterTools.Servers;
 
@@ -133,18 +132,6 @@ namespace GrasscutterTools.Modern
             for (int i = 0; i < 240 && !picker.ready; ++i) await Task.Delay(25);
             Check(picker.ready, "community choices ready");
             picker.CheckCommunitySelection(Check);
-
-            foreach (int avatar in new[] { 4134, 11000134, 11000048, 1001 })
-            {
-                using var special = new LoadoutStudio(new Loadout { AvatarId = avatar, IncludeAvatar = false });
-                for (int i = 0; i < 240 && !special.ready; ++i) await Task.Delay(25);
-                Check(special.ready && special.AllWeapons.IsChecked == false, "source family available for " + avatar);
-                var expected = special.weapons.Where(w => w.Id == 0 || CatalogTraits.Weapon(w.Id) == LoadoutWeapons.Type(avatar)).Select(w => w.Id);
-                Check(special.Weapon.Items.Cast<Option>().Select(w => w.Id).SequenceEqual(expected), "special family filters loadout weapons " + avatar);
-                if (LoadoutWeapons.Type(avatar) == 16)
-                    Check(special.Weapon.Items.Cast<Option>().Any(w => w.Id == 10011) &&
-                        !special.Weapon.Items.Cast<Option>().Any(w => w.Id == 10012), "crossbow is not its sword placeholder");
-            }
         }
 
         private void CheckCommunitySelection(Action<bool, string> check)

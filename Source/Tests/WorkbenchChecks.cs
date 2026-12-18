@@ -132,7 +132,6 @@ namespace GrasscutterTools.Modern
             Sync("preview", RunShenDiscoveryChecks);
             Sync("preview", RunShenPreviewChecks);
             Sync("preview", RunAvatarIdChecks);
-            Add("catalog", RunAvatarLevelChecks);
             Add("controls", RunNavigationChecks);
             Add("controls", RunPointerChecks);
             Add("pages", RunManagementChecks);

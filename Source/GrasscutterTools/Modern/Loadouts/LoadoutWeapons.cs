@@ -10,14 +10,8 @@ namespace GrasscutterTools.Modern
     // https://keqingmains.com/q/dendro-traveler-quickguide/ . The player can override them.
     internal static class LoadoutWeapons
     {
-        internal static int Type(int avatarId) => Game.CatalogTraits.AvatarWeapon(avatarId);
-
-        internal static string TypeName(int type) => type switch
-        {
-            11 => UiText.Catalog.Sword, 12 => UiText.Catalog.Claymore,
-            13 => UiText.Catalog.Polearm, 14 => UiText.Catalog.Catalyst,
-            15 => UiText.Catalog.Bow, 16 => UiText.Catalog.Crossbow, _ => null
-        };
+        // The weapon family is encoded in the first two digits of each verified item ID.
+        internal static int Type(int avatarId) => Suggested(avatarId) / 1000;
 
         internal static int Suggested(int avatarId) => avatarId switch
         {

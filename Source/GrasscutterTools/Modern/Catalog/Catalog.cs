@@ -541,11 +541,18 @@ namespace GrasscutterTools.Modern
                         classification = DungeonNames.Label(id);
                         if (classification != null) knownDomainTitles.Add(name);
                     }
-                    if (page == nameof(PageAvatar) && CatalogTraits.Character(id) is { Stars: > 0 and <= 5 } avatar)
-                        classification = new string('★', avatar.Stars) + (avatar.Formal ? "" :
-                            " · " + LoadoutWeapons.TypeName(avatar.WeaponType) + " · " + UiText.Catalog.UnofficialAvatars);
+                    if (page == nameof(PageAvatar) && int.TryParse(GameData.AvatarColors[id], out var stars) && stars > 0 && stars <= 5)
+                        classification = new string('★', stars);
                     if (page == nameof(PageGiveWeapon))
-                        classification = LoadoutWeapons.TypeName(CatalogTraits.Weapon(id));
+                        classification = (id / 1000) switch
+                        {
+                            11 => UiText.Catalog.Sword,
+                            12 => UiText.Catalog.Claymore,
+                            13 => UiText.Catalog.Polearm,
+                            14 => UiText.Catalog.Catalyst,
+                            15 => UiText.Catalog.Bow,
+                            _ => null
+                        };
                     entries.Add(new Entry(this, form.Pages[page], folder, name, id.ToString(), classification));
                 }
             }
@@ -641,7 +648,7 @@ namespace GrasscutterTools.Modern
             if (category == null || category == nameof(PageQuest)) list = list.Where(ShowQuestEntry);
             if (category == nameof(PageGiveWeapon) && weaponQuality != 0)
                 list = list.Where(e => e.WeaponQuality == weaponQuality);
-            if (category == nameof(PageAvatar))
+            if (HasAvatarFilters)
                 list = list.Where(e => int.TryParse(e.Id, out int id) && avatarFilters.Matches(id));
             if (subgroup != null) list = list.Where(it => (category == null ? it.Category : it.Group) == subgroup);
             if (scope == 1) list = list.Where(it => catalogPrefs.Pinned.Contains(it.Key));
@@ -836,21 +843,12 @@ namespace GrasscutterTools.Modern
                 foreach (int step in new[] { -1, 1 })
                 {
                     var adjust = new Button { Content = step < 0 ? "−" : "+", Width = 36, FontSize = 16, Padding = new Thickness(0) };
-                    bool avatarLevel = key == "Level" && item.Page is PageAvatar;
-                    int Delta(long n) => avatarLevel &&
-                        (step > 0 && n is 90 or 95 || step < 0 && n is 95 or 100) ? step * 5 : step;
-                    void UpdateAdjustmentName()
-                    {
-                        long n = int.TryParse(input.Text, out var currentValue) ? currentValue : initial;
-                        AutomationProperties.SetName(adjust, $"{title}  {adjust.Content} {Math.Abs(Delta(n))}");
-                    }
-                    UpdateAdjustmentName();
-                    if (avatarLevel) input.TextChanged += (_, _) => UpdateAdjustmentName();
+                    AutomationProperties.SetName(adjust, $"{title}  {adjust.Content} 1");
                     adjust.SetResourceReference(BackgroundProperty, "Paper");
                     adjust.Click += (_, _) =>
                     {
                         long n = int.TryParse(input.Text, out var currentValue) ? currentValue : initial;
-                        input.Text = Math.Max(min, Math.Min(max, n + Delta(n))).ToString();
+                        input.Text = Math.Max(min, Math.Min(max, n + step)).ToString();
                     };
                     DockPanel.SetDock(adjust, step < 0 ? Dock.Left : Dock.Right);
                     row.Children.Add(adjust);
@@ -908,7 +906,6 @@ namespace GrasscutterTools.Modern
                     "Amount" when item.Page is PageGiveItem && item.Id is "223" or "224" => new[] { 1, 10, 90, 180 },
                     "Amount" when max == 100 => new[] { 1, 5, 10, 100 },
                     "Amount" => new[] { 1, 10, 100, 999 },
-                    "Level" when item.Page is PageAvatar => new[] { 1, 70, 80, 90, 95, 100 },
                     "Level" when max == 90 => new[] { 1, 70, 80, 90 },
                     "Constellation" => new[] { 0, 1, 2, 6 },
                     "Refine" => new[] { 1, 2, 3, 4, 5 },
@@ -1019,7 +1016,7 @@ namespace GrasscutterTools.Modern
             {
                 void GrantFields(Panel host = null)
                 {
-                    Field("Level", 1, 100, 90, host);
+                    Field("Level", 1, 90, 90, host);
                     Field("Constellation", 0, 6, 6, host);
                 }
                 if (IsShen && Capabilities.AvatarSkills)

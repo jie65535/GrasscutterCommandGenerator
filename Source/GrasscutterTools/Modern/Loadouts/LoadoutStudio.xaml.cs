@@ -333,9 +333,9 @@ namespace GrasscutterTools.Modern
         {
             Search.Clear();
             int type = LoadoutWeapons.Type(initial.AvatarId);
-            bool all = type == 0 || (weaponId != 0 && CatalogTraits.Weapon(weaponId) != type);
+            bool all = type == 0 || (weaponId != 0 && weaponId / 1000 != type);
             AllWeapons.IsChecked = all;
-            Weapon.ItemsSource = all ? weapons : weapons.Where(w => w.Id == 0 || CatalogTraits.Weapon(w.Id) == type).ToList();
+            Weapon.ItemsSource = all ? weapons : weapons.Where(w => w.Id == 0 || w.Id / 1000 == type).ToList();
             lastWeapon = weaponId == 0 ? null : weapons.First(w => w.Id == weaponId);
             Weapon.SelectedItem = include && lastWeapon != null ? lastWeapon : weapons[0];
         }
@@ -373,7 +373,7 @@ namespace GrasscutterTools.Modern
             string query = Search.Text.Trim().ToLower();
             int type = LoadoutWeapons.Type(initial.AvatarId);
             var filtered = weapons.Where(w => w.Id == 0 || w == selected ||
-                ((type == 0 || AllWeapons.IsChecked == true || CatalogTraits.Weapon(w.Id) == type) &&
+                ((type == 0 || AllWeapons.IsChecked == true || w.Id / 1000 == type) &&
                  (query.Length == 0 || UIUtil.Contains(w.Text, query, Encoding.Default.CodePage == 936)))).ToList();
             updating = true;
             Weapon.ItemsSource = filtered;

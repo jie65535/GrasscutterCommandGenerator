@@ -29,8 +29,5 @@ namespace GrasscutterTools.Game.Data.Excels
     {
         [JsonProperty("qualityType"), JsonConverter(typeof(StringEnumConverter))]
         public QualityType QualityType { get; set; }
-
-        [JsonProperty("weaponType")]
-        public string WeaponType { get; set; }
     }
 }

@@ -225,7 +225,7 @@ namespace GrasscutterTools.Modern
                 }
                 inspector.GenerateAction = target =>
                 {
-                    if (!AvatarValue(fields["Level"].Input, 1, 100, out int level) ||
+                    if (!AvatarValue(fields["Level"].Input, 1, 90, out int level) ||
                         !AvatarValue(constellation, 0, 6, out int value)) return;
                     int skill = 0;
                     if (fields.TryGetValue("Skill", out var talent) && !AvatarValue(talent.Input, 0, 16, out skill)) return;

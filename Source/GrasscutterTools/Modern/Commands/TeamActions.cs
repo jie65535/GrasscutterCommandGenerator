@@ -33,9 +33,10 @@ namespace GrasscutterTools.Modern
         // valid here, and an unknown ID must never be normalized to a different hero.
         internal static int FullId(int catalogId)
         {
-            if (GameData.Avatars == null || GameData.Avatars[catalogId] == ItemMap.EmptyName)
+            if (catalogId is not (>= 1002 and <= 1099 or >= 4100 and <= 4999) ||
+                GameData.Avatars == null || GameData.Avatars[catalogId] == ItemMap.EmptyName)
                 return 0;
-            return QuickCommands.AvatarFullId(catalogId);
+            return 10_000_000 + catalogId % 1000;
         }
     }
 }

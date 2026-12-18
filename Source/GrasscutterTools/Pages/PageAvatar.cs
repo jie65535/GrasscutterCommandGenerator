@@ -30,34 +30,15 @@ namespace GrasscutterTools.Pages
 {
     internal partial class PageAvatar : BasePage
     {
-        private readonly CheckBox formalAvatars = new() { Name = "FormalAvatars", AutoSize = true, Checked = true };
-        private readonly CheckBox unofficialAvatars = new() { Name = "UnofficialAvatars", AutoSize = true };
-        private readonly FlowLayoutPanel avatarKinds = new() { AutoSize = true, FlowDirection = FlowDirection.TopDown, WrapContents = false };
-        private readonly int avatarGroupHeight;
-        private int[] visibleAvatarIds = Array.Empty<int>();
-        private bool updatingAvatarList;
-
         public override string Text => Resources.PageAvatarTitle;
 
         public PageAvatar()
         {
             InitializeComponent();
-            NUDAvatarLevel.Maximum = 100;
-            avatarGroupHeight = GrpGiveAvatar.Height;
-            avatarKinds.Location = new System.Drawing.Point(12, avatarGroupHeight);
-            avatarKinds.Controls.Add(formalAvatars);
-            avatarKinds.Controls.Add(unofficialAvatars);
-            GrpGiveAvatar.Controls.Add(avatarKinds);
-            formalAvatars.CheckedChanged += (_, _) => InitAvatars();
-            unofficialAvatars.CheckedChanged += (_, _) => InitAvatars();
-            AutoScroll = true;
         }
 
         public override void OnLoad()
         {
-            formalAvatars.Text = UiText.Catalog.FormalAvatars;
-            unofficialAvatars.Text = UiText.Catalog.UnofficialAvatars;
-            GrpGiveAvatar.Height = avatarGroupHeight + avatarKinds.PreferredSize.Height + 8;
             InitAvatars();
             InitStatList();
         }
@@ -69,15 +50,8 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void InitAvatars()
         {
-            int selected = CmbAvatar.SelectedIndex >= 0 && CmbAvatar.SelectedIndex < visibleAvatarIds.Length
-                ? visibleAvatarIds[CmbAvatar.SelectedIndex] : 0;
-            updatingAvatarList = true;
             CmbAvatar.Items.Clear();
-            visibleAvatarIds = GameData.Avatars.Ids.Where(id => CatalogTraits.Formal(id)
-                ? formalAvatars.Checked : unofficialAvatars.Checked).ToArray();
-            CmbAvatar.Items.AddRange(visibleAvatarIds.Select(id => GameData.Avatars[id]).ToArray());
-            CmbAvatar.SelectedIndex = Array.IndexOf(visibleAvatarIds, selected);
-            updatingAvatarList = false;
+            CmbAvatar.Items.AddRange(GameData.Avatars.Names);
         }
 
         /// <summary>
@@ -85,7 +59,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void GiveAvatarInputChanged(object sender, EventArgs e)
         {
-            if (!updatingAvatarList && CmbAvatar.SelectedIndex >= 0)
+            if (CmbAvatar.SelectedIndex >= 0)
                 GenAvatar((int)NUDAvatarLevel.Value, (int)NUDAvatarConstellation.Value, (int)NUDAvatarSkillLevel.Value);
         }
 
@@ -95,7 +69,7 @@ namespace GrasscutterTools.Pages
         /// <param name="level">等级</param>
         private void GenAvatar(int level, int constellation, int skillLevel)
         {
-            QuickCommands.Avatar(SetCommand, visibleAvatarIds[CmbAvatar.SelectedIndex], level, constellation, skillLevel);
+            QuickCommands.Avatar(SetCommand, GameData.Avatars.Ids[CmbAvatar.SelectedIndex], level, constellation, skillLevel);
         }
 
         /// <summary>
