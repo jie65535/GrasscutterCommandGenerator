@@ -112,7 +112,6 @@ namespace GrasscutterTools.Modern
             Add("workflow", RunWorkflowChecks);
             Sync("catalog", RunInventoryChecks);
             Sync("catalog", RunGameResourceChecks);
-            Sync("catalog", RunQuestImportChecks);
             Add("catalog", RunFullQuestCatalogChecks);
             Add("catalog", RunQuestActionChecks);
             Add("catalog", RunArtifactChecks);

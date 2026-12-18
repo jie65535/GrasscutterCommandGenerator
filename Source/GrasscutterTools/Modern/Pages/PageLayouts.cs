@@ -389,32 +389,4 @@ namespace GrasscutterTools.Pages
                 ui.FoldedSection(0, "微信赞赏", Row(GrasscutterToolsSupport));
         }
     }
-
-#if DEBUG
-    internal partial class PageTools
-    {
-        internal override void BuildEditor(PageEditor ui)
-        {
-            ui.Section(0, null,
-                Row(LblProjectResRoot),
-                Row(TxtProjectResRoot),
-                Row(LblGcResRoot),
-                Row(TxtGcResRoot),
-                Row(LblResourceSource),
-                Row(CmbResourceSource));
-            ui.Section(0, null,
-                Row(LblRemoteRepository),
-                Row(TxtRemoteRepository),
-                Row(LblRemoteBranch),
-                Row(TxtRemoteBranch),
-                Row(LblRemoteToken),
-                Row(TxtRemoteToken),
-                Row(BtnGenerateToken));
-            ui.Section(0, null,
-                Row(BtnUpdateAllResources),
-                Row(PrgUpdateResources),
-                Row(LblUpdateProgress));
-        }
-    }
-#endif
 }

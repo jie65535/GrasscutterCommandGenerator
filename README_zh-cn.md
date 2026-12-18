@@ -95,7 +95,7 @@ msbuild Source/Tests/ReleaseResources.proj
 msbuild Source/Tests/Workbench.proj /p:Configuration=Release
 ```
 
-更新游戏数据时，以 Debug 配置启动资源工具，读取 `ExcelBinOutput` 和 `TextMap`。核对 [Resources](Source/GrasscutterTools/Resources) 中的变更后再重新构建。
+更新游戏数据时，在仓库根目录使用[资源工具](Tools/README.md)预览变更，加上 `--write` 写入。核对 [Resources](Source/GrasscutterTools/Resources) 后再重新构建。
 
 [自动构建](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
 

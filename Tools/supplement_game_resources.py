@@ -14,7 +14,7 @@ from pathlib import Path
 import re
 import subprocess
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = (Path(__file__).resolve().parents[1] / "Source" / "GrasscutterTools")
 UPSTREAM = "https://gitlab.com/Dimbreath/animegamedata2.git"
 COMMIT = "663f2f3ea151be236d223b7fc3860df101edfac4"
 LANGUAGES = {"zh-cn": "CHS", "zh-tw": "CHT", "en-us": "EN", "ru-ru": "RU"}

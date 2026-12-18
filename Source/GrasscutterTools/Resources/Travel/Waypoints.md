@@ -30,7 +30,7 @@ Grasscutter Tools 于 2026-12-15 整理了 BetterGI 贡献者维护的 [tp.json]
 - 235 处落点可由场景记录的图层 ID 关联至[地图图层](https://github.com/DimbreathBot/AnimeGameData/blob/ea9e30934a772cd8c63c4dd7ddb5620e2f63ab72/ExcelBinOutput/MapLayerExcelConfigData.json)和[楼层表](https://github.com/DimbreathBot/AnimeGameData/blob/ea9e30934a772cd8c63c4dd7ddb5620e2f63ab72/ExcelBinOutput/MapLayerFloorExcelConfigData.json)。B2 表示地下二层，2F 表示二层。负楼层和场景 6 可搜“地下”。缺少楼层记录时保留原始地区信息，不按海拔猜测。
 - 提瓦特大陆同名同层地点的方位按这组落点的中心估算。X 增大朝北，Z 增大朝西。仍有同名时追加点位编号。独立场景直接用点位编号区分同名地点。
 
-在 `Source/GrasscutterTools` 下用 Python 3.9 或更高版本运行 [生成脚本](../../Tools/build_waypoints.py)。首次运行下载固定版本的公开 JSON 到 `obj/Waypoints`，也可在命令末尾指定已有的缓存目录。应用运行时无需下载这些文件。
+在仓库根目录下用 Python 3.9 或更高版本运行 [生成脚本](../../../../Tools/build_waypoints.py)。首次运行下载固定版本的公开 JSON 到 `Source/GrasscutterTools/obj/Waypoints`，也可在命令末尾指定已有的缓存目录。应用运行时无需下载这些文件。
 
 ```text
 python -X utf8 Tools/build_waypoints.py

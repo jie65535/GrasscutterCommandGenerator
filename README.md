@@ -95,7 +95,7 @@ msbuild Source/Tests/ReleaseResources.proj
 msbuild Source/Tests/Workbench.proj /p:Configuration=Release
 ```
 
-In a Debug build, use the resource tool to refresh game data from `ExcelBinOutput` and `TextMap`. Review changes in [Resources](Source/GrasscutterTools/Resources) before rebuilding.
+To update game data, preview changes with [the resource tool](Tools/README.md) from the repository root. Add `--write` to apply them, then review [Resources](Source/GrasscutterTools/Resources) before rebuilding.
 
 [Automated builds](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
 

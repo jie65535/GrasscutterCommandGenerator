@@ -342,9 +342,6 @@ namespace GrasscutterTools.Modern
             PageMail => "Item/104001",
             PageSettings => "Item/126",
             PageAbout => "Item/221",
-#if DEBUG
-            PageTools => "Item/140",
-#endif
             _ => art switch
             {
                 "Wish" => "Item/223",

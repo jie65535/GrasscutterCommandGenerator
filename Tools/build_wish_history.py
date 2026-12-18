@@ -8,7 +8,7 @@ from pathlib import Path
 import re
 from urllib.request import urlopen
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = (Path(__file__).resolve().parents[1] / "Source" / "GrasscutterTools")
 RES = ROOT / "Resources"
 RAW = "https://raw.githubusercontent.com/"
 POINT = RAW + "GachaPoint/GachaPoint-Data/fccf04ebfb13336d4afcc2b5eca92cf270cda38b/"

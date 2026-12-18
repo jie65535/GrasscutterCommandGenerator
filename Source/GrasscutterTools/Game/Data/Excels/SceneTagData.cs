@@ -17,23 +17,17 @@
  *
  **/
 
-using Newtonsoft.Json;
 
 namespace GrasscutterTools.Game.Data.Excels
 {
-    [ResourceType("SceneTagConfigData.json")]
     internal class SceneTagData
     {
-        [JsonProperty("id")]
         public int Id { get; set; }
 
-        [JsonProperty("sceneTagName")]
         public string SceneTagName { get; set; }
 
-        [JsonProperty("sceneId")]
         public int SceneId { get; set; }
 
-        [JsonProperty("isDefaultValid")]
         public bool IsDefaultValid { get; set; }
 
         // SceneTag.txt stores the default flag as a suffix on the resource name.

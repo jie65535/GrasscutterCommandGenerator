@@ -157,29 +157,8 @@
       <DependentUpon>FormTextMapBrowser.cs</DependentUpon>
     </Compile>
     <Compile Include="Game\Activity\ActivityConfigItem.cs" />
-    <Compile Include="Game\Activity\NewActivityItem.cs" />
-    <Compile Include="Game\CutScene\CutSceneItem.cs" />
     <Compile Include="Game\AvatarTags.cs" />
-    <Compile Include="Game\Data\Excels\AvatarData.cs" />
-    <Compile Include="Game\Data\Excels\AchievementData.cs" />
-    <Compile Include="Game\Data\Excels\DungeonData.cs" />
-    <Compile Include="Game\Data\Excels\GadgetData.cs" />
-    <Compile Include="Game\Data\Excels\GatherData.cs" />
-    <Compile Include="Game\Data\Excels\HomeWorldBgmData.cs" />
-    <Compile Include="Game\Data\Excels\HomeWorldFurnitureData.cs" />
-    <Compile Include="Game\Data\Excels\MaterialData.cs" />
-    <Compile Include="Game\Data\Excels\MainQuestData.cs" />
-    <Compile Include="Game\Data\Excels\QuestData.cs" />
-    <Compile Include="Game\Data\Excels\ReliquaryData.cs" />
-    <Compile Include="Game\Data\Excels\ReliquarySetData.cs" />
-    <Compile Include="Game\Data\Excels\EquipAffixData.cs" />
-    <Compile Include="Game\Data\Excels\MonsterData.cs" />
-    <Compile Include="Game\Data\Excels\SceneData.cs" />
     <Compile Include="Game\Data\Excels\SceneTagData.cs" />
-    <Compile Include="Game\Data\Excels\WeatherData.cs" />
-    <Compile Include="Game\Data\GameResource.cs" />
-    <Compile Include="Game\Data\GameResources.cs" />
-    <Compile Include="Game\Data\ResourceTypeAttribute.cs" />
     <Compile Include="Game\Drop\DropData.cs" />
     <Compile Include="Game\Drop\DropInfo.cs" />
     <Compile Include="Game\Dungeon\DungeonItem.cs" />
@@ -189,19 +168,13 @@
     <Compile Include="Game\Gacha\BannerType.cs" />
     <Compile Include="Game\Gacha\GachaBanner.cs" />
     <Compile Include="Game\GameData.cs" />
-    <Compile Include="Game\Inventory\ItemType.cs" />
-    <Compile Include="Game\Inventory\MaterialType.cs" />
-    <Compile Include="Game\Data\Excels\WeaponData.cs" />
     <Compile Include="Game\ItemMap.cs" />
     <Compile Include="Game\ItemMapGroup.cs" />
     <Compile Include="Game\Mail\Mail.cs" />
     <Compile Include="Game\Mail\MailItem.cs" />
     <Compile Include="Game\Player\PlayerData.cs" />
-    <Compile Include="Game\Props\GadgetType.cs" />
     <Compile Include="Game\Props\ItemUseData.cs" />
-    <Compile Include="Game\Props\MonsterType.cs" />
     <Compile Include="Game\Props\PlayerProperty.cs" />
-    <Compile Include="Game\Props\QualityType.cs" />
     <Compile Include="Game\Props\SceneType.cs" />
     <Compile Include="Game\SetStatsCommand.cs" />
     <Compile Include="Game\Shop\ItemParamData.cs" />
@@ -340,12 +313,6 @@
     <Compile Include="Pages\PageTasks.Designer.cs">
       <DependentUpon>PageTasks.cs</DependentUpon>
     </Compile>
-    <Compile Include="Pages\PageTools.cs">
-      <SubType>UserControl</SubType>
-    </Compile>
-    <Compile Include="Pages\PageTools.Designer.cs">
-      <DependentUpon>PageTools.cs</DependentUpon>
-    </Compile>
     <Compile Include="Pages\PageWeather.cs">
       <SubType>UserControl</SubType>
     </Compile>
@@ -372,8 +339,6 @@
     <Compile Include="Utils\Logger.cs" />
     <Compile Include="Utils\GithubHelper.cs" />
     <Compile Include="Utils\ProxyHelper.cs" />
-    <Compile Include="Utils\RemoteResourceLoader.cs" />
-    <Compile Include="Utils\SparseSet.cs" />
     <Compile Include="Utils\ToggleParser.cs" />
     <Compile Include="Utils\UIUtil.cs" />
     <EmbeddedResource Include="Forms\FormActivityEditor.en-US.resx">
@@ -721,9 +686,6 @@
     <EmbeddedResource Include="Pages\PageTasks.zh-TW.resx">
       <DependentUpon>PageTasks.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="Pages\PageTools.resx">
-      <DependentUpon>PageTools.cs</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="Pages\PageWeather.en-US.resx">
       <DependentUpon>PageWeather.cs</DependentUpon>
     </EmbeddedResource>
@@ -819,7 +781,6 @@
     <Content Include="Resources\en-us\Weapon.txt" />
     <None Include="Resources\Newtonsoft.Json.dll" />
     <Content Include="Resources\en-us\Weather.txt" />
-    <None Include="Tools\MyTools.java" />
     <Content Include="Resources\ru-ru\Achievement.txt" />
     <Content Include="Resources\ru-ru\Activity.txt" />
     <Content Include="Resources\ru-ru\Artifact.txt" />

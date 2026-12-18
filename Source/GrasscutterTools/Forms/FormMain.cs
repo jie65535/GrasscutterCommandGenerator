@@ -245,9 +245,6 @@ namespace GrasscutterTools.Forms
             CreatePage<PageAchievement>();
             CreatePage<PageSettings>();
             CreatePage<PageAbout>();
-#if DEBUG
-            CreatePage<PageTools>();
-#endif
             Logger.I(TAG, "InitPages completed");
         }
 

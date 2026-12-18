@@ -7,7 +7,6 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Threading;
-using GrasscutterTools.Game.Data;
 using GrasscutterTools.Pages;
 
 namespace GrasscutterTools.Modern
@@ -20,12 +19,6 @@ namespace GrasscutterTools.Modern
             {
                 if (!ok) throw new InvalidOperationException("Quest selection · " + detail);
             }
-            Check(GameResources.FillQuestName("[N/A] 3086338855 - Talk to everyone", "Chasmic Maze", "Long story")
-                == "Chasmic Maze - Talk to everyone", "preserve the short objective when filling a title");
-            Check(GameResources.FillQuestName("Chapter - Part 2 - [N/A] 0", "[N/A] 1", "Talk")
-                == "Chapter - Part 2 - Talk", "preserve a curated title even if the new title is missing");
-            Check(GameResources.FillQuestName("[N/A] 7 - [N/A] 8", "[N/A] 0", "[N/A] 0")
-                == "[N/A] 7 - [N/A] 8", "preserve unresolved text hashes");
 
             RadioButton[] Options() => Parameters.Children.OfType<RadioButton>().ToArray();
             void CheckAction(int index, Entry quest)

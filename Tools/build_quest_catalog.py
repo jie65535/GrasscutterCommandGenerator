@@ -36,11 +36,11 @@ def fill_quest(existing, title, objective, chinese_title=None, chinese_objective
     return result
 
 
-def load_quests(source):
+def load_quests(source, *, excel_only=False):
     chapters = {r["id"]: r for r in source.table("Chapter")}
     main, sub = {}, {}
     paths = sorted(n for n in source.blobs if re.fullmatch(r"BinOutput/Quest/[^/]+\.json", n))
-    if not paths:
+    if not paths and not excel_only:
         raise ValueError("BinOutput/Quest definitions are required for a complete catalog")
     for path in paths:
         row = source.read(path)
@@ -66,8 +66,8 @@ def load_quests(source):
     return main, sub, chapters
 
 
-def build(source, resources):
-    main, sub, chapters = load_quests(source)
+def build(source, resources, *, excel_only=False):
+    main, sub, chapters = load_quests(source, excel_only=excel_only)
     chinese = source.texts("CHS")
     pending, audit = {}, {}
 

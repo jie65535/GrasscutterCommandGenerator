@@ -7,7 +7,7 @@ from math import atan2, isfinite, pi
 from pathlib import Path
 from urllib.request import urlopen
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = (Path(__file__).resolve().parents[1] / "Source" / "GrasscutterTools")
 TRAVEL = PROJECT / "Resources" / "Travel"
 BETTER = "https://raw.githubusercontent.com/babalae/better-genshin-impact/0e0e48111c1fdc0ba6b9b77b8d3edd5507d97578/BetterGenshinImpact/GameTask/AutoTrackPath/Assets/tp.json"
 GAME = "https://raw.githubusercontent.com/DimbreathBot/AnimeGameData/ea9e30934a772cd8c63c4dd7ddb5620e2f63ab72/"

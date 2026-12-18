@@ -5,7 +5,7 @@ import json
 import re
 import sys
 
-PROJECT = Path(__file__).resolve().parents[1]
+PROJECT = (Path(__file__).resolve().parents[1] / "Source" / "GrasscutterTools")
 ICONS = PROJECT / "Resources" / "Icons"
 
 

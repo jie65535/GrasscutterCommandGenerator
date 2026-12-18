@@ -95,7 +95,7 @@ msbuild Source/Tests/ReleaseResources.proj
 msbuild Source/Tests/Workbench.proj /p:Configuration=Release
 ```
 
-Чтобы обновить игровые данные, запустите сборку Debug и загрузите `ExcelBinOutput` и `TextMap` в разделе ресурсов. Проверьте изменения в папке [Resources](Source/GrasscutterTools/Resources) и пересоберите проект.
+Для обновления игровых данных запустите [утилиту](Tools/README.md) из корня репозитория. Просмотрите изменения и добавьте `--write` для записи. Проверьте [Resources](Source/GrasscutterTools/Resources) и пересоберите проект.
 
 [Автоматические сборки](https://github.com/jie65535/GrasscutterCommandGenerator/actions/workflows/build.yml)
 

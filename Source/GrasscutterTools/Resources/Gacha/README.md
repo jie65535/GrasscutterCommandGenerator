@@ -10,7 +10,7 @@
 
 ## 重新生成
 
-在 `Source/GrasscutterTools` 下用 Python 3.9 或以上版本执行[脚本](../../Tools/build_wish_history.py)。首次运行下载三个固定版本的公开 JSON 到 `obj/WishHistory` 并检查 SHA-256。用 `--cache` 可指定已下载的文件目录。
+在仓库根目录下用 Python 3.9 或以上版本执行[脚本](../../../../Tools/build_wish_history.py)。首次运行下载三个固定版本的公开 JSON 到 `Source/GrasscutterTools/obj/WishHistory` 并检查 SHA-256。用 `--cache` 可指定已下载的文件目录。
 
 ```text
 python -X utf8 Tools/build_wish_history.py

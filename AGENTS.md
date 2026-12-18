@@ -49,8 +49,8 @@ Keep validation and game rules independent of controls when both interfaces use 
 
 - WPF strings live in `Localization/Resources/`. See `Localization/LocalizationService.cs` for runtime language changes. The unsuffixed file contains Simplified Chinese. Update the matching `.zh-TW.resx`, `.en-US.resx` and `.ru-RU.resx` together. Keep keys and format arguments aligned. The build generates `UiText.g.cs` under `obj/`.
 - Classic UI strings live in page, form and `Properties/Resources*.resx` files. Use stable IDs for program logic. Check long translations, keyboard focus, scrolling and both motion settings when changing shared controls.
-- Game tables live under `Resources/{zh-cn,zh-tw,en-us,ru-ru}/`. The Debug resource tool converts `ExcelBinOutput` and `TextMap` data. Review generated changes separately from UI translations.
-- Keep artwork in `Resources/Images/`, the icon index and thumbnails in `Resources/Icons/`, and search data in `Resources/Search/`. Check `Tools/` for generators. Preserve data sources and license notices. Some Markdown files are embedded in the executable.
+- Game tables live under `Resources/{zh-cn,zh-tw,en-us,ru-ru}/`. Run `python Tools/update_resources.py --source PATH` from the repository root to preview game table updates. See `Tools/README.md` for writing and testing them. Review generated changes separately from UI translations.
+- Keep artwork in `Resources/Images/`, the icon index and thumbnails in `Resources/Icons/`, and search data in `Resources/Search/`. Check the repository-level `Tools/` directory for generators. Preserve data sources and license notices. Some Markdown files are embedded in the executable.
 - Check `GrasscutterTools.csproj` when adding or moving files. WPF pages and several source trees use wildcards. Many classic files and embedded resources have explicit entries. Check pack URIs and logical resource names after moves.
 
 ## Contribution conventions

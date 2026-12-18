@@ -151,7 +151,7 @@ namespace GrasscutterTools.Modern
         private static bool ValidName(string name) => name.Length is > 0 and <= 90 &&
             name.All(c => char.IsLetterOrDigit(c) || c == '_' || c == '-');
 
-        // Trial five-star pieces use a separate ID range excluded by GameResources.
+        // Trial five-star pieces use a separate ID range excluded from the generated catalogs.
         // These mappings match setId and equipType in ReliquaryExcelConfigData.
         private static int ResolvePiece(int id)
         {

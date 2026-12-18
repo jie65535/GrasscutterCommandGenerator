@@ -7,7 +7,7 @@ from math import isfinite
 from pathlib import Path
 import re
 
-OUTPUT = Path(__file__).resolve().parents[1] / "Resources" / "Travel" / "Viewpoints.tsv"
+OUTPUT = (Path(__file__).resolve().parents[1] / "Source" / "GrasscutterTools") / "Resources" / "Travel" / "Viewpoints.tsv"
 GADGET_ID = 70800028
 # Use the same region names as Waypoints.tsv for maps outside Teyvat.
 MAPS = {

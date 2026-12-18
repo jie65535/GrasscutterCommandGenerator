@@ -79,7 +79,7 @@ text remains `[N/A] hash`; an included ID does not imply a published objective.
 
 `QuestCatalogSupplement.json` records the full-import counts, source ID hash,
 individual Excel/TextMap hashes, a compact manifest fingerprint of all 4,572
-validated BinOutput files, and the exact 87 acceptance IDs. The in-app Debug
+validated BinOutput files, and the exact 87 acceptance IDs. The `Tools/update_resources.py`
 converter also merges BinOutput definitions, with an Excel-only compatibility
 fallback for older dumps. This data update does not establish server support
 for every quest ID.
@@ -97,11 +97,11 @@ required `ExcelBinOutput` files, **all `BinOutput/Quest` files**, and all
 CHS/CHT/EN/RU TextMap shards (including Medium):
 
 ```text
-python Source/GrasscutterTools/Tools/build_quest_catalog.py PATH_TO_DATA --report quests.json
-python Source/GrasscutterTools/Tools/build_quest_catalog.py PATH_TO_DATA --write --report quests.json
-python Source/GrasscutterTools/Tools/supplement_game_resources.py PATH_TO_DATA --report audit.json
-python Source/GrasscutterTools/Tools/supplement_game_resources.py PATH_TO_DATA --write --report audit.json
-python -m unittest discover -s Source/GrasscutterTools/Tools/tests
+python Tools/build_quest_catalog.py PATH_TO_DATA --report quests.json
+python Tools/build_quest_catalog.py PATH_TO_DATA --write --report quests.json
+python Tools/supplement_game_resources.py PATH_TO_DATA --report audit.json
+python Tools/supplement_game_resources.py PATH_TO_DATA --write --report audit.json
+python -m unittest discover -s Tools/tests
 msbuild Source/Tests/Workbench.proj /p:Configuration=Release /p:Checks=RunGameResourceChecks+RunQuestImportChecks+RunFullQuestCatalogChecks+RunQuestActionChecks
 ```
 
