@@ -40,7 +40,7 @@ namespace GrasscutterTools.Pages
             GenerateAll(false);
         }
 
-        internal void GenerateAll(bool grant) => SetCommand(grant ? "/achievement grantall" : "/achievement revokeall");
+        internal void GenerateAll(bool grant) => SetCommandBatch(new[] { grant ? "/achievement grantall" : "/achievement revokeall" });
 
         /// <summary>
         /// 更新列表显示内容

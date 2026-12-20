@@ -60,6 +60,27 @@ namespace GrasscutterTools.Modern
                 if (args.Length == 0 || args.Any(p => p.Contains('@'))) return null;
                 var verb = args[0].ToLowerInvariant();
                 args[0] = verb.StartsWith("/", StringComparison.Ordinal) ? verb.Substring(1) : verb;
+                if (family == ServerFamily.AstaPS && args[0] == "give")
+                {
+                    for (int j = 2; j < args.Length; j++)
+                    {
+                        int split = args[j].IndexOf('=');
+                        if (split < 0) continue;
+                        var prefix = args[j].Substring(0, split) switch
+                        {
+                            "--amount" => "x", "--level" => "lv", "--refinement" => "r",
+                            "--skill-level" => "sl", "--constellation" => "c",
+                            "--main-stat" or "--substat" => "", _ => null
+                        };
+                        if (prefix == null) return null;
+                        args[j] = prefix + args[j].Substring(split + 1);
+                    }
+                }
+                if (family == ServerFamily.AstaPS && args[0] == "tp" && args.Length > 1)
+                {
+                    if (args[1] == "pos" && args.Length is 5 or 6) args = new[] { "tp" }.Concat(args.Skip(2)).ToArray();
+                    else if (args[1] == "scene" && args.Length == 3) args = new[] { "scene", args[2] };
+                }
                 descriptions[i] = TranslateLine(args, labels);
                 if (descriptions[i] == null) return null;
             }

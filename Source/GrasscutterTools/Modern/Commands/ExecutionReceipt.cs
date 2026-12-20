@@ -27,7 +27,7 @@ namespace GrasscutterTools.Modern
         public string Command { get; }
         public int Number { get; }
         public string Caption => CommandPreview.Friendly(Command, new CommandLabels(), syntax) ?? Command;
-        private enum Outcome { Unsent, Sending, Denied, Failed, NoDetails, Replied }
+        private enum Outcome { Unsent, Sending, Denied, Rejected, Failed, NoDetails, Replied, Confirmed }
         private Outcome outcome;
         private string reply;
         // A language change should translate the presentation, never the server's reply.
@@ -36,12 +36,15 @@ namespace GrasscutterTools.Modern
             Outcome.Unsent => UiText.Commands.Unsent,
             Outcome.Sending => UiText.Commands.Sending,
             Outcome.Denied => CommandDock.PermissionDenied,
+            Outcome.Rejected => UiText.Play.Rejected,
             Outcome.Failed => UiText.Commands.Unconfirmed,
-            Outcome.NoDetails => UiText.Commands.NoDetails,
+            Outcome.Confirmed => UiText.Play.Confirmed,
+            Outcome.NoDetails => UiText.Commands.Unconfirmed,
             _ => Command.Contains("|") ? UiText.Commands.GroupReply : UiText.Commands.Replied
         };
-        public string Reply => outcome == Outcome.NoDetails ? UiText.Commands.NoDetailsReturnedCheckInGame : reply;
-        public bool NeedsReview => outcome is Outcome.Failed or Outcome.NoDetails or Outcome.Denied;
+        public string Reply => outcome == Outcome.NoDetails ? UiText.Commands.NoDetailsReturnedCheckInGame +
+            (Servers.AstaCommands.IsSyntaxHint(reply) ? "\n" + reply : "") : reply;
+        public bool NeedsReview => outcome is Outcome.Failed or Outcome.NoDetails or Outcome.Denied or Outcome.Rejected;
         internal bool Sent => outcome != Outcome.Unsent;
         internal bool Denied => outcome == Outcome.Denied;
         internal bool Failed => outcome == Outcome.Failed;
@@ -49,7 +52,9 @@ namespace GrasscutterTools.Modern
         internal void Update(string reply, bool failed, bool noDetails, bool denied = false)
         {
             outcome = denied ? Outcome.Denied : failed ? Outcome.Failed
-                : reply == null ? Outcome.Sending : noDetails ? Outcome.NoDetails : Outcome.Replied;
+                : reply == null ? Outcome.Sending : noDetails ? Outcome.NoDetails :
+                Servers.AstaCommands.Rejected(reply) ? Outcome.Rejected :
+                Servers.AstaCommands.ConfirmedGrant(Command, reply) ? Outcome.Confirmed : Outcome.Replied;
             this.reply = reply;
             PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(string.Empty));
         }
@@ -92,11 +97,13 @@ namespace GrasscutterTools.Modern
                 if (Matches(preview, Unsent?.Source) || Matches(preview, Unsent?.Preview)) Unsent = null;
                 if (Matches(preview, Prepared?.Preview)) Prepared = null;
             }
-            Syntax = session is ShenClient ? ServerFamily.OpenShen : ServerFamily.Grasscutter;
+            Syntax = session is ShenClient ? ServerFamily.OpenShen : (session as OpenCommandAPI)?.Dialect ?? ServerFamily.Grasscutter;
             Rows = commands.Select((command, i) => new ExecutionReceipt(command, i + 1, Syntax)).ToArray();
             Session = CommandOrigin.Bind(session);
             Input = preview;
         }
+
+        internal void MarkUncertain() => uncertainInput = Input ?? uncertainInput;
 
         internal void Interrupted(string mergedQueue, bool failed)
         {

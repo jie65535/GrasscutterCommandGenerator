@@ -9,7 +9,7 @@ namespace GrasscutterTools.Servers
     [Flags]
     internal enum ShenFeatures
     {
-        None = 0, Weapon = 1, Artifact = 2, Skill = 4, TeamSet = 8
+        None = 0, Weapon = 1, Artifact = 2, Skill = 4, TeamSet = 8, Energy = 16, ClearEnemies = 32
     }
 
     /// <summary>Actions the selected adapter can express. Server permissions still apply.</summary>
@@ -28,9 +28,9 @@ namespace GrasscutterTools.Servers
 
         internal ShenFeatures Features { get; }
 
-        internal bool UsesOpenCommand => family is ServerFamily.Grasscutter or ServerFamily.LunaGC;
+        internal bool UsesOpenCommand => family is ServerFamily.Grasscutter or ServerFamily.LunaGC or ServerFamily.AstaPS;
         internal bool NativeOnly => family == ServerFamily.OpenShen;
-        internal bool SceneCommand => family == ServerFamily.LunaGC;
+        internal bool SceneCommand => family is ServerFamily.LunaGC or ServerFamily.AstaPS;
         internal bool AvatarSkills => UsesOpenCommand || (Features & ShenFeatures.Skill) != 0;
         internal bool WeaponUpgrades => UsesOpenCommand || (Features & ShenFeatures.Weapon) != 0;
         internal bool CustomArtifacts => UsesOpenCommand || (Features & ShenFeatures.Artifact) != 0;
@@ -44,6 +44,11 @@ namespace GrasscutterTools.Servers
             if (action == null || !(NativeOnly || UsesOpenCommand)) return false;
             return action.Kind switch
             {
+                OperationKind.Energy => UsesOpenCommand || Features.HasFlag(ShenFeatures.Energy),
+                OperationKind.ClearEnemies => UsesOpenCommand || Features.HasFlag(ShenFeatures.ClearEnemies),
+                OperationKind.QuestStatus or OperationKind.Position => UsesOpenCommand,
+                OperationKind.QuestList or OperationKind.QuestSkip or OperationKind.DpsStart or OperationKind.DpsStop
+                    or OperationKind.OwnedAvatar or OperationKind.Waypoints => family == ServerFamily.AstaPS,
                 OperationKind.Avatar => AvatarSkills || action.Skill == 0,
                 OperationKind.AvatarSkills => NativeOnly && AvatarSkills && action.Skill is >= 1 and <= 10,
                 OperationKind.Weapon => WeaponUpgrades || action.Level == 1 && action.Refinement == 1,

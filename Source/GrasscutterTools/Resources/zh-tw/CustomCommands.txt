@@ -22,7 +22,7 @@
 /h
 自殺
 /kill 0
-全隊充能
+生成能量球
 /spawn 2008 x25
 查看坐標
 /pos
@@ -38,7 +38,7 @@
 /give 202 x100000000
 重載配置
 /reload
-重登
+中斷連線（需重新登入）
 /kick
 清空當前角色命之座(需重登)
 /resetconst
@@ -52,15 +52,15 @@
 /clear art lv20 5*
 清空材料
 /clear mat
-擊殺全部怪物
+清除場景敵人
 /killall
 進入多人遊戲
 /coop
-[多人遊戲]全體傳送
+集合目前世界玩家
 /tpall
 玩家列表
 /list uid
-發送廣播
+全服廣播（公開）
 /say 大家好啊~
 伺服器公告
 /a 歡迎來到Grasscutter PS!

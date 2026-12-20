@@ -130,7 +130,8 @@ namespace GrasscutterTools.Modern
         {
             if (category != null || item == null) return;
             if (item is Feature feature) { feature.Open(); return; }
-            if (item.Page is PageScene) sceneKind = item.Kind;
+            RememberSearch(item);
+            if (item.Page is PageScene) { travelSection = TravelSection.Raw; sceneKind = item.Kind; }
             if (item.Page is PageGiveWeapon && weaponQuality != item.WeaponQuality) weaponQuality = 0;
             // Preserve the other levels at an entrance when opening one result.
             string query = item.Kind == "Dungeon" && DungeonNames.Find(Filter.Text.Trim())?.Contains(item.Group) == true

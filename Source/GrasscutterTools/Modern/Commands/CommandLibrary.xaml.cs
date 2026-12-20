@@ -32,15 +32,25 @@ namespace GrasscutterTools.Modern
         private readonly FormMain form;
         private readonly LibraryLabels labels = new();
         private readonly TextBlock emptyTitle = new();
-        private readonly HashSet<string> favorites = new(StringComparer.Ordinal);
+        private readonly List<string> favorites = new();
         private readonly string favoritesPath = Common.GetAppDataFile("CommandFavorites.txt");
         private Entry[] entries;
         private string original;
+        private Servers.OperationSession? whisperSession;
         private bool starred;
         private bool usesOpenCommand = true;
 
         internal void SetAutomationEnabled(bool enabled)
         {
+            var session = form.CaptureOperationSession();
+            if (whisperSession != null && !whisperSession.Value.IsCurrent(session))
+            {
+                Recipient.Clear();
+                MessageBody.Clear();
+                Whisper.IsExpanded = false;
+            }
+            whisperSession = session;
+            Whisper.Visibility = enabled && session.Target.Family == ServerFamily.AstaPS ? Visibility.Visible : Visibility.Collapsed;
             if (usesOpenCommand == enabled) return;
             usesOpenCommand = enabled;
             Pull.Visibility = enabled ? Visibility.Visible : Visibility.Collapsed;
@@ -53,6 +63,20 @@ namespace GrasscutterTools.Modern
             this.form = form;
             InitializeComponent();
             DataContext = labels;
+            Whisper.Header = Tell.Content = UiText.Play.Private;
+            SetAutomationEnabled(true);
+            TextField.SetHint(MessageBody, UiText.Play.Message);
+            System.Windows.Automation.AutomationProperties.SetName(MessageBody, UiText.Play.Message);
+            Tell.Click += (_, _) =>
+            {
+                string message = MessageBody.Text.Trim();
+                if (!uint.TryParse(Recipient.Text, out uint uid) || uid == 0) { Recipient.Focus(); return; }
+                if (message.Length == 0 || message.Contains('|') || message.Any(char.IsControl) ||
+                    message.Contains("\\r") || message.Contains("\\n")) { MessageBody.Focus(); return; }
+                var session = form.CaptureOperationSession();
+                if (session.Target.Family == ServerFamily.AstaPS && whisperSession?.IsCurrent(session) == true)
+                    form.FillLoadout($"/sayto @{uid} {message}", CommandOrigin.Bind(session.Endpoint));
+            };
             EmptyArea.Content = PageEditor.AutomationEmptyState("Item/144", emptyTitle);
             Import.Click += (_, _) => FileAction(() => { page.ImportCommands(); Reload(); });
             Export.Click += (_, _) => FileAction(page.ExportCommands);
@@ -84,8 +108,11 @@ namespace GrasscutterTools.Modern
                 else if (e.Key == Key.Enter && e.OriginalSource is TextBox) { e.Handled = true; SaveDraft(); }
             };
             Reload();
+            Cards.AllowDrop = true;
+            Cards.DragOver += DragOverCard;
+            Cards.Drop += DropCard;
             if (File.Exists(favoritesPath))
-                FileAction(() => { favorites.UnionWith(File.ReadAllLines(favoritesPath)); Reload(); });
+                FileAction(() => { favorites.AddRange(File.ReadAllLines(favoritesPath).Distinct()); Reload(); });
         }
 
         private void FileAction(Action action)
@@ -118,7 +145,7 @@ namespace GrasscutterTools.Modern
                 (!starred || favorites.Contains(item.Name)) &&
                 (item.Name.IndexOf(query, StringComparison.CurrentCultureIgnoreCase) >= 0 ||
                  item.Command.IndexOf(query, StringComparison.OrdinalIgnoreCase) >= 0)).ToArray();
-            Cards.ItemsSource = filtered;
+            Cards.ItemsSource = starred ? filtered.OrderBy(e => favorites.IndexOf(e.Name)).ToArray() : filtered;
             Stars.SetResourceReference(BackgroundProperty, starred ? "Selection" : "Card");
             Empty.Visibility = filtered.Length == 0 ? Visibility.Visible : Visibility.Collapsed;
             if (filtered.Length == 0)
@@ -126,12 +153,69 @@ namespace GrasscutterTools.Modern
             Status.Text = $"{Strings.PageCustomCommandsTitle}   {filtered.Length} / {entries.Length}";
         }
 
+        private Point dragStart;
+        private Entry dragged;
+        private void StartMove(object sender, MouseButtonEventArgs e)
+        {
+            dragStart = e.GetPosition(Cards);
+            ((TextBlock)sender).CaptureMouse();
+            e.Handled = true;
+        }
+
+        private void EndMove(object sender, MouseButtonEventArgs e) => ((TextBlock)sender).ReleaseMouseCapture();
+
+        private void MoveCard(object sender, MouseEventArgs e)
+        {
+            var handle = (TextBlock)sender;
+            if (!handle.IsMouseCaptured || e.LeftButton != MouseButtonState.Pressed ||
+                Math.Abs(e.GetPosition(Cards).Y - dragStart.Y) < SystemParameters.MinimumVerticalDragDistance) return;
+            handle.ReleaseMouseCapture();
+            if (handle.DataContext is not Entry entry) return;
+            dragged = entry;
+            try { DragDrop.DoDragDrop(handle, new DataObject("GcTools.CommandCard", true), DragDropEffects.Move); }
+            finally { dragged = null; }
+        }
+
+        private Entry DropTarget(DragEventArgs e)
+        {
+            if (dragged == null || !Cards.Items.Contains(dragged)) return null;
+            var row = ItemsControl.ContainerFromElement(Cards, e.OriginalSource as DependencyObject) as ListBoxItem;
+            return row?.DataContext is Entry target && target != dragged ? target : null;
+        }
+
+        private void DragOverCard(object sender, DragEventArgs e)
+        {
+            e.Effects = DropTarget(e) == null ? DragDropEffects.None : DragDropEffects.Move;
+            e.Handled = true;
+        }
+
+        private void DropCard(object sender, DragEventArgs e)
+        {
+            e.Handled = true;
+            if (DropTarget(e) is not Entry target) return;
+            var source = dragged;
+            if (starred)
+            {
+                int index = favorites.IndexOf(target.Name);
+                favorites.Remove(source.Name);
+                favorites.Insert(index, source.Name);
+                SaveFavorites();
+                Filter();
+            }
+            else
+            {
+                page.MoveEntry(Array.IndexOf(entries, source), Array.IndexOf(entries, target));
+                Reload();
+            }
+            Cards.ScrollIntoView(entries.First(item => item.Name == source.Name));
+        }
+
         private static Entry Read(object sender) => (Entry)((Button)sender).DataContext;
 
         private void ToggleStar(object sender, RoutedEventArgs e)
         {
             var entry = Read(sender);
-            if (!favorites.Add(entry.Name)) favorites.Remove(entry.Name);
+            if (!favorites.Remove(entry.Name)) favorites.Add(entry.Name);
             SaveFavorites();
             Reload();
             if (!starred) Cards.ScrollIntoView(entries.First(i => i.Name == entry.Name));
@@ -158,8 +242,10 @@ namespace GrasscutterTools.Modern
         private void Enqueue(object sender, RoutedEventArgs e)
         {
             if (!usesOpenCommand) return;
-            foreach (string part in Read(sender).Command.Split('|'))
-                if (!string.IsNullOrWhiteSpace(part)) form.CommandQueue.Add(new CommandDraft { Text = part.Trim() });
+            var lines = form.CollectGenerated(() => page.SetCommand(Read(sender).Command));
+            foreach (string part in lines.SelectMany(line => line.Split('|')))
+                if (!string.IsNullOrWhiteSpace(part))
+                    form.CommandQueue.Add(new CommandDraft { Text = part.Trim(), Origin = form.CollectedOrigin });
             Status.Text = $"{labels.Queue}   ·   {form.CommandQueue.Count}";
         }
 
@@ -203,9 +289,9 @@ namespace GrasscutterTools.Modern
                 return;
             }
             page.SaveEntry(original, name, command);
-            if (original != null && favorites.Remove(original))
+            if (original != null && favorites.Contains(original))
             {
-                favorites.Add(name);
+                favorites[favorites.IndexOf(original)] = name;
                 SaveFavorites();
             }
             Search.Clear();
@@ -232,6 +318,7 @@ namespace GrasscutterTools.Modern
     {
         private readonly CommandLabels shared = new();
         public string Find => UiText.Commands.SearchNamesOrCommands;
+        public string Drag => UiText.Play.Drag;
         public string Stars => UiText.Commands.Favorites;
         public string Create => "＋ " + CreateTitle;
         public string CreateTitle => UiText.Commands.NewCommand;

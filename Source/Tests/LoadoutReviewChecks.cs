@@ -80,6 +80,12 @@ namespace GrasscutterTools.Modern
             Check(editor.preview.SequenceEqual(before) && editor.WeaponFields.IsEnabled &&
                 editor.ArtifactGroup.Visibility == Visibility.Collapsed && editor.ReviewRows.Children.Count == 7,
                 "restore full offline build when leaving Open-Shen");
+            editor.ReviewAllPieces.IsChecked = false;
+            editor.ReviewAllPieces.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Check(editor.preview.Length == 1 && editor.ReviewAllPieces.IsChecked == false, "exclude group in review");
+            editor.ReviewAllPieces.IsChecked = true;
+            editor.ReviewAllPieces.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            Check(editor.preview.SequenceEqual(before), "restore group in review");
             editor.GivePieces.IsChecked = false;
             editor.GivePieces.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Toggle(4);

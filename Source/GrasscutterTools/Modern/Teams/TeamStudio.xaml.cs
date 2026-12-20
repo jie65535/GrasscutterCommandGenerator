@@ -282,7 +282,7 @@ namespace GrasscutterTools.Modern
             Prompt.Text = title;
             Description.Text = hint;
             Problem.Text = "";
-            TeamName.Visibility = SaveAs.Visibility = Delete.Visibility = Visibility.Collapsed;
+            TestFields.Visibility = TeamName.Visibility = SaveAs.Visibility = Delete.Visibility = Visibility.Collapsed;
             Confirm.IsEnabled = true;
             Confirm.Content = button;
             accept = confirm;

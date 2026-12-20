@@ -38,7 +38,11 @@ namespace GrasscutterTools.Modern
                         name = input.ReadString();
                         break;
                     case 34:
-                        paths |= input.ReadString() switch
+                        string usage = input.ReadString();
+                        if (usage == "energy <player>") paths |= ShenFeatures.Energy;
+                        if (usage is "killall <player> all" or "killall <player> all [force]")
+                            paths |= ShenFeatures.ClearEnemies;
+                        paths |= usage switch
                         {
                             "give <player> <item> [count] [lv=<level>] [asc=<ascension>] [r=<refinement>]" => ShenFeatures.Weapon,
                             "artifact give <player> <item> [level=<level>] [main=<main>] [sub=<sub>]" => ShenFeatures.Artifact,
@@ -56,6 +60,8 @@ namespace GrasscutterTools.Modern
             // A matching path must belong to its own command, regardless of field order.
             return name switch
             {
+                "energy" => paths & ShenFeatures.Energy,
+                "killall" => paths & ShenFeatures.ClearEnemies,
                 "give" => paths & ShenFeatures.Weapon,
                 "artifact" => paths & ShenFeatures.Artifact,
                 "avatar" => paths & ShenFeatures.Skill,

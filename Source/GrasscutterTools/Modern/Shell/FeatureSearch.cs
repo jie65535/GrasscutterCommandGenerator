@@ -93,7 +93,7 @@ namespace GrasscutterTools.Modern
                     UiText.Help.StartInTeyvatChooseASceneA,
                     OpenWorldMap, "地图|地圖|旅行地图|旅行地圖|传送|傳送|提瓦特|map|travel map|teleport|teyvat|карта|телепорт|тейват");
 
-            if (visiblePages.Any(p => p is PageLandmarks))
+            if (visiblePages.Any(p => p is PageScene))
             {
                 Add(LandmarkTitle, "\uE81D", UiText.Help.BrowseBySceneRegionOrType,
                     () => BrowseLandmarks(),
@@ -207,6 +207,7 @@ namespace GrasscutterTools.Modern
 
         private void OpenWorldMap()
         {
+            travelSection = TravelSection.Raw;
             sceneKind = "Scene";
             catalogVisits.Remove(nameof(PageScene));
             form.SelectPage(form.Pages[nameof(PageScene)]);

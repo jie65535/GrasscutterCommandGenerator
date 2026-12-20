@@ -52,6 +52,17 @@ namespace GrasscutterTools.Modern
         private readonly ComponentResourceManager achievements = new(typeof(PageAchievement));
         private readonly Dictionary<string, (TextBox Input, int Min, int Max)> fields = new();
         private readonly Dictionary<(string Item, string Field), string> catalogInputs = new();
+        private readonly Dictionary<(ServerFamily, string Kind, string Field), int> usedInputs = new();
+
+        private static bool RememberField(Entry item, string key) => item.Page switch
+        {
+            PageGiveItem => key == "Amount",
+            PageGiveWeapon => key is "Level" or "Refine",
+            PageAvatar => key is "Level" or "Constellation" or "Skill",
+            _ => false
+        };
+
+        private DataTemplate catalogLine, sceneLine;
 
         private void SetupLibrary()
         {
@@ -89,6 +100,7 @@ namespace GrasscutterTools.Modern
             body.Children.Insert(1, tabs);
             DockPanel.SetDock(catalogTools, Dock.Top);
             body.Children.Insert(2, catalogTools);
+            WireCatalogHistory(body);
             var labels = new[]
             {
                 Properties.Resources.All,
@@ -127,7 +139,8 @@ namespace GrasscutterTools.Modern
             host.Children.Add(Results);
             host.Children.Add(cards);
             SetupEmptyResults(host);
-            Results.ItemTemplate = (DataTemplate)templates["CatalogLine"];
+            Results.ItemTemplate = catalogLine = (DataTemplate)templates["CatalogLine"];
+            sceneLine = (DataTemplate)templates["SceneLine"];
             Results.ItemContainerStyle = (Style)templates["CatalogListItem"];
             cards.ItemTemplate = (DataTemplate)templates["CatalogCards"];
             cards.ItemContainerStyle = (Style)templates["CatalogRow"];
@@ -139,7 +152,11 @@ namespace GrasscutterTools.Modern
             ScrollViewer.SetHorizontalScrollBarVisibility(cards, ScrollBarVisibility.Disabled);
             cards.AddHandler(ButtonBase.ClickEvent, new RoutedEventHandler((_, e) =>
             {
-                if (e.OriginalSource is Button { DataContext: Entry item }) Results.SelectedItem = item;
+                if (e.OriginalSource is Button { DataContext: Entry item })
+                {
+                    Results.SelectedItem = item;
+                    RememberSearch(item);
+                }
             }));
             cards.PreviewKeyDown += (_, e) =>
             {
@@ -497,6 +514,7 @@ namespace GrasscutterTools.Modern
             }
             RememberCatalog();
             current = null;
+            TravelBar.Visibility = Visibility.Collapsed;
             DockBar.Visibility = Connection.Visibility = Visibility.Visible;
             Dashboard.Visibility = Visibility.Collapsed;
             Title.Text = T("Quick");
@@ -517,6 +535,7 @@ namespace GrasscutterTools.Modern
 
         private bool ShowCardsByDefault(string key)
         {
+            if (key == nameof(PageScene)) return false;
             if (catalogPrefs.Views.TryGetValue(key ?? "Global", out bool view)) return view;
             return key switch
             {
@@ -582,9 +601,13 @@ namespace GrasscutterTools.Modern
             ServerHint.Visibility = Visibility.Collapsed;
             PrepareCatalog();
             category = key;
+            refreshSearchHistory?.Invoke();
             catalogTools.Children.Clear();
             if (key == nameof(PageAvatar)) catalogTools.Children.Add(avatarFilters);
-            if (key == nameof(PageScene)) AddSceneTabs(catalogTools);
+            bool raw = key == nameof(PageScene);
+            catalogLayout.Visibility = VisibleIf(!raw);
+            Results.ItemTemplate = raw ? sceneLine : catalogLine;
+            if (raw) UpdateTravelBar();
             if (key == nameof(PageQuest)) AddQuestFilters();
             if (key == nameof(PageGiveWeapon)) AddWeaponFilters();
             if (key == nameof(PageAchievement))
@@ -732,10 +755,7 @@ namespace GrasscutterTools.Modern
 
         private void ShowSelection()
         {
-            // Keep travel actions immediately below the destination. Docking reserves
-            // room for the button even when expanded coordinates need to scroll.
-            inspectorLayout.VerticalAlignment = category == nameof(PageScene)
-                ? VerticalAlignment.Top : VerticalAlignment.Stretch;
+            inspectorLayout.VerticalAlignment = VerticalAlignment.Stretch;
             actionGuidance.Text = UiText.Catalog.PrepareHereThenClickRunBelow;
             Parameters.Children.Clear();
             ShowAvatarScope(AvatarScope.Selected);
@@ -747,14 +767,7 @@ namespace GrasscutterTools.Modern
             fields.Clear();
             var item = Results.SelectedItem as Entry;
             CatalogDetails.ScrollToTop();
-            if (loadedDestination != null && (category != nameof(PageScene) ||
-                item?.Kind != "Scene" || item.Id != loadedDestination.SceneId))
-            {
-                // Coordinates from a named location are tied to that one map.
-                loadedDestination = null;
-                includeSceneId = false;
-                coordinateMode = false;
-            }
+
             bool changed = item != null && selectedEntry != item;
             if (selectedEntry != null) selectedEntry.IsSelected = false;
             selectedEntry = item;
@@ -817,6 +830,7 @@ namespace GrasscutterTools.Modern
                 item = markedAchievements[0];
                 SelectionName.Text = markedCount.Text;
             }
+            var defaults = new Dictionary<string, int>();
             void Field(string key, int min, int max, int initial, Panel host = null)
             {
                 var controls = (host ?? Parameters).Children;
@@ -826,7 +840,12 @@ namespace GrasscutterTools.Modern
                 if (item.Page is PageGiveWeapon) label.Margin = new Thickness(0,6,0,3);
                 label.SetResourceReference(ForegroundProperty, "Subtle");
                 controls.Add(label);
-                var input = new TextBox { Text = catalogInputs.TryGetValue(id, out var value) ? value : initial.ToString(), Height = 35, TextAlignment = TextAlignment.Center };
+                defaults[key] = initial;
+                // Keep unfinished edits attached to their own item. Only completed
+                // selections set defaults for other entries in this category.
+                int suggested = RememberField(item, key) && usedInputs.TryGetValue((Family, item.Kind, key), out var used)
+                    && used >= min && used <= max && !AutoExecute ? used : initial;
+                var input = new TextBox { Text = catalogInputs.TryGetValue(id, out var value) ? value : suggested.ToString(), Height = 35, TextAlignment = TextAlignment.Center };
                 AutomationProperties.SetName(input, title);
                 input.TextChanged += (_, _) =>
                 {
@@ -909,7 +928,7 @@ namespace GrasscutterTools.Modern
                     "Level" when max == 90 => new[] { 1, 70, 80, 90 },
                     "Constellation" => new[] { 0, 1, 2, 6 },
                     "Refine" => new[] { 1, 2, 3, 4, 5 },
-                    "Skill" => new[] { 1, 6, 9, 10 },
+                    "Skill" => new[] { 1, 6, 8, 9, 10 },
                     _ => Array.Empty<int>()
                 };
                 if (presets.Length == 0) return;
@@ -982,6 +1001,7 @@ namespace GrasscutterTools.Modern
                 // inherit a completion action, even when both entries share a title.
                 if (questChoice.Id != item.Id) questChoice = (item.Id, 0);
                 Options(GameActions.Quest(0), GameActions.Quest(1), GameActions.Quest(2));
+                AddQuestTools(item);
                 if (category == nameof(PageQuest)) AddRelatedQuests(item);
             }
             else if (item.Page is PageAchievement)
@@ -1070,6 +1090,24 @@ namespace GrasscutterTools.Modern
                 if (item.Kind == "Dungeon") ShowDomainContext(item);
                 if (category != null) AddSceneTools(scene, item);
             }
+            if (defaults.Keys.Any(k => RememberField(item, k)))
+            {
+                var reset = ToolButton(Parameters, UiText.Commands.RestoreDefaults);
+                void RefreshReset() => reset.Visibility = VisibleIf(fields.Any(kv =>
+                    defaults.TryGetValue(kv.Key, out int value) && kv.Value.Input.Text != value.ToString()));
+                foreach (var field in fields.Values) field.Input.TextChanged += (_, _) => RefreshReset();
+                reset.Click += (_, _) =>
+                {
+                    foreach (var pair in defaults)
+                    {
+                        usedInputs.Remove((Family, item.Kind, pair.Key));
+                        if (fields.TryGetValue(pair.Key, out var field)) field.Input.Text = pair.Value.ToString();
+                        catalogInputs.Remove((item.Key, pair.Key));
+                    }
+                    RefreshReset();
+                };
+                RefreshReset();
+            }
             RefreshAction(item);
             RefreshCatalogQuickHint();
         }
@@ -1104,6 +1142,11 @@ namespace GrasscutterTools.Modern
                 return;
             }
             int Value(string name) => fields.TryGetValue(name, out var field) ? int.Parse(field.Input.Text) : 0;
+            if (!AutoExecute && !shenSkillsOnly && !(item.Page is PageGiveWeapon && allWeapons))
+                foreach (var pair in fields)
+                    if (RememberField(item, pair.Key) && pair.Value.Input.IsEnabled)
+                        usedInputs[(Family, item.Kind, pair.Key)] = Value(pair.Key);
+            RememberSearch(item);
             catalogPrefs.Record(item.Key);
             if (item.Page is PageGiveItem items)
             {

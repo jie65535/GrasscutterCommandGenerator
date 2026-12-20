@@ -71,6 +71,7 @@
         </DockPanel>
         <DockPanel x:Name="SavedBar" DockPanel.Dock="Top" Margin="0,0,0,12" Visibility="Collapsed">
             <Button DockPanel.Dock="Right" x:Name="Delete" Background="{DynamicResource Card}" Margin="8,0,0,0"/>
+            <Button DockPanel.Dock="Right" x:Name="SaveCopy" Margin="8,0,0,0" IsEnabled="{Binding IsEnabled, ElementName=Save}"/>
             <Button DockPanel.Dock="Right" x:Name="Save" Background="{DynamicResource Selection}" Margin="8,0,0,0"/>
             <Grid>
                 <Grid.ColumnDefinitions><ColumnDefinition Width="4*"/><ColumnDefinition Width="5*"/></Grid.ColumnDefinitions>
@@ -281,6 +282,7 @@
                 <ScrollViewer x:Name="ReviewScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                     <StackPanel Margin="0,0,4,0">
                         <StackPanel x:Name="ReviewRows"/>
+                        <CheckBox x:Name="ReviewAllPieces" Margin="8,5" Visibility="Collapsed"/>
                         <Expander x:Name="ArtifactGroup" Visibility="Collapsed" Margin="0,0,0,6"
                                   Foreground="{DynamicResource Ink}" HorizontalContentAlignment="Stretch">
                             <Expander.Header>

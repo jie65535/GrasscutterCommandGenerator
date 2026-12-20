@@ -100,6 +100,7 @@ namespace GrasscutterTools.Modern
         internal void Stop()
         {
             status.Stop();
+            form.TripChanged -= UpdateRecentTrips;
             CancelSearchIndex();
             connections?.Dispose();
             loadoutPicker?.Dispose();
@@ -246,6 +247,7 @@ namespace GrasscutterTools.Modern
         internal void SyncCommand(string text) => DockBar.SyncCommand(text);
         internal void Notify(string message) => DockBar.Notify(message);
 
+        private OperationSession? displayedSession;
         private ServerFamily displayedFamily;
         private ShenFeatures displayedFeatures;
 
@@ -254,6 +256,18 @@ namespace GrasscutterTools.Modern
             connections?.CheckExpiry();
             bool connected = connections?.Connected ?? (Common.OC?.CanInvoke == true);
             DockBar.SetConnection(CurrentSession != null);
+            var session = form.CaptureOperationSession();
+            bool changed = displayedSession.HasValue && !displayedSession.Value.IsCurrent(session);
+            displayedSession = session.Connected ? session : null;
+            if (changed)
+            {
+                restoreBeforeSpawn = false;
+                questReplies.Clear();
+                landmarkPage?.ForgetSession();
+                if (current is PageSpawn) editor?.RefreshCapabilities();
+                if (CatalogView.IsVisible && selectedEntry?.Page is PageQuest or PageScene) ShowSelection();
+            }
+            if (current is PageScene && (changed || online != connected || displayedFamily != Family || displayedFeatures != Capabilities.Features)) UpdateTravelBar();
             if (displayedFamily != Family || displayedFeatures != Capabilities.Features)
             {
                 displayedFamily = Family;
@@ -270,7 +284,7 @@ namespace GrasscutterTools.Modern
                 else if (CatalogView.Visibility == Visibility.Visible && selectedEntry is Feature) FilterResults();
                 if (EditorSlot.Content is WeatherStudio && current is PageWeather) SetEditorVisible(true);
             }
-            if (online == connected) return;
+            if (online == connected && !changed) return;
             online = connected;
             Connection.Visibility = VisibleIf(!OnConnectionPage || connected);
             Connection.Content = WithIcon(connected ? "\uE73E" : "\uE968",
@@ -314,6 +328,7 @@ namespace GrasscutterTools.Modern
         {
             online = null;
             RefreshLoadoutTarget();
+            if (EditorSlot.Content is CommandLibrary library) library.SetAutomationEnabled(Capabilities.UsesOpenCommand);
             RefreshCatalogQuickHint();
             RefreshStatus();
             DockBar.ResetStatus();
@@ -344,7 +359,6 @@ namespace GrasscutterTools.Modern
             [nameof(PageSetProp)] = "\uE9E9", [nameof(PageSpawn)] = "\uE710", [nameof(PageGiveItem)] = "\uE7B8",
             [nameof(PageAvatar)] = "\uE77B", [nameof(PageGiveWeapon)] = "\uE945", [nameof(PageScene)] = "\uE707",
             [nameof(PageTeams)] = "\uE716",
-            [nameof(PageLandmarks)] = "\uE81D",
             [nameof(PageSceneTag)] = "\uE8EC", [nameof(PageWeather)] = "\uE706", [nameof(PageTasks)] = "\uE895",
             [nameof(PageManagement)] = "\uE716", [nameof(PageMail)] = "\uE715", [nameof(PageQuest)] = "\uE73A",
             [nameof(PageAchievement)] = "\uECA7", [nameof(PageSettings)] = "\uE713", [nameof(PageAbout)] = "\uE946"
@@ -374,11 +388,14 @@ namespace GrasscutterTools.Modern
             Highlight();
             bool home = page is PageHome;
             bool catalog = Categories.Contains(page.Name) || page is PageQuest or PageAchievement;
+            if (page is PageScene) catalog = travelSection == TravelSection.Raw;
+            TravelBar.Visibility = VisibleIf(page is PageScene);
+            if (page is PageScene && !catalog) UpdateTravelBar();
             Dashboard.Visibility = VisibleIf(home);
             Title.Text = PageCaption(page);
             DockBar.Visibility = VisibleIf(!OnConnectionPage);
             Connection.Visibility = VisibleIf(!OnConnectionPage || online == true);
-            if (page == suspendedPage)
+            if (page == suspendedPage && !catalog)
             {
                 CatalogView.Visibility = Visibility.Collapsed;
                 EditorSlot.Visibility = Visibility.Visible;
@@ -388,6 +405,7 @@ namespace GrasscutterTools.Modern
             suspendedFocus = null;
             suspendedPage = null;
             if (catalog) OpenCatalog(page.Name);
+            else if (page is PageScene) landmarkPage?.ShowSection(travelSection);
             UpdateServerHint();
             if (home)
             {
@@ -448,7 +466,7 @@ namespace GrasscutterTools.Modern
                 teamStudio.RefreshServer();
                 return;
             }
-            if (current is PageLandmarks)
+            if (current is PageScene)
             {
                 EditorSlot.Content = GetLandmarkPage();
                 return;

@@ -87,6 +87,14 @@ namespace GrasscutterTools.Pages
         internal (string Name, string Command)[] LibraryEntries =>
             FLPCustomCommands.Controls.OfType<LinkLabel>().Select(link => (link.Text, (string)link.Tag)).ToArray();
 
+        internal void MoveEntry(int from, int to)
+        {
+            var items = FLPCustomCommands.Controls;
+            if (from == to || from < 0 || to < 0 || from >= items.Count || to >= items.Count) return;
+            items.SetChildIndex(items[from], to);
+            CustomCommandsChanged = true;
+        }
+
         internal void SaveEntry(string original, string name, string command)
         {
             var link = FLPCustomCommands.Controls.OfType<LinkLabel>().FirstOrDefault(item => item.Text == original);

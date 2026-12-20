@@ -75,7 +75,7 @@ namespace GrasscutterTools.Modern
                     !int.TryParse(level.Input.Text, out int lv) || lv < level.Min || lv > level.Max) return null;
                 string command = null;
                 page.BuildItemCommand((verb, args) => command = $"{verb} {args}", id, count, lv);
-                return Forms.FormMain.WithTarget(command);
+                return Forms.FormMain.OpenCommandTarget(Family).WithTarget(command);
             }
 
             void UpdatePreview()

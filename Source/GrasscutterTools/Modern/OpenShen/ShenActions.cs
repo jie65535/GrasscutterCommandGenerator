@@ -71,6 +71,8 @@ namespace GrasscutterTools.Modern
                     return new[] { $"quest finish {target} {id}" };
                 case OperationKind.QuestBoth when id > 0:
                     return new[] { $"quest accept {target} {id}", $"quest finish {target} {id}" };
+                case OperationKind.Energy: return new[] { $"energy {target}" };
+                case OperationKind.ClearEnemies: return new[] { $"killall {target} all" };
                 case OperationKind.Heal:
                     return new[] { $"heal {target}" };
                 case OperationKind.Weather when id >= 0 && id < Climates.Length:

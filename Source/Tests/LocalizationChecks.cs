@@ -62,7 +62,7 @@ namespace GrasscutterTools.Modern
                     // A binding callback queued before the switch sees a stale thread culture.
                     CultureInfo.CurrentUICulture = CultureInfo.GetCultureInfo(index == 0 ? "en-US" : "zh-CN");
                     Check(UiText.Common.Save == save[index], "deferred value " + language);
-                    Check(form.Pages[nameof(PageLandmarks)].Text == UiText.Travel.Landmarks, "landmark title " + language);
+                    Check(PageCaption(form.Pages[nameof(PageScene)]) == UiText.Travel.Title, "landmark title " + language);
                 }
                 finally { CultureInfo.CurrentUICulture = ambient; }
                 form.NavigateTo<PageCustomCommands>();
@@ -70,8 +70,8 @@ namespace GrasscutterTools.Modern
                 var active = (Workbench)form.Controls.OfType<System.Windows.Forms.Integration.ElementHost>().Single().Child;
                 Check(previousShell.links[form.Home] == previousHome && active.links[form.Home] != previousHome,
                     "rebuild only the new navigation " + language);
-                var landmarks = form.Pages[nameof(PageLandmarks)];
-                Check(active.links[landmarks].ToolTip as string == UiText.Travel.Landmarks,
+                var landmarks = form.Pages[nameof(PageScene)];
+                Check(active.links[landmarks].ToolTip as string == UiText.Travel.Title,
                     "translated WPF navigation " + language);
                 var commands = (CommandLibrary)active.EditorSlot.Content;
                 Check(((Button)commands.FindName("Create")).Content.ToString().Contains(UiText.Commands.NewCommand),

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Heal" xml:space="preserve"><value>Heal party</value></data>
+  <data name="Energy" xml:space="preserve"><value>Refill energy</value></data>
+  <data name="Orbs" xml:space="preserve"><value>Spawn energy orbs</value></data>
+  <data name="Clear" xml:space="preserve"><value>Clear scene enemies</value></data>
+  <data name="Test" xml:space="preserve"><value>DPS test</value></data>
+  <data name="Start" xml:space="preserve"><value>Start test</value></data>
+  <data name="Stop" xml:space="preserve"><value>End scene DPS test</value></data>
+  <data name="Seconds" xml:space="preserve"><value>Duration (s)</value></data>
+  <data name="Targets" xml:space="preserve"><value>Targets</value></data>
+  <data name="DpsInfo" xml:space="preserve"><value>Heals and recharges the active party and spawns targets in this scene. The challenge is shared. Stopping affects everyone here. Check results in game.</value></data>
+  <data name="Range" xml:space="preserve"><value>Enter 1–120 seconds and 1–10 targets.</value></data>
+  <data name="Friendship" xml:space="preserve"><value>Friendship</value></data>
+  <data name="Progress" xml:space="preserve"><value>Check progress</value></data>
+  <data name="QuestList" xml:space="preserve"><value>Quest list</value></data>
+  <data name="Skip" xml:space="preserve"><value>Skip one step</value></data>
+  <data name="Teleport" xml:space="preserve"><value>Travel to next step</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Unknown progress. Check the server reply.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Quest record not found</value></data>
+  <data name="Inactive" xml:space="preserve"><value>Not started</value></data>
+  <data name="Current" xml:space="preserve"><value>Read position</value></data>
+  <data name="Return" xml:space="preserve"><value>Return to last location</value></data>
+  <data name="InvalidPosition" xml:space="preserve"><value>Could not read the scene and coordinates. Previous point kept.</value></data>
+  <data name="Areas" xml:space="preserve"><value>List areas</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Unlock area waypoints</value></data>
+  <data name="Area" xml:space="preserve"><value>Area ID</value></data>
+  <data name="DryRun" xml:space="preserve"><value>Preview cleanup</value></data>
+  <data name="Total" xml:space="preserve"><value>Would remove {0} stacks, {1} items in total. Nothing changed.</value></data>
+  <data name="Risk" xml:space="preserve"><value>Check who will be affected. Continue?</value></data>
+  <data name="Broadcast" xml:space="preserve"><value>Server broadcast. Even a message containing a UID may be public.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Affects players in this scene.</value></data>
+  <data name="World" xml:space="preserve"><value>Gathers players in the current world.</value></data>
+  <data name="Kick" xml:space="preserve"><value>Disconnects the player. They must sign in again.</value></data>
+  <data name="Shutdown" xml:space="preserve"><value>Shutdown disconnects all players.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Deletes an account. Verify the account name.</value></data>
+  <data name="Bulk" xml:space="preserve"><value>Changes progress or player data in bulk. This may be irreversible.</value></data>
+  <data name="Rejected" xml:space="preserve"><value>Rejected by server</value></data>
+  <data name="Main" xml:space="preserve"><value>Main quest ID</value></data>
+  <data name="Saved" xml:space="preserve"><value>Position remembered for this session. Use Return to come back, or save a named bookmark to keep it.</value></data>
+  <data name="Private" xml:space="preserve"><value>Private message</value></data>
+  <data name="Message" xml:space="preserve"><value>Message</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>Legacy filters may drop the UID or preview flag. Use full options and check the target.</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Confirmed by server</value></data>
+  <data name="SingleStep" xml:space="preserve"><value>Run the skip separately to verify progress.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Restore party</value></data>
+  <data name="ReadySpawn" xml:space="preserve"><value>Restore party before spawning</value></data>
+  <data name="Again" xml:space="preserve"><value>Spawn again</value></data>
+  <data name="BindKey" xml:space="preserve"><value>Assign shortcut</value></data>
+  <data name="CopyPoint" xml:space="preserve"><value>Copy coordinates</value></data>
+  <data name="CopyCommand" xml:space="preserve"><value>Copy command</value></data>
+  <data name="CopyReply" xml:space="preserve"><value>Copy reply</value></data>
+  <data name="CopyBoth" xml:space="preserve"><value>Copy command and reply</value></data>
+  <data name="CopyName" xml:space="preserve"><value>Copy name</value></data>
+  <data name="CopyItem" xml:space="preserve"><value>Copy ID and name</value></data>
+  <data name="CopyAvatar" xml:space="preserve"><value>Copy character ID</value></data>
+  <data name="CopyGrant" xml:space="preserve"><value>Copy grant ID</value></data>
+  <data name="Copied" xml:space="preserve"><value>Copied</value></data>
+  <data name="RecentPlaces" xml:space="preserve"><value>Recent destinations</value></data>
+  <data name="InvalidPaste" xml:space="preserve"><value>Paste XYZ and an optional scene ID.</value></data>
+  <data name="DraftCopy" xml:space="preserve"><value>Copy</value></data>
+  <data name="QuestActive" xml:space="preserve"><value>In progress</value></data>
+  <data name="QuestDone" xml:space="preserve"><value>Completed</value></data>
+  <data name="QuestFailed" xml:space="preserve"><value>Failed</value></data>
+  <data name="Drag" xml:space="preserve"><value>Drag to reorder</value></data>
+  <data name="EditLine" xml:space="preserve"><value>Edit in command bar</value></data>
+  <data name="Queries" xml:space="preserve"><value>Recent searches</value></data>
+  <data name="Training" xml:space="preserve"><value>Quick upgrades</value></data>
+  <data name="FullSkills" xml:space="preserve"><value>All talents Lv. 10</value></data>
+  <data name="MaxConst" xml:space="preserve"><value>C6</value></data>
+  <data name="MaxFriend" xml:space="preserve"><value>Friendship Lv. 10</value></data>
+</root>

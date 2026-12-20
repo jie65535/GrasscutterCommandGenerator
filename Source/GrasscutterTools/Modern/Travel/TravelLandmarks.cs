@@ -22,6 +22,10 @@ namespace GrasscutterTools.Modern
             public TravelPoint Point { get; set; }
             public string Search { get; set; }
             public string PointId { get; set; }
+            public string Caption => Kind is "bookmark" or "recent"
+                ? SceneName + "  ·  " + string.Join("  ", Point.Coordinates)
+                : Kind == "scene" ? KindTitle + "  ·  #" + Point.SceneId
+                : KindTitle + "  ·  #" + PointId + "  ·  " + SceneName;
             public string Key => Point.SceneId + "/" + PointId;
             public bool Visited { get; set; }
             public string[] Names { get; set; }
@@ -30,6 +34,11 @@ namespace GrasscutterTools.Modern
             public string Kind { get; set; }
             public string KindTitle => Kind switch
             {
+                "current" => UiText.Play.Current,
+                "custom" => UiText.Travel.Coordinates,
+                "scene" => Properties.Resources.PageSceneTitle,
+                "bookmark" => UiText.Travel.Bookmarks,
+                "recent" => UiText.Play.RecentPlaces,
                 "viewpoint" => UiText.Travel.Viewpoint,
                 "waypoint" => UiText.Travel.Waypoint,
                 "statue" => UiText.Travel.Statue,

@@ -124,10 +124,53 @@ namespace GrasscutterTools.Modern
             try
             {
                 var window = InventoryNotice(review);
+                var session = form.CaptureOperationSession();
+                // Older GC versions can ignore unfamiliar flags and actually remove items.
+                // Manual dialect selection alone cannot establish dry-run support.
+                if (session.Http?.DetectedFamily == ServerFamily.AstaPS && commands.Length == 1 &&
+                    !commands[0].Any(char.IsControl) && Servers.AstaCommands.Cleanup(commands[0].Trim()) is string cleanup)
+                    AddCleanupPreview(window, session, cleanup);
                 new WindowInteropHelper(window) { Owner = form.Handle };
                 return window.ShowDialog() == true;
             }
             finally { reviewingInventory = false; }
+        }
+
+        private void AddCleanupPreview(Window window, Servers.OperationSession session, string cleanup)
+        {
+            var panel = (StackPanel)window.Content;
+            var actions = (StackPanel)panel.Children[panel.Children.Count - 1];
+            var proceed = (Button)actions.Children[actions.Children.Count - 1];
+            var output = ResponseBox(panel);
+            panel.Children.Remove(output);
+            panel.Children.Insert(panel.Children.Count - 1, output);
+            var preview = ToolButton(actions, UiText.Play.DryRun);
+            actions.Children.Remove(preview);
+            actions.Children.Insert(0, preview);
+            preview.Click += async (_, _) =>
+            {
+                bool Current() => window.IsVisible && session.IsCurrent(form.CaptureOperationSession());
+                if (!Current()) { window.Close(); return; }
+                proceed.IsEnabled = preview.IsEnabled = false;
+                output.Visibility = Visibility.Visible;
+                output.Text = UiText.Commands.Sending;
+                try
+                {
+                    string reply = await session.SendAsync(cleanup.TrimStart('/') + " --dry-run");
+                    if (!Current()) return;
+                    var counts = Regex.Match(reply ?? "", @"would remove (\d+) item stacks \((\d+) total items\)\. No items changed\.\s*$");
+                    output.Text = counts.Success ? UiText.Play.Total(counts.Groups[1].Value, counts.Groups[2].Value)
+                        : PlayerQueries.Reply(reply);
+                    if (!counts.Success) proceed.Visibility = Visibility.Collapsed;
+                    else proceed.Visibility = Visibility.Visible;
+                }
+                catch (Exception ex) { if (Current()) { output.Text = ex.Message; proceed.Visibility = Visibility.Collapsed; } }
+                finally
+                {
+                    if (Current()) proceed.IsEnabled = preview.IsEnabled = true;
+                    else if (window.IsVisible) window.Close();
+                }
+            };
         }
 
         private Window InventoryNotice(InventoryReview review)

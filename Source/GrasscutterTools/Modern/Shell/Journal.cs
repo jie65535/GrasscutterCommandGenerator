@@ -22,7 +22,7 @@ namespace GrasscutterTools.Modern
         private readonly List<BasePage> visiblePages = new();
         private readonly List<BasePage> visits = new();
         private readonly Dictionary<BasePage, Button> links = new();
-        private readonly List<string> pins = Settings.Default.JournalPins.Split(',').Where(k => k.Length > 0).Distinct().ToList();
+        private readonly List<string> pins = Settings.Default.JournalPins.Split(',').Select(k => k == "PageLandmarks" ? nameof(PageScene) : k).Where(k => k.Length > 0).Distinct().ToList();
         private readonly HashSet<string> folded = new(Settings.Default.FoldedGroups.Split(','));
         private bool Compact => Settings.Default.CompactRail;
         private int Scene => Math.Max(0, Math.Min(Scenes.Length - 1, Settings.Default.JournalScene));
@@ -34,7 +34,7 @@ namespace GrasscutterTools.Modern
         {
             PageHome => -1,
             PageGiveItem or PageAvatar or PageTeams or PageGiveWeapon or PageGiveArtifact or PageSetProp => 0,
-            PageScene or PageLandmarks or PageSceneTag or PageWeather or PageSpawn or PageQuest or PageAchievement => 1,
+            PageScene or PageSceneTag or PageWeather or PageSpawn or PageQuest or PageAchievement => 1,
             PageOpenCommand or PageProxy => 2,
             PageCustomCommands or PageHotKey or PageTasks => 3,
             PageSettings or PageAbout => 5,
@@ -188,6 +188,7 @@ namespace GrasscutterTools.Modern
 
         private string PageCaption(BasePage page) => page switch
         {
+            PageScene => UiText.Travel.Title,
             PageOpenCommand => ConnectionCenter.Caption,
             PageWeather when !IsShen => WeatherStudio.Caption,
             _ => page.Text
@@ -292,7 +293,7 @@ namespace GrasscutterTools.Modern
             foreach (string name in pins)
             {
                 if (!form.Pages.TryGetValue(name, out var page) || !visiblePages.Contains(page)) continue;
-                Launchers.Children.Add(Card(page.Text, null, () => form.SelectPage(page), page));
+                Launchers.Children.Add(Card(PageCaption(page), null, () => form.SelectPage(page), page));
             }
             if (Launchers.Children.Count == 0)
                 Launchers.Children.Add(Card(T("Pin"), "Journal", CustomizeHome, null));
@@ -328,7 +329,6 @@ namespace GrasscutterTools.Modern
             PageSpawn => "Monster/20010301",
             PageScene => "Item/108",
             PageTeams => "Avatar/1005",
-            PageLandmarks => "Item/109",
             PageSceneTag => "Item/117",
             PageQuest => "Item/150",
             PageAchievement => "Item/104319",

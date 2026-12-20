@@ -196,9 +196,9 @@ namespace GrasscutterTools.Modern
 
         private void RefreshChoices()
         {
-            var choices = Community.Items.OfType<CommunityBuilds.Set>().Select(s => Describe(s, null))
-                .OrderBy(c => c.NeedsChanges)
-                .Concat(Saved.Items.OfType<Loadout>().Where(s => s != initial && s.Available).Select(s => Describe(null, s))).ToList();
+            var choices = Saved.Items.OfType<Loadout>().Where(s => s != initial && s.Available).Select(s => Describe(null, s))
+                .Concat(Community.Items.OfType<CommunityBuilds.Set>().Select(s => Describe(s, null))
+                    .OrderBy(c => c.NeedsChanges)).ToList();
             choosing = true;
             Choices.ItemsSource = choices;
             choosing = false;

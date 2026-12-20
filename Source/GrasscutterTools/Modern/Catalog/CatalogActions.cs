@@ -87,7 +87,8 @@ namespace GrasscutterTools.Modern
             {
                 if (!Matches(pos)) continue;
                 var other = (Entry)Results.Items[pos];
-                var code = new TextBlock { Text = other.Id, Margin = new Thickness(8,0,0,0), FontSize = 12 };
+                var state = int.TryParse(other.Id, out int questId) ? PlayerQueries.QuestLabel(QuestReply(questId), questId) : null;
+                var code = new TextBlock { Text = state == null ? other.Id : state + " · " + other.Id, Margin = new Thickness(8,0,0,0), FontSize = 12 };
                 code.SetResourceReference(ForegroundProperty, "Subtle");
                 DockPanel.SetDock(code, Dock.Right);
                 var jump = new Button

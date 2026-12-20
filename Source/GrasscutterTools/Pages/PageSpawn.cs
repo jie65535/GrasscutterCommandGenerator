@@ -199,6 +199,29 @@ namespace GrasscutterTools.Pages
         /// 生成命令记录
         /// </summary>
         private List<GameCommand> SpawnCommands;
+        internal string LastSpawnArgs { get; private set; }
+        internal bool RestoreBeforeSpawn { get; set; }
+        internal Action<string> PrepareSpawn { get; set; }
+        internal bool HasCustomSpawn => NUDEntityAmout.Value != 1 || NUDEntityLevel.Value != 1 ||
+            NUDEntityHp.Value != -1 || NUDEntityMaxHp.Value != -1 || NUDEntityAtk.Value != -1 ||
+            NUDEntityDef.Value != -1 || NUDEntityPosX.Value != 0 || NUDEntityPosY.Value != 0 ||
+            NUDEntityPosZ.Value != 0 || ChkNoAggressiveness.Checked;
+
+        private bool resettingSpawn;
+        internal void ResetSpawn()
+        {
+            resettingSpawn = true;
+            try
+            {
+                NUDEntityAmout.Value = NUDEntityLevel.Value = 1;
+                NUDEntityHp.Value = NUDEntityMaxHp.Value = NUDEntityAtk.Value = NUDEntityDef.Value = -1;
+                NUDEntityPosX.Value = NUDEntityPosY.Value = NUDEntityPosZ.Value = 0;
+                ChkNoAggressiveness.Checked = false;
+            }
+            finally { resettingSpawn = false; }
+            SpawnEntityInputChanged(null, EventArgs.Empty);
+        }
+
         private string initialSpawnCommands;
 
         /// <summary>
@@ -294,7 +317,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void SpawnEntityInputChanged(object sender, EventArgs e)
         {
-            if (ListEntity.SelectedIndex == -1) return;
+            if (resettingSpawn || ListEntity.SelectedIndex == -1) return;
             var selectedItem = ListEntity.SelectedItem as string;
             var id = ItemMap.ToId(selectedItem);
 
@@ -314,7 +337,9 @@ namespace GrasscutterTools.Pages
                 args += $" {NUDEntityPosX.Value} {NUDEntityPosY.Value} {NUDEntityPosZ.Value}";
             if (ChkNoAggressiveness.Checked)
                 args += " ai12001001";
-            SetCommand("/spawn", args);
+            LastSpawnArgs = args;
+            if (RestoreBeforeSpawn && PrepareSpawn != null) PrepareSpawn(args);
+            else SetCommand("/spawn", args);
         }
 
         #endregion -- 生成参数 --

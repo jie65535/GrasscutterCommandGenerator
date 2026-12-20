@@ -22,7 +22,7 @@ Heal
 /h
 Suicide
 /kill 0
-Charge Energy
+Spawn energy orbs
 /spawn 2008 x25
 Where am I?
 /pos
@@ -38,7 +38,7 @@ Give me ALL!
 /give 202 x100000000
 Reload config
 /reload
-Re-login
+Disconnect (sign in again)
 /kick
 Clear ALL
 /clear all lv90 r5 5*
@@ -52,15 +52,15 @@ Reset Current Constellation(Need Re-login)
 /resetconst
 Reset ALL Constellation(Need Re-login)
 /resetconst all
-Kill All Monsters
+Clear scene enemies
 /killall
 Enter co-op mode
 /coop
-TP Everyone
+Gather players in this world
 /tpall
 List All Players
 /list uid
-Broadcast
+Server broadcast (public)
 /say Hello everyone~
 Server Announcement
 /a Welcome to grasscutter PS!

@@ -51,7 +51,7 @@ namespace GrasscutterTools.Modern
                 if (term == "离开秘境")
                     Check(Results.Items.OfType<Entry>().Any(e => e.Page is PageQuest), "Leave domain quest results retained");
                 OpenSelectedPage(selectedEntry);
-                Check(current is PageLandmarks && EditorSlot.Content == landmarkPage, "Return destination " + term);
+                Check(current is PageScene && EditorSlot.Content == landmarkPage, "Return destination " + term);
                 Check(form.CommandText == oldCommand && form.CommandQueue.Count == oldCount, "Preview only " + term);
                 var draft = form.CollectGenerated(() => LandmarkAction("Go"));
                 Check(draft.Length == 1 && draft[0].StartsWith("/tp 2281 221 -868 3"), "Request just the landmark teleport " + term);
@@ -59,14 +59,13 @@ namespace GrasscutterTools.Modern
             Search();
             Filter.Text = "Dainichi Mikoshi";
             OpenSelectedPage(selectedEntry);
-            Check(current is PageLandmarks && form.CollectGenerated(() => LandmarkAction("Go")).Single()
+            Check(current is PageScene && form.CollectGenerated(() => LandmarkAction("Go")).Single()
                 .StartsWith("/tp 420 220 283 5"), "Cross-map landmark action");
             LandmarkAction("Edit");
-            Check(selectedEntry?.Key == "Scene/5" && loadedDestination != null &&
-                form.CollectGenerated(MakeCommand).Single().StartsWith("/tp 420 220 283 5"), "Cross-map landmark");
-            Results.SelectedItem = Results.Items.OfType<Entry>().First(it => it.Key == "Scene/3");
-            Check(loadedDestination == null && sceneCoordinateAction == null && !includeSceneId,
-                "A different scene cannot inherit the landmark action");
+            Check(landmarkPage.Editor.Map.Text == "5" &&
+                form.CollectGenerated(() => LandmarkAction("Go")).Single().StartsWith("/tp 420 220 283 5"), "Cross-map landmark");
+            LandmarkAction("Edit");
+            Check(landmarkPage.Editor == null && current is PageScene, "cancel edit in place");
             Search();
             Filter.Text = "角色配装";
             OpenSelectedPage(selectedEntry);

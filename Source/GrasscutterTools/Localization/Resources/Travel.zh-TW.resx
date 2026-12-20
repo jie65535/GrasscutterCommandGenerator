@@ -100,4 +100,15 @@
   <data name="Waypoint" xml:space="preserve"><value>傳送錨點</value></data>
   <data name="WeatherTime" xml:space="preserve"><value>天氣與時間</value></data>
   <data name="XAndZSetTheMapPosition" xml:space="preserve"><value>X、Z 決定平面位置，Y 是目標高度。</value></data>
+  <data name="Title" xml:space="preserve"><value>旅行</value></data>
+  <data name="EnterCoordinates" xml:space="preserve"><value>輸入座標</value></data>
+  <data name="MapId" xml:space="preserve"><value>場景 ID</value></data>
+  <data name="BookmarkHere" xml:space="preserve"><value>存為書籤</value></data>
+  <data name="NoBookmarks" xml:space="preserve"><value>還沒有書籤。選取地點後，點「存為書籤」。</value></data>
+  <data name="NoRecent" xml:space="preserve"><value>本次登入還沒有座標傳送紀錄。</value></data>
+  <data name="PasteCoordinates" xml:space="preserve"><value>可貼上整組座標，場景 ID 留空表示目前地圖。</value></data>
+  <data name="SpecifyPosition" xml:space="preserve"><value>指定座標</value></data>
+  <data name="LocationTools" xml:space="preserve"><value>錨點管理</value></data>
+  <data name="DataSource" xml:space="preserve"><value>資料來源</value></data>
+  <data name="AllTypes" xml:space="preserve"><value>全部類型</value></data>
 </root>

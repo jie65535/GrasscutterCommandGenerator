@@ -51,9 +51,20 @@ GcTools (Grasscutter Tools) is a Windows desktop app for players and server host
 | --- | --- |
 | Grasscutter | Connect through OpenCommand with an in-game code or a console token. |
 | LunaGC / LunaGC-Renewed | Select **LunaGC / LunaGC-Renewed** and connect through OpenCommand. Available commands vary by fork. |
+| AstaPS | Use OpenCommand 1.8.0. If detection is unavailable, select **AstaPS** and check the address (local default `http://127.0.0.1:8088`). |
 | Open-Shen (experimental) | Requires a gRPC admin address, admin token and target UID. Supports a subset of actions. |
 
 If commands already work, keep your current plugin. For a new Grasscutter, LunaGC or LunaGC-Renewed server, try the same [OpenCommand plugin](https://github.com/jie65535/gc-opencommand-plugin/releases/latest). Stop the server, place the downloaded `.jar` file in its `plugins` folder and restart it. Select **Test address** in GcTools to check that it detects OpenCommand.
+
+In Teams, **Restore party** heals the party and refills energy where supported. Grasscutter spawns energy orbs. AstaPS offers a DPS test under More. It restores the party and starts a shared scene challenge. Read the result in game.
+
+To repeat a fight, enable party recovery before spawning. Right-click **Spawn again** to assign the displayed setup to a shortcut. Switching accounts clears temporary records.
+
+In the modern interface, **Travel** combines scenes and landmarks. Choose a landmark to teleport, adjust its coordinates or save a bookmark. The **Scenes**, **Dungeons** and **Cutscene** tabs show the full lists. A domain entrance takes you to the door. Select a domain under **Dungeons** to enter directly.
+
+Press `Ctrl+V` in the landmark search box or any coordinate field to paste `1234 265 -981 3` or `/tp pos 1234 265 -981 3`. The final scene ID is optional. Pasting or single-clicking a recent destination shows a preview. Check the destination before teleporting. Right-click **Copy coordinates** to copy the teleport command.
+
+Check quest progress before skipping one step. Read your position before leaving to set a return point for this login. Coordinates round to whole units. Save a named bookmark to keep it. With automatic AstaPS detection, preview a single supported inventory cleanup before confirming. Check in game before retrying an unconfirmed action.
 
 ## Quick start
 

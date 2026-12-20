@@ -64,8 +64,10 @@ namespace GrasscutterTools.Pages
                 // Only a restored login needs the classic history to identify its owner.
                 // Switching layouts must never reinterpret a live console session.
                 var session = new OpenCommandAPI(Settings.Default.Host, Settings.Default.TokenCache);
+                var family = (Modern.ServerFamily)Settings.Default.LastHttpFamily;
                 var saved = ServerRecords.Find(r => r.Host.Trim().TrimEnd('/') == session.Host && r.Token == session.Token);
                 if (saved?.Uid > 0) session.RestorePlayerIdentity((uint)saved.Uid);
+                if (family is Modern.ServerFamily.AstaPS or Modern.ServerFamily.LunaGC) session.SelectedFamily = family;
                 Common.OC = session;
                 TxtToken.Text = Settings.Default.TokenCache;
                 Task.Delay(1000).ContinueWith(_ => ShowTipInRunButton?.Invoke(Resources.TokenRestoredFromCache));
@@ -181,8 +183,11 @@ namespace GrasscutterTools.Pages
             Settings.Default.RemoteUid = NUDRemotePlayerId.Value;
             Settings.Default.Host = TxtHost.Text;
             if (!modernOwnsSession || Common.OC != modernSession)
+            {
+                Settings.Default.LastHttpFamily = (int)(Common.OC?.Dialect ?? Modern.ServerFamily.Grasscutter);
                 Settings.Default.TokenCache = Common.OC?.CanInvoke == true && Common.OC.Host == TxtHost.Text.Trim().TrimEnd('/')
                     ? Common.OC.Token : "";
+            }
         }
 
         /// <summary>

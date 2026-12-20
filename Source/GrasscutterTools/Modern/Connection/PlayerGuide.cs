@@ -22,7 +22,6 @@ namespace GrasscutterTools.Modern
             PageGiveWeapon when shen => (GameActions.GiveWeapon, UiText.Help.Level1Refinement1),
             PageGiveWeapon => (GameActions.GiveWeapon, UiText.Help.LevelAndRefinement),
             PageScene => (GameActions.Teleport, UiText.Help.PlacesAndDomains),
-            PageLandmarks => (LandmarkTitle, UiText.Help.WaypointsAndStatues),
             PageWeather when shen => (page.Text, WeatherStudio.LocalWeather),
             PageWeather => (WeatherStudio.Caption, UiText.Help.WeatherAndClock),
             PageQuest => (fallback, UiText.Help.StartOrFinish),

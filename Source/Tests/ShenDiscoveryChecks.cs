@@ -44,6 +44,12 @@ namespace GrasscutterTools.Modern
             static byte[] Entry(string name, params string[] usage) =>
                 Field(10, Text(10, name).Concat(usage.SelectMany(line => Text(34, line))).ToArray());
 
+            var combat = Entry("energy", "energy <player>").Concat(Entry("killall", "killall <player> all [force]"));
+            var flags = ShenDiscovery.Decode(combat.ToArray());
+            var target = new OperationTarget(ServerFamily.OpenShen, 12345, capabilities: ServerCapabilities.For(ServerFamily.OpenShen, flags));
+            ShenCheck(new GameOperation { Kind = OperationKind.Energy }.Build(target).Single() == "energy @12345" &&
+                new GameOperation { Kind = OperationKind.ClearEnemies }.Build(target).Single() == "killall @12345 all" &&
+                ShenDiscovery.Decode(Entry("killall", "killall <player>")) == ShenFeatures.None, "combat scope");
             var give = Entry("give", weapon);
             var relic = Entry("artifact", artifact);
             var avatar = Entry("avatar", "avatar level <player> <avatar> <level>", skill);

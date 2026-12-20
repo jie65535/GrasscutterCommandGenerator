@@ -259,7 +259,6 @@ namespace GrasscutterTools.Forms
         private readonly Dictionary<string, (int Index, bool Visible)> modernOrder = new();
         private static readonly Dictionary<string, string> ModernAnchors = new()
         {
-            [nameof(PageLandmarks)] = nameof(PageScene),
             [nameof(PageTeams)] = nameof(PageAvatar)
         };
 
@@ -275,10 +274,9 @@ namespace GrasscutterTools.Forms
 
         private void SetModernRegistration(bool modern)
         {
-            if (modern == Pages.ContainsKey(nameof(PageLandmarks))) return;
+            if (modern == Pages.ContainsKey(nameof(PageTeams))) return;
             if (modern)
             {
-                CreatePage<PageLandmarks>();
                 CreatePage<PageTeams>();
                 InsertModernPages();
             }
@@ -322,14 +320,17 @@ namespace GrasscutterTools.Forms
             else
             {
                 tabOrders = new List<Tuple<string, bool>>(Settings.Default.PageOrders.Count);
-                // 从设置中读取
+                // The merged Travel page remains reachable if only the old landmark page was visible.
+                bool landmarksVisible = Settings.Default.PageOrders.Contains("PageLandmarks:1");
                 foreach (var item in Settings.Default.PageOrders)
                 {
                     // 冒号分隔的项   "PageHome:1"  0=隐藏 1=显示
                     var sp = item.IndexOf(':');
                     if (sp == -1 || !int.TryParse(item.Substring(sp + 1), out var isVisible)) continue;
                     var key = item.Substring(0, sp);
-                    if (ModernAnchors.ContainsKey(key))
+                    if (key == "PageLandmarks") continue;
+                    if (key == nameof(PageScene) && landmarksVisible) isVisible = 1;
+                if (ModernAnchors.ContainsKey(key))
                         modernOrder[key] = (tabOrders.Count + modernOrder.Count, isVisible != 0);
                     else
                         tabOrders.Add(new Tuple<string, bool>(key, isVisible != 0));
@@ -350,7 +351,7 @@ namespace GrasscutterTools.Forms
             foreach (var tab in Pages)
                 if (!ModernAnchors.ContainsKey(tab.Key))
                     PageTabOrders.Add(new Tuple<string, bool>(tab.Key, true));
-            if (Pages.ContainsKey(nameof(PageLandmarks))) InsertModernPages();
+            if (Pages.ContainsKey(nameof(PageTeams))) InsertModernPages();
         }
 
         /// <summary>
@@ -368,7 +369,7 @@ namespace GrasscutterTools.Forms
             // 冒号分隔的项   "PageHome:1"  0=隐藏 1=显示
             foreach (var pageOrder in PageTabOrders)
                 setting.Add($"{pageOrder.Item1}:{(pageOrder.Item2?'1':'0')}");
-            if (!Pages.ContainsKey(nameof(PageLandmarks)))
+            if (!Pages.ContainsKey(nameof(PageTeams)))
                 foreach (var pair in modernOrder.OrderBy(item => item.Value.Index))
                     setting.Insert(Math.Min(pair.Value.Index, setting.Count), $"{pair.Key}:{(pair.Value.Visible ? '1' : '0')}");
             Settings.Default.PageOrders = setting;
@@ -520,6 +521,21 @@ namespace GrasscutterTools.Forms
                 Dock = DockStyle.Fill,
                 Name = typeof(T).Name,
             };
+            if (page is PageSpawn spawn)
+                spawn.PrepareSpawn = args =>
+                {
+                    if (changingLanguage || workbench?.IsShen == true) return;
+                    var session = CaptureOperationSession();
+                    var line = session.Target.WithTarget("/spawn " + args);
+                    PrepareLines(SpawnLines(line, true), session.Connected ? session.Endpoint : null);
+                };
+            if (page is PageCustomCommands)
+                page.SetCommand = (line, args) =>
+                {
+                    string input = (line + " " + args).Trim();
+                    bool bundled = Resources.CustomCommands.Split('\n').Any(row => row.Trim() == input);
+                    PrepareHttpLines(new[] { input }, bundled);
+                };
             Pages.Add(page.Name, page);
             return page;
         }
@@ -613,7 +629,7 @@ namespace GrasscutterTools.Forms
                 command = $"{oldCommand} | {command}";
                 origin = CommandOrigin.Combine(new[] { previous, origin });
             }
-            AddCommandToList(command);
+            AddCommandToList(command, origin);
             BindPreview(command, origin);
             if (ChkAutoCopy.Checked)
                 CopyCommand();
@@ -634,14 +650,19 @@ namespace GrasscutterTools.Forms
         /// <summary>
         /// 添加命令到执行记录
         /// </summary>
-        private void AddCommandToList(string command = "")
+        private void AddCommandToList(string command, CommandOrigin source)
         {
             if (string.IsNullOrEmpty(command))
                 command = CmbCommand.Text;
             if (string.IsNullOrEmpty(command))
                 return;
             if (CmbCommand.Items.Count > 19)
+            {
+                var first = (string)CmbCommand.Items[0];
                 CmbCommand.Items.RemoveAt(0);
+                if (!CmbCommand.Items.Contains(first)) historyOrigins.Remove(first);
+            }
+            historyOrigins[command] = source;
             CmbCommand.Items.Add(command);
             CmbCommand.SelectedIndex = CmbCommand.Items.Count - 1;
             workbench?.SyncCommand(CmbCommand.Text);
@@ -666,7 +687,9 @@ namespace GrasscutterTools.Forms
             new(family, SignedInPlayer, Settings.Default.IsIncludeUID ? Settings.Default.Uid : null);
         internal static string WithTarget(string command) => OpenCommandTarget(ServerFamily.Grasscutter).WithTarget(command);
 
-        private void SetCommandBatch(string[] commands)
+        private void SetCommandBatch(string[] commands) => PrepareHttpLines(commands, true);
+
+        private void PrepareHttpLines(string[] commands, bool generated)
         {
             if (changingLanguage) return;
             if (workbench?.IsShen == true)
@@ -674,8 +697,8 @@ namespace GrasscutterTools.Forms
                 workbench.Notify(Workbench.UnsupportedAction);
                 return;
             }
-            var target = OpenCommandTarget(workbench?.Family ?? ServerFamily.Grasscutter);
-            PrepareLines(commands.Select(target.WithTarget).ToArray(), Common.OC?.CanInvoke == true ? Common.OC : null);
+            var target = OpenCommandTarget(workbench?.Family ?? ConnectedHttpFamily);
+            PrepareLines(commands.Select(line => target.Address(line, generated)).ToArray(), Common.OC?.CanInvoke == true ? Common.OC : null);
         }
 
         /// <summary>
@@ -745,7 +768,7 @@ namespace GrasscutterTools.Forms
             if (prepared != null) return RunBatch(prepared, cmd, quick);
             // Keep authored plugin groups intact. For generated player actions,
             // wait for each reply so permission errors can stop subsequent sends.
-            bool stepByStep = SignedInPlayer > 0 && PreviewOrigin != null;
+            bool stepByStep = PreviewOrigin != null && (SignedInPlayer > 0 || workbench.Family == ServerFamily.AstaPS);
             return RunBatch(FormatCommands(cmd, quick || workbench.IsShen || stepByStep || dock.IsAppliedQueue(cmd)), cmd, quick);
         }
 
@@ -778,7 +801,7 @@ namespace GrasscutterTools.Forms
                 finally { confirming = false; }
             }
             return RunBatch(Receipts.PreparedCommands(cmd) ?? FormatCommands(cmd, queue ||
-                SignedInPlayer > 0 && PreviewOrigin != null), cmd);
+                (SignedInPlayer > 0 || ConnectedHttpFamily == ServerFamily.AstaPS) && PreviewOrigin != null), cmd);
         }
 
         /// <summary>
@@ -814,9 +837,9 @@ namespace GrasscutterTools.Forms
         private Task<bool> RunCommands(params string[] commands) => RunBatch(commands, null);
 
         internal ServerFamily ConnectedHttpFamily => ((PageOpenCommand)Pages[nameof(PageOpenCommand)]).ConnectedFamily
-            ?? ServerFamily.Grasscutter;
+            ?? (Common.OC?.CanInvoke == true ? Common.OC.Dialect : (ServerFamily?)null) ?? ServerFamily.Grasscutter;
 
-        private OperationSession CaptureOperationSession()
+        internal OperationSession CaptureOperationSession()
         {
             var family = workbench?.Family ?? ConnectedHttpFamily;
             return family == ServerFamily.OpenShen
@@ -857,9 +880,15 @@ namespace GrasscutterTools.Forms
             var batch = new CommandBatch(commands, session.SendAsync, StillConnected);
             // Modal confirmation can pump a timer tick or a registered shortcut.
             confirming = true;
-            try { if (IsModern && !workbench.ConfirmInventoryChanges(commands)) return false; }
+            int quest;
+            try
+            {
+                var review = await ReviewActions(session, commands);
+                quest = review.Quest;
+                if (!review.Continue || !StillConnected() || IsModern && !workbench.ConfirmInventoryChanges(commands)) return false;
+            }
             finally { confirming = false; }
-            if (!StillConnected() || !BtnInvokeOpenCommand.Enabled) return false;
+            if (!StillConnected() || !BtnInvokeOpenCommand.Enabled || preview != null && CommandText != preview) return false;
 
             if (IsModern) workbench.DockBar.BeginReceipts(commands, session.Endpoint, preview);
             else Receipts.Begin(commands, session.Endpoint, preview);
@@ -881,22 +910,26 @@ namespace GrasscutterTools.Forms
                 }
                 void Received(int i, string command, string msg, bool denied)
                 {
+                    bool noDetails = string.IsNullOrWhiteSpace(msg) || AstaCommands.IsSyntaxHint(msg);
+                    if (noDetails) Receipts.MarkUncertain();
+                    if (!denied && !noDetails && StillConnected() && !AstaCommands.Rejected(msg))
+                        RememberAction(session, command);
                     if (IsModern)
                     {
-                        bool noDetails = string.IsNullOrWhiteSpace(msg);
                         msg = workbench.DockBar.ReplyText(msg);
                         workbench.DockBar.ReportAction(i, commands.Length, command, msg, noDetails: noDetails, denied: denied);
                     }
-                    else Receipts.Rows[i - 1].Update(msg ?? "", false, string.IsNullOrWhiteSpace(msg), denied);
-                    TxtCommandRunLog.AppendText(string.IsNullOrEmpty(msg) ? "OK" : msg.Replace("\n", "\r\n"));
+                    else Receipts.Rows[i - 1].Update(msg ?? "", false, noDetails, denied);
+                    TxtCommandRunLog.AppendText(string.IsNullOrWhiteSpace(msg) ? UiText.Commands.NoDetailsReturnedCheckInGame : msg.Replace("\n", "\r\n"));
                     TxtCommandRunLog.AppendText(Environment.NewLine);
                     TxtCommandRunLog.ScrollToCaret();
                 }
                 var result = await batch.RunAsync(() => workbench?.DockBar.StopRequested == true,
-                    msg => !session.Native && PermissionReply.IsDenied(msg), Sending, Received);
+                    msg => !session.Native && PermissionReply.IsDenied(AstaCommands.WithoutHints(msg)), Sending, Received, AstaCommands.Rejected);
                 int replied = result.Replied;
                 switch (result.Status)
                 {
+                    case BatchStatus.Rejected:
                     case BatchStatus.Stopped:
                         if (IsModern) workbench.DockBar.BatchStopped(replied, commands.Length, false);
                         else Receipts.Interrupted(MergedQueueText, false);
@@ -924,6 +957,15 @@ namespace GrasscutterTools.Forms
                             MessageBox.Show(detail, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                         }
                         break;
+                }
+                if (quest > 0 && result.Status == BatchStatus.Completed && StillConnected())
+                {
+                    // Skip runs on a server virtual thread. Only repeat the read.
+                    foreach (int delay in new[] { 450, 1200 })
+                    {
+                        await Task.Delay(delay);
+                        if (!StillConnected() || PlayerQueries.QuestState(await QueryProgress(session, quest), quest) != 2) break;
+                    }
                 }
                 return result.Status == BatchStatus.Completed;
             }

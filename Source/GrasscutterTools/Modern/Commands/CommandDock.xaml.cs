@@ -163,11 +163,35 @@ namespace GrasscutterTools.Modern
             };
             Close.Click += (_, _) => Show(Panel.None);
             QueueButton.Click += (_, _) => Toggle(Panel.Queue);
+            Recent.PreviewMouseRightButtonDown += (_, e) => e.Handled = true;
+            Workbench.RowMenu(Recent, value =>
+            {
+                if (value is not string line) return null;
+                var menu = new ContextMenu();
+                menu.Items.Add(Workbench.MenuAction(UiText.Play.EditLine, () => EditHistory(line)));
+                menu.Items.Add(Workbench.MenuAction(UiText.Play.CopyCommand, () => CopyLine(line)));
+                menu.Items.Add(Workbench.MenuAction(UiText.Common.AddToQueue, () =>
+                    AppendDrafts(line.Split('|').Where(s => !string.IsNullOrWhiteSpace(s)).ToArray(), form.HistoryOrigin(line))));
+                return menu;
+            });
+            Workbench.RowMenu(Results, value =>
+            {
+                if (value is not ExecutionReceipt row) return null;
+                var menu = new ContextMenu();
+                menu.Items.Add(Workbench.MenuAction(UiText.Play.CopyCommand, () => CopyLine(row.Command)));
+                if (!string.IsNullOrWhiteSpace(row.Reply))
+                {
+                    menu.Items.Add(Workbench.MenuAction(UiText.Play.CopyReply, () => CopyLine(row.Reply)));
+                    menu.Items.Add(Workbench.MenuAction(UiText.Play.CopyBoth, () =>
+                        CopyLine(row.Command + Environment.NewLine + row.Reply)));
+                }
+                return menu;
+            });
             History.Click += (_, _) => Toggle(Panel.History);
             LogButton.Click += (_, _) => Toggle(Panel.Log);
             Recent.SelectionChanged += (_, _) =>
             {
-                if (Recent.SelectedItem is string text) Edit(text);
+                if (Recent.SelectedItem is string text) EditHistory(text);
             };
             Command.TextChanged += (_, _) =>
             {
@@ -405,7 +429,9 @@ namespace GrasscutterTools.Modern
                 row.Update(result, failed, noDetails, denied);
                 if (sending && Results.IsVisible) Results.ScrollIntoView(row);
             }
-            string phase = denied ? PermissionDenied : failed ? UiText.Commands.Unconfirmed
+            string phase = denied ? PermissionDenied : failed || noDetails ? UiText.Commands.Unconfirmed
+                : Servers.AstaCommands.Rejected(result) ? UiText.Play.Rejected
+                : result != null && Servers.AstaCommands.ConfirmedGrant(command, result) ? UiText.Play.Confirmed
                 : result == null ? labels.Sending : labels.Reply;
             if (total > 1) phase += $"  {current}/{total}";
             var text = result == null ? CommandPreview.Friendly(command, labels, syntax) ?? command : result.Replace('\r', ' ').Replace('\n', ' ').Trim();
@@ -688,6 +714,16 @@ namespace GrasscutterTools.Modern
             Edit(combined);
             form.BindPreview(combined, CommandOrigin.Combine(form.CommandQueue.Where(d => d.Included).Select(d => d.Origin)));
             UpdateWarning();
+        }
+
+        private void CopyLine(string text) => Notify(Workbench.CopyTextValue(text) ? UiText.Play.Copied : UiText.Catalog.ClipboardBusy);
+
+        private void EditHistory(string text)
+        {
+            var source = form.HistoryOrigin(text);
+            Edit(text);
+            form.BindPreview(text, source);
+            if (source != null && !source.Matches(form.CurrentSession)) Notify(ChangedConnection);
         }
 
         private void Edit(string text)

@@ -32,7 +32,7 @@ namespace GrasscutterTools.Modern
         private string DefaultHost => family switch
         {
             "OpenShen" => "http://127.0.0.1:22400",
-            "LunaGC" => "http://127.0.0.1:8088",
+            "LunaGC" or "AstaPS" => "http://127.0.0.1:8088",
             _ => "https://127.0.0.1:443"
         };
 
@@ -45,7 +45,7 @@ namespace GrasscutterTools.Modern
         private Inspection report;
         internal PluginGuide(string family, Action back, Action<string> useHost)
         {
-            if (family is not ("Grasscutter" or "LunaGC" or "OpenShen"))
+            if (family is not ("Grasscutter" or "LunaGC" or "OpenShen" or "AstaPS"))
                 throw new ArgumentOutOfRangeException(nameof(family));
             this.family = family;
             InitializeComponent();

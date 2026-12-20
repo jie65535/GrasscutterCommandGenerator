@@ -25,9 +25,7 @@ namespace GrasscutterTools.Modern
             void FollowLink() => Parameters.Children.OfType<Button>()
                 .Single(button => AutomationProperties.GetAutomationId(button) == "FindDomains")
                 .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-            void SelectTab(string kind) => catalogTools.Children.OfType<UniformGrid>()
-                .SelectMany(grid => grid.Children.OfType<Button>()).Single(button => (string)button.Tag == kind)
-                .RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            void SelectTab(string kind) => OpenRaw(kind);
 
             string original = form.CommandText;
             int count = form.CommandQueue.Count;
@@ -65,9 +63,7 @@ namespace GrasscutterTools.Modern
                 "original stage name shows both entry types");
             Filter.Text = "20026";
             Check(Results.Items.OfType<Entry>().Any(e => e.Key == "Scene/20026"), "retain original scene ID");
-            sceneKind = "Scene";
-            catalogVisits.Remove(nameof(PageScene));
-            form.SelectPage(form.Pages[nameof(PageScene)]);
+            OpenWorldMap();
             Filter.Text = "Midsummer Courtyard";
             Check(Results.Items.Count == 0 && sceneKind == "Scene", "never substitute domains for scenes");
             FollowLink();

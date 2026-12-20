@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace GrasscutterTools.Core.Operations
 {
-    internal enum BatchStatus { Completed, Stopped, Denied, Failed }
+    internal enum BatchStatus { Completed, Stopped, Denied, Rejected, Failed }
 
     /// <summary>Executes a snapshot of the reviewed commands through a single sender.</summary>
     /// <remarks>Connection checks and progress callbacks run on the caller's context in command order.</remarks>
@@ -28,7 +28,7 @@ namespace GrasscutterTools.Core.Operations
 
         internal async Task<(BatchStatus Status, int Replied, Exception? Error)> RunAsync(
             Func<bool> stop, Func<string, bool> denied,
-            Action<int, string> sending, Action<int, string, string, bool> received)
+            Action<int, string> sending, Action<int, string, string, bool> received, Func<string, bool>? rejected = null)
         {
             if (Interlocked.Exchange(ref started, 1) != 0)
                 throw new InvalidOperationException("This batch has already been started.");
@@ -54,6 +54,7 @@ namespace GrasscutterTools.Core.Operations
                 bool refused = denied(reply);
                 received(i + 1, command, reply, refused);
                 if (refused) return (BatchStatus.Denied, i + 1, null);
+                if (rejected?.Invoke(reply) == true) return (BatchStatus.Rejected, i + 1, null);
             }
             return (BatchStatus.Completed, commands.Length, null);
         }

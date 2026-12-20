@@ -203,6 +203,15 @@ namespace GrasscutterTools.Modern
             };
             Clear.Click += (_, _) => TogglePieces(false);
             Save.Click += (_, _) => Persist(false);
+            SaveCopy.Content = UiText.Common.SaveAs;
+            SaveCopy.Click += (_, _) => Persist(false, copy: true);
+            ReviewAllPieces.Content = PiecesLabel.Text;
+            ReviewAllPieces.Click += (_, _) =>
+            {
+                if (ReviewAllPieces.IsChecked == true)
+                    lastPieces = Current().Pieces.Concat(omitted.Values).GroupBy(p => p.Slot).Select(g => g.First()).ToList();
+                TogglePieces(ReviewAllPieces.IsChecked == true);
+            };
             Delete.Click += (_, _) => Persist(true);
             if (session != null) SetShenTarget(session, uid, session.Capabilities);
             InitializeCommunity();
@@ -452,13 +461,27 @@ namespace GrasscutterTools.Modern
             if (ready && refreshChoices) RefreshChoices();
         }
 
-        private void Persist(bool delete)
+        internal static string CopyName(string source, IEnumerable<string> names)
+        {
+            var taken = new HashSet<string>(names, StringComparer.OrdinalIgnoreCase);
+            for (int n = 1; ; n++)
+            {
+                var suffix = " · " + UiText.Play.DraftCopy + (n == 1 ? "" : " " + n);
+                var name = source.Substring(0, Math.Min(source.Length, 90 - suffix.Length)) + suffix;
+                if (!taken.Contains(name)) return name;
+            }
+        }
+
+        private void Persist(bool delete, bool copy = false)
         {
             try
             {
                 var item = delete ? (Loadout)Saved.SelectedItem : Current();
-                if (string.IsNullOrWhiteSpace(item.Name)) { PlanName.Focus(); return; }
+                if (!copy && string.IsNullOrWhiteSpace(item.Name)) { PlanName.Focus(); return; }
                 var list = ReadSaved();
+                if (copy)
+                    item.Name = CopyName(string.IsNullOrWhiteSpace(item.Name) ? AvatarName.Text : item.Name,
+                        list.Where(p => p.AvatarId == item.AvatarId).Select(p => p.Name));
                 var existing = list.FirstOrDefault(p => p.AvatarId == item.AvatarId && string.Equals(p.Name, item.Name, StringComparison.OrdinalIgnoreCase));
                 if (existing != null)
                 {
@@ -475,6 +498,12 @@ namespace GrasscutterTools.Modern
                 else
                 {
                     Delete.IsEnabled = true;
+                    if (copy)
+                    {
+                        PlanName.Text = item.Name;
+                        PlanName.Focus();
+                        PlanName.SelectAll();
+                    }
                     Status.Text = "✓  " + item.Name + "   ·   " + UiText.Common.Saved;
                 }
             }

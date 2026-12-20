@@ -24,7 +24,7 @@ namespace GrasscutterTools.Modern
         private readonly PageOpenCommand page;
         private readonly ServerVault vault;
         private readonly Action refresh;
-        private static readonly ServerFamily[] Families = { ServerFamily.Grasscutter, ServerFamily.LunaGC, ServerFamily.OpenShen };
+        private static readonly ServerFamily[] Families = { ServerFamily.Grasscutter, ServerFamily.LunaGC, ServerFamily.OpenShen, ServerFamily.AstaPS };
         private ServerFamily Family => Families[Math.Max(0, ServerType.SelectedIndex)];
         private bool Grpc => Family == ServerFamily.OpenShen;
         private bool console, loading, closed;
@@ -343,6 +343,7 @@ namespace GrasscutterTools.Modern
 
                 bool resume = SavedPlayer;
                 var api = resend || pending == null ? new OpenCommandAPI(profile.Address) : pending;
+                if (resend && pending != null) api.CopyDiscovery(pending);
                 if (pending == null || probe)
                 {
                     try { await api.Ping(cancel); }
@@ -360,7 +361,8 @@ namespace GrasscutterTools.Modern
                     cancel.ThrowIfCancellationRequested();
                     if (probe)
                     {
-                        string details = "OpenCommand " + api.ReportedVersion + "  ·  " +
+                        string details = (api.DetectedFamily is { } detected ? $"{detected} {api.GameVersion}  ·  " : "") +
+                            "OpenCommand " + api.ReportedVersion + "  ·  " +
                         (!console && !SavedPlayer
                             ? UiText.Connection.ReadyChooseSendCodeToContinue
                             : UiText.Connection.PluginAvailable);
@@ -402,6 +404,10 @@ namespace GrasscutterTools.Modern
                 }
                 cancel.ThrowIfCancellationRequested();
                 profile.Secret = api.Token;
+                // A legacy endpoint may not advertise a dialect. Keep the selected
+                // family in that case, including for saved accounts and code resends.
+                if (api.DetectedFamily is { } detectedFamily)
+                    profile.Family = detectedFamily;
                 pending = null;
                 Code.Clear();
                 if (startup && Common.OC?.CanInvoke == true) return;
@@ -476,6 +482,12 @@ namespace GrasscutterTools.Modern
             // Switch only after the handshake. The command dock only receives OpenCommand sessions.
             shen?.Dispose();
             shen = next;
+            if (profile.Family != Family)
+            {
+                loading = true;
+                try { ServerType.SelectedIndex = Array.IndexOf(Families, profile.Family); }
+                finally { loading = false; }
+            }
             Active = selected = profile;
             page.UseModernProfile(profile, api);
             bool stored = startup || SaveProfile(profile);

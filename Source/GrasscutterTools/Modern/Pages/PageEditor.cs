@@ -48,6 +48,7 @@ namespace GrasscutterTools.Modern
             if (page is PageSpawn or PageSetProp) localDraftPage = page;
             resourceList = page.ResourceList;
             page.BuildEditor(this);
+            if (page is PageSpawn spawn) workbench?.SpawnOptions(columns[1], this, spawn);
             int count = columns[1].Children.Count == 0 ? 1 : 2;
             for (int i = 0; i < count; i++)
             {

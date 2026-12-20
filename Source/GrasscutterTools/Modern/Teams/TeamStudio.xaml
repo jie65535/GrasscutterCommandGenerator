@@ -205,6 +205,7 @@
                                          Margin="0,0,6,0" Padding="5,4" Visibility="Collapsed"/>
                                 <TextBlock x:Name="OutcomeHint" VerticalAlignment="Center" FontSize="12" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap"/>
                             </DockPanel>
+                            <WrapPanel x:Name="Combat"/>
                         </StackPanel>
                     </Border>
                 </Grid>
@@ -218,6 +219,7 @@
                     <StackPanel>
                         <TextBlock x:Name="Prompt" FontWeight="SemiBold" TextWrapping="Wrap" FontSize="18" Margin="0,0,0,6"/>
                         <TextBlock x:Name="Description" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}" Margin="0,0,0,8"/>
+                        <WrapPanel x:Name="TestFields" Visibility="Collapsed"/>
                         <TextBox x:Name="TeamName" Padding="8,5" MaxLength="24"/>
                         <TextBlock x:Name="Problem" Foreground="{DynamicResource Subtle}" Margin="0,5,0,2" TextWrapping="Wrap"/>
                         <WrapPanel HorizontalAlignment="Right" Margin="0,4,0,0">

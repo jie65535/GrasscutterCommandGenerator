@@ -76,6 +76,7 @@
             <TextBlock x:Name="ServerHint" DockPanel.Dock="Top" Margin="3,0,3,9"
                        Foreground="{DynamicResource Subtle}" FontSize="{StaticResource UiNoteSize}" TextWrapping="Wrap"
                        Visibility="Collapsed"/>
+            <StackPanel x:Name="TravelBar" DockPanel.Dock="Top" Visibility="Collapsed" Margin="0,0,0,10"/>
             <local:CommandDock DockPanel.Dock="Bottom" x:Name="DockBar"/>
             <Grid>
             <Grid x:Name="PageArea" ClipToBounds="True">

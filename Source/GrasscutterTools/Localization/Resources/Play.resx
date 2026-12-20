@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Heal" xml:space="preserve"><value>恢复队伍</value></data>
+  <data name="Energy" xml:space="preserve"><value>充满能量</value></data>
+  <data name="Orbs" xml:space="preserve"><value>生成能量球</value></data>
+  <data name="Clear" xml:space="preserve"><value>清除场景敌人</value></data>
+  <data name="Test" xml:space="preserve"><value>DPS 测试</value></data>
+  <data name="Start" xml:space="preserve"><value>开始测试</value></data>
+  <data name="Stop" xml:space="preserve"><value>结束场景 DPS 测试</value></data>
+  <data name="Seconds" xml:space="preserve"><value>时长（秒）</value></data>
+  <data name="Targets" xml:space="preserve"><value>目标数</value></data>
+  <data name="DpsInfo" xml:space="preserve"><value>会恢复出战队伍的生命和能量，在当前场景生成测试目标。多人共享场景挑战，结束会影响同场玩家。结果请在游戏内查看。</value></data>
+  <data name="Range" xml:space="preserve"><value>请输入 1–120 秒、1–10 个目标。</value></data>
+  <data name="Friendship" xml:space="preserve"><value>好感度</value></data>
+  <data name="Progress" xml:space="preserve"><value>查询进度</value></data>
+  <data name="QuestList" xml:space="preserve"><value>任务列表</value></data>
+  <data name="Skip" xml:space="preserve"><value>跳过一步</value></data>
+  <data name="Teleport" xml:space="preserve"><value>传送到下一步</value></data>
+  <data name="Unknown" xml:space="preserve"><value>无法识别进度，请核对服务器回复。</value></data>
+  <data name="Missing" xml:space="preserve"><value>未找到任务记录</value></data>
+  <data name="Inactive" xml:space="preserve"><value>未接取</value></data>
+  <data name="Current" xml:space="preserve"><value>读取当前位置</value></data>
+  <data name="Return" xml:space="preserve"><value>返回上个位置</value></data>
+  <data name="InvalidPosition" xml:space="preserve"><value>无法确认场景和坐标。原位置已保留。</value></data>
+  <data name="Areas" xml:space="preserve"><value>查看区域</value></data>
+  <data name="Unlock" xml:space="preserve"><value>解锁此区域传送点</value></data>
+  <data name="Area" xml:space="preserve"><value>区域 ID</value></data>
+  <data name="DryRun" xml:space="preserve"><value>预览清理</value></data>
+  <data name="Total" xml:space="preserve"><value>预计移除 {0} 堆，共 {1} 件。尚未清理。</value></data>
+  <data name="Risk" xml:space="preserve"><value>请核对影响范围，确认继续？</value></data>
+  <data name="Broadcast" xml:space="preserve"><value>全服广播，即使填写了 UID 也可能公开发送。</value></data>
+  <data name="Scene" xml:space="preserve"><value>影响当前场景内的玩家。</value></data>
+  <data name="World" xml:space="preserve"><value>集合当前世界内的玩家。</value></data>
+  <data name="Kick" xml:space="preserve"><value>会断开连接，玩家需重新登录。</value></data>
+  <data name="Shutdown" xml:space="preserve"><value>停服将断开所有玩家。</value></data>
+  <data name="Delete" xml:space="preserve"><value>将删除账号，请核对账号名。</value></data>
+  <data name="Bulk" xml:space="preserve"><value>将修改进度或批量更改玩家数据，可能无法撤销。</value></data>
+  <data name="Rejected" xml:space="preserve"><value>服务器拒绝执行</value></data>
+  <data name="Main" xml:space="preserve"><value>主任务 ID</value></data>
+  <data name="Saved" xml:space="preserve"><value>已记住当前位置，可用「返回」传送回来。需要长期保留时，请点「存为书签」。</value></data>
+  <data name="Private" xml:space="preserve"><value>发送私信</value></data>
+  <data name="Message" xml:space="preserve"><value>消息内容</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>旧格式可能丢失 UID 或预览标记。请使用完整参数并重新核对目标。</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>服务器已确认</value></data>
+  <data name="SingleStep" xml:space="preserve"><value>请单独执行跳步，以便核对任务进度。</value></data>
+  <data name="Ready" xml:space="preserve"><value>恢复战斗状态</value></data>
+  <data name="ReadySpawn" xml:space="preserve"><value>生成前恢复战斗状态</value></data>
+  <data name="Again" xml:space="preserve"><value>再次生成</value></data>
+  <data name="BindKey" xml:space="preserve"><value>设置快捷键</value></data>
+  <data name="CopyPoint" xml:space="preserve"><value>复制坐标</value></data>
+  <data name="CopyCommand" xml:space="preserve"><value>复制命令</value></data>
+  <data name="CopyReply" xml:space="preserve"><value>复制回复</value></data>
+  <data name="CopyBoth" xml:space="preserve"><value>复制命令和回复</value></data>
+  <data name="CopyName" xml:space="preserve"><value>复制名称</value></data>
+  <data name="CopyItem" xml:space="preserve"><value>复制 ID 和名称</value></data>
+  <data name="CopyAvatar" xml:space="preserve"><value>复制角色 ID</value></data>
+  <data name="CopyGrant" xml:space="preserve"><value>复制发放 ID</value></data>
+  <data name="Copied" xml:space="preserve"><value>已复制</value></data>
+  <data name="RecentPlaces" xml:space="preserve"><value>最近传送</value></data>
+  <data name="InvalidPaste" xml:space="preserve"><value>请粘贴 XYZ 和可选的场景 ID。</value></data>
+  <data name="DraftCopy" xml:space="preserve"><value>副本</value></data>
+  <data name="QuestActive" xml:space="preserve"><value>进行中</value></data>
+  <data name="QuestDone" xml:space="preserve"><value>已完成</value></data>
+  <data name="QuestFailed" xml:space="preserve"><value>已失败</value></data>
+  <data name="Drag" xml:space="preserve"><value>拖动排序</value></data>
+  <data name="EditLine" xml:space="preserve"><value>填入命令栏</value></data>
+  <data name="Queries" xml:space="preserve"><value>最近搜索</value></data>
+  <data name="Training" xml:space="preserve"><value>快速培养</value></data>
+  <data name="FullSkills" xml:space="preserve"><value>全天赋 10 级</value></data>
+  <data name="MaxConst" xml:space="preserve"><value>满命</value></data>
+  <data name="MaxFriend" xml:space="preserve"><value>好感度 10 级</value></data>
+</root>

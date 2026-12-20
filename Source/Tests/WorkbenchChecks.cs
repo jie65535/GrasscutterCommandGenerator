@@ -119,6 +119,8 @@ namespace GrasscutterTools.Modern
             Add("editors", RunGachaChecks);
             Sync("editors", RunDropChecks);
             Add("server", RunConnectionChecks);
+            Add("server", RunAstaChecks);
+            Sync("workflow", RunConvenienceChecks);
             Add("server", RunShenChecks);
             Add("server", RunShenTlsChecks);
             Add("server", RunPluginChecks);
@@ -295,7 +297,7 @@ namespace GrasscutterTools.Modern
             var labels = new CommandLabels();
             CheckWorkflow(CommandPreview.Describe("/give 201 x1600 lv1 @10001", labels).Contains("原石 × 1600"), "Item target");
             CheckWorkflow(CommandPreview.Describe("/tp 1 2 3 3", labels).Contains("提瓦特"), "Destination");
-            form.SelectPage(form.Pages[nameof(PageScene)]);
+            OpenWorldMap();
             CheckWorkflow(selectedEntry?.Id == "3", "Default world");
 
             var plan = new Loadout { AvatarId = 1002, WeaponId = 11509 };

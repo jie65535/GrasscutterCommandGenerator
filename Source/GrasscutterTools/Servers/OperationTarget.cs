@@ -32,8 +32,20 @@ namespace GrasscutterTools.Servers
 
         /// <summary>Appends the console UID only when the command contains no explicit target.</summary>
         internal string WithTarget(string command)
+            => Address(command, true);
+
+        internal string Address(string command, bool generated)
         {
             command = command.Trim();
+            string verb = command.Split(' ')[0].TrimStart('/').ToLowerInvariant();
+            if (Family == ServerFamily.AstaPS)
+            {
+                if (generated) command = AstaCommands.Format(command);
+                if (verb is "list" or "players" or "reload" || command == "/player list") return command;
+                if (verb is "say" or "sayto" or "sendmessage" or "mail" or "sendmail" or "announce" or "a")
+                    return command;
+            }
+            if (verb is "account" or "stop" or "shutdown") return command;
             return ConsoleUid.HasValue && !command.Contains("@") ? $"{command} @{ConsoleUid}" : command;
         }
 

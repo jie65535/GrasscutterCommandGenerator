@@ -35,6 +35,7 @@ namespace GrasscutterTools.Modern
                 suspendedFocus = null;
                 SetEditorVisible(false);
                 current = null;
+                TravelBar.Visibility = Visibility.Collapsed;
                 DockBar.Visibility = Connection.Visibility = Visibility.Visible;
                 CatalogView.Visibility = Dashboard.Visibility = Visibility.Collapsed;
                 EditorSlot.Visibility = Visibility.Visible;

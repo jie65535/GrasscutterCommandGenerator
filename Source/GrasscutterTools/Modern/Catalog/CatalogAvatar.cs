@@ -17,7 +17,7 @@ namespace GrasscutterTools.Modern
 {
     internal partial class Workbench
     {
-        private enum AvatarScope { Selected, All, Traveler, Active }
+        private enum AvatarScope { Selected, All, Traveler, Active, Owned }
 
         private readonly DockPanel avatarScopeHeader = new()
         {
@@ -37,7 +37,7 @@ namespace GrasscutterTools.Modern
         // for operations whose recipient is determined by the game.
         private void ShowAvatarScope(AvatarScope scope)
         {
-            bool selected = scope == AvatarScope.Selected;
+            bool selected = scope is AvatarScope.Selected or AvatarScope.Owned;
             catalogIdentity.Visibility = VisibleIf(selected);
             avatarScopeHeader.Visibility = VisibleIf(!selected);
             if (selected)
@@ -199,10 +199,21 @@ namespace GrasscutterTools.Modern
                 UiText.Catalog.Stats
             };
 
+            bool owned = Family == ServerFamily.AstaPS && int.TryParse(selectedEntry?.Id, out _);
+            int avatar = owned ? int.Parse(selectedEntry.Id) : 0;
+            void Modify(string command) => PrepareAction(new GameOperation
+                { Kind = OperationKind.OwnedAvatar, Id = avatar, AvatarCommand = command });
+            if (owned) titles = titles.Append(UiText.Play.Friendship).ToArray();
+
             var reset = UiText.Catalog.Reset;
             string Label(string name) => avatarLabels.GetString(name + ".Text");
             void SetTarget(AvatarScope scope, string action)
             {
+                if (owned && scope == AvatarScope.Active)
+                {
+                    scope = AvatarScope.Owned;
+                    action += " · " + (Forms.FormMain.TargetLabel ?? UiText.Catalog.ServerDefaultTarget);
+                }
                 if (inspector.Scope != scope)
                 {
                     inspector.Scope = scope;
@@ -276,10 +287,15 @@ namespace GrasscutterTools.Modern
                     Label("LnkTalentQ"), Label("LnkTalentAll") }, 2, talent, index => talent = index));
                 extra.Children.Add(AvatarHint(Label("GrpTalentLevel") + "   ·   0 – 16"));
                 var level = AvatarNumber(extra, Label("GrpTalentLevel"), 10, 16);
+                var presets = new UniformGrid { Rows = 1 };
+                foreach (int preset in new[] { 1, 6, 8, 9, 10 })
+                    ToolButton(presets, preset.ToString()).Click += (_, _) => level.Text = preset.ToString();
+                extra.Children.Add(presets);
                 inspector.GenerateAction = target =>
                 {
                     if (!AvatarValue(level, 0, 16, out int n)) return;
-                    target.SetTalent(keys[talent], n);
+                    if (owned) Modify($"talent {keys[talent]} {n}");
+                    else target.SetTalent(keys[talent], n);
                 };
             }
 
@@ -300,7 +316,8 @@ namespace GrasscutterTools.Modern
                 Refresh();
                 inspector.GenerateAction = target =>
                 {
-                    target.SetConstellation(value, everyone);
+                    if (owned && !everyone) Modify(value < 0 ? "constellation reset" : "constellation set " + value);
+                    else target.SetConstellation(value, everyone);
                 };
             }
 
@@ -346,16 +363,63 @@ namespace GrasscutterTools.Modern
                     if (dropdown.SelectedItem is not SetStatsCommand.Stat stat) return;
                     int value = 0;
                     if (action != PageAvatar.StatAction.Unlock && !AvatarValue(input, 0, 100000000, out value)) return;
-                    target.SetStat(stat, value, action);
+                    if (owned)
+                    {
+                        string arg = action == PageAvatar.StatAction.Unlock ? "" : " " + value + (stat.Percent ? "%" : "");
+                        Modify($"stat {action.ToString().ToLowerInvariant()} {stat.ArgName}{arg}");
+                    }
+                    else target.SetStat(stat, value, action);
                 };
             }
 
+            var training = new Button { Content = UiText.Play.Training + " ▾", Margin = new Thickness(0, 4, 0, 0) };
+            training.Click += (_, _) =>
+            {
+                if (selectedEntry == null || selectedEntry.Page != page) return;
+                var menu = new ContextMenu { PlacementTarget = training };
+                string recipient = owned ? GameData.Avatars[avatar] : UiText.Catalog.TargetActiveCharacter;
+                menu.Items.Add(new MenuItem { Header = recipient + " · " +
+                    (Forms.FormMain.TargetLabel ?? UiText.Catalog.ServerDefaultTarget), IsEnabled = false });
+                var selected = selectedEntry;
+                void Option(string title, bool constellation, bool skills, bool friendship)
+                {
+                    var run = QuickInput.Capture(this, () =>
+                    {
+                        if (selectedEntry != selected || !training.IsVisible) return;
+                        var actions = form.CollectGenerated(() =>
+                        {
+                            if (constellation)
+                            {
+                                if (owned) Modify("constellation set 6");
+                                else page.SetConstellation(6, false);
+                            }
+                            if (skills)
+                            {
+                                if (owned) Modify("talent all 10");
+                                else page.SetTalent("all", 10);
+                            }
+                            if (friendship)
+                            {
+                                if (owned) Modify("friendship set 10");
+                                else page.SetCommand("/setfetterlevel", "10");
+                            }
+                        });
+                        if (actions.Length > 0) form.FillLoadout(string.Join(" | ", actions), form.CollectedOrigin);
+                    });
+                    menu.Items.Add(MenuAction(title, run));
+                }
+                Option(UiText.Play.FullSkills, false, true, false);
+                Option(UiText.Play.MaxConst, true, false, false);
+                Option(UiText.Play.MaxFriend, false, false, true);
+                Option(UiText.Play.MaxConst + " + " + UiText.Play.FullSkills, true, true, false);
+                menu.IsOpen = true;
+            };
             void Switch(int mode)
             {
                 Generate.IsEnabled = true;
                 inspector.GenerateAction = null;
                 grant.Visibility = VisibleIf(mode < 2);
-                outfit.Visibility = VisibleIf(mode == 0);
+                training.Visibility = outfit.Visibility = VisibleIf(mode == 0);
                 extra.Children.Clear();
                 switch (mode)
                 {
@@ -367,12 +431,21 @@ namespace GrasscutterTools.Modern
                     case 3: Talent(); break;
                     case 4: Constellation(); break;
                     case 5: Stats(); break;
+                    case 6:
+                        SetTarget(AvatarScope.Active, UiText.Play.Friendship);
+                        var level = AvatarNumber(extra, UiText.Play.Friendship, 10, 10);
+                        inspector.GenerateAction = _ =>
+                        {
+                            if (AvatarValue(level, 1, 10, out int n)) Modify("friendship set " + n);
+                        };
+                        break;
                 }
             }
 
             inspector.Children.Add(AvatarChoices(titles, 3, 0, Switch));
             inspector.Children.Add(grant);
             inspector.Children.Add(extra);
+            inspector.Children.Add(training);
             Switch(0);
         }
     }

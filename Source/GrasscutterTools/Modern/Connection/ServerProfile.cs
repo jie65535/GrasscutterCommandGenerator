@@ -13,7 +13,7 @@ using Newtonsoft.Json;
 
 namespace GrasscutterTools.Modern
 {
-    internal enum ServerFamily { Grasscutter = 0, LunaGC = 1, OpenShen = 3 }
+    internal enum ServerFamily { Grasscutter = 0, LunaGC = 1, OpenShen = 3, AstaPS = 4 }
 
     internal sealed class ServerProfile
     {
@@ -25,7 +25,7 @@ namespace GrasscutterTools.Modern
         public string Region { get; set; }
         public string Certificate { get; set; }
 
-        [JsonIgnore] internal bool UsesOpenCommand => Family is ServerFamily.Grasscutter or ServerFamily.LunaGC;
+        [JsonIgnore] internal bool UsesOpenCommand => Family is ServerFamily.Grasscutter or ServerFamily.LunaGC or ServerFamily.AstaPS;
         [JsonIgnore] internal string Label => Family == ServerFamily.OpenShen ? "Open-Shen" : Family.ToString();
         public override string ToString() => Label + "  ·  " + Address + (Uid > 0 ? "  ·  " + Uid : "");
         internal bool SameAccount(ServerProfile other) =>
@@ -58,7 +58,7 @@ namespace GrasscutterTools.Modern
 
         internal static string DefaultAddress(ServerFamily family) =>
             family == ServerFamily.OpenShen ? "http://127.0.0.1:22400" :
-            family == ServerFamily.LunaGC ? "http://127.0.0.1:8088" :
+            family is ServerFamily.LunaGC or ServerFamily.AstaPS ? "http://127.0.0.1:8088" :
             "http://127.0.0.1:443";
     }
 

@@ -225,11 +225,6 @@ namespace GrasscutterTools.Pages
         public override string Text => UiText.Teams.Title;
     }
 
-    internal sealed class PageLandmarks : BasePage
-    {
-        public override string Text => Workbench.LandmarkTitle;
-    }
-
     internal partial class PageSceneTag
     {
         internal override void BuildEditor(PageEditor ui)

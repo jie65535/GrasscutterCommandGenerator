@@ -8,7 +8,6 @@ using System.Linq;
 using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
-using System.Windows.Controls.Primitives;
 using System.Windows.Input;
 using GrasscutterTools.Utils;
 using Newtonsoft.Json;
@@ -41,200 +40,86 @@ namespace GrasscutterTools.Modern
 
         private readonly string travelFile = Common.GetAppDataFile("TravelBookmarks.json");
         private List<TravelPoint> travelPoints;
-        private TravelPoint loadedDestination;
         private string travelSource;
-        private string travelName = "";
 
-        private Action AddTravelBookmarks(Entry scene, Func<string[]> readCoordinates)
+        private bool ConfirmBookmark(string question, TravelPoint point) =>
+            F.MessageBox.Show(form, question + "\n\n" + point, UiText.Travel.Bookmarks, F.MessageBoxButtons.YesNo,
+                F.MessageBoxIcon.Question, F.MessageBoxDefaultButton.Button2) == F.DialogResult.Yes;
+
+        private bool SaveBookmark(string name, GameOperation trip)
         {
-            Action refreshPreview = null;
-            string title = UiText.Travel.Bookmarks;
-            var toggle = new Button { Margin = new Thickness(2,0,2,0), Padding = new Thickness(3,6,3,6) };
-            toggle.Background = System.Windows.Media.Brushes.Transparent;
-            toggle.SetResourceReference(ForegroundProperty, "Accent");
-            var landmarks = new Button { Content = LandmarkTitle, Margin = toggle.Margin, Padding = toggle.Padding };
-            landmarks.Background = System.Windows.Media.Brushes.Transparent;
-            landmarks.SetResourceReference(ForegroundProperty, "Accent");
-            landmarks.Click += (_, _) => BrowseLandmarks();
-            var panel = new StackPanel { Visibility = Visibility.Collapsed, Margin = new Thickness(0,0,0,10) };
-            Parameters.Children.Add(new UniformGrid { Rows = 1, Margin = new Thickness(-2,4,-2,6), Children = { landmarks, toggle } });
-            Parameters.Children.Add(panel);
-            void Caption()
+            if (trip == null || !ReadTravelPoints()) return false;
+            var point = new TravelPoint
             {
-                var count = travelPoints?.Count > 0 ? "  ·  " + travelPoints.Count : "";
-                toggle.Content = title + count + (panel.Visibility == Visibility.Visible ? "    ▴" : "    ▾");
-            }
-            Caption();
-            toggle.Click += (_, _) =>
-            {
-                if (panel.Visibility != Visibility.Visible)
-                {
-                    if (!ReadTravelPoints()) return;
-                    if (panel.Children.Count == 0) BuildPanel();
-                    panel.Visibility = Visibility.Visible;
-                    panel.BringIntoView();
-                }
-                else panel.Visibility = Visibility.Collapsed;
-                Caption();
+                Name = name.Trim(), SceneId = trip.Map?.ToString(), IncludeSceneId = trip.Map.HasValue,
+                Coordinates = trip.Coordinates.ToArray()
             };
-            return () => refreshPreview?.Invoke();
-
-            void BuildPanel()
-            {
-                var bar = new DockPanel();
-                var save = new Button
-                {
-                    Content = UiText.Common.Save,
-                    Margin = new Thickness(6,0,0,0), Padding = new Thickness(9,5,9,5)
-                };
-                DockPanel.SetDock(save, Dock.Right);
-                save.SetResourceReference(BackgroundProperty, "Selection");
-                bar.Children.Add(save);
-                var name = new TextBox { Text = travelName, MaxLength = 64, MinHeight = 31 };
-                var hint = UiText.Travel.BookmarkName;
-                TextField.SetClearable(name, true);
-                TextField.SetHint(name, hint);
-                AutomationProperties.SetName(name, hint);
-                name.TextChanged += (_, _) => travelName = name.Text;
-                bar.Children.Add(name);
-                panel.Children.Add(bar);
-
-                var preview = new TextBlock { FontSize = 12, Margin = new Thickness(0,6,0,6), TextWrapping = TextWrapping.Wrap };
-                preview.SetResourceReference(TextBlock.ForegroundProperty, "Subtle");
-                panel.Children.Add(preview);
-                void Preview()
-                {
-                    string mode = position.Count(x => x.TrimStart().StartsWith("~", StringComparison.Ordinal)) switch
-                    {
-                        0 => UiText.Travel.FixedLocation,
-                        3 => UiText.Travel.MoveFromHere,
-                        _ => UiText.Travel.MixedAxes
-                    };
-                    preview.Text = mode + "  ·  " + (scene == null || !includeSceneId
-                        ? UiText.Travel.TeleportOnCurrentMap
-                        : scene.Name + "  #" + scene.Id);
-                }
-                refreshPreview = Preview;
-                Preview();
-
-                var list = new ListBox { BorderThickness = new Thickness(0), MaxHeight = 155, FontSize = 12 };
-                list.SetResourceReference(BackgroundProperty, "Paper");
-                list.SetResourceReference(ForegroundProperty, "Ink");
-                list.SetResourceReference(ItemsControl.ItemTemplateProperty, "EditorItem");
-                ScrollViewer.SetHorizontalScrollBarVisibility(list, ScrollBarVisibility.Disabled);
-                VirtualizingPanel.SetVirtualizationMode(list, VirtualizationMode.Recycling);
-                VirtualizingPanel.SetScrollUnit(list, ScrollUnit.Pixel);
-                panel.Children.Add(list);
-                var actions = new UniformGrid { Rows = 1, Margin = new Thickness(-2,5,-2,0) };
-                var load = new Button { Margin = new Thickness(2,0,2,0), Content = UiText.Travel.Load };
-                var remove = new Button { Margin = new Thickness(2,0,2,0), Content = UiText.Common.Delete };
-                load.SetResourceReference(BackgroundProperty, "Selection");
-                remove.SetResourceReference(BackgroundProperty, "Paper");
-                actions.Children.Add(load);
-                actions.Children.Add(remove);
-                panel.Children.Add(actions);
-                Button export = null;
-                export = AddTravelExchange(panel, Refresh);
-
-                void Refresh()
-                {
-                    list.ItemsSource = travelPoints;
-                    export.IsEnabled = travelPoints.Count > 0;
-                    list.Visibility = actions.Visibility = VisibleIf(travelPoints.Count != 0);
-                    if (travelPoints.Count != 0)
-                    {
-                        list.SelectedIndex = 0;
-                        list.ScrollIntoView(list.SelectedItem);
-                    }
-                    Caption();
-                }
-                Refresh();
-                bool Confirm(string question, TravelPoint point) =>
-                    F.MessageBox.Show(form, question + "\n\n" + point, title, F.MessageBoxButtons.YesNo,
-                        F.MessageBoxIcon.Question, F.MessageBoxDefaultButton.Button2) == F.DialogResult.Yes;
-
-                void Save()
-                {
-                    if (string.IsNullOrWhiteSpace(name.Text))
-                    {
-                        name.Focus();
-                        Notify(hint);
-                        return;
-                    }
-                    var coordinates = readCoordinates();
-                    if (coordinates == null) return;
-                    var point = new TravelPoint
-                    {
-                        Name = name.Text.Trim(), SceneId = scene?.Id, IncludeSceneId = scene != null && includeSceneId,
-                        Coordinates = coordinates
-                    };
-                    var old = travelPoints.FirstOrDefault(p => string.Equals(p.Name, point.Name, StringComparison.OrdinalIgnoreCase));
-                    if (old != null && !Confirm(UiText.Travel.ReplaceThisBookmark, old)) return;
-                    var next = new List<TravelPoint>(travelPoints);
-                    next.Remove(old);
-                    next.Insert(0, point);
-                    if (!WriteTravelPoints(next)) return;
-                    name.Clear();
-                    Refresh();
-                }
-                save.Click += (_, _) => Save();
-                name.PreviewKeyDown += (_, e) =>
-                {
-                    if (e.Key != Key.Enter) return;
-                    e.Handled = true;
-                    Save();
-                };
-                remove.Click += (_, _) =>
-                {
-                    if (list.SelectedItem is not TravelPoint point || !Confirm(UiText.Travel.DeleteThisBookmark, point)) return;
-                    var next = new List<TravelPoint>(travelPoints);
-                    next.Remove(point);
-                    if (WriteTravelPoints(next)) Refresh();
-                };
-                void Load()
-                {
-                    if (list.SelectedItem is TravelPoint point) RestoreTravelPoint(point);
-                }
-                load.Click += (_, _) => Load();
-                list.PreviewKeyDown += (_, e) =>
-                {
-                    if (e.Key != Key.Enter) return;
-                    e.Handled = true;
-                    Load();
-                };
-            }
+            if (!point.Valid || point.Name.Length > 64 || point.Name.Any(char.IsControl)) return false;
+            var old = travelPoints.FirstOrDefault(p => string.Equals(p.Name, point.Name, StringComparison.OrdinalIgnoreCase));
+            if (old != null && !ConfirmBookmark(UiText.Travel.ReplaceThisBookmark, old)) return false;
+            var next = new List<TravelPoint>(travelPoints);
+            next.Remove(old);
+            next.Insert(0, point);
+            if (!WriteTravelPoints(next)) return false;
+            Notify(UiText.Common.Saved + " · " + point.Name);
+            if (travelSection == TravelSection.Bookmarks) landmarkPage?.RefreshList();
+            return true;
         }
 
-        private void RestoreTravelPoint(TravelPoint point) => ApplyTravelPoint(point, false);
-
-        private void ApplyTravelPoint(TravelPoint point, bool landmark)
+        private void RemoveBookmark(TravelPoint point)
         {
-            // Restore UI only. Never write the command dock or invoke the server.
-            var scene = point.SceneId == null ? null : entries.FirstOrDefault(e => e.Kind == "Scene" && e.Id == point.SceneId);
-            if (point.SceneId != null && scene == null)
+            if (point == null || !travelPoints.Contains(point) || !ConfirmBookmark(UiText.Travel.DeleteThisBookmark, point)) return;
+            var next = new List<TravelPoint>(travelPoints);
+            next.Remove(point);
+            if (WriteTravelPoints(next)) landmarkPage?.RefreshList();
+        }
+
+        private StackPanel TravelActions(Func<GameOperation> read, Func<string> title, Action remove = null)
+        {
+            var panel = new StackPanel();
+            var bar = new WrapPanel();
+            panel.Children.Add(bar);
+            var copy = TripCopy(read);
+            bar.Children.Add(copy);
+            var save = ToolButton(bar, UiText.Travel.BookmarkHere);
+            foreach (var button in bar.Children.OfType<Button>())
             {
-                Notify(UiText.Travel.SceneUnavailable + " #" + point.SceneId);
-                return;
+                button.SetResourceReference(BackgroundProperty, "Paper");
+                button.MinHeight = 31;
+                button.Padding = new Thickness(10,4,10,4);
             }
-            point.Coordinates.CopyTo(position, 0);
-            includeSceneId = point.IncludeSceneId;
-            coordinateMode = true;
-            editingCoordinates = landmark || !includeSceneId;
-            loadedDestination = includeSceneId ? point : null;
-            if (scene == null || scene == selectedEntry) ShowSelection();
-            else
+            if (remove != null) ToolButton(bar, UiText.Common.Delete).Click += (_, _) => remove();
+            var input = new DockPanel { Visibility = Visibility.Collapsed };
+            var name = new TextBox { MaxLength = 64, Margin = new Thickness(0,4,4,3) };
+            TextField.SetHint(name, UiText.Travel.BookmarkName);
+            AutomationProperties.SetName(name, UiText.Travel.BookmarkName);
+            var confirm = ToolButton(input, UiText.Common.Save);
+            DockPanel.SetDock(confirm, Dock.Right);
+            input.Children.Add(name);
+            panel.Children.Add(input);
+            save.Click += (_, _) =>
             {
-                sceneKind = "Scene";
-                catalogTools.Children.Clear();
-                AddSceneTabs(catalogTools);
-                scope = 0;
-                subgroup = null;
-                restoringCatalog = true;
-                try { Filter.Clear(); }
-                finally { restoringCatalog = false; }
-                FilterResults(scene);
+                if (input.IsVisible) { input.Visibility = Visibility.Collapsed; return; }
+                if (read() == null) return;
+                string proposed = title() ?? "";
+                name.Text = proposed.Substring(0, Math.Min(proposed.Length, name.MaxLength));
+                input.Visibility = Visibility.Visible;
+                name.Focus();
+                name.SelectAll();
+                name.BringIntoView();
+            };
+            void Save()
+            {
+                if (string.IsNullOrWhiteSpace(name.Text)) { name.Focus(); Notify(UiText.Travel.BookmarkName); return; }
+                if (SaveBookmark(name.Text, read())) input.Visibility = Visibility.Collapsed;
             }
-            Notify((landmark ? LandmarkTitle : UiText.Travel.BookmarkLoaded) + " · " + point.Name);
+            name.PreviewKeyDown += (_, e) =>
+            {
+                if (e.Key == Key.Enter) { e.Handled = true; if (!e.IsRepeat) Save(); }
+                if (e.Key == Key.Escape) { e.Handled = true; input.Visibility = Visibility.Collapsed; }
+            };
+            confirm.Click += (_, _) => Save();
+            return panel;
         }
 
         private bool ReadTravelPoints()

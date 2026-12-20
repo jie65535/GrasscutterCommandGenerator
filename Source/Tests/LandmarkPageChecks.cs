@@ -20,10 +20,10 @@ namespace GrasscutterTools.Modern
             {
                 if (!value) throw new InvalidOperationException("Landmark page: " + name);
             }
-            var previous = position.ToArray();
+            BrowseLandmarks("");
             string command = form.CommandText;
             int queue = form.CommandQueue.Count;
-            var link = form.Pages[nameof(PageLandmarks)];
+            var link = form.Pages[nameof(PageScene)];
             Check(Group(link) == 1 && links.ContainsKey(link), "navigation entry in world section");
             links[link].RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             Check(current == link && EditorSlot.Content == landmarkPage, "embedded page");
@@ -46,12 +46,13 @@ namespace GrasscutterTools.Modern
                 Check(list.ItemContainerGenerator.ContainerFromItem(list.SelectedItem) != null &&
                     Enumerable.Range(0, all.Length).Count(i => list.ItemContainerGenerator.ContainerFromIndex(i) != null) < 100,
                     "virtualized results at restored selection");
+                var kinds = Find<ComboBox>("Kind");
                 foreach (var kind in LandmarkKinds)
                 {
-                    Click("Kind" + kind);
+                    kinds.SelectedIndex = Array.IndexOf(LandmarkKinds, kind) + 1;
                     Check(list.Items.Count > 0 && list.Items.Cast<Landmark>().SequenceEqual(all.Where(p => p.Kind == kind)), kind);
                 }
-                Click("Kind");
+                kinds.SelectedIndex = 0;
                 search.Text = "springvale 清泉镇";
                 Check(list.Items.Count > 0 && list.Items.Count < all.Length, "multiple tokens in different languages");
                 search.Clear();
@@ -66,7 +67,7 @@ namespace GrasscutterTools.Modern
                 Check(list.SelectedItem == sample && Find<TextBlock>("Name").Text == sample.Name &&
                     "XYZ".Select(axis => Find<TextBlock>(axis.ToString()).Text).SequenceEqual(sample.Point.Coordinates),
                     "selection and coordinate precision");
-                Click("Kindwaypoint");
+                kinds.SelectedIndex = Array.IndexOf(LandmarkKinds, "waypoint") + 1;
                 search.Text = "no-such-landmark-78fc";
                 Check(list.Items.Count == 0 && !Find<Button>("Edit").IsEnabled && !Find<Button>("Go").IsEnabled &&
                     !Find<Button>("Queue").IsEnabled && Find<Button>("Reset").IsVisible,
@@ -106,7 +107,7 @@ namespace GrasscutterTools.Modern
                         "coordinates stay visible while details scroll");
                 }
                 finally { preview.MaxHeight = previousMaximum; }
-                Check(previous.SequenceEqual(position), "browsing does not affect scene coordinates");
+                Check(landmarkPage.Editor == null, "browsing does not start editing");
                 Search();
                 Filter.Text = "观景点";
                 OpenSelectedPage(selectedEntry);
@@ -166,11 +167,14 @@ namespace GrasscutterTools.Modern
                     DoubleClick(row, MouseButton.Left);
                 }).SequenceEqual(draft), "only a complete left double-click on the selected row teleports once");
                 Click("Edit");
-                Check(current is PageScene && editingCoordinates && position.SequenceEqual(choice.Point.Coordinates)
-                    && loadedDestination == choice.Point, "adjust in scene");
+                Check(current == link && EditorSlot.Content == landmarkPage &&
+                    landmarkPage.Editor.Read().Coordinates.SequenceEqual(choice.Point.Coordinates), "adjust in place");
+                Check(form.CollectGenerated(() => Click("Go")).SequenceEqual(draft), "edit keeps the same target");
+                Click("Edit");
+                Check(landmarkPage.Editor == null && list.SelectedItem == choice && list.Items.Count < all.Length, "return to selection");
+                form.SelectPage(form.Home);
                 Check(form.CollectGenerated(() => Click("Go")).Length == 0, "hidden landmark page cannot teleport");
-                GoBack();
-                Check(current == link && list.SelectedItem == choice && list.Items.Count < all.Length, "return to selection");
+                form.SelectPage(link);
                 Check(form.CommandText == command && form.CommandQueue.Count == queue, "no implicit command");
             }
             finally { form.Size = size; }

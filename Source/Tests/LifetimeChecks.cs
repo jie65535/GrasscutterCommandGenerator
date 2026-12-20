@@ -25,7 +25,7 @@ namespace GrasscutterTools.Forms
             var previous = new List<WeakReference>();
             using var process = Process.GetCurrentProcess();
             var pages = new[] { nameof(PageGiveItem), nameof(PageGiveWeapon), nameof(PageSetProp),
-                nameof(PageScene), nameof(PageLandmarks), nameof(PageOpenCommand), nameof(PageSettings), nameof(PageHome) };
+                nameof(PageScene), nameof(PageOpenCommand), nameof(PageSettings), nameof(PageHome) };
             var elapsed = new List<long>();
             for (int i = 0; i < rounds; i++)
             {

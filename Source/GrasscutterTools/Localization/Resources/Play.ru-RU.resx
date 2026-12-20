@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
+  <data name="Heal" xml:space="preserve"><value>Лечить отряд</value></data>
+  <data name="Energy" xml:space="preserve"><value>Пополнить энергию</value></data>
+  <data name="Orbs" xml:space="preserve"><value>Создать сферы энергии</value></data>
+  <data name="Clear" xml:space="preserve"><value>Убрать врагов на сцене</value></data>
+  <data name="Test" xml:space="preserve"><value>Тест DPS</value></data>
+  <data name="Start" xml:space="preserve"><value>Начать тест</value></data>
+  <data name="Stop" xml:space="preserve"><value>Завершить тест DPS на сцене</value></data>
+  <data name="Seconds" xml:space="preserve"><value>Время (с)</value></data>
+  <data name="Targets" xml:space="preserve"><value>Цели</value></data>
+  <data name="DpsInfo" xml:space="preserve"><value>Отряд получит здоровье и энергию, на сцене появятся цели. Испытание общее для всех на сцене. Итоги смотрите в игре.</value></data>
+  <data name="Range" xml:space="preserve"><value>Укажите 1–120 секунд и 1–10 целей.</value></data>
+  <data name="Friendship" xml:space="preserve"><value>Дружба</value></data>
+  <data name="Progress" xml:space="preserve"><value>Прогресс</value></data>
+  <data name="QuestList" xml:space="preserve"><value>Список заданий</value></data>
+  <data name="Skip" xml:space="preserve"><value>Пропустить шаг</value></data>
+  <data name="Teleport" xml:space="preserve"><value>Перейти к следующему шагу</value></data>
+  <data name="Unknown" xml:space="preserve"><value>Проверьте статус в ответе сервера.</value></data>
+  <data name="Missing" xml:space="preserve"><value>Запись о задании не найдена</value></data>
+  <data name="Inactive" xml:space="preserve"><value>Не начато</value></data>
+  <data name="Current" xml:space="preserve"><value>Узнать координаты</value></data>
+  <data name="Return" xml:space="preserve"><value>Вернуться назад</value></data>
+  <data name="InvalidPosition" xml:space="preserve"><value>Не удалось определить сцену и координаты. Старая точка сохранена.</value></data>
+  <data name="Areas" xml:space="preserve"><value>Список областей</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Открыть точки области</value></data>
+  <data name="Area" xml:space="preserve"><value>ID области</value></data>
+  <data name="DryRun" xml:space="preserve"><value>Предпросмотр очистки</value></data>
+  <data name="Total" xml:space="preserve"><value>К удалению {0} стопок, всего {1} предметов. Изменений нет.</value></data>
+  <data name="Risk" xml:space="preserve"><value>Проверьте, кого затронет действие. Продолжить?</value></data>
+  <data name="Broadcast" xml:space="preserve"><value>Рассылка на весь сервер. Даже сообщение с UID может быть публичным.</value></data>
+  <data name="Scene" xml:space="preserve"><value>Затрагивает игроков на сцене.</value></data>
+  <data name="World" xml:space="preserve"><value>Собирает игроков текущего мира.</value></data>
+  <data name="Kick" xml:space="preserve"><value>Игрок будет отключён, потребуется повторный вход.</value></data>
+  <data name="Shutdown" xml:space="preserve"><value>Остановка сервера отключит всех игроков.</value></data>
+  <data name="Delete" xml:space="preserve"><value>Удаление аккаунта. Проверьте имя.</value></data>
+  <data name="Bulk" xml:space="preserve"><value>Изменение прогресса или массовая правка данных может быть необратимой.</value></data>
+  <data name="Rejected" xml:space="preserve"><value>Сервер отклонил команду</value></data>
+  <data name="Main" xml:space="preserve"><value>ID основного задания</value></data>
+  <data name="Saved" xml:space="preserve"><value>Позиция запомнена до выхода. Для постоянного хранения сохраните закладку.</value></data>
+  <data name="Private" xml:space="preserve"><value>Личное сообщение</value></data>
+  <data name="Message" xml:space="preserve"><value>Текст сообщения</value></data>
+  <data name="Unsafe" xml:space="preserve"><value>Старые фильтры могут убрать UID или флаг просмотра. Укажите полные параметры и проверьте цель.</value></data>
+  <data name="Confirmed" xml:space="preserve"><value>Подтверждено сервером</value></data>
+  <data name="SingleStep" xml:space="preserve"><value>Запускайте пропуск шага отдельно для проверки прогресса.</value></data>
+  <data name="Ready" xml:space="preserve"><value>Восстановить отряд</value></data>
+  <data name="ReadySpawn" xml:space="preserve"><value>Восстановить отряд перед созданием</value></data>
+  <data name="Again" xml:space="preserve"><value>Создать ещё раз</value></data>
+  <data name="BindKey" xml:space="preserve"><value>Назначить клавишу</value></data>
+  <data name="CopyPoint" xml:space="preserve"><value>Копировать координаты</value></data>
+  <data name="CopyCommand" xml:space="preserve"><value>Копировать команду</value></data>
+  <data name="CopyReply" xml:space="preserve"><value>Копировать ответ</value></data>
+  <data name="CopyBoth" xml:space="preserve"><value>Копировать команду и ответ</value></data>
+  <data name="CopyName" xml:space="preserve"><value>Копировать название</value></data>
+  <data name="CopyItem" xml:space="preserve"><value>Копировать ID и название</value></data>
+  <data name="CopyAvatar" xml:space="preserve"><value>Копировать ID персонажа</value></data>
+  <data name="CopyGrant" xml:space="preserve"><value>Копировать ID выдачи</value></data>
+  <data name="Copied" xml:space="preserve"><value>Скопировано</value></data>
+  <data name="RecentPlaces" xml:space="preserve"><value>Недавние места</value></data>
+  <data name="InvalidPaste" xml:space="preserve"><value>Вставьте XYZ и при необходимости ID сцены.</value></data>
+  <data name="DraftCopy" xml:space="preserve"><value>Копия</value></data>
+  <data name="QuestActive" xml:space="preserve"><value>В процессе</value></data>
+  <data name="QuestDone" xml:space="preserve"><value>Выполнено</value></data>
+  <data name="QuestFailed" xml:space="preserve"><value>Не удалось</value></data>
+  <data name="Drag" xml:space="preserve"><value>Перетащите для сортировки</value></data>
+  <data name="EditLine" xml:space="preserve"><value>Вставить в строку команд</value></data>
+  <data name="Queries" xml:space="preserve"><value>Недавние запросы</value></data>
+  <data name="Training" xml:space="preserve"><value>Быстрое развитие</value></data>
+  <data name="FullSkills" xml:space="preserve"><value>Все таланты ур. 10</value></data>
+  <data name="MaxConst" xml:space="preserve"><value>C6</value></data>
+  <data name="MaxFriend" xml:space="preserve"><value>Дружба ур. 10</value></data>
+</root>

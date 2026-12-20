@@ -9,6 +9,19 @@ using GrasscutterTools.OpenCommand;
 using GrasscutterTools.Properties;
 using GrasscutterTools.Utils;
 
+namespace GrasscutterTools.Properties
+{
+    internal sealed partial class Settings
+    {
+        [System.Configuration.UserScopedSetting, System.Configuration.DefaultSettingValue("0")]
+        public int LastHttpFamily
+        {
+            get => (int)this[nameof(LastHttpFamily)];
+            set => this[nameof(LastHttpFamily)] = value;
+        }
+    }
+}
+
 namespace GrasscutterTools.Pages
 {
     internal partial class PageOpenCommand
@@ -70,7 +83,7 @@ namespace GrasscutterTools.Pages
             bool connected = api?.CanInvoke == true;
             return new ServerProfile
             {
-                Family = ServerFamily.Grasscutter, Address = api?.Host ?? TxtHost.Text,
+                Family = api?.Dialect ?? ServerFamily.Grasscutter, Address = api?.Host ?? TxtHost.Text,
                 Uid = connected ? api.PlayerUid : (uint)NUDRemotePlayerId.Value,
                 Console = connected && api.PlayerUid == 0, Secret = api?.Token
             };
@@ -86,6 +99,7 @@ namespace GrasscutterTools.Pages
             if (api != null)
             {
                 api.RestorePlayerIdentity(profile.Console ? 0 : profile.Uid);
+                api.SelectedFamily = profile.Family;
                 TxtHost.Text = api.Host;
                 if (profile.Uid <= NUDRemotePlayerId.Maximum) NUDRemotePlayerId.Value = profile.Uid;
             }

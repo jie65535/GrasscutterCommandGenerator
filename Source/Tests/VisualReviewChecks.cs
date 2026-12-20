@@ -26,7 +26,7 @@ namespace GrasscutterTools.Forms
             Directory.CreateDirectory(path);
             using var results = new StreamWriter(Path.Combine(path, "review.tsv"));
             results.WriteLine("Language\tWidth\tHeight\tPage\tMilliseconds");
-            foreach (int language in (mode == "all" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
+            foreach (int language in (mode is "all" or "travel" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
             {
                 ChangeLanguage(language);
                 workbench.ApplyTestTheme(language % 2 == 0 ? "Light" : "Dark");
@@ -36,23 +36,35 @@ namespace GrasscutterTools.Forms
                     Size = new System.Drawing.Size(width * DeviceDpi / 96, height * DeviceDpi / 96);
                     foreach (var page in Pages.Values.ToArray())
                     {
+                        if (mode == "travel" && page is not PageScene) continue;
                         var clock = Stopwatch.StartNew();
                         SelectPage(page);
-                        await Dispatcher.Yield(DispatcherPriority.ContextIdle);
-                        workbench.UpdateLayout();
-                        clock.Stop();
-                        int w = (int)Math.Ceiling(workbench.ActualWidth);
-                        int h = (int)Math.Ceiling(workbench.ActualHeight);
-                        string name = page.GetType().Name;
-                        if (w <= 0 || h <= 0 || currentPage != page) throw new InvalidOperationException(name);
-                        var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
-                        bitmap.Render(workbench);
-                        var encoder = new PngBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                        string culture = CultureInfo.CurrentUICulture.Name;
-                        using (var file = File.Create(Path.Combine(path, $"{culture}-{width}-{name}.png")))
-                            encoder.Save(file);
-                        results.WriteLine($"{culture}\t{w}\t{h}\t{name}\t{clock.ElapsedMilliseconds}");
+                        async Task Capture(string name)
+                        {
+                            await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                            workbench.UpdateLayout();
+                            clock.Stop();
+                            int w = (int)Math.Ceiling(workbench.ActualWidth);
+                            int h = (int)Math.Ceiling(workbench.ActualHeight);
+                            if (w <= 0 || h <= 0 || currentPage != page) throw new InvalidOperationException(name);
+                            var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
+                            bitmap.Render(workbench);
+                            var encoder = new PngBitmapEncoder();
+                            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                            string culture = CultureInfo.CurrentUICulture.Name;
+                            using (var file = File.Create(Path.Combine(path, $"{culture}-{width}-{name}.png")))
+                                encoder.Save(file);
+                            results.WriteLine($"{culture}\t{w}\t{h}\t{name}\t{clock.ElapsedMilliseconds}");
+                        }
+                        await Capture(page.GetType().Name);
+                        if (mode == "travel")
+                        {
+                            workbench.ReviewTravel("edit");
+                            await Capture("TravelEdit");
+                            workbench.ReviewTravel("raw");
+                            await Capture("TravelRaw");
+                            workbench.ReviewTravel("reset");
+                        }
                     }
                 }
             }
@@ -65,5 +77,14 @@ namespace GrasscutterTools.Modern
     internal partial class Workbench
     {
         internal void ApplyTestTheme(string theme) => SetTheme(theme);
+
+        internal void ReviewTravel(string state)
+        {
+            if (state == "edit")
+                ((System.Windows.Controls.Button)landmarkPage.FindName("LandmarkEdit"))
+                    .RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            else if (state == "raw") OpenWorldMap();
+            else BrowseLandmarks("");
+        }
     }
 }

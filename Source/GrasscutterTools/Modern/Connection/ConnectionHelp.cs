@@ -21,7 +21,7 @@ namespace GrasscutterTools.Modern
 
         private void Localize()
         {
-            ServerType.ItemsSource = new[] { "Grasscutter", "LunaGC / LunaGC-Renewed", "Open-Shen" };
+            ServerType.ItemsSource = new[] { "Grasscutter", "LunaGC / LunaGC-Renewed", "Open-Shen", "AstaPS" };
             Heading.Text = UiText.Connection.ServerType;
             ModeLabel.Text = UiText.Connection.SignInWith;
             ByKey.Content = UiText.Connection.ConsoleToken;

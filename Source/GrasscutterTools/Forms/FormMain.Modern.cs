@@ -42,6 +42,8 @@ namespace GrasscutterTools.Forms
 
         internal PageHome Home => (PageHome)Pages[nameof(PageHome)];
         internal string CommandText { get => CmbCommand.Text; set => CmbCommand.Text = value; }
+        private readonly System.Collections.Generic.Dictionary<string, CommandOrigin> historyOrigins = new();
+        internal CommandOrigin HistoryOrigin(string text) => historyOrigins.TryGetValue(text, out var source) ? source : null;
         internal string[] History => CmbCommand.Items.Cast<string>().Reverse().Distinct().ToArray();
         // Retain drafts through layout and language changes, without writing commands to disk.
         internal ObservableCollection<CommandDraft> CommandQueue { get; } = new();
@@ -133,7 +135,7 @@ namespace GrasscutterTools.Forms
         internal void FillLoadout(string text, CommandOrigin source)
         {
             // A dialog confirmation never inherits the Ctrl/Alt execution modifiers.
-            AddCommandToList(text);
+            AddCommandToList(text, source);
             BindPreview(text, source);
             if (AutoCopy) CopyCommand();
         }

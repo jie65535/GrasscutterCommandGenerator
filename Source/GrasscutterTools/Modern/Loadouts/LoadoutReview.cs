@@ -103,6 +103,7 @@ namespace GrasscutterTools.Modern
                     piece.PartName + $"   ·   {piece.Stars}★  +{(RandomArtifacts ? 0 : Loadout.PieceLevel(piece))}", detail, selected != null,
                     value => SetIncluded(piece, value), PieceIssue(piece));
             }
+            UpdatePieceSelection();
             ArtifactGroup.Visibility = ArtifactRows.Children.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
         }
 
@@ -124,6 +125,13 @@ namespace GrasscutterTools.Modern
             finally { updating = false; }
             SwitchView(false, true);
             ArtifactGroup.IsExpanded = true;
+        }
+
+        private void UpdatePieceSelection()
+        {
+            var pieces = reviewChecks.Where(p => p.Key > 0).Select(p => p.Value.IsChecked == true).ToArray();
+            ReviewAllPieces.Visibility = pieces.Length > 0 ? Visibility.Visible : Visibility.Collapsed;
+            ReviewAllPieces.IsChecked = pieces.All(p => p) ? true : pieces.Any(p => p) ? (bool?)null : false;
         }
 
         private void SetIncluded(ArtifactBuild piece, bool value)
@@ -182,6 +190,7 @@ namespace GrasscutterTools.Modern
                 reviewing = true;
                 try { change(check.IsChecked == true); }
                 finally { reviewing = false; }
+                UpdatePieceSelection();
                 Highlight(check.IsChecked == true);
             }
             Highlight(included);

@@ -10,6 +10,8 @@ using System.Windows.Data;
 using System.Windows.Input;
 using System.Windows.Media;
 using GrasscutterTools.Pages;
+using GrasscutterTools.Game;
+using GrasscutterTools.Servers;
 using GrasscutterTools.Utils;
 
 namespace GrasscutterTools.Modern
@@ -20,13 +22,18 @@ namespace GrasscutterTools.Modern
         {
             internal TextBox Search { get; set; }
             internal Action<string, Landmark> Reveal { get; set; }
+            internal Action<TravelSection> ShowSection { get; set; }
+            internal Action<TravelPoint, OperationSession?> Input { get; set; }
+            internal Action RefreshList { get; set; }
+            internal Action ForgetSession { get; set; }
+            internal TravelEditor Editor { get; set; }
         }
 
         private LandmarkPage landmarkPage;
 
         private void BrowseLandmarks(string kind = null, Landmark destination = null)
         {
-            form.SelectPage(form.Pages[nameof(PageLandmarks)]);
+            OpenTravel(TravelSection.Landmarks);
             if (kind != null || destination != null) landmarkPage?.Reveal(kind ?? "", destination);
         }
 
@@ -44,6 +51,7 @@ namespace GrasscutterTools.Modern
         private static string LandmarkGlyph(string kind) => kind switch
         {
             "viewpoint" => "\uE722", "waypoint" => "\uE707", "statue" => "\uE734",
+            "bookmark" => "\uE734", "recent" => "\uE81C", "scene" => "\uE81D",
             "domain" => "\uE80F", "special" => "\uE728", _ => "\uE80A"
         };
 
@@ -68,15 +76,11 @@ namespace GrasscutterTools.Modern
             caption.SetValue(TextBlock.FontSizeProperty, 12.5d);
             caption.SetValue(TextBlock.TextTrimmingProperty, TextTrimming.CharacterEllipsis);
             caption.SetResourceReference(TextBlock.ForegroundProperty, "Subtle");
-            caption.SetBinding(TextBlock.TextProperty, new MultiBinding
-            {
-                StringFormat = "{0}  ·  #{1}  ·  {2}",
-                Bindings = { new Binding(nameof(Landmark.KindTitle)), new Binding(nameof(Landmark.PointId)), new Binding(nameof(Landmark.SceneName)) }
-            });
+            caption.SetBinding(TextBlock.TextProperty, new Binding(nameof(Landmark.Caption)));
             lines.AppendChild(caption);
             row.AppendChild(lines);
             var template = new DataTemplate { VisualTree = row };
-            foreach (var kind in LandmarkKinds)
+            foreach (var kind in LandmarkKinds.Concat(new[] { "scene", "recent", "bookmark" }))
                 template.Triggers.Add(new DataTrigger
                 {
                     Binding = new Binding(nameof(Landmark.Kind)), Value = kind,
@@ -117,8 +121,8 @@ namespace GrasscutterTools.Modern
                 return card;
             }
 
-            var filters = new Grid();
-            foreach (double width in new[] { 2.2, 1.35, 1.15 })
+            var filters = new Grid { Margin = new Thickness(0,0,0,12) };
+            foreach (double width in new[] { 2.55, 1.35, 1.22, 1.24 })
                 filters.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(width, GridUnitType.Star) });
             DockPanel.SetDock(filters, Dock.Top);
             body.Children.Add(filters);
@@ -143,49 +147,28 @@ namespace GrasscutterTools.Modern
             foreach (var item in scenes) scene.Items.Add(item.SceneName + "  #" + item.Point.SceneId);
             scene.SelectedIndex = 0;
             string SceneId() => scene.SelectedIndex <= 0 ? null : scenes[scene.SelectedIndex - 1].Point.SceneId;
-            var tabs = new WrapPanel { Margin = new Thickness(0,11,0,6) };
-            DockPanel.SetDock(tabs, Dock.Top);
-            body.Children.Add(tabs);
+            var kinds = AddFilter(3, "Kind", UiText.Travel.AllTypes);
+            kinds.Items.Add(UiText.Travel.AllTypes);
+            foreach (var key in LandmarkKinds) kinds.Items.Add(places.First(p => p.Kind == key).KindTitle);
+            kinds.SelectedIndex = 0;
             string kind = "";
-            foreach (var key in new[] { "" }.Concat(LandmarkKinds))
-            {
-                string title = key == "" ? UiText.Common.All : places.FirstOrDefault(p => p.Kind == key)?.KindTitle;
-                if (string.IsNullOrEmpty(title)) continue;
-                var tab = Identify(new Button
-                {
-                    Tag = key, Content = key == "" ? title : WithIcon(LandmarkGlyph(key), title),
-                    Margin = new Thickness(0,0,4,5), Padding = new Thickness(10,5,10,5), TabIndex = 3
-                }, "Kind" + key, title);
-                tabs.Children.Add(tab);
-            }
-            void SelectKind(string value)
-            {
-                kind = value;
-                foreach (var tab in tabs.Children.OfType<Button>())
-                {
-                    bool selected = (string)tab.Tag == kind;
-                    tab.SetResourceReference(ForegroundProperty, selected ? "Accent" : "Ink");
-                    if (selected) tab.SetResourceReference(BackgroundProperty, "Selection");
-                    else tab.ClearValue(BackgroundProperty);
-                    tab.FontWeight = selected ? FontWeights.SemiBold : FontWeights.Normal;
-                    AutomationProperties.SetItemStatus(tab, selected ? UiText.Common.Selected : "");
-                }
-            }
-            SelectKind("");
+            var photoFilters = new WrapPanel { Margin = new Thickness(0,0,0,6) };
+            DockPanel.SetDock(photoFilters, Dock.Top);
+            body.Children.Add(photoFilters);
 
             var counter = Identify(Label("", 12), "Count");
             counter.Margin = new Thickness(8,0,4,5);
             counter.VerticalAlignment = VerticalAlignment.Center;
             counter.ToolTip = UiText.Travel.Sources +
                 "\nWaypoints · BetterGI (GPL-3.0)\nViewpoints · Dimbreath + AstaPS-Resource (MIT)";
-            tabs.Children.Add(counter);
+            photoFilters.Children.Add(counter);
             var unvisited = Identify(new CheckBox
             {
                 Content = UiText.Travel.UnvisitedOnly,
                 Margin = new Thickness(10,0,2,5), VerticalAlignment = VerticalAlignment.Center
             }, "Unvisited");
             unvisited.SetResourceReference(ForegroundProperty, "Ink");
-            tabs.Children.Add(unvisited);
+            photoFilters.Children.Add(unvisited);
 
             var main = new Grid();
             main.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1.4, GridUnitType.Star) });
@@ -215,7 +198,8 @@ namespace GrasscutterTools.Modern
             var type = Label("", 14, "Accent");
             type.FontWeight = FontWeights.SemiBold;
             type.VerticalAlignment = VerticalAlignment.Center;
-            details.Children.Add(new DockPanel { Children = { emblem, type } });
+            var badge = new DockPanel { Children = { emblem, type } };
+            details.Children.Add(badge);
             var name = Identify(Label("", 20, "Ink"), "Name");
             name.FontWeight = FontWeights.SemiBold;
             name.Margin = new Thickness(0,16,0,6);
@@ -273,7 +257,7 @@ namespace GrasscutterTools.Modern
             var edit = Identify(new Button
             {
                 Content = UiText.Travel.AdjustCoordinates,
-                ToolTip = UiText.Travel.EditCoordinatesOnTheScenePageWithout,
+                ToolTip = UiText.Travel.AdjustCoordinates,
                 Margin = new Thickness(0,10,0,0), TabIndex = 5
             }, "Edit");
             edit.SetResourceReference(ForegroundProperty, "Accent");
@@ -297,12 +281,12 @@ namespace GrasscutterTools.Modern
                 bool compact = e.NewSize.Height < 355 || e.NewSize.Width < 290;
                 // A prepared command or queue reduces the page height. Keep the
                 // destination beside its action even if the title needs to scroll.
-                if (compact && positionCard.Parent == details)
+                if (e.NewSize.Height < 235 && positionCard.Parent == details)
                 {
                     details.Children.Remove(positionCard);
                     layout.Children.Insert(layout.Children.IndexOf(scroll), positionCard);
                 }
-                else if (!compact && positionCard.Parent == layout)
+                else if (e.NewSize.Height >= 235 && positionCard.Parent == layout)
                 {
                     layout.Children.Remove(positionCard);
                     details.Children.Insert(details.Children.IndexOf(photoTip), positionCard);
@@ -326,7 +310,7 @@ namespace GrasscutterTools.Modern
                     actions.Children.Remove(edit);
                     DockPanel.SetDock(edit, Dock.Bottom);
                     layout.Children.Insert(1, edit);
-                    edit.Content = UiText.Travel.AdjustCoordinates;
+                    edit.Content = edit.ToolTip;
                     edit.Width = double.NaN;
                     queue.Width = 40;
                     edit.Padding = normalEditPadding;
@@ -340,11 +324,11 @@ namespace GrasscutterTools.Modern
                 positionCard.Padding = new Thickness(shortPanel ? 1 : compact ? 4 : 10);
                 positionCard.Margin = shortPanel ? new Thickness(0,2,0,3) :
                     compact ? new Thickness(0,7,0,5) : new Thickness(0,18,0,17);
-                positionLabels.Orientation = compact ? Orientation.Horizontal : Orientation.Vertical;
+                positionLabels.Orientation = Orientation.Horizontal;
                 foreach (DockPanel pair in positionLabels.Children)
                 {
-                    pair.Margin = compact ? new Thickness(4,1,5,1) : new Thickness(4,3,0,3);
-                    ((TextBlock)pair.Children[0]).Width = compact ? 15 : 27;
+                    pair.Margin = compact ? new Thickness(4,1,9,1) : new Thickness(6,3,15,3);
+                    ((TextBlock)pair.Children[0]).Width = 17;
                     ((TextBlock)pair.Children[1]).FontSize = compact ? 14 : 15;
                 }
                 actions.Margin = new Thickness(0, shortPanel ? 0 : compact ? 4 : 10, 0, 0);
@@ -362,7 +346,126 @@ namespace GrasscutterTools.Modern
             Grid.SetColumnSpan(recovery, 2);
             main.Children.Add(recovery);
 
+            TravelSection source = TravelSection.Landmarks;
+            var exchange = new StackPanel { Visibility = Visibility.Collapsed };
+            DockPanel.SetDock(exchange, Dock.Bottom);
+            body.Children.Insert(body.Children.IndexOf(main), exchange);
+            var states = new System.Collections.Generic.Dictionary<TravelSection, (string Query, Landmark Selection, double Offset)>();
+            var editPanel = new StackPanel();
+            details.Children.Add(editPanel);
+            var tools = new ContentControl { HorizontalContentAlignment = HorizontalAlignment.Stretch };
+            details.Children.Add(tools);
+            Landmark active = null;
+            OperationSession? sourceSession = null;
             bool changing = false;
+            bool manual = false;
+            Landmark beforeManual = null;
+            Button export = null;
+            export = AddTravelExchange(exchange, () =>
+            {
+                export.IsEnabled = travelPoints.Count > 0;
+                Refresh();
+            });
+            bool CanUse() => current is PageScene && EditorSlot.Content == body &&
+                travelSection == source && (!sourceSession.HasValue || sourceSession.Value.IsCurrent(form.CaptureOperationSession()));
+
+            GameOperation Read(bool explain = true)
+            {
+                if (!CanUse()) return null;
+                if (body.Editor != null) return body.Editor.Read(explain);
+                if (active == null) return null;
+                var point = active.Point;
+                if (active.Kind == "scene") return new GameOperation { Kind = OperationKind.Scene, Id = int.Parse(point.SceneId) };
+                if (!point.Valid || point.IncludeSceneId && !IsTravelSceneId(point.SceneId)) return null;
+                if (IsShen && !point.Coordinates.All(ShenStudio.IsAbsoluteCoordinate))
+                {
+                    if (explain) Notify(UiText.Travel.OpenShenNeedsAbsoluteCoordinates);
+                    return null;
+                }
+                return new GameOperation { Kind = OperationKind.Teleport, Coordinates = point.Coordinates.ToArray(),
+                    Map = point.IncludeSceneId ? int.Parse(point.SceneId) : null };
+            }
+
+            void Validate()
+            {
+                go.IsEnabled = queue.IsEnabled = Read(false) != null;
+                if (body.Editor != null)
+                {
+                    location.Text = body.Editor.Destination;
+                    if (active != null) name.Text = body.Editor.Map.Text.Trim() ==
+                        (active.Point.IncludeSceneId ? active.Point.SceneId : "") ? active.Name : UiText.Travel.Coordinates;
+                }
+            }
+
+            void Display(Landmark place, bool editing = false, bool direct = false, OperationSession? origin = null)
+            {
+                if (!direct) beforeManual = null;
+                sourceSession = origin ?? (source == TravelSection.Recent ? form.CaptureOperationSession() : (OperationSession?)null);
+                manual = direct;
+                active = place;
+                body.Editor = null;
+                editPanel.Children.Clear();
+                tools.Content = null;
+                bool visible = place != null || direct;
+                bool raw = place?.Kind == "scene";
+                bool photo = place?.Kind == "viewpoint" && !editing;
+                preview.Visibility = VisibleIf(visible);
+                recovery.Visibility = VisibleIf(!visible);
+                edit.IsEnabled = visible;
+                go.IsEnabled = queue.IsEnabled = false;
+                if (!visible) return;
+                var point = place?.Point;
+                name.Text = place?.Name ?? UiText.Travel.EnterCoordinates;
+                glyph.Text = LandmarkGlyph(place?.Kind);
+                type.Text = place?.KindTitle ?? UiText.Travel.Coordinates;
+                if (!string.IsNullOrEmpty(place?.PointId) && !place.Name.EndsWith("#" + place.PointId, StringComparison.Ordinal))
+                    type.Text += "  ·  #" + place.PointId;
+                badge.Visibility = VisibleIf(!editing);
+                photoTip.Visibility = visited.Visibility = VisibleIf(photo);
+                visited.IsChecked = place?.Visited == true;
+                location.Text = DestinationName(point?.IncludeSceneId == true ? point.SceneId : null);
+                if (!string.IsNullOrWhiteSpace(place?.Region) && !place.Name.Contains(place.Region))
+                    location.Text += "  ·  " + place.Region;
+                positionCard.Visibility = VisibleIf(!editing && !raw);
+                if (!editing && !raw)
+                    for (int i = 0; i < 3; ++i) coordinates[i].Text = point.Coordinates[i];
+                if (editing)
+                {
+                    var editor = body.Editor = new TravelEditor(this, point);
+                    editor.Changed = Validate;
+                    editPanel.Children.Add(editor);
+                }
+                edit.ToolTip = editing ? UiText.Common.Cancel : raw ? UiText.Travel.SpecifyPosition : UiText.Travel.AdjustCoordinates;
+                AutomationProperties.SetName(edit, (string)edit.ToolTip);
+                if (edit.Parent == layout) edit.Content = edit.ToolTip;
+                go.Content = raw && !editing ? UiText.Travel.SwitchScene : UiText.Travel.GoHere;
+                if (!raw || editing)
+                    tools.Content = TravelActions(() => Read(), () => place?.Name ?? "",
+                        !editing && place?.Kind == "bookmark" ? () => RemoveBookmark(point) : null);
+                Validate();
+                scroll.ScrollToTop();
+                if (editing) body.Editor.FocusAxis();
+            }
+
+            Landmark Local(TravelPoint point, string key) => new()
+            {
+                Kind = key, Point = point, SceneName = DestinationName(point.IncludeSceneId ? point.SceneId : null),
+                Search = point.ToString() + " " + DestinationName(point.SceneId)
+            };
+
+            Landmark[] Choices()
+            {
+                if (source == TravelSection.Bookmarks)
+                    return travelPoints?.Select(p => Local(p, "bookmark")).ToArray() ?? Array.Empty<Landmark>();
+                if (source == TravelSection.Recent)
+                    return form.Trips().Select(t => Local(new TravelPoint
+                    {
+                        SceneId = t.Map?.ToString(), IncludeSceneId = t.Map.HasValue,
+                        Coordinates = t.Coordinates.ToArray(), Name = DestinationName(t.Map?.ToString())
+                    }, "recent")).ToArray();
+                return places.ToArray();
+            }
+
             void UpdateRegions()
             {
                 changing = true;
@@ -385,6 +488,8 @@ namespace GrasscutterTools.Modern
                 string[] terms = search.Text.Split((char[])null, StringSplitOptions.RemoveEmptyEntries);
                 bool Matches(Landmark p)
                 {
+                    if (source != TravelSection.Landmarks)
+                        return terms.All(t => p.Search.IndexOf(t, StringComparison.OrdinalIgnoreCase) >= 0);
                     if ((sceneId != null && p.Point.SceneId != sceneId) || (area != null && p.Region != area)
                         || (kind != "" && p.Kind != kind)) return false;
                     foreach (var term in terms)
@@ -398,46 +503,110 @@ namespace GrasscutterTools.Modern
                     }
                     return true;
                 }
-                var matches = places.Where(Matches).ToArray();
-                bool photos = kind == "viewpoint";
-                unvisited.Visibility = VisibleIf(photos);
+                var all = Choices();
+                var matches = all.Where(Matches).ToArray();
+                bool photos = source == TravelSection.Landmarks && kind == "viewpoint";
+                photoFilters.Visibility = VisibleIf(photos);
                 if (photos)
                 {
                     counter.Text = UiText.Travel.VisitedMarker + $"  {matches.Count(x => x.Visited)} / {matches.Length}";
                     if (unvisited.IsChecked == true) matches = matches.Where(x => !x.Visited).ToArray();
                 }
-                else counter.Text = matches.Length + " / " + places.Count;
+                else
+                {
+                    string id = search.Text.Trim();
+                    if (source == TravelSection.Landmarks && sceneId == null && area == null && kind == "" &&
+                        IsTravelSceneId(id) && GameData.Scenes[int.Parse(id)] != ItemMap.EmptyName)
+                    {
+                        var world = Local(new TravelPoint { SceneId = id, IncludeSceneId = true, Name = GameData.Scenes[int.Parse(id)],
+                            Coordinates = new[] { "0", "300", "0" } }, "scene");
+                        matches = new[] { world }.Concat(matches).ToArray();
+                    }
+                    counter.Text = matches.Length + " / " + all.Length;
+                }
+                search.ToolTip = hint + "    Ctrl+F\n" + counter.Text + "\n" + counter.ToolTip;
                 var previous = list.SelectedItem as Landmark;
                 int index = list.SelectedIndex;
                 list.ItemsSource = matches;
-                results.Visibility = preview.Visibility = VisibleIf(matches.Length > 0);
-                recovery.Visibility = VisibleIf(matches.Length == 0);
-                go.IsEnabled = queue.IsEnabled = edit.IsEnabled = matches.Length > 0;
-                if (matches.Length == 0) return;
-                int keep = Array.IndexOf(matches, previous);
-                list.SelectedIndex = keep >= 0 ? keep : photos && previous?.Visited == true && unvisited.IsChecked == true
-                    ? Math.Min(index, matches.Length - 1) : 0;
+                results.Visibility = VisibleIf(matches.Length > 0);
+                reset.Visibility = VisibleIf(search.Text.Length > 0 || source == TravelSection.Landmarks);
+                empty.Text = search.Text.Length != 0 ? T("NoResults") : source switch
+                {
+                    TravelSection.Bookmarks => UiText.Travel.NoBookmarks,
+                    TravelSection.Recent => UiText.Travel.NoRecent,
+                    _ => T("NoResults")
+                };
+                if (matches.Length == 0) { Display(null); return; }
+                int keep = Array.FindIndex(matches, x => x == previous || x.Point == previous?.Point);
+                list.SelectedIndex = matches[0].Kind == "scene" ? 0 : keep >= 0 ? keep :
+                    photos && previous?.Visited == true && unvisited.IsChecked == true ? Math.Min(index, matches.Length - 1) : 0;
                 list.ScrollIntoView(list.SelectedItem);
             }
-            list.SelectionChanged += (_, _) =>
+            list.SelectionChanged += (_, _) => Display(list.SelectedItem as Landmark);
+            body.ShowSection = section =>
             {
-                go.IsEnabled = queue.IsEnabled = edit.IsEnabled = list.SelectedItem != null;
-                preview.Visibility = VisibleIf(go.IsEnabled);
-                if (list.SelectedItem is not Landmark place) return;
-                glyph.Text = LandmarkGlyph(place.Kind);
-                photoTip.Visibility = visited.Visibility = VisibleIf(place.Kind == "viewpoint");
-                visited.IsChecked = place.Visited;
-                type.Text = place.KindTitle + (place.Name.EndsWith("#" + place.PointId, StringComparison.Ordinal)
-                    ? "" : "  ·  #" + place.PointId);
-                name.Text = place.Name;
-                location.Text = place.SceneName + "  #" + place.Point.SceneId;
-                if (!string.IsNullOrWhiteSpace(place.Region) && !place.Name.Contains(place.Region))
-                    location.Text += "  ·  " + place.Region;
-                for (int i = 0; i < 3; i++) coordinates[i].Text = place.Point.Coordinates[i];
-                scroll.ScrollToTop();
+                if (source == section)
+                {
+                    if (section == TravelSection.Recent && !manual && body.Editor == null) Refresh();
+                    else Validate();
+                    return;
+                }
+                states[source] = (search.Text, manual ? beforeManual : list.SelectedItem as Landmark, Viewport(list)?.VerticalOffset ?? 0);
+                source = section;
+                states.TryGetValue(source, out var state);
+                changing = true;
+                search.Text = state.Query ?? "";
+                changing = false;
+                bool directory = section == TravelSection.Landmarks;
+                kinds.Visibility = region.Visibility = scene.Visibility = VisibleIf(directory);
+                Grid.SetColumnSpan(search, directory ? 1 : 4);
+                exchange.Visibility = VisibleIf(source == TravelSection.Bookmarks);
+                if (source == TravelSection.Bookmarks)
+                {
+                    bool loaded = ReadTravelPoints();
+                    exchange.IsEnabled = loaded;
+                    export.IsEnabled = loaded && travelPoints.Count > 0;
+                }
+                Refresh();
+                if (state.Selection == null) return;
+                var match = list.Items.OfType<Landmark>().FirstOrDefault(p => p == state.Selection || p.Point == state.Selection.Point);
+                if (match == null) return;
+                list.SelectedItem = match;
+                Dispatcher.InvokeAsync(() =>
+                {
+                    if (list.SelectedItem == match) Viewport(list)?.ScrollToVerticalOffset(state.Offset);
+                }, System.Windows.Threading.DispatcherPriority.Loaded);
             };
-            foreach (var tab in tabs.Children.OfType<Button>())
-                tab.Click += (_, _) => { SelectKind((string)tab.Tag); Refresh(); };
+            body.RefreshList = Refresh;
+            body.ForgetSession = () =>
+            {
+                states.Remove(TravelSection.Recent);
+                if (source == TravelSection.Recent || sourceSession.HasValue)
+                {
+                    Refresh();
+                    Display(list.SelectedItem as Landmark);
+                }
+                else Validate();
+            };
+            body.Input = (point, owner) =>
+            {
+                var prior = manual ? beforeManual : list.SelectedItem as Landmark;
+                list.SelectedItem = null;
+                beforeManual = prior;
+                Display(point == null ? null : Local(point, owner.HasValue ? "current" : "custom"), true, true, owner);
+            };
+            DataObject.AddPastingHandler(search, (_, e) =>
+            {
+                if (e.DataObject.GetData(DataFormats.UnicodeText) is not string text || TripText.Parse(text) is not GameOperation trip) return;
+                e.CancelCommand();
+                body.Input(new TravelPoint { Name = UiText.Travel.Coordinates, SceneId = trip.Map?.ToString(),
+                    IncludeSceneId = trip.Map.HasValue, Coordinates = trip.Coordinates }, null);
+            });
+            kinds.SelectionChanged += (_, _) =>
+            {
+                kind = kinds.SelectedIndex <= 0 ? "" : LandmarkKinds[kinds.SelectedIndex - 1];
+                Refresh();
+            };
             scene.SelectionChanged += (_, _) => { if (!changing) UpdateRegions(); };
             region.SelectionChanged += (_, _) => Refresh();
             search.TextChanged += (_, _) => Refresh();
@@ -455,39 +624,42 @@ namespace GrasscutterTools.Modern
             {
                 changing = true;
                 unvisited.IsChecked = false;
-                SelectKind(filter);
+                kinds.SelectedIndex = Array.IndexOf(LandmarkKinds, filter) + 1;
                 search.Clear();
                 scene.SelectedIndex = region.SelectedIndex = 0;
                 UpdateRegions();
-                if (destination == null) return;
-                list.SelectedItem = destination;
-                list.ScrollIntoView(destination);
+                if (destination != null)
+                {
+                    list.SelectedItem = destination;
+                    list.ScrollIntoView(destination);
+                }
+                Display(list.SelectedItem as Landmark);
             };
             reset.Click += (_, _) =>
             {
-                body.Reveal("", null);
+                if (source == TravelSection.Landmarks) body.Reveal("", null);
+                else search.Clear();
                 search.Focus();
             };
             void Teleport()
             {
-                if (list.SelectedItem is not Landmark place) return;
-                var point = place.Point;
-                catalogPrefs.Record("Scene/" + point.SceneId);
-                PrepareAction(new GameOperation
+                var trip = Read();
+                if (trip?.Kind == OperationKind.Scene)
                 {
-                    Kind = OperationKind.Teleport, Coordinates = point.Coordinates, Map = int.Parse(point.SceneId)
-                });
+                    catalogPrefs.Record("Scene/" + trip.Id);
+                    PrepareAction(trip);
+                }
+                else PrepareTrip(trip);
             }
             edit.Click += (_, _) =>
             {
-                if (list.SelectedItem is not Landmark place) return;
-                OpenWorldMap();
-                ApplyTravelPoint(place.Point, true);
+                if (manual && beforeManual != null && list.Items.Contains(beforeManual)) list.SelectedItem = beforeManual;
+                else if (body.Editor != null) Display(list.SelectedItem as Landmark);
+                else if (active != null) Display(active, true, false, sourceSession);
             };
             void Go()
             {
-                if (current is PageLandmarks && EditorSlot.Content == body && list.SelectedItem is Landmark)
-                    QuickAction(Teleport);
+                if (CanUse() && go.IsEnabled) QuickAction(Teleport);
             }
             QuickInput.Bind(go, this, Go);
             Action secondClick = null;
@@ -498,7 +670,7 @@ namespace GrasscutterTools.Modern
                 secondClick = null;
                 if (e.ChangedButton == MouseButton.Left && e.OriginalSource is DependencyObject source &&
                     list.ContainerFromElement(source) is ListBoxItem { Content: Landmark first })
-                    secondClick = QuickInput.Capture(this, () => { if (list.SelectedItem == first) Go(); });
+                    secondClick = QuickInput.Capture(this, () => { if (list.SelectedItem == first && first == active && body.Editor == null) Go(); });
             };
             list.PreviewMouseDoubleClick += (_, e) =>
             {
@@ -513,7 +685,7 @@ namespace GrasscutterTools.Modern
             queue.Click += (_, _) => QueueAction(Teleport);
             body.PreviewKeyDown += (_, e) =>
             {
-                if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.Control || scene.IsDropDownOpen || region.IsDropDownOpen) return;
+                if (e.Key != Key.Enter || Keyboard.Modifiers != ModifierKeys.Control || scene.IsDropDownOpen || region.IsDropDownOpen || kinds.IsDropDownOpen) return;
                 e.Handled = true;
                 if (!e.IsRepeat) QueueAction(Teleport);
             };
@@ -532,6 +704,7 @@ namespace GrasscutterTools.Modern
                 if (!e.IsRepeat) go.Focus();
             };
             UpdateRegions();
+            form.TripChanged += UpdateRecentTrips;
             return body;
         }
     }

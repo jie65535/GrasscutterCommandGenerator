@@ -100,4 +100,15 @@
   <data name="Waypoint" xml:space="preserve"><value>Waypoint</value></data>
   <data name="WeatherTime" xml:space="preserve"><value>Weather &amp; time</value></data>
   <data name="XAndZSetTheMapPosition" xml:space="preserve"><value>X and Z set the map position. Y sets the altitude.</value></data>
+  <data name="Title" xml:space="preserve"><value>Travel</value></data>
+  <data name="EnterCoordinates" xml:space="preserve"><value>Enter coordinates</value></data>
+  <data name="MapId" xml:space="preserve"><value>Scene ID</value></data>
+  <data name="BookmarkHere" xml:space="preserve"><value>Bookmark</value></data>
+  <data name="NoBookmarks" xml:space="preserve"><value>Select a destination and choose Bookmark to save it here.</value></data>
+  <data name="NoRecent" xml:space="preserve"><value>No coordinate teleports this session.</value></data>
+  <data name="PasteCoordinates" xml:space="preserve"><value>Paste all coordinates at once. Leave the scene ID blank for the current map.</value></data>
+  <data name="SpecifyPosition" xml:space="preserve"><value>Set coordinates</value></data>
+  <data name="LocationTools" xml:space="preserve"><value>Waypoints</value></data>
+  <data name="DataSource" xml:space="preserve"><value>Source</value></data>
+  <data name="AllTypes" xml:space="preserve"><value>All types</value></data>
 </root>

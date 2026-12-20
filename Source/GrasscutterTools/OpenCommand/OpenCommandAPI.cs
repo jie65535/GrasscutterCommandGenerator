@@ -25,6 +25,7 @@ using System.Net;
 using System.Net.Security;
 using System.Text;
 
+using GrasscutterTools.Modern;
 using GrasscutterTools.Utils;
 
 using Newtonsoft.Json;
@@ -60,6 +61,7 @@ namespace GrasscutterTools.OpenCommand
             {
                 if (token == value) return;
                 Login = new object();
+                SelectedFamily = ServerFamily.Grasscutter;
                 CanInvoke = false;
                 PlayerUid = 0;
                 token = value;
@@ -73,6 +75,7 @@ namespace GrasscutterTools.OpenCommand
         {
             if (!CanInvoke || PlayerUid == uid) return;
             Login = new object();
+            SelectedFamily = ServerFamily.Grasscutter;
             PlayerUid = uid;
         }
 
@@ -98,11 +101,33 @@ namespace GrasscutterTools.OpenCommand
 
         internal string ReportedVersion { get; private set; }
 
+        internal ServerFamily SelectedFamily { get; set; } = ServerFamily.Grasscutter;
+        internal ServerFamily Dialect => DetectedFamily ?? SelectedFamily;
+        internal ServerFamily? DetectedFamily { get; private set; }
+        internal string GameVersion { get; private set; }
+
+        internal void CopyDiscovery(OpenCommandAPI source)
+        {
+            if (Host != source.Host) return;
+            DetectedFamily = source.DetectedFamily;
+            GameVersion = source.GameVersion;
+            Version = source.Version;
+            ReportedVersion = source.ReportedVersion;
+        }
+
         public async Task<bool> Ping(CancellationToken cancellation = default)
         {
             var response = await DoRequest("ping", null, cancellation);
             if (response.Data is not string str || string.IsNullOrWhiteSpace(str) || str.Length > 100)
                 throw new InvalidDataException("OpenCommand ping");
+            DetectedFamily = response.ServerFamily switch
+            {
+                "AstaPS" => ServerFamily.AstaPS,
+                "LunaGC" => ServerFamily.LunaGC,
+                "Grasscutter" => ServerFamily.Grasscutter,
+                _ => null
+            };
+            GameVersion = Version.TryParse(response.GameVersion, out var game) ? game.ToString() : null;
             ReportedVersion = str;
             if (Version.TryParse(str, out var version)) Version = version;
             return true;
@@ -223,6 +248,12 @@ namespace GrasscutterTools.OpenCommand
 
         public class Response
         {
+            [JsonProperty("serverFamily")]
+            public string ServerFamily { get; set; }
+
+            [JsonProperty("gameVersion")]
+            public string GameVersion { get; set; }
+
             [JsonProperty("retcode")]
             public int RetCode { get; set; }
 

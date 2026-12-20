@@ -22,7 +22,7 @@ namespace GrasscutterTools.Modern
     {
         // The fixture only accepts ASCII requests on an ephemeral loopback port.
         private static async Task<string> ReplyOnce(TcpListener server, int code,
-            string action = "command", string token = "fixture", string data = "OK")
+            string action = "command", string token = "fixture", string data = "OK", string family = null)
         {
             var pending = server.AcceptTcpClientAsync();
             if (await Task.WhenAny(pending, Task.Delay(5000)) != pending)
@@ -50,6 +50,11 @@ namespace GrasscutterTools.Modern
             if ((string)request["action"] != action || (string)request["token"] != token)
                 throw new Exception("Unexpected OpenCommand action or token");
             var response = new JObject { ["retcode"] = code, ["message"] = "fixture", ["data"] = data };
+            if (family != null)
+            {
+                response["serverFamily"] = family;
+                response["gameVersion"] = "7.3.0";
+            }
             byte[] body = Encoding.UTF8.GetBytes(response.ToString(Newtonsoft.Json.Formatting.None));
             byte[] header = Encoding.ASCII.GetBytes("HTTP/1.1 200 OK\r\nContent-Type: application/json; charset=utf-8\r\nConnection: close\r\nContent-Length: " +
                 body.Length + "\r\n\r\n");
@@ -258,9 +263,9 @@ namespace GrasscutterTools.Modern
                 await WalkServerPages(ServerFamily.Grasscutter);
                 Check(!server.Pending(), "no GC request from navigation");
                 var initial = Common.OC;
-                Check(center.ServerType.Items.Count == 3 && (string)center.ServerType.Items[0] == "Grasscutter" &&
+                Check(center.ServerType.Items.Count == 4 && (string)center.ServerType.Items[0] == "Grasscutter" &&
                     (string)center.ServerType.Items[1] == "LunaGC / LunaGC-Renewed" &&
-                    (string)center.ServerType.Items[2] == "Open-Shen", "supported server names");
+                    (string)center.ServerType.Items[2] == "Open-Shen" && (string)center.ServerType.Items[3] == "AstaPS", "supported server names");
                 center.ServerType.SelectedIndex = 1;
                 Check(center.Address.Text == "http://127.0.0.1:8088", "LunaGC default");
                 Click(center.ByKey);
@@ -428,6 +433,21 @@ namespace GrasscutterTools.Modern
                             "the new action ran once and returned a receipt");
                     }
                     finally { SetQuickActions(false); }
+                    async Task ExecuteOnce(string line)
+                    {
+                        remote.SetCommandBatch(new[] { "/" + line });
+                        var response = ReplyOnce(server, 200, "command", "fixture-player");
+                        Check(await form.InvokePreview() && await response == line && !server.Pending(), "session record " + line);
+                    }
+                    await ExecuteOnce("spawn 20010101 x2 lv90");
+                    await ExecuteOnce("spawn 2008 x25");
+                    Check(form.RepeatableSpawn?.TrimStart('/') == "spawn 20010101 x2 lv90", "energy does not replace spawn");
+                    await ExecuteOnce("tp 10 20 30 3");
+                    await ExecuteOnce("tp 11 20 30 3");
+                    await ExecuteOnce("tp 10 20 30 3");
+                    await ExecuteOnce("tp ~ ~10 ~");
+                    Check(form.Trips().Select(TripText.Describe).SequenceEqual(new[] { "10 20 30 3", "11 20 30 3" }),
+                        "recent absolute destinations in last-used order");
                     var offline = CommandOrigin.Generated(null, new[] { "/give 201 @67890" });
                     Check(!offline.Matches(Common.OC) &&
                         !CommandOrigin.Combine(new[] { offline, CommandOrigin.Bind(Common.OC) }).Matches(Common.OC),
@@ -467,6 +487,7 @@ namespace GrasscutterTools.Modern
                     var timerTarget = ((PageTasks)form.Pages[nameof(PageTasks)]).BindTarget();
                     Check(timerTarget(), "delayed actions keep the authenticated session");
                     Common.OC = new OpenCommand.OpenCommandAPI(originalSession.Host, "other-fixture");
+                    Check(form.RepeatableSpawn == null && form.Trips().Count == 0, "new login clears repeat actions");
                     Check(!timerTarget() && !server.Pending(), "a delayed action cannot follow another login");
                     CheckTranslatedDock(dock => Check(dock.GrantText.Text == "" && !server.Pending(),
                         "a language change does not move permission help to a different session"));
@@ -549,6 +570,48 @@ namespace GrasscutterTools.Modern
                         center.Feedback.Text == "", "a delayed callback cannot overwrite a changed draft");
                 }
                 finally { delayed.Stop(); }
+                // A cancelled probe may still occupy the old listener's accept queue.
+                server.Stop();
+                server = new TcpListener(IPAddress.Loopback, 0);
+                server.Start();
+                center.ServerType.SelectedIndex = 0;
+                Click(center.ByKey);
+                center.Address.Text = "http://127.0.0.1:" + ((IPEndPoint)server.LocalEndpoint).Port;
+                center.KeyBox.Password = "fixture-asta";
+                ping = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
+                var verifyAsta = ReplyOnce(server, 200, "verify", "fixture-asta");
+                await center.Submit(false);
+                await ping;
+                await verifyAsta;
+                Check(center.Active?.Family == ServerFamily.AstaPS && center.ServerType.SelectedIndex == 3 &&
+                    form.ConnectedHttpFamily == ServerFamily.AstaPS && new ServerVault().Accounts[0].Family == ServerFamily.AstaPS,
+                    "Asta discovery and profile");
+                await WalkServerPages(ServerFamily.AstaPS);
+                Check(!server.Pending(), "no Asta request from navigation");
+                var snapshot = form.CaptureOperationSession();
+                var cleanup = new[] { "/clear wp --level=90 --refinement=5 --rarity=5 @12345" };
+                var dialog = InventoryNotice(new InventoryReview(cleanup));
+                AddCleanupPreview(dialog, snapshot, cleanup[0]);
+                dialog.ShowActivated = false;
+                dialog.WindowStartupLocation = WindowStartupLocation.Manual;
+                dialog.Left = -4096;
+                dialog.Top = -4096;
+                dialog.Show();
+                try
+                {
+                    var panel = (StackPanel)dialog.Content;
+                    var bar = panel.Children.OfType<StackPanel>().Single();
+                    var dry = bar.Children.OfType<Button>().Single(b => Equals(b.Content, UiText.Play.DryRun));
+                    var dryReply = ReplyOnce(server, 200, "command", "fixture-asta",
+                        "Dry run for Player (weapons): would remove 4 item stacks (9 total items). No items changed.");
+                    Click(dry);
+                    Check(await dryReply == cleanup[0].TrimStart('/') + " --dry-run", "dry run only");
+                    for (int tick = 0; tick < 100 && !dry.IsEnabled; tick++) await Task.Delay(15);
+                    Check(panel.Children.OfType<TextBox>().Single().Text == UiText.Play.Total("4", "9") &&
+                        !server.Pending(), "preview counts without deletion");
+                }
+                finally { dialog.Close(); }
+                Click(center.Disconnect);
                 form.NavigateTo<PageHome>();
                 Check(DockBar.IsVisible, "restore dock");
             }

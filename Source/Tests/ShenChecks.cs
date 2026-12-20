@@ -335,7 +335,7 @@ namespace GrasscutterTools.Modern
                 Search();
                 Filter.Text = "蒙德城";
                 OpenSelectedPage(selectedEntry);
-                ShenCheck(current is Pages.PageLandmarks, "landmark result opens its page");
+                ShenCheck(current is Pages.PageScene && EditorSlot.Content == landmarkPage, "landmark result opens its page");
                 ((Button)landmarkPage.FindName("LandmarkQueue")).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 DockBar.Apply.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 ShenCheck(await form.InvokePreview() && calls == baseline + 3 && DockBar.Results.Items.Count == 2,

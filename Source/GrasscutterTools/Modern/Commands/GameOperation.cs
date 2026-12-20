@@ -16,7 +16,8 @@ namespace GrasscutterTools.Modern
     internal enum OperationKind
     {
         Item, Weapon, Artifact, Avatar, AvatarSkills, Scene, Teleport, Dungeon, Cutscene, QuestAdd, QuestFinish, QuestBoth, Heal, Weather,
-        TeamAdd, TeamReplace, TeamRemove, TeamSet, TeamRemoveLast
+        TeamAdd, TeamReplace, TeamRemove, TeamSet, TeamRemoveLast, Restore, Energy, ClearEnemies, DpsStart, DpsStop,
+        QuestStatus, QuestList, QuestSkip, Position, OwnedAvatar, Waypoints
     }
 
     /// <summary>
@@ -29,6 +30,8 @@ namespace GrasscutterTools.Modern
         internal int Id, Count = 1, Level = 1, Refinement = 1, Constellation, Skill;
         internal string[] Coordinates;
         internal int? Map;
+        internal bool TravelAfterSkip, MainQuest;
+        internal string AvatarCommand;
         internal int TeamSlot;
         internal int[] TeamMembers;
 
@@ -36,8 +39,14 @@ namespace GrasscutterTools.Modern
         /// <returns>An empty array when the target cannot represent the requested action.</returns>
         internal string[] Build(OperationTarget target)
         {
+            if (Kind == OperationKind.Restore)
+            {
+                var hp = new GameOperation { Kind = OperationKind.Heal }.Build(target);
+                var energy = new GameOperation { Kind = OperationKind.Energy }.Build(target);
+                return hp.Concat(energy).ToArray();
+            }
             if (target.Capabilities.NativeOnly) return ShenActions.Build(this, target.PlayerUid, target.Capabilities);
-            if (!target.UsesOpenCommand) return Array.Empty<string>();
+            if (!target.UsesOpenCommand || !target.Capabilities.Supports(this)) return Array.Empty<string>();
             var lines = new List<string>();
             void Emit(string command, string args = "") => lines.Add(target.WithTarget($"{command} {args}"));
             switch (Kind)
@@ -78,6 +87,34 @@ namespace GrasscutterTools.Modern
                     if (Kind != OperationKind.QuestAdd) Emit("/quest", $"finish {Id}");
                     break;
                 case OperationKind.Heal: Emit("/heal"); break;
+                case OperationKind.Energy:
+                    Emit(target.Family switch
+                    {
+                        ServerFamily.AstaPS => "/restore energy",
+                        ServerFamily.LunaGC => "/er",
+                        _ => "/spawn 2008 x25"
+                    });
+                    break;
+                case OperationKind.ClearEnemies: Emit("/killall"); break;
+                case OperationKind.DpsStart when Level is >= 1 and <= 120 && Count is >= 1 and <= 10:
+                    Emit("/dps", $"start {Level} {Count}");
+                    break;
+                case OperationKind.DpsStop: Emit("/dps stop"); break;
+                case OperationKind.QuestStatus when Id > 0 && MainQuest && target.Family == ServerFamily.LunaGC:
+                    Emit("/quest", "status m" + Id);
+                    break;
+                case OperationKind.QuestStatus when Id > 0 && !MainQuest:
+                    Emit("/quest", (target.Family == ServerFamily.LunaGC ? "status " : "running ") + Id);
+                    break;
+                case OperationKind.QuestList: Emit("/quest list"); break;
+                case OperationKind.QuestSkip when Id > 0:
+                    Emit("/quest", $"skip {Id} --steps 1" + (TravelAfterSkip ? " --tp" : ""));
+                    break;
+                case OperationKind.Position: Emit("/pos"); break;
+                case OperationKind.Waypoints when Id >= 0: Emit("/waypoints", Id == 0 ? "list" : Id.ToString()); break;
+                case OperationKind.OwnedAvatar when TeamActions.FullId(Id) > 0 && !string.IsNullOrEmpty(AvatarCommand):
+                    Emit("/avatar", $"{AvatarCommand} --avatar {TeamActions.FullId(Id)}");
+                    break;
             }
             return lines.ToArray();
         }
@@ -157,14 +194,16 @@ namespace GrasscutterTools.Modern
             if (value != null) session = new WeakReference<object>(value);
             if (value is OpenCommand.OpenCommandAPI api)
             {
+                Syntax = api.Dialect;
                 login = api.Login;
                 playerUid = api.PlayerUid;
             }
             this.offlineUid = offlineUid;
             Native = value is ShenClient;
+            if (Native) Syntax = ServerFamily.OpenShen;
         }
         internal bool Native { get; }
-        internal ServerFamily Syntax => Native ? ServerFamily.OpenShen : ServerFamily.Grasscutter;
+        internal ServerFamily Syntax { get; } = ServerFamily.Grasscutter;
         /// <summary>Marks incompatible origins so the combined preview cannot run on any session.</summary>
         internal static readonly CommandOrigin Invalid = new(null);
         internal static CommandOrigin Bind(object target) => target == null ? null : new CommandOrigin(target);

@@ -24,6 +24,14 @@
             <TextBlock Text="{Binding}" FontSize="14" FontWeight="SemiBold"/>
         </Viewbox>
     </DataTemplate>
+    <DataTemplate x:Key="SceneLine">
+        <DockPanel Margin="4,6" ToolTip="{Binding Hint}">
+            <TextBlock DockPanel.Dock="Left" Text="{Binding Id}" MinWidth="68" Margin="0,0,10,0"
+                       FontFamily="Consolas" Foreground="{DynamicResource Subtle}" VerticalAlignment="Center"/>
+            <TextBlock DockPanel.Dock="Right" Text="★" Visibility="{Binding Pin}" Foreground="#DCA447"/>
+            <TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+        </DockPanel>
+    </DataTemplate>
     <DataTemplate x:Key="CatalogLine">
         <DockPanel ToolTip="{Binding Hint}">
             <CheckBox Visibility="{Binding MarkVisibility}" IsChecked="{Binding Marked,Mode=TwoWay}" AutomationProperties.Name="{Binding Name}"
