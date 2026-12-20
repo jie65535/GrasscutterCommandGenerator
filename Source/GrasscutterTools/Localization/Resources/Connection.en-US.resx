@@ -11,7 +11,7 @@
   <data name="AdminToken" xml:space="preserve"><value>Admin token</value></data>
   <data name="AdminTools" xml:space="preserve"><value>Admin tools</value></data>
   <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>Already have a code? Verify it now.</value></data>
-  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>Ask the admin for the gRPC endpoint and token.</value></data>
+  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>On this PC, select Connect to a local server above. For remote access, ask the host for the gRPC address and admin token.</value></data>
   <data name="Back" xml:space="preserve"><value>Back</value></data>
   <data name="BottomRightOfTheGameScreen" xml:space="preserve"><value>Bottom right of the game screen</value></data>
   <data name="Cancelled" xml:space="preserve"><value>Cancelled</value></data>
@@ -49,7 +49,6 @@
   <data name="GivingItemsOrCharactersRequiresPermission" xml:space="preserve"><value>Giving items or characters requires permission</value></data>
   <data name="HTTPIsUnencryptedAskTheHostFor" xml:space="preserve"><value>HTTP is unencrypted. Ask the host for HTTPS.</value></data>
   <data name="HostingByDefaultConsoleTokenIsInPlugins" xml:space="preserve"><value>Hosting? By default, consoleToken is in plugins/opencommand-plugin/config.json under the server folder.</value></data>
-  <data name="HostingOpenSetupGuide" xml:space="preserve"><value>Hosting? Open setup guide</value></data>
   <data name="HowToGrantAccess" xml:space="preserve"><value>How to grant access</value></data>
   <data name="ImportInventoryGOOD" xml:space="preserve"><value>Import inventory  ·  GOOD</value></data>
   <data name="InGameCode" xml:space="preserve"><value>In-game code</value></data>
@@ -86,7 +85,7 @@
   <data name="Test" xml:space="preserve"><value>Test</value></data>
   <data name="TestAddress" xml:space="preserve"><value>Test address</value></data>
   <data name="TheMissingPermissionIsUnclearCheckThe" xml:space="preserve"><value>The missing permission is unclear. Check the target UID, then choose View reply.</value></data>
-  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>The server needs the OpenCommand plugin. Try the default address for a local server or ask the host for the plugin address.</value></data>
+  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>Select Connect to a local server above to install or check OpenCommand. Otherwise, ask the host for the plugin address.</value></data>
   <data name="TimedOutCheckTheServerAddressAnd" xml:space="preserve"><value>Timed out. Check the server, address and port.</value></data>
   <data name="TrustedCAFile" xml:space="preserve"><value>Trusted CA file</value></data>
   <data name="TryAgainInS" xml:space="preserve"><value>Try again in {0} s</value></data>

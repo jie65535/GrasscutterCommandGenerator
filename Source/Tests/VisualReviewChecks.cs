@@ -26,7 +26,7 @@ namespace GrasscutterTools.Forms
             Directory.CreateDirectory(path);
             using var results = new StreamWriter(Path.Combine(path, "review.tsv"));
             results.WriteLine("Language\tWidth\tHeight\tPage\tMilliseconds");
-            foreach (int language in (mode is "all" or "travel" or "popups" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
+            foreach (int language in (mode is "all" or "travel" or "popups" or "local" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
             {
                 ChangeLanguage(language);
                 workbench.ApplyTestTheme(language % 2 == 0 ? "Light" : "Dark");
@@ -51,6 +51,7 @@ namespace GrasscutterTools.Forms
                     foreach (var page in Pages.Values.ToArray())
                     {
                         if (mode == "travel" && page is not PageScene) continue;
+                        if (mode == "local" && page is not PageOpenCommand) continue;
                         var clock = Stopwatch.StartNew();
                         SelectPage(page);
                         async Task Capture(string name)
@@ -71,6 +72,7 @@ namespace GrasscutterTools.Forms
                             results.WriteLine($"{culture}\t{w}\t{h}\t{name}\t{clock.ElapsedMilliseconds}");
                         }
                         await Capture(page.GetType().Name);
+                        if (mode == "local") await workbench.ReviewLocal(Capture);
                         if (mode == "travel")
                         {
                             workbench.ReviewTravel("edit");
@@ -88,9 +90,41 @@ namespace GrasscutterTools.Forms
 
 namespace GrasscutterTools.Modern
 {
+    internal partial class PluginGuide
+    {
+        internal void ReviewFixture(bool shen, bool ready)
+        {
+            Present(new Inspection
+            {
+                Root = shen ? @"D:\Servers\Open-Shen" : @"D:\Servers\AstaPS",
+                IsShen = shen, CanLogin = ready, CanEnable = shen && !ready, CanInstall = !shen,
+                Host = !shen ? "http://127.0.0.1:8088" : ready ? "http://127.0.0.1:22400" : null,
+                Note = !shen ? "config.json   ·   http://127.0.0.1:8088" :
+                    ready ? "open-shen.toml   ·   http://127.0.0.1:22400" : UiText.Help.LocalShenOff,
+                PluginNote = !shen ? UiText.Help.LocalMissing : ready ? UiText.Help.LocalShenReady : UiText.Help.LocalShenPlan
+            });
+            if (ready) Reachable.Text = UiText.Help.LocalListening;
+        }
+    }
+
     internal partial class Workbench
     {
         internal void ApplyTestTheme(string theme) => SetTheme(theme);
+
+        internal async Task ReviewLocal(Func<string, Task> capture)
+        {
+            var center = (ConnectionCenter)EditorSlot.Content;
+            center.Install.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            var guide = (PluginGuide)center.Tool.Content;
+            await capture("LocalFolder");
+            guide.ReviewFixture(false, false);
+            await capture("LocalPlugin");
+            guide.ReviewFixture(true, false);
+            await capture("LocalShen");
+            guide.ReviewFixture(true, true);
+            await capture("LocalReady");
+            center.CloseTool();
+        }
 
         internal void ReviewTravel(string state)
         {

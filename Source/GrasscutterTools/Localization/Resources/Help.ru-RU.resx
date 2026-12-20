@@ -6,8 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="AdvancedSettings" xml:space="preserve"><value>Дополнительные настройки</value></data>
   <data name="AllThreeTalents" xml:space="preserve"><value>Все три таланта</value></data>
-  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>Узнайте у владельца адрес gRPC и статический токен администратора. Укажите UID получателя. Для проверки нужно право admin.server.list.&#10;Для удалённого доступа нужен HTTPS. Если сертификат частный, сверьте имя узла и файл УЦ с владельцем.</value></data>
-  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>Уточните адрес OpenCommand у владельца сервера. Для своего сервера откройте мастер установки.</value></data>
+  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>На своём ПК выберите «Подключить локальный сервер» и укажите папку с open-shen.toml.&#10;Узнайте у владельца адрес gRPC и статический токен администратора. Укажите UID получателя. Для проверки нужно право admin.server.list.&#10;Для удалённого доступа нужен HTTPS. Если сертификат частный, сверьте имя узла и файл УЦ с владельцем.</value></data>
+  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>На своём ПК выберите «Подключить локальный сервер». Для чужого сервера узнайте адрес OpenCommand у владельца.</value></data>
   <data name="AutomaticallyCopyGeneratedCommandsToTheClipboard" xml:space="preserve"><value>Автоматически копировать созданные команды в буфер обмена</value></data>
   <data name="Back" xml:space="preserve"><value>Назад</value></data>
   <data name="BackToConnection" xml:space="preserve"><value>К настройкам подключения</value></data>
@@ -23,14 +23,11 @@
   <data name="CheckIncompleteChooseALocalFolderWith" xml:space="preserve"><value>Проверка не завершена. Выберите локальную папку с доступной конфигурацией.</value></data>
   <data name="CheckServerAddress" xml:space="preserve"><value>Уточните у владельца адрес и порт OpenCommand. Нажмите «Проверить адрес» и найдите версию OpenCommand в результате.&#10;Число игроков подтверждает только доступ к статусу сервера. Попросите владельца проверить в журнале запуска, загрузился ли плагин.</value></data>
   <data name="CheckServerFolder" xml:space="preserve"><value>Проверить папку сервера</value></data>
-  <data name="CheckTheAdminEndpointAndEnterYour" xml:space="preserve"><value>Проверьте адрес службы и введите токен. Для TLS используйте имя узла из сертификата и при необходимости выберите файл CA.</value></data>
   <data name="CheckTheUIDInTheBottomRight" xml:space="preserve"><value>Сверьте UID внизу справа в игре. Имя учётной записи не подойдёт. Уточните у владельца, к тому ли серверу подключён инструмент.&#10;Если у вас несколько серверов, найдите свой вход в журнале одного из них и подключитесь к нему.</value></data>
   <data name="CheckWhichFileYourServerReadsSome" xml:space="preserve"><value>Уточните, какой файл читает сервер. Некоторые сборки LunaGC-Renewed используют другие таблицы.&#10;Нажмите Ctrl + K и найдите «дроп». Для монстров проверьте уровень в MonsterDrop.json, для сундуков — ChestDrop.json. По ID таблицы найдите предметы и веса. Перед заменой сохраните копию оригинала.</value></data>
   <data name="Checking" xml:space="preserve"><value>Проверка…</value></data>
   <data name="ChooseACharacterThenAWeaponAnd" xml:space="preserve"><value>Выберите персонажа, оружие и артефакты. Получать персонажа повторно не нужно.</value></data>
   <data name="ChooseServerFolder" xml:space="preserve"><value>Выбрать папку сервера</value></data>
-  <data name="ChooseTheFolderWhereYouSeeConfig" xml:space="preserve"><value>Если OpenCommand уже работает, переустанавливать его не нужно. Для первой установки выберите папку сервера с config.json и plugins.</value></data>
-  <data name="ChooseTheFolderWithOpenShenToml" xml:space="preserve"><value>Выберите папку с open-shen.toml. Проверяются адрес администратора и TLS. Настройки не изменятся.</value></data>
   <data name="ConnectToAServer" xml:space="preserve"><value>Подключиться к серверу</value></data>
   <data name="ConstellationLimit" xml:space="preserve"><value>6 открывает все</value></data>
   <data name="CustomPluginPathCheckFolderStructurePluginsAnd" xml:space="preserve"><value>Другой путь плагинов. Проверьте folderStructure.plugins вручную.</value></data>
@@ -38,8 +35,6 @@
   <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>Включите встроенную службу управления</value></data>
   <data name="ExamplesOpenAPageWithoutSendingAn" xml:space="preserve"><value>Выбор примера только открывает страницу. Проверьте действие внизу и нажмите F5.</value></data>
   <data name="ExploreANewArea" xml:space="preserve"><value>Исследовать новое место</value></data>
-  <data name="FileFoundRestartAndCheckTheConnection" xml:space="preserve"><value>Файл найден. Перезапустите сервер и проверьте подключение.</value></data>
-  <data name="FillsTheAddressOnly" xml:space="preserve"><value> · Только подстановка адреса</value></data>
   <data name="FindScenicSpotsFromTheArchive" xml:space="preserve"><value>Места из архива.</value></data>
   <data name="ForOpenShenEnterTheAdminEndpoint" xml:space="preserve"><value>Для Open-Shen укажите адрес управления, токен и UID получателя.</value></data>
   <data name="GemsAndMora" xml:space="preserve"><value>Камни и мора</value></data>
@@ -54,22 +49,17 @@
   <data name="Level1Refinement1" xml:space="preserve"><value>Уровень 1, пробуждение 1</value></data>
   <data name="LevelAndConstellations" xml:space="preserve"><value>Уровень и созвездия</value></data>
   <data name="LevelAndRefinement" xml:space="preserve"><value>Уровень и пробуждение</value></data>
-  <data name="LocalDefault" xml:space="preserve"><value>По умолчанию</value></data>
-  <data name="LocalSettings" xml:space="preserve"><value>Локальные настройки</value></data>
   <data name="MapAndTeleport" xml:space="preserve"><value>Карта и телепортация</value></data>
   <data name="MultipleOpenCommandJARsStopTheServerAnd" xml:space="preserve"><value>Несколько OpenCommand. Остановите сервер и оставьте одну совместимую версию.</value></data>
   <data name="MyServerWonTStartWhichError" xml:space="preserve"><value>Сервер не запускается. С какой ошибки начать?</value></data>
   <data name="NetworkProxy" xml:space="preserve"><value>Прокси</value></data>
   <data name="NoChooseInGameCodeActionsApply" xml:space="preserve"><value>Нет. Выберите «Код из игры». Предметы по умолчанию получит ваш персонаж, второй раз вводить UID не нужно. Если сеанс истёк, нажмите «Войти по коду».&#10;Токен consoleToken нужен только для входа через консоль. Не публикуйте токен или снимки настроек.</value></data>
   <data name="NoHereOnANewServerStart" xml:space="preserve"><value>Нет файла {0}. При первом запуске сначала запустите сервер.</value></data>
-  <data name="NoJARNeededFollowTheExampleTo" xml:space="preserve"><value>JAR не требуется. По примеру включите [admin], укажите токен и права. Для удалённого доступа нужен TLS.</value></data>
   <data name="NoLocalAdminListenerRecognizedCheckThe" xml:space="preserve"><value>Местный адрес [admin] не найден. Сверьтесь с примером.</value></data>
   <data name="NoLocalHTTPPortRecognizedCheckServer" xml:space="preserve"><value>Не найден локальный HTTP-порт. Проверьте тип сервера и адрес.</value></data>
-  <data name="NoPluginsFolderStartTheServerOnce" xml:space="preserve"><value>Папка plugins не найдена. Запустите сервер и повторите проверку.</value></data>
   <data name="NotInstalledCheckCompatibilityExistingFilesAnd" xml:space="preserve"><value>Не установлено. Проверьте совместимость, дубликаты и права записи.</value></data>
   <data name="OfficialExample" xml:space="preserve"><value>Пример проекта</value></data>
   <data name="OneWish" xml:space="preserve"><value>× 1</value></data>
-  <data name="OpenCommandMissingChooseATrustedLocalJAR" xml:space="preserve"><value>OpenCommand не найден. Выберите доверенный JAR.</value></data>
   <data name="OpenFolder" xml:space="preserve"><value>Открыть папку</value></data>
   <data name="OpenPlugins" xml:space="preserve"><value>Открыть plugins</value></data>
   <data name="OpenShenUsesTheConnectedUIDReconnect" xml:space="preserve"><value>Open-Shen использует UID текущего подключения. Чтобы сменить игрока, подключитесь заново.</value></data>
@@ -80,11 +70,9 @@
   <data name="PlayerAccess" xml:space="preserve"><value>Права игроков</value></data>
   <data name="PlayerSettings" xml:space="preserve"><value>Свойства игрока</value></data>
   <data name="PluginReleases" xml:space="preserve"><value>Открыть страницу загрузки</value></data>
-  <data name="PressEnterToCheckTheFolder" xml:space="preserve"><value>Нажмите Enter для проверки папки</value></data>
   <data name="PreviewAWaypointInMondstadtConfirmingOnly" xml:space="preserve"><value>Проверьте точку в Мондштадте. Подтверждение запрашивает только телепортацию.</value></data>
   <data name="RefinementLimit" xml:space="preserve"><value>5 — максимум</value></data>
   <data name="RepeatActions" xml:space="preserve"><value>Повтор действий</value></data>
-  <data name="ReturnToEnterTheAddressManually" xml:space="preserve"><value>Вернитесь и укажите адрес вручную.</value></data>
   <data name="ReturnToTeyvat" xml:space="preserve"><value>Вернуться в Тейват</value></data>
   <data name="RunTheToolFromAnyFolderIf" xml:space="preserve"><value>Утилиту можно хранить где угодно. Если OpenCommand работает, переустанавливать его не нужно.&#10;Для Grasscutter, LunaGC и LunaGC-Renewed сначала попробуйте один и тот же .jar OpenCommand. Остановите сервер, положите файл в папку plugins рядом с config.json и снова запустите сервер. Нажмите «Проверить адрес», чтобы увидеть версию плагина.</value></data>
   <data name="SavedCommands" xml:space="preserve"><value>Свои команды</value></data>
@@ -94,19 +82,14 @@
   <data name="SearchForAMapOrDomainTo" xml:space="preserve"><value>Найдите карту или подземелье. Чтобы подняться, выберите «Отсюда» и увеличьте Y.</value></data>
   <data name="SearchForCodePermissionOrErrorNumber" xml:space="preserve"><value>Поиск по коду, правам или номеру ошибки</value></data>
   <data name="SearchForTokenCertificateOrErrorCode" xml:space="preserve"><value>Поиск по токену, сертификату или коду ошибки</value></data>
-  <data name="ServerSetup" xml:space="preserve"><value>Настройка сервера</value></data>
   <data name="SetProgressTo" xml:space="preserve"><value>Задать прогресс</value></data>
-  <data name="SetUpTheOpenCommandPlugin" xml:space="preserve"><value>Подготовьте плагин OpenCommand</value></data>
   <data name="SetsAndStats" xml:space="preserve"><value>Сеты и бонусы</value></data>
   <data name="Spawn" xml:space="preserve"><value>Призыв</value></data>
   <data name="StartInTeyvatChooseASceneA" xml:space="preserve"><value>Начните с Тейвата. Выберите локацию, сохранённое место или введите координаты.</value></data>
   <data name="StartOrFinish" xml:space="preserve"><value>Взять или завершить</value></data>
-  <data name="StartTheServerAndReturn" xml:space="preserve"><value>Запустите сервер и вернитесь</value></data>
-  <data name="StartTheServerAndUseTestAddress" xml:space="preserve"><value>Поддержка зависит от сборки. Запустите сервер и нажмите «Проверить адрес». Если видна версия OpenCommand, войдите в игру и попробуйте подключиться по коду.</value></data>
   <data name="StartWith1600PrimogemsCheckTheAmount" xml:space="preserve"><value>Будет выбрано 1600 камней. Проверьте число и нажмите «Выдать предмет».</value></data>
   <data name="StartWith1600PrimogemsYouCanAdjust" xml:space="preserve"><value>Откроется форма с 1600 камнями. Количество можно изменить.</value></data>
   <data name="StaySignedInTheCodeConfirmsWho" xml:space="preserve"><value>Повторный вход не нужен. Код подтверждает личность, а для действия нужны права. Сообщите владельцу свой UID и что вы пытались сделать.&#10;Свой сервер? Если есть кнопка «Как выдать права», следуйте подсказкам. Консоль — окно с журналом работы сервера. После выдачи прав повторите действие.</value></data>
-  <data name="StopTheServerUnderAssetsDownloadThe" xml:space="preserve"><value>Для Grasscutter, LunaGC и LunaGC-Renewed сначала попробуйте один и тот же официальный плагин. Скачайте файл .jar из раздела Assets. Остановите сервер и оставьте в plugins одну копию.</value></data>
   <data name="SummonCreatures" xml:space="preserve"><value>Вызвать существ</value></data>
   <data name="TalentsAndStats" xml:space="preserve"><value>Таланты и параметры</value></data>
   <data name="TheTestPassesWhyDoesTheGame" xml:space="preserve"><value>Проверка прошла. Почему в игре ошибка 4201 или 502?</value></data>
@@ -133,4 +116,33 @@
   <data name="WorldLevelAndStamina" xml:space="preserve"><value>Мир и выносливость</value></data>
   <data name="YesOnceYouCanMoveEnterThe" xml:space="preserve"><value>Да. Когда персонаж сможет двигаться, введите UID из правого нижнего угла игры и нажмите «Получить код». Проверка адреса код не отправляет.&#10;Найдите в игре сообщение [Open Command]. Введите здесь четыре цифры и нажмите «Войти по коду». Если кода нет, дождитесь конца отсчёта и повторите.</value></data>
   <data name="YouCanUseTheControlsConnectPress" xml:space="preserve"><value>Можно обойтись без команды. Подключитесь, нажмите Ctrl + K и найдите «выдать предмет». Выберите камни истока, укажите количество и нажмите «Выдать предмет».&#10;Проверьте количество и получателя внизу, затем нажмите F5.</value></data>
+  <data name="LocalServer" xml:space="preserve"><value>Подключить локальный сервер</value></data>
+  <data name="LocalFolder" xml:space="preserve"><value>Выберите или перетащите папку сервера с config.json или open-shen.toml.</value></data>
+  <data name="LocalConsole" xml:space="preserve"><value>Войти через консоль</value></data>
+  <data name="LocalCredentials" xml:space="preserve"><value>При входе локальный токен будет использован только для этого адреса и сохранён в зашифрованном виде для вашей учётной записи Windows.</value></data>
+  <data name="LocalMissing" xml:space="preserve"><value>OpenCommand не найден. Можно установить встроенный плагин.</value></data>
+  <data name="LocalMissingConfig" xml:space="preserve"><value>Нет конфигурации плагина</value></data>
+  <data name="LocalOlder" xml:space="preserve"><value>Можно установить встроенную версию или оставить текущую.</value></data>
+  <data name="LocalInstalled" xml:space="preserve"><value>Плагин и настройки найдены</value></data>
+  <data name="LocalShenOff" xml:space="preserve"><value>Служба управления Open-Shen отключена</value></data>
+  <data name="LocalShenPlan" xml:space="preserve"><value>Будет создана копия open-shen.toml, включён адрес 127.0.0.1:22400 и записан случайный токен для просмотра серверов, статуса игроков и выполнения игровых команд. Не передавайте файл другим.</value></data>
+  <data name="LocalShenReady" xml:space="preserve"><value>Введите UID из игры для входа с локальным токеном.</value></data>
+  <data name="LocalEnv" xml:space="preserve"><value>Используется OPEN_SHEN_ADMIN_TOKEN. Если переменная недоступна, введите её значение вручную.</value></data>
+  <data name="LocalShenManual" xml:space="preserve"><value>Подключитесь вручную. Проверьте [admin], укажите адрес, токен и UID игрока. При необходимости выберите сертификат центра сертификации.</value></data>
+  <data name="LocalInstall" xml:space="preserve"><value>Установить OpenCommand</value></data>
+  <data name="LocalUpdate" xml:space="preserve"><value>Обновить до</value></data>
+  <data name="LocalCreate" xml:space="preserve"><value>Создать конфигурацию</value></data>
+  <data name="LocalCreateNote" xml:space="preserve"><value>Будет создан opencommand-plugin/config.json со случайным токеном консоли. Не передавайте файл другим.</value></data>
+  <data name="LocalKeep" xml:space="preserve"><value>Текущие настройки и токен сохранятся.</value></data>
+  <data name="LocalBackup" xml:space="preserve"><value>Старый плагин будет сохранён в файле .bak.</value></data>
+  <data name="LocalStop" xml:space="preserve"><value>Сначала остановите сервер. Обновить указанные локальные файлы?</value></data>
+  <data name="LocalRestart" xml:space="preserve"><value>Готово. Запустите сервер. Проверка выполняется автоматически.</value></data>
+  <data name="LocalFailed" xml:space="preserve"><value>Настройка не завершена. Остановите сервер, проверьте права на запись и повторите проверку.</value></data>
+  <data name="LocalNoToken" xml:space="preserve"><value>Токен недоступен или настройки изменились. Проверьте папку ещё раз или введите токен вручную.</value></data>
+  <data name="LocalWaiting" xml:space="preserve"><value>Ожидание запуска сервера…</value></data>
+  <data name="LocalListening" xml:space="preserve"><value>Порт управления доступен</value></data>
+  <data name="LocalReady" xml:space="preserve"><value>В сети</value></data>
+  <data name="LocalTimeout" xml:space="preserve"><value>Нет ответа. Запустите сервер и повторите проверку.</value></data>
+  <data name="LocalDrop" xml:space="preserve"><value>Выберите или перетащите папку сервера</value></data>
+  <data name="ShenNewAccount" xml:space="preserve"><value>Для нового игрового аккаунта нужно не менее 3 символов в имени и 8 в пароле.</value></data>
 </root>

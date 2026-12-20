@@ -75,22 +75,23 @@ namespace GrasscutterTools.Modern
                     "clearing a path clears the installation target");
                 var candidate = Path.Combine(root, "plugin.jar");
                 FixtureJar(candidate, false);
-                byte[] digest;
-                using (var stream = File.OpenRead(candidate)) digest = CheckSource(stream).checksum;
+                var package = CheckSource(candidate);
+                var plan = Inspect("Grasscutter", root);
                 FixtureJar(candidate, true);
                 bool blocked = false;
-                try { CopyConfirmed("Grasscutter", root, candidate, digest); }
+                try { ApplySetup("Grasscutter", plan, package); }
                 catch (Exception) { blocked = true; }
                 Check(blocked && !Directory.EnumerateFiles(plugins).Any(), "swapped source");
                 FixtureJar(candidate, false);
-                using (var stream = File.OpenRead(candidate)) digest = CheckSource(stream).checksum;
-                CopyConfirmed("Grasscutter", root, candidate, digest);
+                package = CheckSource(candidate);
+                ApplySetup("Grasscutter", plan, package);
                 Check(Inspect("LunaGC", root).PluginNote.Contains("1.0.0"), "GC plugin descriptor");
                 string installed = Path.Combine(plugins, InstalledName);
                 Check(File.ReadAllBytes(installed).SequenceEqual(File.ReadAllBytes(candidate)), "copy");
+                Check(File.Exists(ConsoleFile(plan)), "setup configuration for selected JAR");
                 File.WriteAllText(installed, "protected");
                 blocked = false;
-                try { CopyConfirmed("Grasscutter", root, candidate, digest); }
+                try { ApplySetup("Grasscutter", plan, package); }
                 catch (IOException) { blocked = true; }
                 Check(blocked && File.ReadAllText(installed) == "protected", "no overwrite");
                 File.Copy(candidate, installed, true);

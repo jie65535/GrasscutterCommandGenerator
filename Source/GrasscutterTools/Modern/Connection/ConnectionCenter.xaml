@@ -37,6 +37,18 @@
             </Border>
             <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
+                    <Button x:Name="Install" Margin="0,0,0,10" Background="{DynamicResource Selection}"
+                            Padding="14,10" HorizontalContentAlignment="Stretch">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets"
+                                       VerticalAlignment="Center" FontSize="12" Margin="8,0,0,0"/>
+                            <Path VerticalAlignment="Center" Margin="0,0,10,0" Data="M1,3 H7 L9,5 H17 V15 H1 Z M1,7 H17" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" StrokeLineJoin="Round"/>
+                            <WrapPanel>
+                                <TextBlock x:Name="LocalCaption" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                <TextBlock x:Name="LocalHint" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource Subtle}"/>
+                            </WrapPanel>
+                        </DockPanel>
+                    </Button>
                     <Border Style="{StaticResource Panel}">
                         <StackPanel>
                             <StackPanel x:Name="Inputs">
@@ -124,7 +136,7 @@
                                 <StackPanel x:Name="Steps"/>
                                 <WrapPanel Margin="0,4,0,0">
                                     <Button x:Name="Trouble" Margin="0,8,10,0" Foreground="{DynamicResource Accent}" Padding="12,7"/>
-                                    <Button x:Name="Install" Margin="0,8,0,0" Background="{DynamicResource Selection}" Padding="12,7"/>
+
                                 </WrapPanel>
                             </StackPanel>
                         </StackPanel>

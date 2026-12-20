@@ -1,0 +1,151 @@
+// Grasscutter Tools
+// SPDX-License-Identifier: AGPL-3.0-or-later
+
+using System;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Sockets;
+using System.Threading.Tasks;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Threading;
+using GrasscutterTools.Pages;
+using Newtonsoft.Json.Linq;
+
+namespace GrasscutterTools.Modern
+{
+    internal partial class Workbench
+    {
+        internal async Task RunLocalServerChecks()
+        {
+            string root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "GcTools-local-" + Guid.NewGuid())).FullName;
+            var server = new TcpListener(IPAddress.Loopback, 0);
+            server.Start();
+            try
+            {
+                var port = ((IPEndPoint)server.LocalEndpoint).Port;
+                PluginGuide.CheckLocalFiles(root, port);
+                form.NavigateTo<PageOpenCommand>();
+                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                var center = (ConnectionCenter)EditorSlot.Content;
+                center.ServerType.SelectedIndex = 0;
+                center.Install.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                var guide = (PluginGuide)center.Tool.Content;
+                string secret = (string)JObject.Parse(File.ReadAllText(Path.Combine(root, "plugins", "opencommand-plugin", "config.json")))["consoleToken"];
+                var first = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
+                await guide.Scan(root);
+                await first;
+                for (int i = 0; i < 80 && !guide.Reachable.Text.Contains("AstaPS"); i++) await Task.Delay(20);
+                if (!guide.Reachable.Text.Contains("AstaPS") || !guide.LocalLogin.IsVisible ||
+                    guide.Instruction.Text.Contains(secret) || server.Pending())
+                    throw new Exception("Local detection should use only anonymous ping");
+                var probe = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
+                var verify = ReplyOnce(server, 200, "verify", secret);
+                guide.LocalLogin.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await probe;
+                await verify;
+                for (int i = 0; i < 80 && !center.Connected; i++) await Task.Delay(20);
+                if (!center.Connected || !center.Active.Console || center.Active.Family != ServerFamily.AstaPS ||
+                    new ServerVault().Accounts.First().LocalRoot != root || server.Pending())
+                    throw new Exception("Local console login");
+                center.Disconnect.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                center.Address.Text = "https://example.invalid";
+                if (center.KeyBox.Password.Length != 0) throw new Exception("Changed host must detach local secret");
+                center.Install.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                if (((PluginGuide)center.Tool.Content).Folder.Text != root || server.Pending())
+                    throw new Exception("Suggest the last directory without reconnecting");
+                center.CloseTool();
+                form.NavigateTo<PageHome>();
+            }
+            finally
+            {
+                server.Stop();
+                Directory.Delete(root, true);
+            }
+        }
+    }
+
+    internal partial class PluginGuide
+    {
+        internal static void CheckLocalFiles(string root, int port)
+        {
+            static void Check(bool ok, string step)
+            {
+                if (!ok) throw new InvalidOperationException("Local setup · " + step);
+            }
+
+            const string family = "Grasscutter";
+            const string baseToml = "# 本地配置\r\n[server]\r\nregion = \"dev\"\r\n# [admin]\r\n# [[admin.tokens]]\r\n";
+            string toml = Path.Combine(root, "open-shen.toml");
+            File.WriteAllText(toml, baseToml);
+            Inspection Read() => Inspect(family, root);
+            var plan = Read();
+            Check(plan.CanEnable && plan.IsShen && plan.Host == null, "inactive Open-Shen");
+            File.AppendAllText(toml, "# changed");
+            try { ApplySetup(family, plan); throw new Exception("stale TOML"); }
+            catch (IOException) { }
+            var original = File.ReadAllBytes(toml);
+            var backup = ApplySetup(family, Read());
+            Check(original.SequenceEqual(File.ReadAllBytes(backup)), "unchanged TOML backup");
+            plan = Read();
+            Check(plan.CanLogin && !plan.CanPrepare && plan.Host == "http://127.0.0.1:22400", "local admin endpoint");
+            var profile = LocalProfile(family, plan, 12345);
+            Check(profile.Uid == 12345 && profile.Family == ServerFamily.OpenShen && profile.Secret.Length >= 32 &&
+                !plan.PluginNote.Contains(profile.Secret) && File.ReadAllText(toml).StartsWith(baseToml), "Shen profile");
+            File.AppendAllText(toml, "\n[[admin.tokens]]\nname = \"other\"\n");
+            Check(!Read().CanLogin && !Read().CanPrepare, "multiple admin identities");
+            File.WriteAllText(toml, baseToml + "[admin]\nlisten = \"0.0.0.0:22400\"\n");
+            Check(!Read().CanLogin && !Read().CanPrepare && Read().Host == null, "external admin listener");
+            File.WriteAllText(toml, baseToml + "[admin]\n[[admin.tokens]]\ntoken_env = \"PATH\"\n");
+            Check(!Read().CanLogin && !Read().CanPrepare, "no arbitrary environment variable import");
+            File.WriteAllText(toml, baseToml + "[\"admin\"]\n");
+            Check(!Read().CanPrepare, "unknown TOML");
+            File.Delete(toml);
+
+            string config = Path.Combine(root, "config.json");
+            string text = "{\"server\":{\"http\":{\"bindPort\":" + port + ",\"encryption\":{\"useEncryption\":false}}}}";
+            File.WriteAllText(config, text);
+            Check(Read().CanInstall, "missing plugin folder");
+            ApplySetup(family, Read());
+            plan = Read();
+            var jar = plan.Installed;
+            string tokenFile = ConsoleFile(plan);
+            var settings = JObject.Parse(File.ReadAllText(tokenFile));
+            Check(plan.CanLogin && plan.Version == BundledVersion && !plan.CanUpgrade && !plan.CanPrepare, "bundled plugin");
+            Check((int)settings["codeExpirationTime_S"] == 60 && (int)settings["socketPort"] == 5746 &&
+                ((string)settings["consoleToken"]).Length >= 32, "OC defaults ready before launch");
+            var console = LocalProfile(family, plan, 0);
+            Check(console.Console && console.Secret == (string)settings["consoleToken"], "import console token");
+            File.WriteAllText(config, text.Replace("\"bindPort\"", "\"bindAddress\":\"203.0.113.1\",\"bindPort\""));
+            try { LocalProfile(family, plan, 0); throw new Exception("stale endpoint"); }
+            catch (IOException) { }
+            Check(!Read().CanLogin && !Read().CanPrepare, "remote host");
+            File.WriteAllText(config, text);
+            File.Delete(jar);
+            plan = Read();
+            Check(plan.CanInstall && !plan.MissingConfig, "existing config without JAR");
+            ApplySetup(family, plan);
+            Check(LocalProfile(family, Read(), 0).Secret == console.Secret, "preserve pre-existing console token");
+            File.Delete(jar);
+            FixtureJar(jar, false);
+            var oldJar = File.ReadAllBytes(jar);
+            byte[] unchanged = File.ReadAllBytes(tokenFile);
+            Check(Read().CanUpgrade, "upgrade offer");
+            backup = ApplySetup(family, Read());
+            Check(File.ReadAllBytes(backup).SequenceEqual(oldJar) && File.ReadAllBytes(tokenFile).SequenceEqual(unchanged)
+                && Read().Version == BundledVersion, "backup and preserve old token");
+            File.Delete(tokenFile);
+            Check(Read().MissingConfig && !Read().CanLogin, "configuration only");
+            plan = Read();
+            File.WriteAllBytes(tokenFile, unchanged);
+            try { ApplySetup(family, plan); throw new Exception("stale configuration"); }
+            catch (IOException) { }
+            Check(File.ReadAllBytes(tokenFile).SequenceEqual(unchanged), "new configuration never overwritten");
+            File.Delete(tokenFile);
+            ApplySetup(family, Read());
+            Check(LocalProfile(family, Read(), 0).Secret != console.Secret && File.ReadAllText(config) == text, "new token only");
+        }
+    }
+}

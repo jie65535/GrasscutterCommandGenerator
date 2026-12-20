@@ -54,7 +54,12 @@ GcTools（Grasscutter Tools）是一款运行在 Windows 上的图形化 GM 工�
 | AstaPS | 使用 OpenCommand 1.8.0。无法自动识别时手选「AstaPS」，本机默认地址为 `http://127.0.0.1:8088` |
 | Open-Shen（实验性） | 使用 gRPC 管理地址、管理令牌和目标 UID，仅支持部分操作 |
 
-能正常执行命令就不用重装插件。自己开服时，Grasscutter、LunaGC 和 LunaGC-Renewed 都可以先试同一份 [OpenCommand 插件](https://github.com/jie65535/gc-opencommand-plugin/releases/latest)。停服后，把下载的 `.jar` 文件放进服务端的 `plugins` 文件夹。重启后在工具里点「检测地址」，看看能否找到 OpenCommand。
+**本机开服**　打开新版「连接服务器」→「连接本地服务器」，选择或拖入含 `config.json` 或 `open-shen.toml` 的服务端目录。需要写入时先停服，确认后再启动，等检测通过就能连接。
+
+- Grasscutter、LunaGC 和 AstaPS 可直接安装内置的 [OpenCommand 1.8.0](https://github.com/jie65535/gc-opencommand-plugin/releases/latest)。缺少插件配置时会一并创建并生成随机令牌。已有配置会保留，升级前会备份旧插件。
+- Open-Shen 单机版可以备份配置并启用本机管理服务。连接时填游戏内 UID。新建游戏账号时，用户名至少 3 个字符，密码至少 8 个字符。
+
+请勿分享含令牌的配置文件。远程服务器或自定义配置仍可手动连接。
 
 「队伍」页的「恢复战斗状态」会按服务端能力回血、补充能量。Grasscutter 会生成能量球。AstaPS 的更多操作中提供 DPS 测试，开始时会恢复队伍，挑战由同场玩家共享，结果在游戏内查看。
 

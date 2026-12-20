@@ -11,7 +11,7 @@
   <data name="AdminToken" xml:space="preserve"><value>管理令牌</value></data>
   <data name="AdminTools" xml:space="preserve"><value>管理工具</value></data>
   <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>已收到验证码？可直接验证并连接。</value></data>
-  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>先向管理员要 Open-Shen 的 gRPC 地址和管理令牌。</value></data>
+  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>本机开服，点上方「连接本地服务器」。远程连接需向管理员获取 gRPC 地址和管理令牌。</value></data>
   <data name="Back" xml:space="preserve"><value>返回</value></data>
   <data name="BottomRightOfTheGameScreen" xml:space="preserve"><value>游戏画面右下角</value></data>
   <data name="Cancelled" xml:space="preserve"><value>已取消</value></data>
@@ -49,7 +49,6 @@
   <data name="GivingItemsOrCharactersRequiresPermission" xml:space="preserve"><value>这个账号还没有发放物品或角色的权限</value></data>
   <data name="HTTPIsUnencryptedAskTheHostFor" xml:space="preserve"><value>这个 HTTP 地址不加密，建议向服主要 HTTPS 地址。</value></data>
   <data name="HostingByDefaultConsoleTokenIsInPlugins" xml:space="preserve"><value>自己开服的话，打开服务器目录下的 plugins/opencommand-plugin/config.json，找 consoleToken。</value></data>
-  <data name="HostingOpenSetupGuide" xml:space="preserve"><value>自己开服？查看安装助手</value></data>
   <data name="HowToGrantAccess" xml:space="preserve"><value>查看授权方法</value></data>
   <data name="ImportInventoryGOOD" xml:space="preserve"><value>导入背包与存档  ·  GOOD</value></data>
   <data name="InGameCode" xml:space="preserve"><value>游戏内验证码</value></data>
@@ -86,7 +85,7 @@
   <data name="Test" xml:space="preserve"><value>检测</value></data>
   <data name="TestAddress" xml:space="preserve"><value>检测地址</value></data>
   <data name="TheMissingPermissionIsUnclearCheckThe" xml:space="preserve"><value>还不确定缺哪项权限。先核对目标 UID，再点「查看回复」看服务器怎么说。</value></data>
-  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>先确认服务器装了 OpenCommand 插件。在这台电脑上开服，先试默认地址。玩别人的服，问服主要插件地址。</value></data>
+  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>自己开服，点上方「连接本地服务器」即可安装或检查 OpenCommand。玩别人的服，问服主要插件地址。</value></data>
   <data name="TimedOutCheckTheServerAddressAnd" xml:space="preserve"><value>连接超时了。先确认服务器开着，再核对地址和端口。</value></data>
   <data name="TrustedCAFile" xml:space="preserve"><value>信任的 CA 证书文件</value></data>
   <data name="TryAgainInS" xml:space="preserve"><value>{0} 秒后可重新发送</value></data>

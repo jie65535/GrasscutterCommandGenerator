@@ -7,7 +7,6 @@ using System.Diagnostics;
 using System.IO;
 using System.IO.Compression;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 using System.Text.RegularExpressions;
 using System.Threading.Tasks;
@@ -18,61 +17,50 @@ using Newtonsoft.Json;
 
 namespace GrasscutterTools.Modern
 {
-    internal partial class PluginGuide : UserControl
+    internal partial class PluginGuide : UserControl, IDisposable
     {
         private const string PluginRoot = "https://github.com/jie65535/gc-opencommand-plugin/";
         private const string MainClass = "com.github.jie65535.opencommand.OpenCommandPlugin";
         private const string InstalledName = "opencommand-plugin.jar";
         private readonly string family;
-        private bool Shen => family == "OpenShen";
-        private string NameForDisplay => Shen ? "Open-Shen" : family;
+        private bool Shen => report?.IsShen ?? (family == "OpenShen");
         private string SourceUrl => Shen
-            ? "https://github.com/KingRainbow44/Open-Shen/blob/cfa932429fb3e323df0bfa539fae0cf815f26a4b/resources/open-shen.example.toml#L83"
+            ? "https://github.com/KingRainbow44/Open-Shen/blob/9fdc74e6d/docs/wiki/ADMINISTRATION.md"
             : PluginRoot + "releases/latest";
-        private string DefaultHost => family switch
-        {
-            "OpenShen" => "http://127.0.0.1:22400",
-            "LunaGC" or "AstaPS" => "http://127.0.0.1:8088",
-            _ => "https://127.0.0.1:443"
-        };
 
         private sealed class Inspection
         {
-            internal string Root, Host, PluginDirectory, Note, PluginNote;
-            internal bool CanInstall;
+            internal string Root, Host, PluginDirectory, Note, PluginNote, Installed, Version, Snapshot;
+            internal bool CanInstall, IsShen, CanEnable, CanLogin, MissingConfig;
+            internal bool CanUpgrade => Installed != null && System.Version.Parse(Version) < System.Version.Parse(BundledVersion);
+            internal bool CanPrepare => CanInstall || CanUpgrade || CanEnable || MissingConfig;
         }
 
         private Inspection report;
-        internal PluginGuide(string family, Action back, Action<string> useHost)
+        internal PluginGuide(string family, Action back, Action<string> useHost, Func<ServerProfile, Task> login = null)
         {
             if (family is not ("Grasscutter" or "LunaGC" or "OpenShen" or "AstaPS"))
                 throw new ArgumentOutOfRangeException(nameof(family));
             this.family = family;
             InitializeComponent();
-            Heading.Text = NameForDisplay + "   ·   " + UiText.Help.ServerSetup;
+            this.login = login;
+            Heading.Text = UiText.Help.LocalServer;
             Return.Content = UiText.Help.Back;
-            Find.Text = "01    " + UiText.Help.WhereIsYourServerFolder;
-            Intro.Text = Shen
-                ? UiText.Help.ChooseTheFolderWithOpenShenToml
-                : UiText.Help.ChooseTheFolderWhereYouSeeConfig;
+            Find.Text = UiText.Help.WhereIsYourServerFolder;
+            Intro.Text = UiText.Help.LocalFolder;
             ShowRoot.ToolTip = UiText.Help.OpenFolder;
             System.Windows.Automation.AutomationProperties.SetName(ShowRoot, (string)ShowRoot.ToolTip);
-            Prepare.Text = "02    " + (Shen
-                ? UiText.Help.EnableTheBuiltInAdminService
-                : UiText.Help.SetUpTheOpenCommandPlugin);
-            Instruction.Text = Shen
-                ? UiText.Help.NoJARNeededFollowTheExampleTo
-                : UiText.Help.StopTheServerUnderAssetsDownloadThe;
-            Visit.Content = Shen ? UiText.Help.OfficialExample
-                : UiText.Help.PluginReleases;
-            Visit.ToolTip = SourceUrl;
             ShowPlugins.Content = UiText.Help.OpenPlugins;
             Install.Content = UiText.Help.CheckAndCopyLocalJAR;
-            Next.Text = "03    " + UiText.Help.StartTheServerAndReturn;
-            NextHint.Text = Shen
-                ? UiText.Help.CheckTheAdminEndpointAndEnterYour
-                : UiText.Help.StartTheServerAndUseTestAddress;
             UseAddress.Content = UiText.Help.UseAddress;
+            TargetLabel.Text = UiText.Connection.TargetUID;
+            System.Windows.Automation.AutomationProperties.SetName(Target, TargetLabel.Text);
+            ConfigureLocal.Click += async (_, _) => await PrepareServer();
+            LocalLogin.Click += async (_, _) => await ConnectLocal();
+            AllowDrop = true;
+            PreviewDragOver += DragFolder;
+            PreviewDrop += DropFolder;
+            IsVisibleChanged += (_, _) => { if (!IsVisible) StopWatching(); };
             Return.Click += (_, _) => back();
             UseAddress.Click += (_, _) => { if (report.Host != null) useHost(report.Host); };
             FolderInput.Attach(Folder, SelectRoot, Refresh,
@@ -82,13 +70,15 @@ namespace GrasscutterTools.Modern
             {
                 if (report?.Root == Folder.Text) return;
                 // Invalidate the old address and installation path as soon as editing starts.
-                Present(new Inspection { Host = Folder.Text.Length == 0 ? DefaultHost : null });
+                StopWatching();
+                Target.Clear();
+                Present(new Inspection { IsShen = family == "OpenShen" });
             };
             ShowRoot.Click += (_, _) => Open(report.Root, true);
             ShowPlugins.Click += (_, _) => Open(report.PluginDirectory, true);
             Visit.Click += (_, _) => Open(SourceUrl, false);
             Install.Click += async (_, _) => await InstallLocal();
-            Present(new Inspection { Host = DefaultHost });
+            Present(new Inspection { IsShen = family == "OpenShen" });
         }
 
         private void Open(string location, bool directory)
@@ -107,32 +97,51 @@ namespace GrasscutterTools.Modern
         private void Present(Inspection result)
         {
             report = result;
-            ShowRoot.Visibility = result.Root == null ? Visibility.Collapsed : Visibility.Visible;
-            ShowPlugins.Visibility = result.PluginDirectory == null ? Visibility.Collapsed : Visibility.Visible;
-            Install.Visibility = result.CanInstall ? Visibility.Visible : Visibility.Collapsed;
+            static Visibility Show(bool condition) => condition ? Visibility.Visible : Visibility.Collapsed;
+            ShowRoot.Visibility = Show(result.Root != null);
+            ShowPlugins.Visibility = Show(result.PluginDirectory != null && Directory.Exists(result.PluginDirectory));
+            Install.Visibility = Show(result.CanInstall);
             if (result.Root != null) Folder.Text = result.Root;
             Refresh.IsEnabled = !string.IsNullOrWhiteSpace(Folder.Text);
-            Refresh.Content = result.Root == null ? UiText.Help.Check :
-                UiText.Help.CheckAgain;
+            Refresh.Content = result.Root == null ? UiText.Help.Check : UiText.Help.CheckAgain;
             Detected.Text = result.Note;
-            InstallStatus.Text = result.PluginNote;
+            Detected.Visibility = Show(result.Host == null && !string.IsNullOrEmpty(result.Note));
+            Details.Visibility = Show(result.Root != null && result.PluginNote != null);
+            Prepare.Text = Shen ? "Open-Shen" : "OpenCommand";
+            ConfigureLocal.SetResourceReference(StyleProperty, result.CanLogin ? (object)typeof(Button) : "PrimaryAction");
+            Instruction.Text = result.PluginNote;
+            if (Shen && result.CanLogin) Instruction.Text += " " + UiText.Help.ShenNewAccount;
+            InstallStatus.Text = "";
+            InstallStatus.ToolTip = null;
+            Visit.Content = Shen ? UiText.Help.OfficialExample : UiText.Help.PluginReleases;
+            Visit.ToolTip = SourceUrl;
+            Actions.Visibility = Show(result.Root != null && (result.Host != null || result.CanPrepare));
             UseAddress.IsEnabled = result.Host != null;
+            UseAddress.Visibility = Show(result.Host != null);
+            ConfigureLocal.Visibility = Show(result.CanPrepare);
+            ConfigureLocal.Content = ActionName(result);
+            LocalLogin.Visibility = Show(result.CanLogin && login != null);
+            LocalLogin.Content = Shen ? UiText.Common.Connect : UiText.Help.LocalConsole;
+            TargetPanel.Visibility = Show(Shen && result.CanLogin);
+            Visit.Visibility = Show(!result.CanLogin && !result.CanInstall && !result.CanEnable);
             Endpoint.Text = result.Host;
-            AddressHint.Text = result.Host == null && result.Root == null
-                ? UiText.Help.PressEnterToCheckTheFolder
-                : result.Host == null ?
-                UiText.Help.ReturnToEnterTheAddressManually :
-                (result.Root == null ? UiText.Help.LocalDefault
-                                    : UiText.Help.LocalSettings)
-                + UiText.Help.FillsTheAddressOnly;
+            AddressHint.Text = UiText.Help.LocalCredentials;
+            AddressHint.Visibility = Show(result.CanLogin);
         }
 
-        private async Task Scan(string root)
+        internal async Task Scan(string root)
         {
-            Body.IsEnabled = UseAddress.IsEnabled = false;
+            StopWatching();
+            if (root != report.Root) Target.Clear();
+            int id = ++scanId;
+            SetBusy(true);
             Detected.Text = UiText.Help.Checking;
-            Present(await Task.Run(() => Inspect(family, root)));
-            Body.IsEnabled = true;
+            Detected.Visibility = Visibility.Visible;
+            var result = await Task.Run(() => Inspect(family, root));
+            if (disposed || id != scanId) return;
+            Present(result);
+            SetBusy(false);
+            if (result.CanLogin && IsVisible) Watch(result);
         }
 
         private static void RequireLocal(string path, bool directory)
@@ -149,8 +158,7 @@ namespace GrasscutterTools.Modern
             }
         }
 
-        // Never open plugin config.json or authentication stores. Keep only the
-        // whitelisted fields, and never render JSON exceptions or arbitrary values.
+        // Parse only explicitly requested fields. Never render configuration values or parse errors.
         private static Dictionary<string, string> Fields(Stream stream, params string[] allowed)
         {
             using var reader = new JsonTextReader(new StreamReader(stream)) { DateParseHandling = DateParseHandling.None, MaxDepth = 64 };
@@ -184,36 +192,6 @@ namespace GrasscutterTools.Modern
                 _ => null
             };
             return host == null ? null : (tls ? "https://" : "http://") + host + ":" + port;
-        }
-
-        // Only the simple section form used by open-shen.example.toml is recognized.
-        private static string ShenAddress(Stream file)
-        {
-            using var reader = new StreamReader(file);
-            bool admin = false, tls = false;
-            string listen = null;
-            while (reader.ReadLine() is string raw)
-            {
-                var line = raw.Split('#')[0].Trim();
-                if (line.StartsWith("[", StringComparison.Ordinal))
-                {
-                    admin = line == "[admin]";
-                    if (line == "[admin.tls]") tls = true;
-                }
-                if (admin && line.StartsWith("listen", StringComparison.Ordinal))
-                {
-                    if (listen != null) return null;
-                    var match = Regex.Match(line, @"^listen\s*=\s*[""']([0-9a-fA-F.:\[\]]+)[""']$");
-                    if (!match.Success) return null;
-                    listen = match.Groups[1].Value;
-                }
-            }
-            if (listen == null) return null;
-            var split = listen.LastIndexOf(':');
-            if (split < 0 || !int.TryParse(listen.Substring(split + 1), out int port)) return null;
-            var address = listen.Substring(0, split);
-            if (!tls && address != "127.0.0.1" && address != "[::1]") return null;
-            return LocalAddress(address, port, tls);
         }
 
         private static string InspectConfig(string family, Stream file, out bool defaultPlugins)
@@ -276,8 +254,12 @@ namespace GrasscutterTools.Modern
             try
             {
                 RequireLocal(path, true);
-                bool shen = family == "OpenShen";
-                string file = Path.Combine(path, shen ? "open-shen.toml" : "config.json");
+                path = result.Root = Path.GetFullPath(path);
+                string toml = Path.Combine(path, "open-shen.toml");
+                string json = Path.Combine(path, "config.json");
+                bool shen = result.IsShen = File.Exists(toml) ? family == "OpenShen" || !File.Exists(json)
+                    : family == "OpenShen" && !File.Exists(json);
+                string file = shen ? toml : json;
                 if (!File.Exists(file))
                 {
                     var folderName = new DirectoryInfo(path).Name;
@@ -290,13 +272,16 @@ namespace GrasscutterTools.Modern
                 RequireLocal(file, false);
                 using var config = File.OpenRead(file);
                 if (config.Length > 1048576) throw new InvalidDataException();
-                bool standard = false;
-                result.Host = shen ? ShenAddress(config) : InspectConfig(family, config, out standard);
-                result.Note = result.Host == null ?
-                    (shen ? UiText.Help.NoLocalAdminListenerRecognizedCheckThe :
-                     UiText.Help.NoLocalHTTPPortRecognizedCheckServer)
-                    : Path.GetFileName(file) + "   ·   " + result.Host;
-                if (shen || result.Host == null) return result;
+                result.Snapshot = Fingerprint(config);
+                if (shen)
+                {
+                    InspectShen(result, config);
+                    return result;
+                }
+                result.Host = InspectConfig(family, config, out bool standard);
+                result.Note = result.Host == null ? UiText.Help.NoLocalHTTPPortRecognizedCheckServer :
+                    Path.GetFileName(file) + "   ·   " + result.Host;
+                if (result.Host == null) return result;
                 if (!standard)
                 {
                     result.PluginNote = UiText.Help.CustomPluginPathCheckFolderStructurePluginsAnd;
@@ -306,49 +291,60 @@ namespace GrasscutterTools.Modern
                 string folder = Path.Combine(path, "plugins");
                 if (!Directory.Exists(folder))
                 {
-                    result.PluginNote = UiText.Help.NoPluginsFolderStartTheServerOnce;
+                    if (File.Exists(folder)) throw new IOException();
+                    result.CanInstall = result.MissingConfig = true;
+                    result.PluginDirectory = folder;
+                    result.PluginNote = UiText.Help.LocalMissing;
                     return result;
                 }
                 RequireLocal(folder, true);
                 result.PluginDirectory = folder;
                 var versions = new List<string>();
                 bool unknown = false;
-                foreach (var filename in Directory.EnumerateFiles(folder, "*.jar").Take(129))
+                var jars = Directory.EnumerateFiles(folder, "*.jar").Take(129).ToArray();
+                bool tooMany = jars.Length > 128;
+                foreach (var filename in jars)
                 {
                     try
                     {
                         RequireLocal(filename, false);
                         using var stream = File.OpenRead(filename);
                         string version = CheckJar(stream);
-                        if (version != null) versions.Add(version);
+                        if (version != null)
+                        {
+                            versions.Add(version);
+                            result.Installed = filename;
+                            result.Version = version;
+                            result.Snapshot += Fingerprint(stream);
+                        }
                         else if (Path.GetFileName(filename).IndexOf("opencommand", StringComparison.OrdinalIgnoreCase) >= 0) unknown = true;
                     }
                     catch (Exception) { unknown = true; }
                 }
-                result.CanInstall = versions.Count == 0 && !unknown && !Directory.EnumerateFiles(folder, "*.jar").Skip(128).Any();
-                result.PluginNote =
-                    versions.Count > 1 ? UiText.Help.MultipleOpenCommandJARsStopTheServerAnd :
-                    unknown || versions.Count == 0 && !result.CanInstall ?
-                        UiText.Help.UnrecognizedOrIncompatibleJARCheckTheGame :
-                    versions.Count == 1 ? "OpenCommand " + versions[0] + " · " +
-                        UiText.Help.FileFoundRestartAndCheckTheConnection :
-                    UiText.Help.OpenCommandMissingChooseATrustedLocalJAR;
+                result.CanInstall = versions.Count == 0 && !unknown && !tooMany;
+                result.PluginNote = versions.Count > 1 ? UiText.Help.MultipleOpenCommandJARsStopTheServerAnd
+                    : unknown || tooMany ? UiText.Help.UnrecognizedOrIncompatibleJARCheckTheGame
+                    : versions.Count == 1 ? "OpenCommand " + versions[0] : UiText.Help.LocalMissing;
+                if (unknown || versions.Count > 1 || tooMany)
+                {
+                    result.Installed = result.Version = null;
+                    result.CanInstall = false;
+                    return result;
+                }
+                CheckConsoleConfig(result);
             }
             catch (Exception)
             {
-                result.Note = UiText.Help.CheckIncompleteChooseALocalFolderWith;
-                result.CanInstall = false;
-                result.Host = null;
+                return new Inspection { Root = path, IsShen = result.IsShen, Note = UiText.Help.CheckIncompleteChooseALocalFolderWith };
             }
             return result;
         }
 
-        private static (string version, byte[] checksum) CheckSource(Stream input)
+        private static (string path, string version, string hash) CheckSource(string path)
         {
+            using var input = OpenCandidate(path);
             string version = CheckJar(input) ?? throw new InvalidDataException();
-            input.Position = 0;
-            using var hash = SHA256.Create();
-            return (version, hash.ComputeHash(input));
+            return (path, version, Fingerprint(input));
         }
 
         private static FileStream OpenCandidate(string file)
@@ -358,53 +354,17 @@ namespace GrasscutterTools.Modern
             return File.OpenRead(file);
         }
 
-        private static void CopyConfirmed(string family, string root, string file, byte[] checksum)
-        {
-            var current = Inspect(family, root);
-            if (!current.CanInstall) throw new IOException();
-            using var input = OpenCandidate(file);
-            if (!CheckSource(input).checksum.SequenceEqual(checksum)) throw new IOException();
-            input.Position = 0;
-            string destination = Path.Combine(current.PluginDirectory, InstalledName);
-            string stage = Path.Combine(current.PluginDirectory, Guid.NewGuid().ToString("N") + ".tmp");
-            using var target = new FileStream(stage, FileMode.CreateNew, FileAccess.Write, FileShare.None);
-            try
-            {
-                input.CopyTo(target);
-                target.Dispose();
-                RequireLocal(current.PluginDirectory, true);
-                File.Move(stage, destination); // Fails if an existing file appeared during confirmation.
-            }
-            catch
-            {
-                target.Dispose();
-                File.Delete(stage);
-                throw;
-            }
-        }
-
         private async Task InstallLocal()
         {
             if (!report.CanInstall) return;
             var dialog = new OpenFileDialog { Filter = "OpenCommand (*.jar)|*.jar", CheckFileExists = true };
             if (dialog.ShowDialog() != true) return;
-            Body.IsEnabled = UseAddress.IsEnabled = Return.IsEnabled = false;
+            SetBusy(true);
             try
             {
-                var source = dialog.FileName;
-                var candidate = await Task.Run(() =>
-                {
-                    using var input = OpenCandidate(source);
-                    return CheckSource(input);
-                });
-                if (!IsVisible) return;
-                var warning = UiText.Help.TypeCheckedOriginCannotBeVerifiedConfirm;
-                var message = NameForDisplay + " · OpenCommand " + candidate.version + "\n\n" + warning +
-                              "\n\n" + source + "\n→ " + Path.Combine(report.PluginDirectory, InstalledName);
-                if (WorkbenchDialog.Ask(message, Heading.Text, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
-                var root = report.Root;
-                await Task.Run(() => CopyConfirmed(family, root, source, candidate.checksum));
-                await Scan(root);
+                var file = dialog.FileName;
+                var candidate = await Task.Run(() => CheckSource(file));
+                if (IsVisible && !disposed) await PrepareServer(candidate);
             }
             catch (Exception)
             {
@@ -412,8 +372,7 @@ namespace GrasscutterTools.Modern
             }
             finally
             {
-                Return.IsEnabled = Body.IsEnabled = true;
-                UseAddress.IsEnabled = report.Host != null;
+                SetBusy(false);
             }
         }
     }

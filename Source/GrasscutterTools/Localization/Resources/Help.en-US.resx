@@ -6,8 +6,8 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="AdvancedSettings" xml:space="preserve"><value>Advanced settings</value></data>
   <data name="AllThreeTalents" xml:space="preserve"><value>All three talents</value></data>
-  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>Ask the host for the gRPC admin address and static admin token. Enter the target player’s UID. Test requires admin.server.list.&#10;Use HTTPS remotely. For a private certificate, check the hostname and the CA file from your host.</value></data>
-  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>Ask the host for the OpenCommand address. If you host the server, open the setup guide.</value></data>
+  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>On this PC, select Connect to a local server and choose the folder containing open-shen.toml.&#10;Ask the host for the gRPC admin address and static admin token. Enter the target player’s UID. Test requires admin.server.list.&#10;Use HTTPS remotely. For a private certificate, check the hostname and the CA file from your host.</value></data>
+  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>On this PC, select Connect to a local server. Otherwise, ask the host for the OpenCommand address.</value></data>
   <data name="AutomaticallyCopyGeneratedCommandsToTheClipboard" xml:space="preserve"><value>Automatically copy generated commands to the clipboard</value></data>
   <data name="Back" xml:space="preserve"><value>Back</value></data>
   <data name="BackToConnection" xml:space="preserve"><value>Back to connection</value></data>
@@ -23,14 +23,11 @@
   <data name="CheckIncompleteChooseALocalFolderWith" xml:space="preserve"><value>Check incomplete. Choose a local folder with a readable configuration.</value></data>
   <data name="CheckServerAddress" xml:space="preserve"><value>Ask the host for the OpenCommand address, including the port. Click Test address and look for OpenCommand and its version.&#10;A player count only confirms the status page works. Ask the host to check whether OpenCommand loaded in the startup log.</value></data>
   <data name="CheckServerFolder" xml:space="preserve"><value>Check server folder</value></data>
-  <data name="CheckTheAdminEndpointAndEnterYour" xml:space="preserve"><value>Check the admin endpoint and enter your token. For TLS use the hostname on the certificate and select the CA file if needed.</value></data>
   <data name="CheckTheUIDInTheBottomRight" xml:space="preserve"><value>Check the UID in the bottom right of the game. A login name won’t work. Ask the host whether the tool points to the server you joined.&#10;Running several servers? Look for your login in their logs and connect the tool to that one.</value></data>
   <data name="CheckWhichFileYourServerReadsSome" xml:space="preserve"><value>Check which file your server reads. Some LunaGC-Renewed builds use other drop tables.&#10;Press Ctrl + K and search for “drop editor”. Check MonsterDrop.json by monster level or ChestDrop.json for chests. Follow the drop table ID to edit items and weights. Back up the original before replacing it.</value></data>
   <data name="Checking" xml:space="preserve"><value>Checking…</value></data>
   <data name="ChooseACharacterThenAWeaponAnd" xml:space="preserve"><value>Choose a character, then a weapon and artifacts. You can skip claiming the character.</value></data>
   <data name="ChooseServerFolder" xml:space="preserve"><value>Choose server folder</value></data>
-  <data name="ChooseTheFolderWhereYouSeeConfig" xml:space="preserve"><value>If OpenCommand already works, skip installation. For a new setup, select the server folder containing config.json and plugins.</value></data>
-  <data name="ChooseTheFolderWithOpenShenToml" xml:space="preserve"><value>Choose the folder with open-shen.toml. Only the admin listener and TLS settings are checked. No settings change.</value></data>
   <data name="ConnectToAServer" xml:space="preserve"><value>Connect to a server</value></data>
   <data name="ConstellationLimit" xml:space="preserve"><value>6 unlocks all</value></data>
   <data name="CustomPluginPathCheckFolderStructurePluginsAnd" xml:space="preserve"><value>Custom plugin path. Check folderStructure.plugins and install manually.</value></data>
@@ -38,8 +35,6 @@
   <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>Enable the built-in admin service</value></data>
   <data name="ExamplesOpenAPageWithoutSendingAn" xml:space="preserve"><value>Examples open a page without sending an action. Check the preview at the bottom, then click Run.</value></data>
   <data name="ExploreANewArea" xml:space="preserve"><value>Explore a new area</value></data>
-  <data name="FileFoundRestartAndCheckTheConnection" xml:space="preserve"><value>File found. Restart and check the connection.</value></data>
-  <data name="FillsTheAddressOnly" xml:space="preserve"><value> · Fills the address only</value></data>
   <data name="FindScenicSpotsFromTheArchive" xml:space="preserve"><value>Find scenic spots from the archive.</value></data>
   <data name="ForOpenShenEnterTheAdminEndpoint" xml:space="preserve"><value>For Open-Shen, enter the admin endpoint, token and target UID.</value></data>
   <data name="GemsAndMora" xml:space="preserve"><value>Gems and Mora</value></data>
@@ -54,22 +49,17 @@
   <data name="Level1Refinement1" xml:space="preserve"><value>Level 1, refinement 1</value></data>
   <data name="LevelAndConstellations" xml:space="preserve"><value>Level and constellations</value></data>
   <data name="LevelAndRefinement" xml:space="preserve"><value>Level and refinement</value></data>
-  <data name="LocalDefault" xml:space="preserve"><value>Local default</value></data>
-  <data name="LocalSettings" xml:space="preserve"><value>Local settings</value></data>
   <data name="MapAndTeleport" xml:space="preserve"><value>Map and teleport</value></data>
   <data name="MultipleOpenCommandJARsStopTheServerAnd" xml:space="preserve"><value>Multiple OpenCommand JARs. Stop the server and keep one compatible version.</value></data>
   <data name="MyServerWonTStartWhichError" xml:space="preserve"><value>My server won’t start. Which error do I check first?</value></data>
   <data name="NetworkProxy" xml:space="preserve"><value>Network proxy</value></data>
   <data name="NoChooseInGameCodeActionsApply" xml:space="preserve"><value>No. Choose In-game code. Actions apply to your character by default. If a saved session expired, choose Use a new code.&#10;Only console sign-in needs consoleToken. Keep tokens and screenshots of your settings private.</value></data>
   <data name="NoHereOnANewServerStart" xml:space="preserve"><value>No {0} here. On a new server, start it once and check again.</value></data>
-  <data name="NoJARNeededFollowTheExampleTo" xml:space="preserve"><value>No JAR needed. Follow the example to enable [admin], grant permissions and set an access token. Remote access requires TLS.</value></data>
   <data name="NoLocalAdminListenerRecognizedCheckThe" xml:space="preserve"><value>No local [admin] listener recognized. Check the example.</value></data>
   <data name="NoLocalHTTPPortRecognizedCheckServer" xml:space="preserve"><value>No local HTTP port recognized. Check server type and bind address.</value></data>
-  <data name="NoPluginsFolderStartTheServerOnce" xml:space="preserve"><value>No plugins folder. Start the server once and check again.</value></data>
   <data name="NotInstalledCheckCompatibilityExistingFilesAnd" xml:space="preserve"><value>Not installed. Check compatibility, existing files and write access.</value></data>
   <data name="OfficialExample" xml:space="preserve"><value>Official example</value></data>
   <data name="OneWish" xml:space="preserve"><value>1 wish</value></data>
-  <data name="OpenCommandMissingChooseATrustedLocalJAR" xml:space="preserve"><value>OpenCommand missing. Choose a trusted local JAR.</value></data>
   <data name="OpenFolder" xml:space="preserve"><value>Open folder</value></data>
   <data name="OpenPlugins" xml:space="preserve"><value>Open plugins</value></data>
   <data name="OpenShenUsesTheConnectedUIDReconnect" xml:space="preserve"><value>Open-Shen uses the connected UID. Reconnect to switch players.</value></data>
@@ -80,11 +70,9 @@
   <data name="PlayerAccess" xml:space="preserve"><value>Player access</value></data>
   <data name="PlayerSettings" xml:space="preserve"><value>Player settings</value></data>
   <data name="PluginReleases" xml:space="preserve"><value>Open download page</value></data>
-  <data name="PressEnterToCheckTheFolder" xml:space="preserve"><value>Press Enter to check the folder</value></data>
   <data name="PreviewAWaypointInMondstadtConfirmingOnly" xml:space="preserve"><value>Preview a waypoint in Mondstadt. Confirming only requests a teleport.</value></data>
   <data name="RefinementLimit" xml:space="preserve"><value>5 is max</value></data>
   <data name="RepeatActions" xml:space="preserve"><value>Repeat actions</value></data>
-  <data name="ReturnToEnterTheAddressManually" xml:space="preserve"><value>Return to enter the address manually.</value></data>
   <data name="ReturnToTeyvat" xml:space="preserve"><value>Return to Teyvat</value></data>
   <data name="RunTheToolFromAnyFolderIf" xml:space="preserve"><value>Keep the GM tool anywhere. If OpenCommand works, there’s no need to reinstall it.&#10;Hosting Grasscutter, LunaGC or LunaGC-Renewed? Try the same OpenCommand .jar for all three. Stop the server, put the file in the plugins folder next to config.json, then restart and use Test address to check the plugin version.</value></data>
   <data name="SavedCommands" xml:space="preserve"><value>Saved commands</value></data>
@@ -94,19 +82,14 @@
   <data name="SearchForAMapOrDomainTo" xml:space="preserve"><value>Search for a map or domain. To move up, choose Move from here and increase Y.</value></data>
   <data name="SearchForCodePermissionOrErrorNumber" xml:space="preserve"><value>Search for code, permission or error number</value></data>
   <data name="SearchForTokenCertificateOrErrorCode" xml:space="preserve"><value>Search for token, certificate or error code</value></data>
-  <data name="ServerSetup" xml:space="preserve"><value>Server setup</value></data>
   <data name="SetProgressTo" xml:space="preserve"><value>Set progress to</value></data>
-  <data name="SetUpTheOpenCommandPlugin" xml:space="preserve"><value>Set up the OpenCommand plugin</value></data>
   <data name="SetsAndStats" xml:space="preserve"><value>Sets and stats</value></data>
   <data name="Spawn" xml:space="preserve"><value>Spawn</value></data>
   <data name="StartInTeyvatChooseASceneA" xml:space="preserve"><value>Start in Teyvat. Choose a scene, a saved location or coordinates.</value></data>
   <data name="StartOrFinish" xml:space="preserve"><value>Start or finish</value></data>
-  <data name="StartTheServerAndReturn" xml:space="preserve"><value>Start the server and return</value></data>
-  <data name="StartTheServerAndUseTestAddress" xml:space="preserve"><value>Support varies by fork. Start the server and choose Test address. If you see the OpenCommand version, enter the game and try connecting with a code.</value></data>
   <data name="StartWith1600PrimogemsCheckTheAmount" xml:space="preserve"><value>Start with 1600 Primogems. Check the amount and choose Give item.</value></data>
   <data name="StartWith1600PrimogemsYouCanAdjust" xml:space="preserve"><value>Start with 1600 Primogems. You can adjust the amount.</value></data>
   <data name="StaySignedInTheCodeConfirmsWho" xml:space="preserve"><value>Stay signed in. The code confirms who you are. Your account still needs permission for the action. Tell the host your UID and what you tried to do.&#10;Hosting? If you see How to grant access, follow those steps. The console is the window that shows server logs as you play. Retry after access is granted.</value></data>
-  <data name="StopTheServerUnderAssetsDownloadThe" xml:space="preserve"><value>For Grasscutter, LunaGC and LunaGC-Renewed, try the same official plugin first. Download the .jar under Assets. Stop the server and keep just one copy in plugins.</value></data>
   <data name="SummonCreatures" xml:space="preserve"><value>Summon creatures</value></data>
   <data name="TalentsAndStats" xml:space="preserve"><value>Talents and stats</value></data>
   <data name="TheTestPassesWhyDoesTheGame" xml:space="preserve"><value>The test passes. Why does the game show 4201 or 502?</value></data>
@@ -133,4 +116,33 @@
   <data name="WorldLevelAndStamina" xml:space="preserve"><value>World level and stamina</value></data>
   <data name="YesOnceYouCanMoveEnterThe" xml:space="preserve"><value>Yes. Once you can move, enter the UID at the bottom right of the game screen and click Send code. Test address won’t send one.&#10;Look for an [Open Command] message in game. Enter the four digits here and click Verify and connect. If it’s missing, wait for the countdown before resending.</value></data>
   <data name="YouCanUseTheControlsConnectPress" xml:space="preserve"><value>You can use the controls. Connect, press Ctrl + K and search for “give item”. Select Primogem, enter the amount and click Give item.&#10;Check the amount and recipient at the bottom, then click Run or press F5.</value></data>
+  <data name="LocalServer" xml:space="preserve"><value>Connect to a local server</value></data>
+  <data name="LocalFolder" xml:space="preserve"><value>Choose or drop the server folder containing config.json or open-shen.toml.</value></data>
+  <data name="LocalConsole" xml:space="preserve"><value>Connect as console</value></data>
+  <data name="LocalCredentials" xml:space="preserve"><value>Connecting reads the local admin token for this address only. After sign-in it is encrypted for your Windows account.</value></data>
+  <data name="LocalMissing" xml:space="preserve"><value>OpenCommand is missing. Install the bundled plugin below.</value></data>
+  <data name="LocalMissingConfig" xml:space="preserve"><value>Plugin configuration missing</value></data>
+  <data name="LocalOlder" xml:space="preserve"><value>Update to the bundled version or keep using this one.</value></data>
+  <data name="LocalInstalled" xml:space="preserve"><value>Plugin and configuration found</value></data>
+  <data name="LocalShenOff" xml:space="preserve"><value>Open-Shen admin service is disabled</value></data>
+  <data name="LocalShenPlan" xml:space="preserve"><value>Back up open-shen.toml, enable 127.0.0.1:22400 and save a random token in the file. It can list servers, check player status and run game commands. Keep the file private.</value></data>
+  <data name="LocalShenReady" xml:space="preserve"><value>Enter the in-game UID to use the local admin token.</value></data>
+  <data name="LocalEnv" xml:space="preserve"><value>Uses OPEN_SHEN_ADMIN_TOKEN. If unavailable to GcTools, enter its value manually.</value></data>
+  <data name="LocalShenManual" xml:space="preserve"><value>Connect manually. Check [admin], enter the endpoint, token and target UID, and select a CA certificate if needed.</value></data>
+  <data name="LocalInstall" xml:space="preserve"><value>Install OpenCommand</value></data>
+  <data name="LocalUpdate" xml:space="preserve"><value>Update to</value></data>
+  <data name="LocalCreate" xml:space="preserve"><value>Create configuration</value></data>
+  <data name="LocalCreateNote" xml:space="preserve"><value>Create opencommand-plugin/config.json with a random console token. Keep this file private.</value></data>
+  <data name="LocalKeep" xml:space="preserve"><value>Keep the existing configuration and token.</value></data>
+  <data name="LocalBackup" xml:space="preserve"><value>The old plugin will be saved as a .bak file.</value></data>
+  <data name="LocalStop" xml:space="preserve"><value>Stop the server first. Update the following local files?</value></data>
+  <data name="LocalRestart" xml:space="preserve"><value>Ready. Start the server. Detection is automatic.</value></data>
+  <data name="LocalFailed" xml:space="preserve"><value>Setup incomplete. Stop the server, check write access and scan the folder again.</value></data>
+  <data name="LocalNoToken" xml:space="preserve"><value>The token is unavailable or the configuration changed. Check the folder again or enter the token manually.</value></data>
+  <data name="LocalWaiting" xml:space="preserve"><value>Waiting for the local server…</value></data>
+  <data name="LocalListening" xml:space="preserve"><value>Admin port is listening</value></data>
+  <data name="LocalReady" xml:space="preserve"><value>Online</value></data>
+  <data name="LocalTimeout" xml:space="preserve"><value>No response. Start the server and check again.</value></data>
+  <data name="LocalDrop" xml:space="preserve"><value>Select or drop a server folder</value></data>
+  <data name="ShenNewAccount" xml:space="preserve"><value>New game accounts need at least 3 characters for the username and 8 for the password.</value></data>
 </root>

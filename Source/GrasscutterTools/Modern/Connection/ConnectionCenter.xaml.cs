@@ -121,6 +121,15 @@ namespace GrasscutterTools.Modern
             Trouble.Content = SupportGuide.Caption;
             Trouble.Click += (_, _) => ShowSupport();
             Install.Click += (_, _) => OpenGuide();
+            Install.AllowDrop = true;
+            Install.PreviewDragOver += PluginGuide.DragFolder;
+            Install.PreviewDrop += async (_, e) =>
+            {
+                if (request != null || PluginGuide.DroppedPath(e) is not string root) return;
+                e.Handled = true;
+                OpenGuide();
+                if (Tool.Content is PluginGuide guide) await guide.Scan(root);
+            };
             Utilities.Click += (_, _) => OpenUtilities();
             Return.Click += (_, _) => CloseTool();
             var legacy = page.CurrentProfile();
@@ -281,6 +290,7 @@ namespace GrasscutterTools.Modern
             var p = new ServerProfile
             {
                 Family = Family, Console = console, Address = ServerProfile.Normalize(Address.Text, Grpc),
+                LocalRoot = selected?.LocalRoot,
                 Secret = console ? KeyBox.Password.Trim() : selected?.Secret,
                 Region = Grpc ? Region.Text.Trim() : null,
                 Certificate = Grpc ? Pem.Text.Trim() : null
@@ -539,12 +549,24 @@ namespace GrasscutterTools.Modern
 
         private void OpenGuide()
         {
-            OpenTool(new PluginGuide(Family.ToString(), CloseTool, host =>
+            PluginGuide local = null;
+            local = new PluginGuide(Family.ToString(), CloseTool, host =>
             {
                 CloseTool();
-                Address.Text = host;
+                if (local.IsOpenShen != Grpc)
+                    LoadProfile(new ServerProfile { Family = local.IsOpenShen ? ServerFamily.OpenShen : ServerFamily.Grasscutter, Address = host });
+                else Address.Text = host;
                 Address.Focus();
-            }), ServerType.Text);
+            }, async profile =>
+            {
+                if (closed || request != null || !InTool) return;
+                CloseTool();
+                LoadProfile(profile);
+                await Submit(false);
+            });
+            OpenTool(local, UiText.Help.LocalServer);
+            var last = vault.Accounts.FirstOrDefault(p => !string.IsNullOrEmpty(p.LocalRoot));
+            if (last != null) local.Suggest(last.LocalRoot);
         }
 
         private void OpenUtilities()

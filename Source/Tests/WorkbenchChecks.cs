@@ -124,6 +124,7 @@ namespace GrasscutterTools.Modern
             Add("server", RunShenChecks);
             Add("server", RunShenTlsChecks);
             Add("server", RunPluginChecks);
+            Add("server", RunLocalServerChecks);
             Add("controls", RunDateChecks);
             Add("pages", RunTaskIntervalChecks);
             Add("pages", RunSpawnFeedbackChecks);

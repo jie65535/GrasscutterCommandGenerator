@@ -873,6 +873,9 @@
     <Compile Include="Modern\**\*.cs" />
     <Compile Include="Core\**\*.cs;Servers\**\*.cs;Presentation\**\*.cs;Localization\*.cs" />
     <Page Include="Presentation\**\*.xaml" />
+    <EmbeddedResource Include="Resources\Plugins\opencommand-1.8.0.jar">
+      <LogicalName>GrasscutterTools.OpenCommand.jar</LogicalName>
+    </EmbeddedResource>
     <EmbeddedResource Include="Resources\Icons\Thumbnails.zip">
       <LogicalName>GrasscutterTools.Thumbnails</LogicalName>
     </EmbeddedResource>

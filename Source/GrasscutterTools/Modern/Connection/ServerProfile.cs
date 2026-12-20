@@ -19,6 +19,7 @@ namespace GrasscutterTools.Modern
     {
         public ServerFamily Family { get; set; }
         public string Address { get; set; }
+        public string LocalRoot { get; set; }
         public string Secret { get; set; }
         public bool Console { get; set; }
         public uint Uid { get; set; }

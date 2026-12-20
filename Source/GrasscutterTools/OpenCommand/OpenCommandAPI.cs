@@ -174,6 +174,7 @@ namespace GrasscutterTools.OpenCommand
                 new Request(action is "ping" or "sendCode" ? "" : Token, action, data)));
             var request = WebRequest.CreateHttp(API);
             request.AllowAutoRedirect = false;
+            if (request.RequestUri.IsLoopback) request.Proxy = null;
             request.Method = "POST";
             request.ContentType = "application/json; charset=utf-8";
             request.ContentLength = body.Length;

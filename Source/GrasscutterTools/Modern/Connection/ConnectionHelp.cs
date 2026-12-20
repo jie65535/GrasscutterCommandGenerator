@@ -37,7 +37,10 @@ namespace GrasscutterTools.Modern
             Resume.Content = UiText.Connection.AdminTools;
             SecretHint.Text = UiText.Connection.HostingByDefaultConsoleTokenIsInPlugins;
             Return.Content = UiText.Connection.ConnectionTitle;
-            Install.Content = UiText.Connection.HostingOpenSetupGuide;
+            LocalCaption.Text = UiText.Help.LocalServer;
+            LocalHint.Text = UiText.Help.LocalDrop;
+            AutomationProperties.SetName(Install, LocalCaption.Text);
+            Install.ToolTip = UiText.Help.LocalFolder;
             Utilities.Content = UiText.Connection.ImportInventoryGOOD;
             Warning.Text = UiText.Connection.HTTPIsUnencryptedAskTheHostFor;
             AutomationProperties.SetName(ServerType, Heading.Text);
@@ -123,7 +126,7 @@ namespace GrasscutterTools.Modern
             {
                 Step(1, UiText.Connection.AskTheAdminForTheGRPCEndpoint);
                 Step(2, UiText.Connection.UseHTTPSRemotelyAddTheCAFor);
-                Step(3, UiText.Connection.EnterTheTargetPlayerSUIDAnd);
+                Step(3, UiText.Connection.EnterTheTargetPlayerSUIDAnd + " " + UiText.Help.ShenNewAccount);
             }
             else
             {

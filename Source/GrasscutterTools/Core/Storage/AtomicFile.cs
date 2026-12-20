@@ -17,7 +17,8 @@ namespace GrasscutterTools.Core.Storage
         /// <param name="text">The complete replacement content.</param>
         /// <param name="encoding">Defaults to strict UTF-8 without a byte order mark.</param>
         /// <param name="backup">Optional path for the previous file when replacing an existing destination.</param>
-        internal static void WriteText(string path, string text, Encoding encoding = null, string backup = null)
+        /// <param name="createNew">Fail rather than overwrite a file created by another process.</param>
+        internal static void WriteText(string path, string text, Encoding encoding = null, string backup = null, bool createNew = false)
         {
             if (text == null) throw new ArgumentNullException(nameof(text));
             string destination = Path.GetFullPath(path);
@@ -33,7 +34,7 @@ namespace GrasscutterTools.Core.Storage
                     stream.Flush(true);
                 }
 
-                if (File.Exists(destination)) File.Replace(temp, destination, backup);
+                if (!createNew && File.Exists(destination)) File.Replace(temp, destination, backup);
                 else File.Move(temp, destination);
                 staged = false;
             }

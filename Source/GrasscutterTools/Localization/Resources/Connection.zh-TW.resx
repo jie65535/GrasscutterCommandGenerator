@@ -11,7 +11,7 @@
   <data name="AdminToken" xml:space="preserve"><value>管理權杖</value></data>
   <data name="AdminTools" xml:space="preserve"><value>管理工具</value></data>
   <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>已收到驗證碼？可直接驗證並連線。</value></data>
-  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>先向管理員詢問 Open-Shen 的 gRPC 位址和管理權杖。</value></data>
+  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>本機開服，點上方「連線至本機伺服器」。遠端連線需向管理員取得 gRPC 位址和管理權杖。</value></data>
   <data name="Back" xml:space="preserve"><value>返回</value></data>
   <data name="BottomRightOfTheGameScreen" xml:space="preserve"><value>遊戲畫面右下角</value></data>
   <data name="Cancelled" xml:space="preserve"><value>已取消</value></data>
@@ -49,7 +49,6 @@
   <data name="GivingItemsOrCharactersRequiresPermission" xml:space="preserve"><value>這個帳號還沒有發放物品或角色的權限</value></data>
   <data name="HTTPIsUnencryptedAskTheHostFor" xml:space="preserve"><value>這個 HTTP 位址沒有加密，建議向服主詢問 HTTPS 位址。</value></data>
   <data name="HostingByDefaultConsoleTokenIsInPlugins" xml:space="preserve"><value>自己架服的話，打開伺服器目錄下的 plugins/opencommand-plugin/config.json，找 consoleToken。</value></data>
-  <data name="HostingOpenSetupGuide" xml:space="preserve"><value>自行架服？查看安裝助手</value></data>
   <data name="HowToGrantAccess" xml:space="preserve"><value>查看授權方法</value></data>
   <data name="ImportInventoryGOOD" xml:space="preserve"><value>匯入背包與存檔  ·  GOOD</value></data>
   <data name="InGameCode" xml:space="preserve"><value>遊戲內驗證碼</value></data>
@@ -86,7 +85,7 @@
   <data name="Test" xml:space="preserve"><value>檢測</value></data>
   <data name="TestAddress" xml:space="preserve"><value>檢測位址</value></data>
   <data name="TheMissingPermissionIsUnclearCheckThe" xml:space="preserve"><value>還不確定缺哪項權限。先確認目標 UID，再點「查看回覆」看伺服器怎麼說。</value></data>
-  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>先確認伺服器裝了 OpenCommand 外掛。在這台電腦上架服，先試預設位址。玩別人的伺服器，請向服主詢問外掛位址。</value></data>
+  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>自己開服，點上方「連線至本機伺服器」即可安裝或檢查 OpenCommand。玩別人的服，向服主詢問外掛位址。</value></data>
   <data name="TimedOutCheckTheServerAddressAnd" xml:space="preserve"><value>連線逾時了。先確認伺服器有啟動，再核對位址和連接埠。</value></data>
   <data name="TrustedCAFile" xml:space="preserve"><value>信任的 CA 憑證檔</value></data>
   <data name="TryAgainInS" xml:space="preserve"><value>{0} 秒後可重新傳送</value></data>

@@ -11,7 +11,7 @@
   <data name="AdminToken" xml:space="preserve"><value>Токен администратора</value></data>
   <data name="AdminTools" xml:space="preserve"><value>Управление</value></data>
   <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>Уже есть код? Введите его и войдите.</value></data>
-  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>Запросите адрес gRPC и токен у администратора.</value></data>
+  <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>Для своего ПК выберите «Подключить локальный сервер». Для удалённого входа запросите адрес gRPC и токен у администратора.</value></data>
   <data name="Back" xml:space="preserve"><value>Назад</value></data>
   <data name="BottomRightOfTheGameScreen" xml:space="preserve"><value>Внизу справа в игре</value></data>
   <data name="Cancelled" xml:space="preserve"><value>Отменено</value></data>
@@ -49,7 +49,6 @@
   <data name="GivingItemsOrCharactersRequiresPermission" xml:space="preserve"><value>Нет права выдавать предметы или персонажей</value></data>
   <data name="HTTPIsUnencryptedAskTheHostFor" xml:space="preserve"><value>HTTP без шифрования. Запросите адрес HTTPS.</value></data>
   <data name="HostingByDefaultConsoleTokenIsInPlugins" xml:space="preserve"><value>Свой сервер? По умолчанию consoleToken находится в plugins/opencommand-plugin/config.json в папке сервера.</value></data>
-  <data name="HostingOpenSetupGuide" xml:space="preserve"><value>Установка на сервер</value></data>
   <data name="HowToGrantAccess" xml:space="preserve"><value>Как выдать права</value></data>
   <data name="ImportInventoryGOOD" xml:space="preserve"><value>Импорт инвентаря  ·  GOOD</value></data>
   <data name="InGameCode" xml:space="preserve"><value>Код из игры</value></data>
@@ -86,7 +85,7 @@
   <data name="Test" xml:space="preserve"><value>Проверить</value></data>
   <data name="TestAddress" xml:space="preserve"><value>Проверить адрес</value></data>
   <data name="TheMissingPermissionIsUnclearCheckThe" xml:space="preserve"><value>Неясно, какого права не хватает. Проверьте UID получателя и нажмите «Ответ».</value></data>
-  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>На сервере нужен плагин OpenCommand. Для своего ПК попробуйте адрес по умолчанию. В остальных случаях уточните адрес плагина у владельца.</value></data>
+  <data name="TheServerNeedsTheOpenCommandPluginTry" xml:space="preserve"><value>Выберите «Подключить локальный сервер», чтобы установить или проверить OpenCommand. Для чужого сервера узнайте адрес плагина у владельца.</value></data>
   <data name="TimedOutCheckTheServerAddressAnd" xml:space="preserve"><value>Тайм-аут. Проверьте сервер, адрес и порт.</value></data>
   <data name="TrustedCAFile" xml:space="preserve"><value>Файл доверенного УЦ</value></data>
   <data name="TryAgainInS" xml:space="preserve"><value>Повторите через {0} с</value></data>
