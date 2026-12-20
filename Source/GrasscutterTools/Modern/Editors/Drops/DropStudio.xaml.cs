@@ -25,6 +25,7 @@ namespace GrasscutterTools.Modern
 {
     internal partial class DropStudio : UserControl, IDisposable
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         private sealed class Choice
         {
             public Choice(int id, string name, bool isItem = false)
@@ -84,7 +85,8 @@ namespace GrasscutterTools.Modern
                 DropInputScroll.MaxHeight = Math.Max(80, e.NewSize.Height - 112);
             DataContext = text;
             Loaded += Start;
-            Open.Click += (_, _) => Browse();
+            Open.Click += (_, _) => ServerFileMenu.Open(Open, server.Drops, path,
+                selected => { if (CanLeave()) _ = OpenFile(selected); }, Browse, text.FileLabel);
             Save.Click += (_, _) => SaveFile(false);
             SaveAs.Click += (_, _) => SaveFile(true);
             Undo.Click += (_, _) =>
@@ -169,7 +171,7 @@ namespace GrasscutterTools.Modern
             monsters = knownMonsters;
             Inventory.ItemsSource = items;
             ItemCount.Text = items.Length.ToString("N0");
-            var lastPath = Settings.Default.DropJsonPath;
+            var lastPath = server.Drops.FirstOrDefault();
             if (File.Exists(lastPath) && await OpenFile(lastPath)) return;
             if (disposed) return;
             ShowTargets(monsters, true);
@@ -366,7 +368,7 @@ namespace GrasscutterTools.Modern
 
         private async void Browse()
         {
-            var dialog = new OpenFileDialog { FileName = path ?? "Drop.json", Filter = Filter };
+            var dialog = new OpenFileDialog { InitialDirectory = server.DataFolder, FileName = path ?? "Drop.json", Filter = Filter };
             if (dialog.ShowDialog(window) == true && CanLeave()) await OpenFile(dialog.FileName);
         }
 
@@ -394,7 +396,7 @@ namespace GrasscutterTools.Modern
                     ShowRules();
                     return true;
                 }
-                Settings.Default.DropJsonPath = selected;
+                if (!server.Bound) Settings.Default.DropJsonPath = selected;
                 var custom = file.Ids.Except(knownMonsters.Select(x => x.Id)).Select(id => new Choice(id, ItemMap.EmptyName));
                 monsters = custom.Concat(knownMonsters).ToArray();
                 MonsterSearch.Clear();
@@ -423,7 +425,7 @@ namespace GrasscutterTools.Modern
                 var dest = path;
                 if (saveAs || path == null)
                 {
-                    var dialog = new SaveFileDialog { FileName = path ?? "Drop.json", Filter = Filter, DefaultExt = ".json" };
+                    var dialog = new SaveFileDialog { InitialDirectory = server.DataFolder, FileName = path ?? "Drop.json", Filter = Filter, DefaultExt = ".json" };
                     if (dialog.ShowDialog(window) != true) return false;
                     dest = dialog.FileName;
                 }
@@ -439,7 +441,7 @@ namespace GrasscutterTools.Modern
                 }
                 file.Write(dest);
                 path = dest;
-                if (file.Rules == null) Settings.Default.DropJsonPath = path;
+                if (!server.Bound && file.Rules == null) Settings.Default.DropJsonPath = path;
                 UpdateActions();
                 Status.Text = UiText.Editors.FileSavedLocally;
                 return true;

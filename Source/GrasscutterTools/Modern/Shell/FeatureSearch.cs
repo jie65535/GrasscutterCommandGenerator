@@ -160,6 +160,8 @@ namespace GrasscutterTools.Modern
                 "动效|動效|动画|動畫|animation|animations|motion|анимация");
             Section<PageSettings>(UiText.Common.CheckForUpdates, "CheckUpdates",
                 "更新|检查更新|檢查更新|版本更新|升级|升级工具|update|check for updates|обновления|проверить обновления");
+            Section<PageSettings>(UiText.Settings.ServerFolder, "ServerFolder",
+                "服务端目录|服务器路径|伺服器目錄|server folder|server path|папка сервера");
             Section<PageSettings>(UiText.Common.General, "Language",
                 "语言|語言|切换语言|经典版|經典版|旧版|舊版|language|classic|язык|классический вид");
             Section<PageSettings>(AutoCopyDescription, "AutoCopy",

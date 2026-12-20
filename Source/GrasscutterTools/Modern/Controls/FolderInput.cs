@@ -30,7 +30,7 @@ namespace GrasscutterTools.Modern
                 if (path.Length > 0) submit(path);
                 else input.Focus();
             }
-            apply.Click += (_, _) => Apply();
+            if (apply != null) apply.Click += (_, _) => Apply();
             input.PreviewKeyDown += (_, e) =>
             {
                 if (e.Key != Key.Enter) return;

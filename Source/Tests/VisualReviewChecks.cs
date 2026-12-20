@@ -26,7 +26,7 @@ namespace GrasscutterTools.Forms
             Directory.CreateDirectory(path);
             using var results = new StreamWriter(Path.Combine(path, "review.tsv"));
             results.WriteLine("Language\tWidth\tHeight\tPage\tMilliseconds");
-            foreach (int language in (mode is "all" or "travel" or "popups" or "local" or "banners" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
+            foreach (int language in (mode is "all" or "travel" or "popups" or "local" or "banners" or "server-folder" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
             {
                 ChangeLanguage(language);
                 workbench.ApplyTestTheme(language % 2 == 0 ? "Light" : "Dark");
@@ -68,6 +68,7 @@ namespace GrasscutterTools.Forms
                     Size = new System.Drawing.Size(width * DeviceDpi / 96, height * DeviceDpi / 96);
                     foreach (var page in Pages.Values.ToArray())
                     {
+                        if (mode == "server-folder" && page is not PageSettings) continue;
                         if (mode == "travel" && page is not PageScene) continue;
                         if (mode == "local" && page is not PageOpenCommand) continue;
                         var clock = Stopwatch.StartNew();
@@ -88,6 +89,11 @@ namespace GrasscutterTools.Forms
                             using (var file = File.Create(Path.Combine(path, $"{culture}-{width}-{name}.png")))
                                 encoder.Save(file);
                             results.WriteLine($"{culture}\t{w}\t{h}\t{name}\t{clock.ElapsedMilliseconds}");
+                        }
+                        if (mode == "server-folder")
+                        {
+                            await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                            workbench.ReviewServerFolder();
                         }
                         await Capture(page.GetType().Name);
                         if (mode == "local") await workbench.ReviewLocal(Capture);

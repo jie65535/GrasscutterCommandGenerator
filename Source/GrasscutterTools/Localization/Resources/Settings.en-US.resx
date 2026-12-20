@@ -72,4 +72,12 @@
   <data name="UpdatedTo" xml:space="preserve"><value>Updated to</value></data>
   <data name="QuickActions" xml:space="preserve"><value>Run common actions immediately</value></data>
   <data name="QuickActionsHint" xml:space="preserve"><value>When connected, use the grant, teleport or weather buttons to act immediately. You can also double-click an item, weapon or landmark. Browsing and editing values never send anything.</value></data>
+  <data name="ServerFolder" xml:space="preserve"><value>Server folder</value></data>
+  <data name="FindServer" xml:space="preserve"><value>Auto-detect</value></data>
+  <data name="ChooseServer" xml:space="preserve"><value>Choose server</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>Choose or drop the server folder to use for local connections and data editors.</value></data>
+  <data name="DetectedServer" xml:space="preserve"><value>Detected automatically</value></data>
+  <data name="MultipleServers" xml:space="preserve"><value>Several servers found. Choose the one to use.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>Server not found. Choose a local folder containing config.json or open-shen.toml.</value></data>
+  <data name="FolderUsed" xml:space="preserve"><value>Local setup and newly opened editors will use this folder.</value></data>
 </root>

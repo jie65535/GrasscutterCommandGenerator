@@ -13,7 +13,7 @@ using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using Microsoft.Win32;
-using Newtonsoft.Json;
+using static GrasscutterTools.Core.Storage.ServerDirectory;
 
 namespace GrasscutterTools.Modern
 {
@@ -129,11 +129,12 @@ namespace GrasscutterTools.Modern
             AddressHint.Visibility = Show(result.CanLogin);
         }
 
-        internal async Task Scan(string root)
+        internal async Task Scan(string root, bool watch = true)
         {
             StopWatching();
             if (root != report.Root) Target.Clear();
             int id = ++scanId;
+            Folder.Text = root;
             SetBusy(true);
             Detected.Text = UiText.Help.Checking;
             Detected.Visibility = Visibility.Visible;
@@ -141,45 +142,7 @@ namespace GrasscutterTools.Modern
             if (disposed || id != scanId) return;
             Present(result);
             SetBusy(false);
-            if (result.CanLogin && IsVisible) Watch(result);
-        }
-
-        internal static void RequireLocal(string path, bool directory)
-        {
-            var full = Path.GetFullPath(path);
-            if (!Regex.IsMatch(full, @"^[A-Za-z]:\\") || full.IndexOf(':', 2) >= 0 ||
-                new DriveInfo(Path.GetPathRoot(full)).DriveType != DriveType.Fixed) throw new IOException();
-            for (string part = full; part != null; part = Path.GetDirectoryName(part))
-            {
-                var flags = File.GetAttributes(part);
-                if ((flags & FileAttributes.ReparsePoint) != 0 ||
-                    ((flags & FileAttributes.Directory) != 0) != directory) throw new IOException();
-                directory = true;
-            }
-        }
-
-        // Parse only explicitly requested fields. Never render configuration values or parse errors.
-        private static Dictionary<string, string> Fields(Stream stream, params string[] allowed)
-        {
-            using var reader = new JsonTextReader(new StreamReader(stream)) { DateParseHandling = DateParseHandling.None, MaxDepth = 64 };
-            var result = new Dictionary<string, string>();
-            if (!reader.Read() || reader.TokenType != JsonToken.StartObject) throw new InvalidDataException();
-            while (reader.Read())
-            {
-                if (reader.TokenType == JsonToken.EndObject && reader.Depth == 0)
-                {
-                    if (reader.Read()) throw new InvalidDataException();
-                    return result;
-                }
-                if (reader.TokenType == JsonToken.PropertyName && !allowed.Any(k => k == reader.Path || k.StartsWith(reader.Path + ".", StringComparison.Ordinal)))
-                {
-                    reader.Skip();
-                    continue;
-                }
-                if (reader.TokenType is JsonToken.Integer or JsonToken.String or JsonToken.Boolean && allowed.Contains(reader.Path))
-                    result.Add(reader.Path, reader.Value.ToString());
-            }
-            throw new InvalidDataException();
+            if (watch && result.CanLogin && IsVisible) Watch(result);
         }
 
         private static string LocalAddress(string address, int port, bool tls)
@@ -194,13 +157,12 @@ namespace GrasscutterTools.Modern
             return host == null ? null : (tls ? "https://" : "http://") + host + ":" + port;
         }
 
-        private static string InspectConfig(string family, Stream file, out bool defaultPlugins)
+        private static string InspectConfig(string family, Stream file, string root, out string folder)
         {
             const string prefix = "server.http.";
             const string tlsKey = prefix + "encryption.useEncryption";
             var fields = Fields(file, "folderStructure.plugins", prefix + "bindPort", prefix + "bindAddress", tlsKey);
-            defaultPlugins = !fields.TryGetValue("folderStructure.plugins", out string pluginPath) ||
-                pluginPath.Replace('\\', '/').TrimEnd('/') is "./plugins" or "plugins";
+            folder = Subfolder(root, fields, "plugins");
             if (!fields.TryGetValue(prefix + "bindPort", out var rawPort)) return null;
             if (!int.TryParse(rawPort, out int port)) return null;
             bool tls = family == "Grasscutter";
@@ -257,7 +219,7 @@ namespace GrasscutterTools.Modern
                 path = result.Root = Path.GetFullPath(path);
                 string toml = Path.Combine(path, "open-shen.toml");
                 string json = Path.Combine(path, "config.json");
-                bool shen = result.IsShen = File.Exists(toml) ? family == "OpenShen" || !File.Exists(json)
+                bool shen = result.IsShen = File.Exists(toml) ? family == "OpenShen" || !File.Exists(json) || Resolve(path, path).IsShen
                     : family == "OpenShen" && !File.Exists(json);
                 string file = shen ? toml : json;
                 if (!File.Exists(file))
@@ -278,17 +240,16 @@ namespace GrasscutterTools.Modern
                     InspectShen(result, config);
                     return result;
                 }
-                result.Host = InspectConfig(family, config, out bool standard);
+                result.Host = InspectConfig(family, config, path, out string folder);
                 result.Note = result.Host == null ? UiText.Help.NoLocalHTTPPortRecognizedCheckServer :
                     Path.GetFileName(file) + "   ·   " + result.Host;
                 if (result.Host == null) return result;
-                if (!standard)
+                if (folder == null)
                 {
                     result.PluginNote = UiText.Help.CustomPluginPathCheckFolderStructurePluginsAnd;
                     return result;
                 }
 
-                string folder = Path.Combine(path, "plugins");
                 if (!Directory.Exists(folder))
                 {
                     if (File.Exists(folder)) throw new IOException();

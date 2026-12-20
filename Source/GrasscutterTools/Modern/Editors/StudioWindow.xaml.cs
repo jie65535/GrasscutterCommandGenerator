@@ -15,6 +15,8 @@ namespace GrasscutterTools.Modern
 {
     internal partial class StudioWindow : Window
     {
+        internal string ServerRoot { get; } = Core.Storage.ServerDirectory.Current.Root;
+
         internal StudioWindow(Workbench owner, string title, ImageSource image, UserControl editor)
         {
             Language = owner.Language;
@@ -57,9 +59,10 @@ namespace GrasscutterTools.Modern
         {
             var session = art == "Wish" ? ActiveShen : null;
             string key = session == null ? art : "ShenBanners";
-            if (session != null && windows.TryGetValue(key, out var previous) &&
-                previous.Body.Content is ShenBanners panel && !panel.IsCurrent)
-                previous.Close();
+            if (windows.TryGetValue(key, out var previous) &&
+                (!string.Equals(previous.ServerRoot, Core.Storage.ServerDirectory.Current.Root, StringComparison.OrdinalIgnoreCase) ||
+                 previous.Body.Content is ShenBanners panel && !panel.IsCurrent))
+                previous.Close(); // Existing dirty checks can still cancel the switch.
             if (windows.TryGetValue(key, out var existing))
             {
                 if (existing.WindowState == WindowState.Minimized) existing.WindowState = WindowState.Normal;
@@ -70,7 +73,9 @@ namespace GrasscutterTools.Modern
             {
                 UserControl editor = art switch
                 {
-                    "Wish" when session != null => new ShenBanners(session, connections.Active.LocalRoot, () => ActiveShen),
+                    "Wish" when session != null => new ShenBanners(session, connections.Active.LocalRoot ??
+                        (session.Endpoint.IsLoopback && Core.Storage.ServerDirectory.Current is { IsShen: true } server
+                            ? server.Root : null), () => ActiveShen),
                     "Wish" => new GachaStudio(),
                     "Market" => new ShopStudio(),
                     "Loot" => new DropStudio(),

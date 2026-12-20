@@ -34,6 +34,7 @@ namespace GrasscutterTools.Forms
 {
     public partial class FormActivityEditor : Form
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         #region - 成员 -
 
         private List<ActivityConfigItem> ActivityConfigItems = new List<ActivityConfigItem>();
@@ -62,7 +63,7 @@ namespace GrasscutterTools.Forms
             try
             {
                 // 加载文件路径
-                var path = Settings.Default.ActivityConfigJsonPath;
+                var path = server.Activity;
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     LoadActivityConfig(path);
             }
@@ -75,7 +76,7 @@ namespace GrasscutterTools.Forms
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            Settings.Default.ActivityConfigJsonPath = document.FileName;
+            if (!server.Bound) Settings.Default.ActivityConfigJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -96,6 +97,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new OpenFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "ActivityConfig.json",
                         Filter = "ActivityConfig.Json (*.json)|*.json|All files (*.*)|*.*",
                     };
@@ -163,6 +165,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new SaveFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "ActivityConfig.json",
                         Filter = "ActivityConfig.json (*.json)|*.json|All files (*.*)|*.*",
                     };

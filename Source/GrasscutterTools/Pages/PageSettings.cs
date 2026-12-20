@@ -53,6 +53,7 @@ namespace GrasscutterTools.Pages
             ChkTopMost.CheckedChanged += (o, e) => Settings.Default.IsTopMost = FormMain.Instance.TopMost = ChkTopMost.Checked;
 
             ChkListPages.ItemHeight = ChkListPages.Font.Height * 3 / 2;
+            AddServerFolder();
         }
 
         /// <summary>
@@ -78,6 +79,48 @@ namespace GrasscutterTools.Pages
             }
         }
 
+
+        private void AddServerFolder()
+        {
+            var group = new GroupBox
+            {
+                Text = UiText.Settings.ServerFolder,
+                Left = ChkIncludeUID.Left, Top = TbWindowOpacity.Bottom + 6,
+                Width = GrpPageList.Left - ChkIncludeUID.Left - 10, Height = Font.Height * 6 + 8,
+                Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
+            };
+            var path = new TextBox { ReadOnly = true, Dock = DockStyle.Top, AccessibleName = group.Text };
+            var actions = new FlowLayoutPanel { Dock = DockStyle.Bottom, Height = Font.Height * 2 + 6 };
+            var browse = new Button { Text = UiText.Editors.Browse, AutoSize = true };
+            var auto = new Button { Text = UiText.Settings.FindServer, AutoSize = true };
+            actions.Controls.AddRange(new Control[] { browse, auto });
+            group.Controls.Add(path);
+            group.Controls.Add(actions);
+            Controls.Add(group);
+
+            void RefreshPath()
+            {
+                var server = Core.Storage.ServerDirectory.Current;
+                path.Text = server.Root ?? (server.Manual ? Settings.Default.ServerFolder :
+                    server.Candidates.Length > 1 ? UiText.Settings.MultipleServers : UiText.Settings.FindServer);
+            }
+            group.VisibleChanged += (_, _) => { if (group.Visible) RefreshPath(); };
+            browse.Click += (_, _) =>
+            {
+                var chosen = Utils.FolderPicker.Pick(Handle, group.Text, Core.Storage.ServerDirectory.Current.Root ?? "");
+                if (chosen == null) return;
+                var location = Core.Storage.ServerDirectory.Select(chosen);
+                if (location.Root == null)
+                {
+                    MessageBox.Show(location.Candidates.Length > 1 ? UiText.Settings.MultipleServers :
+                        UiText.Settings.FolderMissing, group.Text, MessageBoxButtons.OK, MessageBoxIcon.Information);
+                    return;
+                }
+                Settings.Default.ServerFolder = location.Root;
+                RefreshPath();
+            };
+            auto.Click += (_, _) => { Settings.Default.ServerFolder = ""; RefreshPath(); };
+        }
 
         #region - 页面列表 Page list -
 

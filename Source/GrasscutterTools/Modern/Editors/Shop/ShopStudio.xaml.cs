@@ -23,6 +23,7 @@ namespace GrasscutterTools.Modern
 {
     internal partial class ShopStudio : UserControl, IDisposable
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         private Window owner;
         private Document doc = new();
         private Store store;
@@ -62,11 +63,12 @@ namespace GrasscutterTools.Modern
             Apply.Content = UiText.Editors.ApplyProduct;
             BuildEditor();
             Loaded += OnLoaded;
-            Browse.Click += (_, _) =>
+            Browse.Click += (_, _) => ServerFileMenu.Open(Browse, new[] { server.Shop, server.ShopSource }, doc.Path,
+                selected => { if (CanLeave()) _ = LoadFile(selected); }, () =>
             {
-                var dialog = new OpenFileDialog { Filter = "Shop.json / ShopGoodsExcelConfigData.json / ShopGoodsData.txt|*.json;*.txt|*.*|*.*" };
+                var dialog = new OpenFileDialog { InitialDirectory = server.DataFolder, Filter = "Shop.json / ShopGoodsExcelConfigData.json / ShopGoodsData.txt|*.json;*.txt|*.*|*.*" };
                 if (dialog.ShowDialog(owner) == true && CanLeave()) _ = LoadFile(dialog.FileName);
-            };
+            });
             SaveAs.Click += (_, _) => Save(true);
             SaveFile.Click += (_, _) => Save(false);
             StoreQuery.TextChanged += (_, _) => FilterStores();
@@ -129,7 +131,8 @@ namespace GrasscutterTools.Modern
             owner = Window.GetWindow(this);
             owner.Closing += OnClosing;
             SetDocument(doc);
-            if (!string.IsNullOrEmpty(Settings.Default.ShopJsonPath)) await LoadFile(Settings.Default.ShopJsonPath);
+            var source = server.Shop ?? server.ShopSource;
+            if (File.Exists(source)) await LoadFile(source);
         }
 
         private void OnClosing(object sender, CancelEventArgs e)
@@ -154,7 +157,7 @@ namespace GrasscutterTools.Modern
                 if (!disposed)
                 {
                     SetDocument(loaded);
-                    Settings.Default.ShopJsonPath = path;
+                    if (!server.Bound) Settings.Default.ShopJsonPath = path;
                 }
             }
             catch (Exception ex)
@@ -198,7 +201,7 @@ namespace GrasscutterTools.Modern
                 var path = doc.Path;
                 if (choose || doc.Imported || path == null)
                 {
-                    var dialog = new SaveFileDialog { FileName = "Shop.json", Filter = "Shop.json|*.json", DefaultExt = ".json" };
+                    var dialog = new SaveFileDialog { InitialDirectory = server.DataFolder, FileName = "Shop.json", Filter = "Shop.json|*.json", DefaultExt = ".json" };
                     if (dialog.ShowDialog(owner) != true) return false;
                     path = dialog.FileName;
                 }
@@ -216,7 +219,7 @@ namespace GrasscutterTools.Modern
                     && !Confirm(Properties.Resources.ShopJsonOverrideWarning + "\n" + path)) return false;
                 doc.Write(path);
                 dirty = false;
-                Settings.Default.ShopJsonPath = path;
+                if (!server.Bound) Settings.Default.ShopJsonPath = path;
                 UpdateStatus();
                 Status.Text = UiText.Editors.FileSavedLocally;
                 return true;

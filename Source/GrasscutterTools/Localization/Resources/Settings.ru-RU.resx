@@ -72,4 +72,12 @@
   <data name="UpdatedTo" xml:space="preserve"><value>Обновлено до</value></data>
   <data name="QuickActions" xml:space="preserve"><value>Выполнять частые действия сразу</value></data>
   <data name="QuickActionsHint" xml:space="preserve"><value>При подключении кнопки выдачи, телепортации и смены погоды сразу выполняют действие. Можно дважды щёлкнуть по предмету, оружию или месту. Просмотр и изменение значений ничего не отправляют.</value></data>
+  <data name="ServerFolder" xml:space="preserve"><value>Папка сервера</value></data>
+  <data name="FindServer" xml:space="preserve"><value>Найти автоматически</value></data>
+  <data name="ChooseServer" xml:space="preserve"><value>Выбрать сервер</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>Выберите или перетащите папку сервера для локального подключения и редакторов.</value></data>
+  <data name="DetectedServer" xml:space="preserve"><value>Найдено автоматически</value></data>
+  <data name="MultipleServers" xml:space="preserve"><value>Найдено несколько серверов. Выберите нужный.</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>Сервер не найден. Выберите локальную папку с config.json или open-shen.toml.</value></data>
+  <data name="FolderUsed" xml:space="preserve"><value>Папка будет использоваться для локального подключения и при открытии редакторов.</value></data>
 </root>

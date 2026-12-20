@@ -127,7 +127,7 @@ namespace GrasscutterTools.Modern
             {
                 if (request != null || PluginGuide.DroppedPath(e) is not string root) return;
                 e.Handled = true;
-                OpenGuide();
+                OpenGuide(false);
                 if (Tool.Content is PluginGuide guide) await guide.Scan(root);
             };
             Utilities.Click += (_, _) => OpenUtilities();
@@ -499,6 +499,8 @@ namespace GrasscutterTools.Modern
                 finally { loading = false; }
             }
             Active = selected = profile;
+            if (!startup && !string.IsNullOrEmpty(profile.LocalRoot) && Core.Storage.ServerDirectory.Current is { Manual: false, Root: null })
+                Properties.Settings.Default.ServerFolder = profile.LocalRoot;
             page.UseModernProfile(profile, api);
             bool stored = startup || SaveProfile(profile);
             RefreshSession();
@@ -542,12 +544,12 @@ namespace GrasscutterTools.Modern
         {
             if (request != null) return;
             if (InTool) CloseTool();
-            var guide = new SupportGuide(Grpc, CloseTool, OpenGuide);
+            var guide = new SupportGuide(Grpc, CloseTool, () => OpenGuide());
             OpenTool(guide, SupportGuide.Caption);
             guide.Query.Focus();
         }
 
-        private void OpenGuide()
+        private void OpenGuide(bool suggest = true)
         {
             PluginGuide local = null;
             local = new PluginGuide(Family.ToString(), CloseTool, host =>
@@ -565,6 +567,18 @@ namespace GrasscutterTools.Modern
                 await Submit(false);
             });
             OpenTool(local, UiText.Help.LocalServer);
+            if (!suggest) return;
+            var location = Core.Storage.ServerDirectory.Current;
+            if (location.Root != null)
+            {
+                _ = local.Scan(location.Root, watch: false);
+                return;
+            }
+            if (location.Bound)
+            {
+                if (location.Manual) local.Suggest(Properties.Settings.Default.ServerFolder);
+                return;
+            }
             var last = vault.Accounts.FirstOrDefault(p => !string.IsNullOrEmpty(p.LocalRoot));
             if (last != null) local.Suggest(last.LocalRoot);
         }

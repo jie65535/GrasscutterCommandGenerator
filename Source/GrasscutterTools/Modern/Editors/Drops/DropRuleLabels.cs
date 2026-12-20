@@ -17,6 +17,21 @@ namespace GrasscutterTools.Modern
         internal string Weighted => UiText.Drops.PickOneByWeight;
         internal string Independent => UiText.Drops.RollIndependently;
 
+        internal string FileLabel(string name)
+        {
+            var format = name switch
+            {
+                "MonsterDrop.json" => DropFormat.Monster,
+                "ChestDrop.json" => DropFormat.Chest,
+                "EnergyDrop.json" => DropFormat.Energy,
+                "DungeonDrop.json" => DropFormat.Dungeon,
+                "DropMaterialExcelConfigData.json" => DropFormat.Material,
+                "DropSubfieldMapping.json" => DropFormat.Subfield,
+                _ => DropFormat.Table
+            };
+            return FormatName(format) + "   ·   " + name;
+        }
+
         internal string FormatName(DropFormat format) => format switch
         {
             DropFormat.Monster => UiText.Drops.MonsterLevels,

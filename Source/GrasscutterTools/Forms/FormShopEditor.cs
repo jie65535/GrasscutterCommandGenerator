@@ -34,6 +34,7 @@ namespace GrasscutterTools.Forms
 {
     public partial class FormShopEditor : Form
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         #region - 成员 -
 
         /// <summary>
@@ -68,7 +69,7 @@ namespace GrasscutterTools.Forms
             try
             {
                 // 加载文件路径
-                var path = Settings.Default.ShopJsonPath;
+                var path = server.Shop;
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     LoadShops(path);
             }
@@ -81,7 +82,7 @@ namespace GrasscutterTools.Forms
 
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
-            Settings.Default.ShopJsonPath = document.FileName;
+            if (!server.Bound) Settings.Default.ShopJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -102,6 +103,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new OpenFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "Shop.json",
                         Filter = "Shop.json/ShopGoodsExcelConfigData.json (*.json)|*.json|ShopGoodsData.txt (*.txt)|*.txt|All files (*.*)|*.*",
                     };
@@ -148,6 +150,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new SaveFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "Shop.json",
                         Filter = "Shop.json (*.json)|*.json|All files (*.*)|*.*",
                     };

@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
+using GrasscutterTools.Core.Storage;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -21,29 +22,16 @@ namespace GrasscutterTools.Modern
 
         private static string Resolve(string root)
         {
-            PluginGuide.RequireLocal(root, true);
+            ServerDirectory.RequireLocal(root, true);
             string config = Path.Combine(root, "open-shen.toml");
             if (File.Exists(config))
             {
-                PluginGuide.RequireLocal(config, false);
-                if (new FileInfo(config).Length > 1048576) throw new InvalidDataException();
-                bool resources = false;
-                foreach (var line in File.ReadLines(config).Select(s => s.Trim()))
-                {
-                    if (line.StartsWith("[")) resources = Regex.IsMatch(line, @"^\[resources\]\s*(#.*)?$");
-                    if (!resources) continue;
-                    var match = Regex.Match(line, @"^path\s*=\s*([""'])(.+?)\1\s*(#.*)?$");
-                    if (!match.Success) continue;
-                    var path = match.Groups[2].Value;
-                    if (match.Groups[1].Value == "\"") path = JsonConvert.DeserializeObject<string>("\"" + path + "\"");
-                    root = Path.GetFullPath(Path.Combine(root, path));
-                    PluginGuide.RequireLocal(root, true);
-                    break;
-                }
+                root = ServerDirectory.ShenResources(root, readOnlyPack: true) ?? root;
+                ServerDirectory.RequireLocal(root, true);
             }
             if (File.Exists(Path.Combine(root, "GachaScheduleConfig.json"))) return root;
             var folder = Path.Combine(root, "Server");
-            PluginGuide.RequireLocal(folder, true);
+            ServerDirectory.RequireLocal(folder, true);
             return folder;
         }
 
@@ -53,7 +41,7 @@ namespace GrasscutterTools.Modern
             JArray Rows(string name)
             {
                 string file = Path.Combine(pack.Folder, name + ".json");
-                PluginGuide.RequireLocal(file, false);
+                ServerDirectory.RequireLocal(file, false);
                 using var input = File.OpenRead(file);
                 if (input.Length > 32 * 1024 * 1024) throw new InvalidDataException();
                 using var text = new StreamReader(input);

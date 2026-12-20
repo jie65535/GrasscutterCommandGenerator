@@ -72,4 +72,12 @@
   <data name="UpdatedTo" xml:space="preserve"><value>已更新至</value></data>
   <data name="QuickActions" xml:space="preserve"><value>常用操作点击后直接执行</value></data>
   <data name="QuickActionsHint" xml:space="preserve"><value>连接后，点击发放、传送或应用天气即可执行。双击物品、武器或地标也能直接操作。浏览和修改参数不会执行。</value></data>
+  <data name="ServerFolder" xml:space="preserve"><value>服务端目录</value></data>
+  <data name="FindServer" xml:space="preserve"><value>自动查找</value></data>
+  <data name="ChooseServer" xml:space="preserve"><value>选择服务端</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>选择或拖入服务端目录。本地连接和数据编辑器会共用此目录。</value></data>
+  <data name="DetectedServer" xml:space="preserve"><value>已自动识别</value></data>
+  <data name="MultipleServers" xml:space="preserve"><value>发现多个服务端，请选择要使用的目录。</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>未识别服务端。请选择包含 config.json 或 open-shen.toml 的本机目录。</value></data>
+  <data name="FolderUsed" xml:space="preserve"><value>本地连接和新打开的编辑器将使用此目录。</value></data>
 </root>

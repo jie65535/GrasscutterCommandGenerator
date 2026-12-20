@@ -72,4 +72,12 @@
   <data name="UpdatedTo" xml:space="preserve"><value>已更新至</value></data>
   <data name="QuickActions" xml:space="preserve"><value>點選常用操作後直接執行</value></data>
   <data name="QuickActionsHint" xml:space="preserve"><value>連線後，點選發放、傳送或套用天氣即可執行。按兩下物品、武器或地標也能直接操作。瀏覽和修改參數不會執行。</value></data>
+  <data name="ServerFolder" xml:space="preserve"><value>伺服器目錄</value></data>
+  <data name="FindServer" xml:space="preserve"><value>自動尋找</value></data>
+  <data name="ChooseServer" xml:space="preserve"><value>選擇伺服器</value></data>
+  <data name="ServerHint" xml:space="preserve"><value>選取或拖入伺服器目錄。本機連線與資料編輯器會共用此目錄。</value></data>
+  <data name="DetectedServer" xml:space="preserve"><value>已自動辨識</value></data>
+  <data name="MultipleServers" xml:space="preserve"><value>找到多個伺服器，請選擇要使用的目錄。</value></data>
+  <data name="FolderMissing" xml:space="preserve"><value>未辨識出伺服器。請選取包含 config.json 或 open-shen.toml 的本機目錄。</value></data>
+  <data name="FolderUsed" xml:space="preserve"><value>本機連線與新開啟的編輯器將使用此目錄。</value></data>
 </root>

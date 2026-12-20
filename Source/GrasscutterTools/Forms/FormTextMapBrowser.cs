@@ -30,6 +30,7 @@ namespace GrasscutterTools.Forms
 {
     public partial class FormTextMapBrowser : Form
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         private static readonly Dictionary<string, string> LanguageDisplayNames = new Dictionary<string, string>
         {
             ["zh-cn"] = "简体中文",
@@ -46,9 +47,9 @@ namespace GrasscutterTools.Forms
 
         private void FormTextMapBrowser_Load(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(Settings.Default.ResourcesDirPath))
+            if (!string.IsNullOrEmpty(server.TextMaps))
             {
-                LoadResources(Settings.Default.ResourcesDirPath);
+                LoadResources(server.TextMaps);
             }
         }
 
@@ -63,7 +64,7 @@ namespace GrasscutterTools.Forms
 
                 data = new TextMapData(resourcesDirPath);
                 LblResourcesPath.Text = resourcesDirPath;
-                if (Settings.Default.ResourcesDirPath != resourcesDirPath)
+                if (!server.Bound && Settings.Default.ResourcesDirPath != resourcesDirPath)
                 {
                     Settings.Default.ResourcesDirPath = resourcesDirPath;
                 }
@@ -100,7 +101,7 @@ namespace GrasscutterTools.Forms
         {
             try
             {
-                var path = Utils.FolderPicker.Pick(Handle, BtnSelectRecoursePath.Text, Settings.Default.ResourcesDirPath);
+                var path = Utils.FolderPicker.Pick(Handle, BtnSelectRecoursePath.Text, server.TextMaps ?? server.Resources);
                 if (path != null) LoadResources(path);
             }
             catch (System.Runtime.InteropServices.COMException ex)

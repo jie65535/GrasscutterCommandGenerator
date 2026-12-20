@@ -34,6 +34,7 @@ namespace GrasscutterTools.Forms
 {
     public partial class FormDropEditor : Form
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         #region - 成员 -
 
         /// <summary>
@@ -86,7 +87,7 @@ namespace GrasscutterTools.Forms
             try
             {
                 // 加载文件路径
-                var path = Settings.Default.DropJsonPath;
+                var path = server.LegacyDrops;
                 if (!string.IsNullOrEmpty(path) && File.Exists(path))
                     LoadBanners(path);
             }
@@ -100,7 +101,7 @@ namespace GrasscutterTools.Forms
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             // 保存文件路径
-            Settings.Default.DropJsonPath = document.FileName;
+            if (!server.Bound) Settings.Default.DropJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -121,6 +122,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new OpenFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "Drop.json",
                         Filter = "Drop.Json (*.json)|*.json|All files (*.*)|*.*",
                     };
@@ -165,6 +167,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new SaveFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "Drop.json",
                         Filter = "Drop.json (*.json)|*.json|All files (*.*)|*.*",
                     };

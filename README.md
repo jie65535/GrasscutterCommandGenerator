@@ -54,7 +54,9 @@ GcTools (Grasscutter Tools) is a Windows desktop app for players and server host
 | AstaPS | Use OpenCommand 1.8.0. If detection is unavailable, select **AstaPS** and check the address (local default `http://127.0.0.1:8088`). |
 | Open-Shen (experimental) | Requires a gRPC admin address, admin token and target UID. Supports a subset of actions. |
 
-**Hosting on this PC?** In the modern connection page, select **Connect to a local server** and choose or drop the folder containing `config.json` or `open-shen.toml`. If changes are needed, stop the server before confirming. Start it again and connect once detected.
+**Server folder**　GcTools checks its own folder first, then its immediate subfolders. If it finds several servers, choose one under **Settings → General → Server folder**. You can also drop the folder containing `config.json` or `open-shen.toml` there. Local setup, the text browser and the gacha, shop, drop and activity editors look for supported files automatically. Check changes in game after saving. Some AstaPS builds load banner and activity data from the JAR first.
+
+**Hosting on this PC?** On the modern connection page, select **Connect to a local server**. Choose or drop your server folder if it wasn't detected. If changes are needed, stop the server before confirming. Start it again and connect once detected.
 
 - For Grasscutter, LunaGC and AstaPS, GcTools can install the bundled [OpenCommand 1.8.0](https://github.com/jie65535/gc-opencommand-plugin/releases/latest). It creates missing plugin settings with a random token, keeps existing settings and backs up the old plugin before an upgrade.
 - For all-in-one Open-Shen, GcTools can back up the configuration and enable local administration. The new token grants full administrator access. Enter your in-game UID to connect. New game accounts need at least 3 characters for the username and 8 for the password.

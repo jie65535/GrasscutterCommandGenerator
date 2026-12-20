@@ -145,6 +145,7 @@ namespace GrasscutterTools.Modern
                 choices.Children.Add(PreferenceButton("Classic",
                     UiText.Settings.SwitchToClassic, () => form.ChangeLayout(false)));
                 body.Children.Add(choices);
+                AddServerFolder(body);
                 var modes = new[] { UiText.Settings.AutomaticUpdate, UiText.Settings.NotifyUpdate, UiText.Settings.ManualUpdate };
                 var updates = form.Home.Updates;
                 Button mode = null;

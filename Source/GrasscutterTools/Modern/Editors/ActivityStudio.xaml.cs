@@ -22,6 +22,7 @@ namespace GrasscutterTools.Modern
 {
     internal partial class ActivityStudio : UserControl, IDisposable
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         private sealed class Option
         {
             public int Id { get; set; }
@@ -126,7 +127,8 @@ namespace GrasscutterTools.Modern
                 host = Window.GetWindow(this);
                 host.Closing += Closing;
                 host.PreviewKeyDown += Keys;
-                if (File.Exists(Settings.Default.ActivityConfigJsonPath)) Read(Settings.Default.ActivityConfigJsonPath);
+                var file = server.Activity;
+                if (File.Exists(file)) Read(file);
             };
             Filter();
             Show(null, options.FirstOrDefault()?.Id ?? 1);
@@ -248,7 +250,7 @@ namespace GrasscutterTools.Modern
 
         private void Browse()
         {
-            var dialog = new OpenFileDialog { Filter = "ActivityConfig (*.json)|*.json|*.*|*.*" };
+            var dialog = new OpenFileDialog { InitialDirectory = server.DataFolder, Filter = "ActivityConfig (*.json)|*.json|*.*|*.*" };
             if (dialog.ShowDialog(host) == true && LeaveFile()) Read(dialog.FileName);
         }
 
@@ -268,7 +270,8 @@ namespace GrasscutterTools.Modern
                     return new Entry { Value = obj.ToObject<ActivityConfigItem>(), Json = obj };
                 }).ToList();
                 original = json;
-                Settings.Default.ActivityConfigJsonPath = path = file;
+                path = file;
+                if (!server.Bound) Settings.Default.ActivityConfigJsonPath = file;
                 entries = rows;
                 modified = false;
                 var first = entries.FirstOrDefault();
@@ -284,7 +287,7 @@ namespace GrasscutterTools.Modern
             string file = path;
             if (choose || file == null)
             {
-                var dialog = new SaveFileDialog { FileName = DefaultName, Filter = "ActivityConfig (*.json)|*.json", DefaultExt = ".json" };
+                var dialog = new SaveFileDialog { InitialDirectory = server.DataFolder, FileName = DefaultName, Filter = "ActivityConfig (*.json)|*.json", DefaultExt = ".json" };
                 if (dialog.ShowDialog(host) != true) return false;
                 file = dialog.FileName;
             }
@@ -303,7 +306,8 @@ namespace GrasscutterTools.Modern
                 var json = JsonConvert.SerializeObject(entries.Select(e => e.Json), Formatting.Indented);
                 Core.Storage.AtomicFile.WriteText(file, json);
                 original = json;
-                Settings.Default.ActivityConfigJsonPath = path = file;
+                path = file;
+                if (!server.Bound) Settings.Default.ActivityConfigJsonPath = file;
                 modified = false;
                 Refresh();
                 Status.Text = UiText.Editors.FileSavedLocally;

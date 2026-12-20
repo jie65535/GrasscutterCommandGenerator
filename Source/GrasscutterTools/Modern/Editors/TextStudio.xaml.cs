@@ -18,6 +18,7 @@ namespace GrasscutterTools.Modern
 {
     internal partial class TextStudio : UserControl, IDisposable
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         private sealed class Row
         {
             public string Hash { get; set; }
@@ -27,7 +28,7 @@ namespace GrasscutterTools.Modern
 
         private static readonly string[] Codes = { "zh-cn", "zh-tw", "en-us", "ru-ru" };
         private readonly string[] languages = { "简体中文 (zh-cn)", "繁體中文 (zh-tw)", "English (en-us)", "Русский (ru-ru)" };
-        private string root = Settings.Default.ResourcesDirPath;
+        private string root;
         private CancellationTokenSource loader, search;
         private Row[] data;
         private bool disposed;
@@ -36,6 +37,7 @@ namespace GrasscutterTools.Modern
         {
             InitializeComponent();
             ReadFolder.Content = UiText.Editors.Load;
+            root = server.TextMaps;
             DirectoryLabel.Text = root;
             FolderInput.Attach(DirectoryLabel, Browse, ReadFolder,
                 UiText.Editors.ResourcesFolder,
@@ -155,7 +157,7 @@ namespace GrasscutterTools.Modern
                     State(UiText.Editors.NoTextForThisLanguageTryAnother);
                     return;
                 }
-                Settings.Default.ResourcesDirPath = folder;
+                if (!server.Bound) Settings.Default.ResourcesDirPath = folder;
                 Settings.Default.TextMapFileName = languages[index];
                 data = result;
                 Filter(false);

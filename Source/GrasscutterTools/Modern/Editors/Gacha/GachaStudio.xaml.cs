@@ -26,6 +26,7 @@ namespace GrasscutterTools.Modern
 {
     internal partial class GachaStudio : UserControl, IDisposable
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         private readonly ComponentResourceManager labels = new(typeof(FormGachaBannersEditor3));
         private string Label(string name) => labels.GetString(name + ".Text")?.Trim();
         // Preserve unknown server fields and omitted defaults. Only edited keys are written back.
@@ -168,7 +169,7 @@ namespace GrasscutterTools.Modern
             owner = Window.GetWindow(this);
             if (owner != null) owner.Closing += Closing;
             BuildCatalog();
-            var path = Settings.Default.BannersJsonPath;
+            var path = server.Banners;
             if (!File.Exists(path) || !Read(path))
             {
                 LoadDocument(GameText.ReadDefaultBanners(), "");
@@ -207,7 +208,7 @@ namespace GrasscutterTools.Modern
         {
             if (string.IsNullOrWhiteSpace(path))
             {
-                var dialog = new OpenFileDialog { FileName = "Banners.json", Filter = JsonFilter };
+                var dialog = new OpenFileDialog { InitialDirectory = server.DataFolder, FileName = "Banners.json", Filter = JsonFilter };
                 if (dialog.ShowDialog(owner) != true) return;
                 path = dialog.FileName;
             }
@@ -220,7 +221,7 @@ namespace GrasscutterTools.Modern
             {
                 var full = Path.GetFullPath(path);
                 if (!LoadDocument(File.ReadAllText(full), full)) return false;
-                Settings.Default.BannersJsonPath = full;
+                if (!server.Bound) Settings.Default.BannersJsonPath = full;
                 return true;
             }
             catch (Exception ex)
@@ -288,7 +289,7 @@ namespace GrasscutterTools.Modern
                 var dialogUsed = string.IsNullOrEmpty(path);
                 if (dialogUsed)
                 {
-                    var dialog = new SaveFileDialog { FileName = "Banners.json", Filter = JsonFilter, DefaultExt = ".json" };
+                    var dialog = new SaveFileDialog { InitialDirectory = server.DataFolder, FileName = "Banners.json", Filter = JsonFilter, DefaultExt = ".json" };
                     if (dialog.ShowDialog(owner) != true) return false;
                     path = dialog.FileName;
                 }
@@ -309,7 +310,8 @@ namespace GrasscutterTools.Modern
 
                 var json = new JArray(banners.Select(b => b.Json)).ToString(Formatting.Indented);
                 Core.Storage.AtomicFile.WriteText(path, json);
-                FilePath.Text = originalFile = Settings.Default.BannersJsonPath = path;
+                FilePath.Text = originalFile = path;
+                if (!server.Bound) Settings.Default.BannersJsonPath = path;
                 originalText = json;
                 Mark(false);
                 Status.Text = UiText.Editors.FileSavedLocally;

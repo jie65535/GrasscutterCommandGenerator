@@ -40,6 +40,7 @@ namespace GrasscutterTools.Forms
     /// </summary>
     public partial class FormGachaBannersEditor3 : Form
     {
+        private readonly Core.Storage.ServerDirectory server = Core.Storage.ServerDirectory.Current;
         #region - 成员 -
 
         private JArray Banners;
@@ -76,7 +77,7 @@ namespace GrasscutterTools.Forms
             try
             {
                 // 加载文件路径
-                var path = Settings.Default.BannersJsonPath;
+                var path = server.Banners;
                 if (File.Exists(path) && ReadBanners(path))
                     TxtBannersJsonPath.Text = document.FileName;
                 else LoadBanners(GameText.ReadDefaultBanners());
@@ -91,7 +92,7 @@ namespace GrasscutterTools.Forms
         protected override void OnFormClosed(FormClosedEventArgs e)
         {
             // 保存文件路径
-            Settings.Default.BannersJsonPath = document.FileName;
+            if (!server.Bound) Settings.Default.BannersJsonPath = document.FileName;
 
             base.OnFormClosed(e);
         }
@@ -130,6 +131,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new OpenFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "Banners.json",
                         Filter = "Banners.Json (*.json)|*.json|All files (*.*)|*.*",
                     };
@@ -171,6 +173,7 @@ namespace GrasscutterTools.Forms
                 {
                     var dialog = new SaveFileDialog
                     {
+                        InitialDirectory = server.DataFolder,
                         FileName = "Banners.json",
                         Filter = "Banners.json (*.json)|*.json|All files (*.*)|*.*",
                     };

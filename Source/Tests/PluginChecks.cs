@@ -104,6 +104,9 @@ namespace GrasscutterTools.Modern
                 File.WriteAllText(config, gcConfig);
                 FixtureJar(installed, true);
                 Check(!Inspect("LunaGC", root).CanInstall && !Inspect("LunaGC", root).PluginNote.Contains("1.0.0"), "wrong plugin API");
+                File.WriteAllText(config, "{\"folderStructure\":{\"plugins\":\"./nested/mods\"},\"server\":{\"http\":{\"bindPort\":8088}}}");
+                var custom = Inspect("Grasscutter", root);
+                Check(custom.CanInstall && custom.PluginDirectory == Path.Combine(root, "nested", "mods"), "nested plugin folder");
                 File.WriteAllText(config, "{\"folderStructure\":{\"plugins\":\"../outside\"},\"server\":{\"http\":{\"bindPort\":8088}}}");
                 Check(!Inspect("LunaGC", root).CanInstall && Inspect("LunaGC", root).PluginDirectory == null, "custom folder");
                 File.WriteAllText(config, "{broken:SENSITIVE_TEST_MARKER}");

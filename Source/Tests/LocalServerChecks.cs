@@ -20,6 +20,7 @@ namespace GrasscutterTools.Modern
         internal async Task RunLocalServerChecks()
         {
             string root = Directory.CreateDirectory(Path.Combine(Path.GetTempPath(), "GcTools-local-" + Guid.NewGuid())).FullName;
+            var previous = Properties.Settings.Default.ServerFolder;
             var server = new TcpListener(IPAddress.Loopback, 0);
             server.Start();
             try
@@ -54,13 +55,16 @@ namespace GrasscutterTools.Modern
                 center.Address.Text = "https://example.invalid";
                 if (center.KeyBox.Password.Length != 0) throw new Exception("Changed host must detach local secret");
                 center.Install.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                if (((PluginGuide)center.Tool.Content).Folder.Text != root || server.Pending())
-                    throw new Exception("Suggest the last directory without reconnecting");
+                var reopened = (PluginGuide)center.Tool.Content;
+                for (int i = 0; i < 150 && !reopened.Body.IsEnabled; i++) await Task.Delay(20);
+                if (!reopened.Body.IsEnabled || reopened.Folder.Text != root || !reopened.LocalLogin.IsVisible || server.Pending())
+                    throw new Exception("Inspect the remembered directory without reconnecting");
                 center.CloseTool();
                 form.NavigateTo<PageHome>();
             }
             finally
             {
+                Properties.Settings.Default.ServerFolder = previous;
                 server.Stop();
                 Directory.Delete(root, true);
             }
