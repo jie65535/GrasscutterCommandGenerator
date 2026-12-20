@@ -125,7 +125,7 @@
   <data name="LocalOlder" xml:space="preserve"><value>Update to the bundled version or keep using this one.</value></data>
   <data name="LocalInstalled" xml:space="preserve"><value>Plugin and configuration found</value></data>
   <data name="LocalShenOff" xml:space="preserve"><value>Open-Shen admin service is disabled</value></data>
-  <data name="LocalShenPlan" xml:space="preserve"><value>Back up open-shen.toml, enable 127.0.0.1:22400 and save a random token in the file. It can list servers, check player status and run game commands. Keep the file private.</value></data>
+  <data name="LocalShenPlan" xml:space="preserve"><value>Back up open-shen.toml and enable local administration on 127.0.0.1:22400. The new random token grants full administrator access. Keep the file private.</value></data>
   <data name="LocalShenReady" xml:space="preserve"><value>Enter the in-game UID to use the local admin token.</value></data>
   <data name="LocalEnv" xml:space="preserve"><value>Uses OPEN_SHEN_ADMIN_TOKEN. If unavailable to GcTools, enter its value manually.</value></data>
   <data name="LocalShenManual" xml:space="preserve"><value>Connect manually. Check [admin], enter the endpoint, token and target UID, and select a CA certificate if needed.</value></data>

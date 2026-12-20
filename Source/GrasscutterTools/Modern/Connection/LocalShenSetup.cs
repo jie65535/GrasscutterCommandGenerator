@@ -139,7 +139,7 @@ namespace GrasscutterTools.Modern
             string nl = text.Contains("\r\n") ? "\r\n" : "\n";
             string block = string.Join(nl, "", "", "[admin]", "listen = \"127.0.0.1:22400\"",
                 "[[admin.tokens]]", "name = \"gctools\"", "token = \"" + NewSecret() + "\"",
-                "permissions = \"admin.server.list,admin.player.status,admin.run,command.*\"", "");
+                "permissions = \"*\"", "");
             AtomicFile.WriteText(file, text + block, backup: backup);
             return backup;
         }

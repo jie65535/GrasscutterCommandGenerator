@@ -91,9 +91,16 @@ namespace GrasscutterTools.Modern
             Check(original.SequenceEqual(File.ReadAllBytes(backup)), "unchanged TOML backup");
             plan = Read();
             Check(plan.CanLogin && !plan.CanPrepare && plan.Host == "http://127.0.0.1:22400", "local admin endpoint");
+            Check(File.ReadLines(toml).Single(line => line.StartsWith("permissions", StringComparison.Ordinal)) ==
+                "permissions = \"*\"", "full permissions for new local admin token");
             var profile = LocalProfile(family, plan, 12345);
             Check(profile.Uid == 12345 && profile.Family == ServerFamily.OpenShen && profile.Secret.Length >= 32 &&
                 !plan.PluginNote.Contains(profile.Secret) && File.ReadAllText(toml).StartsWith(baseToml), "Shen profile");
+            var restricted = File.ReadAllText(toml).Replace("permissions = \"*\"", "permissions = \"admin.server.list\"");
+            File.WriteAllText(toml, restricted);
+            plan = Read();
+            Check(plan.CanLogin && !plan.CanPrepare && LocalProfile(family, plan, 12345).Secret == profile.Secret &&
+                File.ReadAllText(toml) == restricted, "preserve existing restricted token");
             File.AppendAllText(toml, "\n[[admin.tokens]]\nname = \"other\"\n");
             Check(!Read().CanLogin && !Read().CanPrepare, "multiple admin identities");
             File.WriteAllText(toml, baseToml + "[admin]\nlisten = \"0.0.0.0:22400\"\n");

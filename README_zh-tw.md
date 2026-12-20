@@ -57,7 +57,7 @@ GcTools（Grasscutter Tools）是一款適用於 Windows 的圖形化 GM 工具�
 **本機開服**　開啟新版的「連線至本機伺服器」，選取或拖入含 `config.json` 或 `open-shen.toml` 的伺服器目錄。需要寫入時先停服，確認後再啟動，等檢測通過就能連線。
 
 - Grasscutter、LunaGC 和 AstaPS 可直接安裝內建的 [OpenCommand 1.8.0](https://github.com/jie65535/gc-opencommand-plugin/releases/latest)。缺少外掛設定時會一併建立並產生隨機權杖。已有設定會保留，升級前會備份舊外掛。
-- Open-Shen 單機版可備份設定並啟用本機管理服務。連線時填入遊戲內 UID。建立遊戲帳號時，使用者名稱至少 3 個字元，密碼至少 8 個字元。
+- Open-Shen 單機版可備份設定並啟用本機管理服務。新權杖擁有全部管理權限。連線時填入遊戲內 UID。建立遊戲帳號時，使用者名稱至少 3 個字元，密碼至少 8 個字元。
 
 請勿分享含權杖的設定檔。遠端伺服器或自訂設定仍可手動連線。
 

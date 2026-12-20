@@ -125,7 +125,7 @@
   <data name="LocalOlder" xml:space="preserve"><value>可升級至內建版本，也可繼續使用目前版本。</value></data>
   <data name="LocalInstalled" xml:space="preserve"><value>已找到外掛與設定</value></data>
   <data name="LocalShenOff" xml:space="preserve"><value>Open-Shen 管理服務尚未啟用</value></data>
-  <data name="LocalShenPlan" xml:space="preserve"><value>備份 open-shen.toml，啟用 127.0.0.1:22400，並在檔案中儲存隨機權杖。此權杖可查詢伺服器、玩家狀態及執行遊戲命令，請勿分享檔案。</value></data>
+  <data name="LocalShenPlan" xml:space="preserve"><value>備份 open-shen.toml，僅在本機 127.0.0.1:22400 啟用管理服務。產生的隨機權杖擁有全部管理權限，請勿分享設定檔。</value></data>
   <data name="LocalShenReady" xml:space="preserve"><value>填入遊戲內 UID，即可使用本機管理權杖連線。</value></data>
   <data name="LocalEnv" xml:space="preserve"><value>權杖來自 OPEN_SHEN_ADMIN_TOKEN。若工具無法讀取，請手動填入權杖值。</value></data>
   <data name="LocalShenManual" xml:space="preserve"><value>現有設定需手動連線。請確認 [admin]，填入管理位址、權杖和目標 UID，視需要選擇 CA 憑證。</value></data>

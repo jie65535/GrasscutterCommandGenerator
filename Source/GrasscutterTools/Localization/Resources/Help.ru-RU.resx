@@ -125,7 +125,7 @@
   <data name="LocalOlder" xml:space="preserve"><value>Можно установить встроенную версию или оставить текущую.</value></data>
   <data name="LocalInstalled" xml:space="preserve"><value>Плагин и настройки найдены</value></data>
   <data name="LocalShenOff" xml:space="preserve"><value>Служба управления Open-Shen отключена</value></data>
-  <data name="LocalShenPlan" xml:space="preserve"><value>Будет создана копия open-shen.toml, включён адрес 127.0.0.1:22400 и записан случайный токен для просмотра серверов, статуса игроков и выполнения игровых команд. Не передавайте файл другим.</value></data>
+  <data name="LocalShenPlan" xml:space="preserve"><value>GcTools сохранит копию open-shen.toml и включит управление только на этом ПК (127.0.0.1:22400). Новый случайный токен даёт все права администратора. Не передавайте файл другим.</value></data>
   <data name="LocalShenReady" xml:space="preserve"><value>Введите UID из игры для входа с локальным токеном.</value></data>
   <data name="LocalEnv" xml:space="preserve"><value>Используется OPEN_SHEN_ADMIN_TOKEN. Если переменная недоступна, введите её значение вручную.</value></data>
   <data name="LocalShenManual" xml:space="preserve"><value>Подключитесь вручную. Проверьте [admin], укажите адрес, токен и UID игрока. При необходимости выберите сертификат центра сертификации.</value></data>

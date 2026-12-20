@@ -125,7 +125,7 @@
   <data name="LocalOlder" xml:space="preserve"><value>可升级到内置版本，也可继续使用当前版本。</value></data>
   <data name="LocalInstalled" xml:space="preserve"><value>已找到插件和配置</value></data>
   <data name="LocalShenOff" xml:space="preserve"><value>Open-Shen 管理服务尚未启用</value></data>
-  <data name="LocalShenPlan" xml:space="preserve"><value>备份 open-shen.toml，启用 127.0.0.1:22400，并在文件中保存随机令牌。该令牌可查询服务器、玩家状态和执行游戏命令，请勿分享文件。</value></data>
+  <data name="LocalShenPlan" xml:space="preserve"><value>备份 open-shen.toml，仅在本机 127.0.0.1:22400 启用管理服务。生成的随机令牌拥有全部管理权限，请勿分享配置文件。</value></data>
   <data name="LocalShenReady" xml:space="preserve"><value>填写游戏内 UID，即可使用本机管理令牌连接。</value></data>
   <data name="LocalEnv" xml:space="preserve"><value>令牌来自 OPEN_SHEN_ADMIN_TOKEN。若工具无法读取，请手动填写令牌的值。</value></data>
   <data name="LocalShenManual" xml:space="preserve"><value>已有配置需手动连接。请核对 [admin]，填写管理地址、令牌和目标 UID，按需选择 CA 证书。</value></data>
