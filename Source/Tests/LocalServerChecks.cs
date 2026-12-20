@@ -51,7 +51,17 @@ namespace GrasscutterTools.Modern
                 if (!center.Connected || !center.Active.Console || center.Active.Family != ServerFamily.AstaPS ||
                     new ServerVault().Accounts.First().LocalRoot != root || server.Pending())
                     throw new Exception("Local console login");
+                string shop = Path.Combine(Directory.CreateDirectory(Path.Combine(root, "data")).FullName, "Shop.json");
+                File.WriteAllText(shop, "[]");
+                if (LocalReload(root, shop).command != "/reload shop" || OtherLocalServer(root) != null ||
+                    OtherLocalServer(Path.Combine(root, "other")) != root || LocalReload(Path.Combine(root, "other"), shop).api != null)
+                    throw new Exception("Local reload eligibility");
+                var reload = LocalReload(root, shop);
+                var sent = ReplyOnce(server, 200, "command", secret, "Reloaded: shop");
+                if (await StudioWindow.SendReload(reload.api, reload.command) != "Reloaded: shop" ||
+                    await sent != "reload shop" || server.Pending()) throw new Exception("Single server-wide shop reload");
                 center.Disconnect.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                if (LocalReload(root, shop).api != null) throw new Exception("Detached local reload");
                 center.Address.Text = "https://example.invalid";
                 if (center.KeyBox.Password.Length != 0) throw new Exception("Changed host must detach local secret");
                 center.Install.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
@@ -60,6 +70,21 @@ namespace GrasscutterTools.Modern
                 if (!reopened.Body.IsEnabled || reopened.Folder.Text != root || !reopened.LocalLogin.IsVisible || server.Pending())
                     throw new Exception("Inspect the remembered directory without reconnecting");
                 center.CloseTool();
+                var homePing = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
+                form.NavigateTo<PageHome>();
+                await homePing;
+                for (int i = 0; i < 100 && !homeReady; i++) await Task.Delay(20);
+                if (!homeReady || !LocalState.Text.Contains("AstaPS") || server.Pending())
+                    throw new Exception("Anonymous local home probe");
+                var loginPing = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
+                var loginVerify = ReplyOnce(server, 200, "verify", secret);
+                LocalAction.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                await loginPing;
+                await loginVerify;
+                for (int i = 0; i < 100 && !center.Connected; i++) await Task.Delay(20);
+                if (!center.Connected || LocalCard.IsVisible || server.Pending()) throw new Exception("Home console login");
+                center.Disconnect.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                Properties.Settings.Default.ServerFolder = previous;
                 form.NavigateTo<PageHome>();
             }
             finally

@@ -372,6 +372,13 @@ namespace GrasscutterTools.Modern
             if (dialog.ShowDialog(window) == true && CanLeave()) await OpenFile(dialog.FileName);
         }
 
+        private void TrackFile(bool saved = false) =>
+            (window as StudioWindow)?.Document(path, () => draft || file.Dirty, () => !file.ExternallyChanged(path),
+                p =>
+                {
+                    if (DropStudioFile.Read(p).Format != file.Format) throw new InvalidDataException();
+                }, p => _ = OpenFile(p), saved);
+
         private async Task<bool> OpenFile(string selected)
         {
             IsEnabled = false;
@@ -382,6 +389,7 @@ namespace GrasscutterTools.Modern
                 if (disposed) return false;
                 file = loaded;
                 path = selected;
+                TrackFile();
                 debounce.Stop();
                 monsterVersion++;
                 itemVersion++;
@@ -443,7 +451,8 @@ namespace GrasscutterTools.Modern
                 path = dest;
                 if (!server.Bound && file.Rules == null) Settings.Default.DropJsonPath = path;
                 UpdateActions();
-                Status.Text = UiText.Editors.FileSavedLocally;
+                TrackFile(true);
+                Status.Text = file.Rules == null ? UiText.Editors.FileSavedLocally : UiText.Settings.SavedRestart;
                 return true;
             }
             catch (Exception ex)

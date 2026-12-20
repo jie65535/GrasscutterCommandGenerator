@@ -38,7 +38,40 @@ namespace GrasscutterTools.Modern
         private async void DropFolder(object sender, DragEventArgs e)
         {
             e.Handled = true;
-            if (Body.IsEnabled && DroppedPath(e) is string root) await Scan(root);
+            if (Body.IsEnabled && DroppedPath(e) is string root) await ScanSelection(root);
+        }
+
+        internal void DetectedMissing()
+        {
+            Detected.Text = UiText.Settings.FolderMissing;
+            Detected.Visibility = Visibility.Visible;
+        }
+
+        internal void OfferServers(string[] paths)
+        {
+            Detected.Text = UiText.Settings.MultipleServers;
+            Detected.Visibility = Visibility.Visible;
+            var menu = new System.Windows.Controls.ContextMenu { PlacementTarget = Folder,
+                Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+            foreach (var path in paths)
+            {
+                var choice = new System.Windows.Controls.MenuItem { Header = Path.GetFileName(path), ToolTip = path };
+                choice.Click += async (_, _) => await Scan(path);
+                menu.Items.Add(choice);
+            }
+            menu.IsOpen = true;
+        }
+
+        internal async Task ScanSelection(string path)
+        {
+            var selection = Core.Storage.ServerDirectory.Select(path);
+            if (selection.Candidates.Length > 1)
+            {
+                Folder.Text = path;
+                OfferServers(selection.Candidates);
+                return;
+            }
+            await Scan(selection.Root ?? path);
         }
 
         private void SetBusy(bool busy)
@@ -46,7 +79,7 @@ namespace GrasscutterTools.Modern
             Body.IsEnabled = Return.IsEnabled = !busy;
         }
 
-        private static string ActionName(Inspection plan) =>
+        internal static string ActionName(Inspection plan) =>
             plan.CanEnable ? UiText.Help.EnableTheBuiltInAdminService :
             plan.CanInstall ? UiText.Help.LocalInstall + " " + BundledVersion :
             plan.CanUpgrade ? UiText.Help.LocalUpdate + " " + BundledVersion : UiText.Help.LocalCreate;
@@ -118,6 +151,23 @@ namespace GrasscutterTools.Modern
             if (!disposed && IsVisible && report == plan) await login(profile);
         }
 
+        internal async Task FromHome(Inspection expected, bool ready)
+        {
+            await Scan(expected.Root, watch: false);
+            if (disposed || !IsVisible || report.Root != expected.Root || report.Host != expected.Host ||
+                report.Snapshot != expected.Snapshot || report.CanLogin != expected.CanLogin) return;
+            if (report.CanLogin)
+            {
+                if (ready && !report.IsShen) await ConnectLocal();
+                else
+                {
+                    if (report.IsShen) Target.Focus();
+                    Watch(report);
+                }
+            }
+            else if (report.CanPrepare && ActionName(expected) == ActionName(report)) await PrepareServer();
+        }
+
         private void StopWatching()
         {
             watcher?.Cancel();
@@ -126,6 +176,23 @@ namespace GrasscutterTools.Modern
         }
 
         // Poll without credentials. For gRPC only check whether the local port is listening.
+        internal static async Task<string> ProbeLocal(Inspection plan, CancellationToken cancel)
+        {
+            var uri = new Uri(plan.Host);
+            if (!uri.IsLoopback) throw new InvalidDataException();
+            if (plan.IsShen)
+            {
+                using var socket = new TcpClient(uri.HostNameType == UriHostNameType.IPv6
+                    ? AddressFamily.InterNetworkV6 : AddressFamily.InterNetwork);
+                using var stop = cancel.Register(socket.Close);
+                await socket.ConnectAsync(uri.DnsSafeHost, uri.Port);
+                return UiText.Help.LocalListening;
+            }
+            var api = new OpenCommandAPI(plan.Host);
+            await api.Ping(cancel);
+            return (api.DetectedFamily?.ToString() ?? "OpenCommand") + "  ·  " + UiText.Help.LocalReady;
+        }
+
         private async void Watch(Inspection plan)
         {
             using var source = new CancellationTokenSource(TimeSpan.FromMinutes(2));
@@ -138,22 +205,8 @@ namespace GrasscutterTools.Modern
                 {
                     try
                     {
-                        if (plan.IsShen)
-                        {
-                            var uri = new Uri(plan.Host);
-                            using var socket = new TcpClient(uri.HostNameType == UriHostNameType.IPv6
-                                ? AddressFamily.InterNetworkV6 : AddressFamily.InterNetwork);
-                            using var stop = cancel.Register(socket.Close);
-                            await socket.ConnectAsync(uri.DnsSafeHost, uri.Port);
-                            if (!cancel.IsCancellationRequested) Reachable.Text = UiText.Help.LocalListening;
-                        }
-                        else
-                        {
-                            var api = new OpenCommandAPI(plan.Host);
-                            await api.Ping(cancel);
-                            if (!cancel.IsCancellationRequested)
-                                Reachable.Text = (api.DetectedFamily?.ToString() ?? "OpenCommand") + "  ·  " + UiText.Help.LocalReady;
-                        }
+                        var state = await ProbeLocal(plan, cancel);
+                        if (!cancel.IsCancellationRequested) Reachable.Text = state;
                         return;
                     }
                     catch (Exception) when (!cancel.IsCancellationRequested)

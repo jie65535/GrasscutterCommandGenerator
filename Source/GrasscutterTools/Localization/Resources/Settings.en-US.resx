@@ -80,4 +80,50 @@
   <data name="MultipleServers" xml:space="preserve"><value>Several servers found. Choose the one to use.</value></data>
   <data name="FolderMissing" xml:space="preserve"><value>Server not found. Choose a local folder containing config.json or open-shen.toml.</value></data>
   <data name="FolderUsed" xml:space="preserve"><value>Local setup and newly opened editors will use this folder.</value></data>
+  <data name="ConfigureServer" xml:space="preserve"><value>Server settings</value></data>
+  <data name="FolderMoved" xml:space="preserve"><value>The saved folder is missing. Switch to {0}?</value></data>
+  <data name="UseFolder" xml:space="preserve"><value>Use folder</value></data>
+  <data name="GameRules" xml:space="preserve"><value>Gameplay</value></data>
+  <data name="UseStamina" xml:space="preserve"><value>Consume stamina</value></data>
+  <data name="UseEnergy" xml:space="preserve"><value>Consume elemental energy</value></data>
+  <data name="UseResin" xml:space="preserve"><value>Consume resin</value></data>
+  <data name="ResinCap" xml:space="preserve"><value>Resin cap</value></data>
+  <data name="ResinTime" xml:space="preserve"><value>Seconds per resin</value></data>
+  <data name="ServerWelcome" xml:space="preserve"><value>Welcome message</value></data>
+  <data name="WelcomeMail" xml:space="preserve"><value>Welcome mail</value></data>
+  <data name="MailSubject" xml:space="preserve"><value>Subject</value></data>
+  <data name="MailSender" xml:space="preserve"><value>Sender</value></data>
+  <data name="MailBody" xml:space="preserve"><value>Body</value></data>
+  <data name="MailItems" xml:space="preserve"><value>Attachments</value></data>
+  <data name="AddItem" xml:space="preserve"><value>Add item</value></data>
+  <data name="ServerIdentity" xml:space="preserve"><value>Accounts and console</value></data>
+  <data name="AutoAccount" xml:space="preserve"><value>Create accounts automatically</value></data>
+  <data name="ConsoleName" xml:space="preserve"><value>Console nickname</value></data>
+  <data name="ConsoleSignature" xml:space="preserve"><value>Console signature</value></data>
+  <data name="ConsoleAvatar" xml:space="preserve"><value>Console avatar</value></data>
+  <data name="ConfigScope" xml:space="preserve"><value>Changes affect all players. Saving backs up the original. Restart the server and verify the changes.</value></data>
+  <data name="ConfigReadError" xml:space="preserve"><value>No supported settings found. Check config.json and your server version.</value></data>
+  <data name="ConfigWriteError" xml:space="preserve"><value>Not saved. Check file permissions and the configuration format.</value></data>
+  <data name="PositiveValue" xml:space="preserve"><value>Enter a positive whole number.</value></data>
+  <data name="FolderMismatch" xml:space="preserve"><value>You are editing a different server from the one connected.</value></data>
+  <data name="SwitchFolder" xml:space="preserve"><value>Switch folder</value></data>
+  <data name="SwitchTo" xml:space="preserve"><value>Switch to {0} and reopen this editor? Other open files keep their paths.</value></data>
+  <data name="NoServerFile" xml:space="preserve"><value>Could not find {0} here. You can open a file manually.</value></data>
+  <data name="BackupRestore" xml:space="preserve"><value>Restore previous version</value></data>
+  <data name="RestoreConfirm" xml:space="preserve"><value>Replace {0} with its backup? The current file becomes the new backup.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Could not restore. Check the backup, permissions and external changes.</value></data>
+  <data name="ExternalChange" xml:space="preserve"><value>The file changed on disk. Reopen it or save a copy.</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Discard unsaved changes?</value></data>
+  <data name="ReopenFile" xml:space="preserve"><value>Reopen file</value></data>
+  <data name="BundledData" xml:space="preserve"><value>This AstaPS build may use bundled data first and ignore local changes.</value></data>
+  <data name="ReloadServer" xml:space="preserve"><value>Reload now</value></data>
+  <data name="ReloadAll" xml:space="preserve"><value>Grasscutter will reload configuration, language, banners, drops and shops for all players. Continue?</value></data>
+  <data name="ReloadShop" xml:space="preserve"><value>Reload shops for all players on this server?</value></data>
+  <data name="ReloadUnknown" xml:space="preserve"><value>Reload unconfirmed. Check in game first.</value></data>
+  <data name="SavedRestart" xml:space="preserve"><value>Saved. Restart the server and check in game.</value></data>
+  <data name="LocalInstance" xml:space="preserve"><value>Local server</value></data>
+  <data name="FileActions" xml:space="preserve"><value>File actions</value></data>
+  <data name="SavedCheck" xml:space="preserve"><value>File saved. Check in game.</value></data>
+  <data name="SavedDirty" xml:space="preserve"><value>Save your changes before reloading.</value></data>
+  <data name="RestoredFile" xml:space="preserve"><value>Previous version restored. Reload it on the server.</value></data>
 </root>

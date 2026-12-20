@@ -107,6 +107,9 @@ namespace GrasscutterTools.Modern
                         window.Show();
                         for (int i = 0; i < 150 && !loaded(); i++) await Task.Delay(25);
                         Check(loaded(), tool.GetType().Name);
+                        Check(window.LocateFile.Visibility == Visibility.Visible &&
+                            window.FileNotice.Visibility == Visibility.Collapsed, "file location and no warning");
+                        if (tool is not TextStudio) Check(window.FileMore.Visibility == Visibility.Visible, "file menu");
                     }
                     finally { window.Close(); }
                 }

@@ -28,7 +28,7 @@ namespace GrasscutterTools.Modern
             ? "https://github.com/KingRainbow44/Open-Shen/blob/9fdc74e6d/docs/wiki/ADMINISTRATION.md"
             : PluginRoot + "releases/latest";
 
-        private sealed class Inspection
+        internal sealed class Inspection
         {
             internal string Root, Host, PluginDirectory, Note, PluginNote, Installed, Version, Snapshot;
             internal bool CanInstall, IsShen, CanEnable, CanLogin, MissingConfig;
@@ -65,7 +65,7 @@ namespace GrasscutterTools.Modern
             UseAddress.Click += (_, _) => { if (report.Host != null) useHost(report.Host); };
             FolderInput.Attach(Folder, SelectRoot, Refresh,
                 UiText.Help.ChooseServerFolder,
-                async root => await Scan(root));
+                async root => await ScanSelection(root));
             Folder.TextChanged += (_, _) =>
             {
                 if (report?.Root == Folder.Text) return;
@@ -210,7 +210,7 @@ namespace GrasscutterTools.Modern
             return version;
         }
 
-        private static Inspection Inspect(string family, string path)
+        internal static Inspection Inspect(string family, string path)
         {
             var result = new Inspection { Root = path };
             try

@@ -192,7 +192,7 @@ namespace GrasscutterTools.Forms
                         DropDataList = item.Value,
                     });
                 }
-                document.Save(path, JsonConvert.SerializeObject(banners));
+                document.Save(path, backup: true, text: JsonConvert.SerializeObject(banners));
                 TxtDropJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }

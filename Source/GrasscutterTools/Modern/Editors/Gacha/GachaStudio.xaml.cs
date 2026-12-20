@@ -239,15 +239,8 @@ namespace GrasscutterTools.Modern
             _ => null
         };
 
-        private bool LoadDocument(string text, string path, Func<string, bool?> useServerPrice = null)
+        private List<Banner> ParseRows(JArray data)
         {
-            bool resolvedPrice = false;
-            var data = GachaDocument.Read(text, question =>
-            {
-                resolvedPrice = true;
-                return (useServerPrice ?? ConfirmPrice)(question);
-            });
-            if (data == null) return false;
             var loaded = new List<Banner>();
             foreach (var row in data)
             {
@@ -262,11 +255,29 @@ namespace GrasscutterTools.Modern
                     if (!ValidWeights(entry[key] as JArray)) throw new InvalidDataException($"{key} [{loaded.Count}]");
                 loaded.Add(entry);
             }
+            return loaded;
+        }
+
+        private void TrackFile(bool saved = false) =>
+            (owner as StudioWindow)?.Document(originalFile, () => dirty, () => File.ReadAllText(originalFile) == originalText,
+                p => ParseRows(GachaDocument.Read(File.ReadAllText(p), _ => true)), p => Read(p), saved);
+
+        private bool LoadDocument(string text, string path, Func<string, bool?> useServerPrice = null)
+        {
+            bool resolvedPrice = false;
+            var data = GachaDocument.Read(text, question =>
+            {
+                resolvedPrice = true;
+                return (useServerPrice ?? ConfirmPrice)(question);
+            });
+            if (data == null) return false;
+            var loaded = ParseRows(data);
             banners = loaded;
             originalText = text;
             FilePath.Text = originalFile = path;
             errors.Clear();
             Mark(resolvedPrice);
+            TrackFile();
             SelectBanner(banners.FirstOrDefault());
             FindBanner.Clear();
             FilterBanners();
@@ -309,12 +320,13 @@ namespace GrasscutterTools.Modern
                     return false;
 
                 var json = new JArray(banners.Select(b => b.Json)).ToString(Formatting.Indented);
-                Core.Storage.AtomicFile.WriteText(path, json);
+                Core.Storage.ServerFileHistory.Save(path, json);
                 FilePath.Text = originalFile = path;
                 if (!server.Bound) Settings.Default.BannersJsonPath = path;
                 originalText = json;
                 Mark(false);
-                Status.Text = UiText.Editors.FileSavedLocally;
+                TrackFile(true);
+                Status.Text = UiText.Settings.SavedCheck;
                 Status.ToolTip = UiText.Wishes.BannersSaved(banners.Count) + Environment.NewLine + path;
                 return true;
             }

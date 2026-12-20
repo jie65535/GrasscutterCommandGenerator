@@ -26,6 +26,18 @@ namespace GrasscutterTools.Modern
     /// </summary>
     internal sealed class GameOperation
     {
+        /// <summary>Only reload tables the detected branch reads from this installation.</summary>
+        internal static string Reload(OperationTarget target, Core.Storage.ServerDirectory server, string path)
+        {
+            if (target.PlayerUid != 0 || server?.Data == null || !System.IO.File.Exists(path)) return null;
+            bool shop = Core.Storage.ServerDirectory.Same(path, server.Shop);
+            if (target.Family == ServerFamily.AstaPS && shop) return target.WithTarget("/reload shop");
+            if (target.Family == ServerFamily.Grasscutter && (shop ||
+                Core.Storage.ServerDirectory.Same(path, server.LegacyDrops) ||
+                Core.Storage.ServerDirectory.Same(path, server.Banners))) return target.WithTarget("/reload");
+            return null;
+        }
+
         internal OperationKind Kind;
         internal int Id, Count = 1, Level = 1, Refinement = 1, Constellation, Skill;
         internal string[] Coordinates;

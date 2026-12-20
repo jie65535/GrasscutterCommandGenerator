@@ -25,9 +25,10 @@ namespace GrasscutterTools.Core.Storage
             return File.Exists(full) ? !same || File.ReadAllText(full) != source : same;
         }
 
-        internal void Save(string path, string text)
+        internal void Save(string path, string text, bool backup = false)
         {
-            AtomicFile.WriteText(path, text);
+            if (backup) ServerFileHistory.Save(path, text);
+            else AtomicFile.WriteText(path, text);
             Accept(path, text);
         }
     }

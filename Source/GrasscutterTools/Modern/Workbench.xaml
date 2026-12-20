@@ -111,11 +111,24 @@
                                 </Button>
                             </StackPanel>
                         </Grid>
-                        <DockPanel Grid.Row="1" x:Name="QuickHeading">
-                            <Button DockPanel.Dock="Right" x:Name="EditHome" Margin="0,8,0,2" Padding="8,4" Foreground="{DynamicResource Subtle}"/>
-                            <Button DockPanel.Dock="Right" x:Name="Guide" Margin="0,8,8,2" Padding="8,4" Foreground="{DynamicResource Accent}"/>
-                            <TextBlock x:Name="QuickTitle" Style="{StaticResource Heading}"/>
-                        </DockPanel>
+                        <StackPanel Grid.Row="1">
+                            <Border x:Name="LocalCard" Background="{DynamicResource Card}" CornerRadius="11" Margin="0,10,0,0"
+                                    Padding="14,7" Visibility="Collapsed">
+                                <DockPanel>
+                                    <Button x:Name="LocalAction" DockPanel.Dock="Right" Style="{DynamicResource PrimaryAction}" VerticalAlignment="Center"/>
+                                    <Button x:Name="LocalFolder" DockPanel.Dock="Right" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,8,0">
+                                        <TextBlock x:Name="LocalTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"/>
+                                        <TextBlock x:Name="LocalState" FontSize="12" Foreground="{DynamicResource Subtle}" TextWrapping="Wrap"/>
+                                    </StackPanel>
+                                </DockPanel>
+                            </Border>
+                            <DockPanel x:Name="QuickHeading">
+                                <Button DockPanel.Dock="Right" x:Name="EditHome" Margin="0,8,0,2" Padding="8,4" Foreground="{DynamicResource Subtle}"/>
+                                <Button DockPanel.Dock="Right" x:Name="Guide" Margin="0,8,8,2" Padding="8,4" Foreground="{DynamicResource Accent}"/>
+                                <TextBlock x:Name="QuickTitle" Style="{StaticResource Heading}"/>
+                            </DockPanel>
+                        </StackPanel>
                         <UniformGrid Grid.Row="2" x:Name="Launchers" Margin="-6,-4"/>
                         <Expander Grid.Row="3" x:Name="ToolShelf" Margin="0,14,0,0">
                             <Expander.Header>

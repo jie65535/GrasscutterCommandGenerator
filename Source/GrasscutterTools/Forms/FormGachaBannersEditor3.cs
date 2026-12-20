@@ -187,7 +187,7 @@ namespace GrasscutterTools.Forms
                 else if (document.Conflicts(path) && MessageBox.Show(UiText.Wishes.OverwriteDifferentContentOnDisk + Environment.NewLine + path,
                     Resources.Warning, MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                     return;
-                document.Save(path, Banners.ToString(Formatting.Indented));
+                document.Save(path, backup: true, text: Banners.ToString(Formatting.Indented));
                 TxtBannersJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }

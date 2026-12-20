@@ -151,6 +151,7 @@ namespace GrasscutterTools.Modern
             Add("controls", RunHotKeyChecks);
             Add("controls", RunSettingsChecks);
             Add("controls", RunServerDirectoryChecks);
+            Add("controls", RunServerOptionsChecks);
             Add("motion", RunMotionChecks);
             Add("controls", RunInteractionChecks);
             Add("catalog", RunCatalogFeedbackChecks);

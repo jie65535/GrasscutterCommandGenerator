@@ -34,6 +34,7 @@ namespace GrasscutterTools.Core.Storage
         internal bool IsShen { get; private set; }
         internal bool Manual { get; private set; }
         internal string[] Candidates { get; private set; } = Array.Empty<string>();
+        internal string Suggestion { get; private set; }
         internal bool Bound => Manual || Root != null || Candidates.Length > 0;
 
         internal static ServerDirectory Current =>
@@ -41,11 +42,36 @@ namespace GrasscutterTools.Core.Storage
 
         internal static ServerDirectory Resolve(string saved, string executableDirectory)
         {
-            if (string.IsNullOrWhiteSpace(saved)) return Discover(executableDirectory);
+            if (string.IsNullOrWhiteSpace(saved)) return Nearby(executableDirectory);
             var found = Inspect(saved) ?? new ServerDirectory();
             found.Manual = true;
+            if (found.Root == null)
+            {
+                var nearby = Nearby(executableDirectory);
+                found.Suggestion = nearby.Root;
+                found.Candidates = nearby.Candidates;
+            }
             return found;
         }
+
+        private static ServerDirectory Nearby(string path)
+        {
+            var match = Discover(path);
+            if (match.Bound) return match;
+            try
+            {
+                var dir = new DirectoryInfo(path);
+                // A copy in a tools subfolder may belong to the installation directly above it.
+                if (dir.Parent != null && Regex.IsMatch(dir.Name, @"^(?:gm|gc|grasscutter)?[ _-]*(?:tools?|工具|工具箱|管理工具)$",
+                    RegexOptions.IgnoreCase | RegexOptions.CultureInvariant))
+                    return Inspect(dir.Parent.FullName) ?? match;
+            }
+            catch (Exception) { }
+            return match;
+        }
+
+        internal static bool Same(string a, string b) => !string.IsNullOrEmpty(a) && !string.IsNullOrEmpty(b) &&
+            string.Equals(a.TrimEnd('\\'), b.TrimEnd('\\'), StringComparison.OrdinalIgnoreCase);
 
         // Only examine the program's own directory and the immediate children of a bundle.
         // Explicit selections are never silently redirected to a different server.
@@ -68,6 +94,12 @@ namespace GrasscutterTools.Core.Storage
 
         internal static ServerDirectory Select(string folder)
         {
+            try
+            {
+                if (Path.GetFileName(folder)?.ToLowerInvariant() is "open-shen.toml" or "config.json" && File.Exists(folder))
+                    folder = Path.GetDirectoryName(folder);
+            }
+            catch (Exception) { return new ServerDirectory(); }
             var selected = Discover(folder);
             if (selected.Root != null || selected.Candidates.Length != 0) return selected;
             try

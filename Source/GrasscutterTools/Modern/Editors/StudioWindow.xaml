@@ -45,8 +45,16 @@
         <DockPanel DockPanel.Dock="Top" Margin="2,0,0,12">
             <Image x:Name="Badge" Width="42" Height="42" RenderOptions.BitmapScalingMode="HighQuality"/>
             <Button x:Name="PinWindow" DockPanel.Dock="Right" Padding="13,6" VerticalAlignment="Center"/>
+            <Button x:Name="FileMore" DockPanel.Dock="Right" Content="•••" Visibility="Collapsed" Margin="5,0" VerticalAlignment="Center"/>
+            <Button x:Name="ReloadData" DockPanel.Dock="Right" Visibility="Collapsed" Style="{DynamicResource PrimaryAction}" VerticalAlignment="Center"/>
+            <Button x:Name="LocateFile" DockPanel.Dock="Right" Visibility="Collapsed" MaxWidth="275" Margin="4,0"
+                    Foreground="{DynamicResource Accent}" VerticalAlignment="Center"/>
             <TextBlock x:Name="Heading" FontSize="21" Margin="12,0" FontWeight="SemiBold" VerticalAlignment="Center"
                        TextTrimming="CharacterEllipsis"/>
+        </DockPanel>
+        <DockPanel x:Name="FileNotice" DockPanel.Dock="Top" Margin="2,0,0,10" Visibility="Collapsed">
+            <Button x:Name="ResolveFolder" DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center"/>
+            <TextBlock x:Name="FileHint" VerticalAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource Subtle}"/>
         </DockPanel>
         <ScrollViewer x:Name="EditorViewport" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto"
                       Focusable="False">

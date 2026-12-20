@@ -45,7 +45,7 @@ namespace GrasscutterTools.Servers
                 if (verb is "say" or "sayto" or "sendmessage" or "mail" or "sendmail" or "announce" or "a")
                     return command;
             }
-            if (verb is "account" or "stop" or "shutdown") return command;
+            if (verb is "account" or "stop" or "shutdown" or "reload") return command;
             return ConsoleUid.HasValue && !command.Contains("@") ? $"{command} @{ConsoleUid}" : command;
         }
 

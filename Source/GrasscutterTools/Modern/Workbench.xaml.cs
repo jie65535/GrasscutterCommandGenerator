@@ -60,6 +60,7 @@ namespace GrasscutterTools.Modern
             Find.ToolTip = FindText.Text;
             Find.Click += (_, _) => Search();
             Classic.Click += (_, _) => form.ChangeLayout(false);
+            InitializeLocalCard();
             Connection.Click += (_, _) =>
             {
                 if (OnConnectionPage && connections?.InTool == true) connections.CloseTool();
@@ -102,6 +103,7 @@ namespace GrasscutterTools.Modern
             status.Stop();
             form.TripChanged -= UpdateRecentTrips;
             CancelSearchIndex();
+            CancelLocalCard();
             connections?.Dispose();
             loadoutPicker?.Dispose();
             loadoutEditor?.Dispose();
@@ -305,6 +307,8 @@ namespace GrasscutterTools.Modern
             }
             if (online == connected && !changed) return;
             online = connected;
+            RefreshLocalCard();
+            foreach (var tool in windows.Values) tool.RefreshServer();
             Connection.Visibility = VisibleIf(!OnConnectionPage || connected);
             Connection.Content = WithIcon(connected ? "\uE73E" : "\uE968",
                 IsShen ? $"Open-Shen  ·  UID {ShenUid}" :
@@ -411,6 +415,7 @@ namespace GrasscutterTools.Modern
             TravelBar.Visibility = VisibleIf(page is PageScene);
             if (page is PageScene && !catalog) UpdateTravelBar();
             Dashboard.Visibility = VisibleIf(home);
+            RefreshLocalCard();
             Title.Text = PageCaption(page);
             DockBar.Visibility = VisibleIf(!OnConnectionPage);
             Connection.Visibility = VisibleIf(!OnConnectionPage || online == true);

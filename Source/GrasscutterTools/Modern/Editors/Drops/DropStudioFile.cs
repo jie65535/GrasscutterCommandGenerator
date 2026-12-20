@@ -127,7 +127,7 @@ namespace GrasscutterTools.Modern
         internal void Write(string path)
         {
             string json = !Dirty && original != null ? original : (Rules?.Data ?? LegacyData()).ToString(Formatting.Indented);
-            Core.Storage.AtomicFile.WriteText(path, json, encoding, path + ".bak");
+            Core.Storage.ServerFileHistory.Save(path, json, encoding);
             original = json;
             Rules?.Saved();
             history.Clear();

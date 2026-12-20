@@ -181,7 +181,7 @@ namespace GrasscutterTools.Forms
                     return;
 
                 // 序列化
-                document.Save(path, JsonConvert.SerializeObject(ActivityConfigItems, Formatting.Indented));
+                document.Save(path, backup: true, text: JsonConvert.SerializeObject(ActivityConfigItems, Formatting.Indented));
                 ActivityConfigJsonPath.Text = document.FileName;
                 MessageBox.Show("OK", Resources.Tips, MessageBoxButtons.OK);
             }

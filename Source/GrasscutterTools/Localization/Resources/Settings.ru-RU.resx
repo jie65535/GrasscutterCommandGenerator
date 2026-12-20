@@ -80,4 +80,50 @@
   <data name="MultipleServers" xml:space="preserve"><value>Найдено несколько серверов. Выберите нужный.</value></data>
   <data name="FolderMissing" xml:space="preserve"><value>Сервер не найден. Выберите локальную папку с config.json или open-shen.toml.</value></data>
   <data name="FolderUsed" xml:space="preserve"><value>Папка будет использоваться для локального подключения и при открытии редакторов.</value></data>
+  <data name="ConfigureServer" xml:space="preserve"><value>Настройки сервера</value></data>
+  <data name="FolderMoved" xml:space="preserve"><value>Старая папка недоступна. Перейти к {0}?</value></data>
+  <data name="UseFolder" xml:space="preserve"><value>Выбрать папку</value></data>
+  <data name="GameRules" xml:space="preserve"><value>Игровые настройки</value></data>
+  <data name="UseStamina" xml:space="preserve"><value>Расход выносливости</value></data>
+  <data name="UseEnergy" xml:space="preserve"><value>Расход элементальной энергии</value></data>
+  <data name="UseResin" xml:space="preserve"><value>Расход смолы</value></data>
+  <data name="ResinCap" xml:space="preserve"><value>Лимит смолы</value></data>
+  <data name="ResinTime" xml:space="preserve"><value>Секунд на единицу смолы</value></data>
+  <data name="ServerWelcome" xml:space="preserve"><value>Приветствие при входе</value></data>
+  <data name="WelcomeMail" xml:space="preserve"><value>Приветственное письмо</value></data>
+  <data name="MailSubject" xml:space="preserve"><value>Тема</value></data>
+  <data name="MailSender" xml:space="preserve"><value>Отправитель</value></data>
+  <data name="MailBody" xml:space="preserve"><value>Текст</value></data>
+  <data name="MailItems" xml:space="preserve"><value>Вложения</value></data>
+  <data name="AddItem" xml:space="preserve"><value>Добавить предмет</value></data>
+  <data name="ServerIdentity" xml:space="preserve"><value>Аккаунты и консоль</value></data>
+  <data name="AutoAccount" xml:space="preserve"><value>Автосоздание аккаунтов</value></data>
+  <data name="ConsoleName" xml:space="preserve"><value>Имя консоли</value></data>
+  <data name="ConsoleSignature" xml:space="preserve"><value>Подпись консоли</value></data>
+  <data name="ConsoleAvatar" xml:space="preserve"><value>Аватар консоли</value></data>
+  <data name="ConfigScope" xml:space="preserve"><value>Изменения затронут всех игроков. При сохранении создаётся копия. Перезапустите сервер и проверьте результат.</value></data>
+  <data name="ConfigReadError" xml:space="preserve"><value>Нет доступных настроек. Проверьте config.json и версию сервера.</value></data>
+  <data name="ConfigWriteError" xml:space="preserve"><value>Не сохранено. Проверьте права и формат файла.</value></data>
+  <data name="PositiveValue" xml:space="preserve"><value>Введите целое число больше нуля.</value></data>
+  <data name="FolderMismatch" xml:space="preserve"><value>Вы редактируете другой сервер.</value></data>
+  <data name="SwitchFolder" xml:space="preserve"><value>Сменить папку</value></data>
+  <data name="SwitchTo" xml:space="preserve"><value>Перейти к {0} и снова открыть редактор? Пути других открытых файлов сохранятся.</value></data>
+  <data name="NoServerFile" xml:space="preserve"><value>Здесь нет {0}. Можно открыть файл вручную.</value></data>
+  <data name="BackupRestore" xml:space="preserve"><value>Восстановить прошлую версию</value></data>
+  <data name="RestoreConfirm" xml:space="preserve"><value>Заменить {0} резервной копией? Текущий файл станет новой копией.</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>Не удалось восстановить. Проверьте копию, права доступа и изменения на диске.</value></data>
+  <data name="ExternalChange" xml:space="preserve"><value>Файл изменён на диске. Откройте его снова или сохраните копию.</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>Отменить несохранённые изменения?</value></data>
+  <data name="ReopenFile" xml:space="preserve"><value>Перечитать файл</value></data>
+  <data name="BundledData" xml:space="preserve"><value>Эта версия AstaPS может использовать данные из JAR и игнорировать локальные изменения.</value></data>
+  <data name="ReloadServer" xml:space="preserve"><value>Перезагрузить данные</value></data>
+  <data name="ReloadAll" xml:space="preserve"><value>Grasscutter перечитает настройки, язык, баннеры, добычу и магазины для всех игроков. Продолжить?</value></data>
+  <data name="ReloadShop" xml:space="preserve"><value>Перезагрузить магазины для всех игроков сервера?</value></data>
+  <data name="ReloadUnknown" xml:space="preserve"><value>Результат неизвестен. Сначала проверьте в игре.</value></data>
+  <data name="SavedRestart" xml:space="preserve"><value>Сохранено. Перезапустите сервер и проверьте в игре.</value></data>
+  <data name="LocalInstance" xml:space="preserve"><value>Сервер</value></data>
+  <data name="FileActions" xml:space="preserve"><value>Действия с файлом</value></data>
+  <data name="SavedCheck" xml:space="preserve"><value>Файл сохранён. Проверьте результат в игре.</value></data>
+  <data name="SavedDirty" xml:space="preserve"><value>Сначала сохраните изменения.</value></data>
+  <data name="RestoredFile" xml:space="preserve"><value>Версия восстановлена. Перечитайте файл на сервере.</value></data>
 </root>

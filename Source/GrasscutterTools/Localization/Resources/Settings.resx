@@ -80,4 +80,50 @@
   <data name="MultipleServers" xml:space="preserve"><value>发现多个服务端，请选择要使用的目录。</value></data>
   <data name="FolderMissing" xml:space="preserve"><value>未识别服务端。请选择包含 config.json 或 open-shen.toml 的本机目录。</value></data>
   <data name="FolderUsed" xml:space="preserve"><value>本地连接和新打开的编辑器将使用此目录。</value></data>
+  <data name="ConfigureServer" xml:space="preserve"><value>服务端设置</value></data>
+  <data name="FolderMoved" xml:space="preserve"><value>原目录已失效，发现了 {0}。确认后可改用这个目录。</value></data>
+  <data name="UseFolder" xml:space="preserve"><value>使用此目录</value></data>
+  <data name="GameRules" xml:space="preserve"><value>游戏设置</value></data>
+  <data name="UseStamina" xml:space="preserve"><value>消耗体力</value></data>
+  <data name="UseEnergy" xml:space="preserve"><value>消耗元素能量</value></data>
+  <data name="UseResin" xml:space="preserve"><value>消耗树脂</value></data>
+  <data name="ResinCap" xml:space="preserve"><value>树脂上限</value></data>
+  <data name="ResinTime" xml:space="preserve"><value>恢复 1 点树脂所需秒数</value></data>
+  <data name="ServerWelcome" xml:space="preserve"><value>登录欢迎语</value></data>
+  <data name="WelcomeMail" xml:space="preserve"><value>欢迎邮件</value></data>
+  <data name="MailSubject" xml:space="preserve"><value>标题</value></data>
+  <data name="MailSender" xml:space="preserve"><value>发件人</value></data>
+  <data name="MailBody" xml:space="preserve"><value>正文</value></data>
+  <data name="MailItems" xml:space="preserve"><value>附件</value></data>
+  <data name="AddItem" xml:space="preserve"><value>添加物品</value></data>
+  <data name="ServerIdentity" xml:space="preserve"><value>账号与控制台</value></data>
+  <data name="AutoAccount" xml:space="preserve"><value>自动创建账号</value></data>
+  <data name="ConsoleName" xml:space="preserve"><value>控制台昵称</value></data>
+  <data name="ConsoleSignature" xml:space="preserve"><value>控制台签名</value></data>
+  <data name="ConsoleAvatar" xml:space="preserve"><value>控制台头像</value></data>
+  <data name="ConfigScope" xml:space="preserve"><value>影响本服所有玩家。保存时会备份原配置，重启服务端后核对效果。</value></data>
+  <data name="ConfigReadError" xml:space="preserve"><value>无法读取支持的游戏设置。请检查 config.json 的格式和服务端版本。</value></data>
+  <data name="ConfigWriteError" xml:space="preserve"><value>未保存。请检查文件权限和配置格式。</value></data>
+  <data name="PositiveValue" xml:space="preserve"><value>请输入大于 0 的整数。</value></data>
+  <data name="FolderMismatch" xml:space="preserve"><value>当前连接的服务端与编辑目录不同。</value></data>
+  <data name="SwitchFolder" xml:space="preserve"><value>切换目录</value></data>
+  <data name="SwitchTo" xml:space="preserve"><value>切换到 {0} 并重新打开此编辑器？其他已打开的文件保持原路径。</value></data>
+  <data name="NoServerFile" xml:space="preserve"><value>此目录下未找到 {0}，可手动打开文件。</value></data>
+  <data name="BackupRestore" xml:space="preserve"><value>恢复上次保存前的版本</value></data>
+  <data name="RestoreConfirm" xml:space="preserve"><value>将用备份替换 {0}，当前文件会保留为新备份。继续吗？</value></data>
+  <data name="RestoreFailed" xml:space="preserve"><value>未恢复。请检查备份内容、文件权限和磁盘上的改动。</value></data>
+  <data name="ExternalChange" xml:space="preserve"><value>磁盘上的文件已更改，请重新打开或另存为。</value></data>
+  <data name="DiscardChanges" xml:space="preserve"><value>放弃尚未保存的修改？</value></data>
+  <data name="ReopenFile" xml:space="preserve"><value>重新读取文件</value></data>
+  <data name="BundledData" xml:space="preserve"><value>此版本的 AstaPS 可能优先读取 JAR 内置数据，本地修改可能无效。</value></data>
+  <data name="ReloadServer" xml:space="preserve"><value>立即重载</value></data>
+  <data name="ReloadAll" xml:space="preserve"><value>Grasscutter 将重载配置、语言、奖池、掉落和商店，影响本服所有玩家。继续吗？</value></data>
+  <data name="ReloadShop" xml:space="preserve"><value>将为本服所有玩家重载商店。继续吗？</value></data>
+  <data name="ReloadUnknown" xml:space="preserve"><value>重载结果未确认。请先在游戏内核对。</value></data>
+  <data name="SavedRestart" xml:space="preserve"><value>文件已保存。请重启服务端后核对效果。</value></data>
+  <data name="LocalInstance" xml:space="preserve"><value>本地服</value></data>
+  <data name="FileActions" xml:space="preserve"><value>文件操作</value></data>
+  <data name="SavedCheck" xml:space="preserve"><value>文件已保存，请在游戏内核对效果。</value></data>
+  <data name="SavedDirty" xml:space="preserve"><value>保存当前更改后再重载。</value></data>
+  <data name="RestoredFile" xml:space="preserve"><value>已恢复上一个版本。请让服务器重新读取。</value></data>
 </root>

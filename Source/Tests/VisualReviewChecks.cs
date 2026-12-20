@@ -25,85 +25,130 @@ namespace GrasscutterTools.Forms
             string path = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Review");
             Directory.CreateDirectory(path);
             using var results = new StreamWriter(Path.Combine(path, "review.tsv"));
-            results.WriteLine("Language\tWidth\tHeight\tPage\tMilliseconds");
-            foreach (int language in (mode is "all" or "travel" or "popups" or "local" or "banners" or "server-folder" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
+            string fixture = mode == "server-options" ? Directory.CreateDirectory(Path.Combine(Path.GetTempPath(),
+                "GcTools-" + Guid.NewGuid().ToString("N").Substring(0, 8), "LocalServer")).FullName : null;
+            var prior = Settings.Default.ServerFolder;
+            try
             {
-                ChangeLanguage(language);
-                workbench.ApplyTestTheme(language % 2 == 0 ? "Light" : "Dark");
-                if (mode == "banners")
+                if (fixture != null)
                 {
-                    int index = 0;
-                    await workbench.ReviewShenBanners(view =>
-                    {
-                        var bitmap = new RenderTargetBitmap((int)view.ActualWidth + 36, (int)view.ActualHeight + 26, 96, 96, PixelFormats.Pbgra32);
-                        var background = new DrawingVisual();
-                        using (var draw = background.RenderOpen())
-                            draw.DrawRectangle((Brush)view.FindResource("Paper"), null, new System.Windows.Rect(0, 0, bitmap.PixelWidth, bitmap.PixelHeight));
-                        bitmap.Render(background);
-                        bitmap.Render(view);
-                        var encoder = new PngBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                        using var file = File.Create(Path.Combine(path, $"{CultureInfo.CurrentUICulture.Name}-{++index}-ShenBanners.png"));
-                        encoder.Save(file);
-                    });
-                    continue;
+                    File.WriteAllText(Path.Combine(fixture, "config.json"), Workbench.ExampleServer);
+                    Settings.Default.ServerFolder = fixture;
                 }
-                if (mode == "popups")
+                await Review(fixture);
+            }
+            finally
+            {
+                Settings.Default.ServerFolder = prior;
+                if (fixture != null)
                 {
-                    await workbench.CheckPopups((name, view) =>
-                    {
-                        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth) + 24,
-                            (int)Math.Ceiling(view.ActualHeight) + 24, 96, 96, PixelFormats.Pbgra32);
-                        bitmap.Render(view);
-                        var encoder = new PngBitmapEncoder();
-                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                        using var file = File.Create(Path.Combine(path, $"{CultureInfo.CurrentUICulture.Name}-{name}.png"));
-                        encoder.Save(file);
-                    });
-                    continue;
+                    File.Delete(Path.Combine(fixture, "config.json"));
+                    Directory.Delete(fixture);
+                    Directory.Delete(Path.GetDirectoryName(fixture));
                 }
-                foreach (int width in new[] { 910, 1150 })
+            }
+
+            async Task Review(string directory)
+            {
+                results.WriteLine("Language\tWidth\tHeight\tPage\tMilliseconds");
+                foreach (int language in (mode is "all" or "travel" or "popups" or "local" or "banners" or "server-folder" or "server-options" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
                 {
-                    int height = width == 910 ? 545 : 790;
-                    Size = new System.Drawing.Size(width * DeviceDpi / 96, height * DeviceDpi / 96);
-                    foreach (var page in Pages.Values.ToArray())
+                    ChangeLanguage(language);
+                    workbench.ApplyTestTheme(language % 2 == 0 ? "Light" : "Dark");
+                    if (mode == "server-options")
                     {
-                        if (mode == "server-folder" && page is not PageSettings) continue;
-                        if (mode == "travel" && page is not PageScene) continue;
-                        if (mode == "local" && page is not PageOpenCommand) continue;
-                        var clock = Stopwatch.StartNew();
-                        SelectPage(page);
-                        async Task Capture(string name)
+                        await workbench.ReviewOptions(Path.Combine(directory, "config.json"), view =>
                         {
-                            await Dispatcher.Yield(DispatcherPriority.ContextIdle);
-                            workbench.UpdateLayout();
-                            clock.Stop();
-                            int w = (int)Math.Ceiling(workbench.ActualWidth);
-                            int h = (int)Math.Ceiling(workbench.ActualHeight);
-                            if (w <= 0 || h <= 0 || currentPage != page) throw new InvalidOperationException(name);
+                            int w = (int)view.ActualWidth + 36, h = (int)view.ActualHeight + 36;
                             var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
-                            bitmap.Render(workbench);
+                            var bg = new DrawingVisual();
+                            using (var draw = bg.RenderOpen())
+                                draw.DrawRectangle((Brush)view.FindResource("Paper"), null, new System.Windows.Rect(0, 0, w, h));
+                            bitmap.Render(bg);
+                            bitmap.Render(view);
                             var encoder = new PngBitmapEncoder();
                             encoder.Frames.Add(BitmapFrame.Create(bitmap));
-                            string culture = CultureInfo.CurrentUICulture.Name;
-                            using (var file = File.Create(Path.Combine(path, $"{culture}-{width}-{name}.png")))
-                                encoder.Save(file);
-                            results.WriteLine($"{culture}\t{w}\t{h}\t{name}\t{clock.ElapsedMilliseconds}");
-                        }
-                        if (mode == "server-folder")
+                            using var file = File.Create(Path.Combine(path, $"{CultureInfo.CurrentUICulture.Name}-ServerOptions.png"));
+                            encoder.Save(file);
+                        });
+                    }
+                    if (mode == "banners")
+                    {
+                        int index = 0;
+                        await workbench.ReviewShenBanners(view =>
                         {
-                            await Dispatcher.Yield(DispatcherPriority.ContextIdle);
-                            workbench.ReviewServerFolder();
-                        }
-                        await Capture(page.GetType().Name);
-                        if (mode == "local") await workbench.ReviewLocal(Capture);
-                        if (mode == "travel")
+                            var bitmap = new RenderTargetBitmap((int)view.ActualWidth + 36, (int)view.ActualHeight + 26, 96, 96, PixelFormats.Pbgra32);
+                            var background = new DrawingVisual();
+                            using (var draw = background.RenderOpen())
+                                draw.DrawRectangle((Brush)view.FindResource("Paper"), null, new System.Windows.Rect(0, 0, bitmap.PixelWidth, bitmap.PixelHeight));
+                            bitmap.Render(background);
+                            bitmap.Render(view);
+                            var encoder = new PngBitmapEncoder();
+                            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                            using var file = File.Create(Path.Combine(path, $"{CultureInfo.CurrentUICulture.Name}-{++index}-ShenBanners.png"));
+                            encoder.Save(file);
+                        });
+                        continue;
+                    }
+                    if (mode == "popups")
+                    {
+                        await workbench.CheckPopups((name, view) =>
                         {
-                            workbench.ReviewTravel("edit");
-                            await Capture("TravelEdit");
-                            workbench.ReviewTravel("raw");
-                            await Capture("TravelRaw");
-                            workbench.ReviewTravel("reset");
+                            var bitmap = new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth) + 24,
+                                (int)Math.Ceiling(view.ActualHeight) + 24, 96, 96, PixelFormats.Pbgra32);
+                            bitmap.Render(view);
+                            var encoder = new PngBitmapEncoder();
+                            encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                            using var file = File.Create(Path.Combine(path, $"{CultureInfo.CurrentUICulture.Name}-{name}.png"));
+                            encoder.Save(file);
+                        });
+                        continue;
+                    }
+                    foreach (int width in new[] { 910, 1150 })
+                    {
+                        int height = width == 910 ? 545 : 790;
+                        Size = new System.Drawing.Size(width * DeviceDpi / 96, height * DeviceDpi / 96);
+                        foreach (var page in Pages.Values.ToArray())
+                        {
+                            if (mode == "server-options" && page is not (PageSettings or PageHome)) continue;
+                            if (mode == "server-folder" && page is not PageSettings) continue;
+                            if (mode == "travel" && page is not PageScene) continue;
+                            if (mode == "local" && page is not PageOpenCommand) continue;
+                            var clock = Stopwatch.StartNew();
+                            SelectPage(page);
+                            async Task Capture(string name)
+                            {
+                                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                                workbench.UpdateLayout();
+                                clock.Stop();
+                                int w = (int)Math.Ceiling(workbench.ActualWidth);
+                                int h = (int)Math.Ceiling(workbench.ActualHeight);
+                                if (w <= 0 || h <= 0 || currentPage != page) throw new InvalidOperationException(name);
+                                var bitmap = new RenderTargetBitmap(w, h, 96, 96, PixelFormats.Pbgra32);
+                                bitmap.Render(workbench);
+                                var encoder = new PngBitmapEncoder();
+                                encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                                string culture = CultureInfo.CurrentUICulture.Name;
+                                using (var file = File.Create(Path.Combine(path, $"{culture}-{width}-{name}.png")))
+                                    encoder.Save(file);
+                                results.WriteLine($"{culture}\t{w}\t{h}\t{name}\t{clock.ElapsedMilliseconds}");
+                            }
+                            if (mode == "server-options" && page is PageHome) await Task.Delay(150);
+                            if (mode is "server-folder" or "server-options" && page is PageSettings)
+                            {
+                                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
+                                workbench.ReviewServerFolder();
+                            }
+                            await Capture((mode == "server-options" ? "Local" : "") + page.GetType().Name);
+                            if (mode == "local") await workbench.ReviewLocal(Capture);
+                            if (mode == "travel")
+                            {
+                                workbench.ReviewTravel("edit");
+                                await Capture("TravelEdit");
+                                workbench.ReviewTravel("raw");
+                                await Capture("TravelRaw");
+                                workbench.ReviewTravel("reset");
+                            }
                         }
                     }
                 }

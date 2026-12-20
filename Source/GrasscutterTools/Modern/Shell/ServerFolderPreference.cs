@@ -22,12 +22,18 @@ namespace GrasscutterTools.Modern
             AutomationProperties.SetAutomationId(field, "ServerFolder");
             AutomationProperties.SetAutomationId(apply, "ApplyServerFolder");
             var note = PreferenceNote("");
+            var links = new StackPanel { Orientation = Orientation.Horizontal };
+            var open = PreferenceLink("OpenServerFolder", UiText.Help.OpenFolder, () => ServerPaths.Reveal(ServerDirectory.Current.Root));
+            var configure = PreferenceLink("ConfigureServer", UiText.Settings.ConfigureServer, () => ShowServerSettings());
             var auto = PreferenceLink("ServerAuto", UiText.Settings.FindServer, () =>
             {
                 Settings.Default.ServerFolder = "";
                 Refresh();
             });
-            body.Children.Add(PreferencePair(new TextBlock { Text = UiText.Settings.ServerFolder }, auto));
+            links.Children.Add(configure);
+            links.Children.Add(open);
+            links.Children.Add(auto);
+            body.Children.Add(PreferencePair(new TextBlock { Text = UiText.Settings.ServerFolder }, links));
             var bar = new DockPanel();
             DockPanel.SetDock(browse, Dock.Right);
             DockPanel.SetDock(apply, Dock.Right);
@@ -45,13 +51,24 @@ namespace GrasscutterTools.Modern
                 shown = location.Root ?? Settings.Default.ServerFolder;
                 field.Text = shown;
                 field.ToolTip = shown;
+                configure.IsEnabled = open.IsEnabled = true;
                 field.CaretIndex = shown.Length;
                 apply.Visibility = Visibility.Collapsed;
                 note.Text = location.Manual && location.Root == null ? UiText.Settings.FolderMissing :
                     location.Candidates.Length > 1 ? UiText.Settings.MultipleServers :
                     location.Root == null ? UiText.Settings.ServerHint :
                     (location.Manual ? "" : UiText.Settings.DetectedServer + "   ·   ") + UiText.Settings.FolderUsed;
+                open.Visibility = VisibleIf(location.Root != null);
+                configure.Visibility = VisibleIf(!location.IsShen && location.Root != null &&
+                    File.Exists(Path.Combine(location.Root, "config.json")));
                 if (location.Candidates.Length > 1) Offer(location);
+                if (location.Suggestion != null)
+                {
+                    note.Text = UiText.Settings.FolderMoved(location.Suggestion);
+                    apply.Content = UiText.Settings.UseFolder;
+                    apply.Tag = location.Suggestion;
+                    apply.Visibility = Visibility.Visible;
+                }
             }
 
             void Offer(ServerDirectory location)
@@ -80,6 +97,7 @@ namespace GrasscutterTools.Modern
             field.TextChanged += (_, _) =>
             {
                 apply.Tag = null;
+                configure.IsEnabled = open.IsEnabled = field.Text == shown;
                 apply.Content = UiText.Help.Check;
                 apply.Visibility = field.Text == shown || string.IsNullOrWhiteSpace(field.Text)
                     ? Visibility.Collapsed : Visibility.Visible;
@@ -89,6 +107,7 @@ namespace GrasscutterTools.Modern
             {
                 if (apply.Tag is string[] choices)
                     Menu(apply, choices.Select(Path.GetFileName).ToArray(), index => Choose(choices[index]), -1);
+                else if (apply.Tag is string suggestion) Choose(suggestion);
                 else Choose(FolderInput.PathText(field.Text));
             };
             field.PreviewDragOver += PluginGuide.DragFolder;

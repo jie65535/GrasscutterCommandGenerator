@@ -254,25 +254,35 @@ namespace GrasscutterTools.Modern
             if (dialog.ShowDialog(host) == true && LeaveFile()) Read(dialog.FileName);
         }
 
+        private static List<Entry> ParseRows(string json)
+        {
+            using var reader = new JsonTextReader(new StringReader(json)) { DateParseHandling = DateParseHandling.None };
+            var array = JArray.Load(reader, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });
+            while (reader.Read())
+                if (reader.TokenType != JsonToken.Comment) throw new InvalidDataException(DefaultName);
+            return array.Select(j =>
+            {
+                if (j is not JObject obj || obj.GetValue("activityId", StringComparison.OrdinalIgnoreCase) == null)
+                    throw new InvalidDataException("activityId");
+                return new Entry { Value = obj.ToObject<ActivityConfigItem>(), Json = obj };
+            }).ToList();
+        }
+
+        private void TrackFile(bool saved = false) =>
+            (host as StudioWindow)?.Document(path, () => modified || draft,
+                () => File.ReadAllText(path) == original, p => ParseRows(File.ReadAllText(p)), Read, saved);
+
         private void Read(string file)
         {
             try
             {
                 var json = File.ReadAllText(file);
-                using var reader = new JsonTextReader(new StringReader(json)) { DateParseHandling = DateParseHandling.None };
-                var array = JArray.Load(reader, new JsonLoadSettings { DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error });
-                while (reader.Read())
-                    if (reader.TokenType != JsonToken.Comment) throw new InvalidDataException(DefaultName);
-                var rows = array.Select(j =>
-                {
-                    if (j is not JObject obj || obj.GetValue("activityId", StringComparison.OrdinalIgnoreCase) == null)
-                        throw new InvalidDataException("activityId");
-                    return new Entry { Value = obj.ToObject<ActivityConfigItem>(), Json = obj };
-                }).ToList();
+                var rows = ParseRows(json);
                 original = json;
                 path = file;
                 if (!server.Bound) Settings.Default.ActivityConfigJsonPath = file;
                 entries = rows;
+                TrackFile();
                 modified = false;
                 var first = entries.FirstOrDefault();
                 Show(first, first?.Value.ActivityId ?? options.FirstOrDefault()?.Id ?? 1);
@@ -304,13 +314,14 @@ namespace GrasscutterTools.Modern
                     }
                 }
                 var json = JsonConvert.SerializeObject(entries.Select(e => e.Json), Formatting.Indented);
-                Core.Storage.AtomicFile.WriteText(file, json);
+                Core.Storage.ServerFileHistory.Save(file, json);
                 original = json;
                 path = file;
                 if (!server.Bound) Settings.Default.ActivityConfigJsonPath = file;
                 modified = false;
                 Refresh();
-                Status.Text = UiText.Editors.FileSavedLocally;
+                TrackFile(true);
+                Status.Text = UiText.Settings.SavedRestart;
                 return true;
             }
             catch (Exception ex) { return Error(ex.Message); }

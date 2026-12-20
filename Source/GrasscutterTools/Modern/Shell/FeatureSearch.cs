@@ -161,7 +161,7 @@ namespace GrasscutterTools.Modern
             Section<PageSettings>(UiText.Common.CheckForUpdates, "CheckUpdates",
                 "更新|检查更新|檢查更新|版本更新|升级|升级工具|update|check for updates|обновления|проверить обновления");
             Section<PageSettings>(UiText.Settings.ServerFolder, "ServerFolder",
-                "服务端目录|服务器路径|伺服器目錄|server folder|server path|папка сервера");
+                "服务端目录|服务器路径|伺服器目錄|server folder|server path|папка сервера|服务端设置|伺服器設定|server settings|настройки сервера|树脂上限|欢迎邮件|樹脂上限|歡迎郵件|resin cap|welcome mail|config.json");
             Section<PageSettings>(UiText.Common.General, "Language",
                 "语言|語言|切换语言|经典版|經典版|旧版|舊版|language|classic|язык|классический вид");
             Section<PageSettings>(AutoCopyDescription, "AutoCopy",

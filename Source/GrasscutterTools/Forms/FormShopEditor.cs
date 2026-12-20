@@ -185,7 +185,7 @@ namespace GrasscutterTools.Forms
                         });
                     }
                 }
-                document.Save(path, JsonConvert.SerializeObject(banners, new JsonSerializerSettings
+                document.Save(path, backup: true, text: JsonConvert.SerializeObject(banners, new JsonSerializerSettings
                 {
                     Formatting = Formatting.Indented,
                     DefaultValueHandling = DefaultValueHandling.Ignore,

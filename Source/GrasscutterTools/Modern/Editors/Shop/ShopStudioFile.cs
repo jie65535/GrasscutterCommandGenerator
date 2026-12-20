@@ -97,7 +97,7 @@ namespace GrasscutterTools.Modern
             public void Write(string path)
             {
                 var text = Serialize();
-                Core.Storage.AtomicFile.WriteText(path, text);
+                Core.Storage.ServerFileHistory.Save(path, text);
                 Path = path;
                 Source = text;
                 Imported = false;

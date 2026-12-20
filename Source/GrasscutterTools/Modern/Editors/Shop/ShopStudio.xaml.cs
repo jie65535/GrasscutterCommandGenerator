@@ -171,9 +171,17 @@ namespace GrasscutterTools.Modern
             }
         }
 
+        private void TrackFile(bool saved = false) =>
+            (owner as StudioWindow)?.Document(doc.Path, () => draft || dirty,
+                () => File.ReadAllText(doc.Path) == doc.Source, doc.Imported ? null : p =>
+                {
+                    if (Document.Read(p).Imported) throw new InvalidDataException();
+                }, p => _ = LoadFile(p), saved);
+
         private void SetDocument(Document file)
         {
             doc = file;
+            TrackFile();
             dirty = draft = false;
             foreach (int id in GameData.ShopType.Ids) doc.Get(id);
             StoreQuery.Clear();
@@ -221,6 +229,7 @@ namespace GrasscutterTools.Modern
                 dirty = false;
                 if (!server.Bound) Settings.Default.ShopJsonPath = path;
                 UpdateStatus();
+                TrackFile(true);
                 Status.Text = UiText.Editors.FileSavedLocally;
                 return true;
             }

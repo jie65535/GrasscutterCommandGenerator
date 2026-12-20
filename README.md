@@ -56,6 +56,10 @@ GcTools (Grasscutter Tools) is a Windows desktop app for players and server host
 
 **Server folder**　GcTools checks its own folder first, then its immediate subfolders. If it finds several servers, choose one under **Settings → General → Server folder**. You can also drop the folder containing `config.json` or `open-shen.toml` there. Local setup, the text browser and the gacha, shop, drop and activity editors look for supported files automatically. Check changes in game after saving. Some AstaPS builds load banner and activity data from the JAR first.
 
+**Server settings**　When GcTools detects a local server, you can install the plugin or connect from Home. You can also drop `config.json` or `open-shen.toml` into the folder field. For compatible `config.json` files, select **Server settings** next to the folder to edit stamina, energy, resin, welcome mail and console details. Changes affect all players. Restart the server after saving.
+
+Overwriting a configuration, banner, shop, drop or activity file keeps one adjacent `.bak` copy. Restore it in the settings window or the modern editor’s **•••** menu. Keep backups private. After saving a supported table, **Reload now** is available on a matching local console connection. Grasscutter reloads configuration, language, banners, drops and shops together. AstaPS reloads only shops. Check the impact on all players before confirming.
+
 **Hosting on this PC?** On the modern connection page, select **Connect to a local server**. Choose or drop your server folder if it wasn't detected. If changes are needed, stop the server before confirming. Start it again and connect once detected.
 
 - For Grasscutter, LunaGC and AstaPS, GcTools can install the bundled [OpenCommand 1.8.0](https://github.com/jie65535/gc-opencommand-plugin/releases/latest). It creates missing plugin settings with a random token, keeps existing settings and backs up the old plugin before an upgrade.

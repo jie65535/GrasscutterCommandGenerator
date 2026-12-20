@@ -128,7 +128,7 @@ namespace GrasscutterTools.Modern
                 if (request != null || PluginGuide.DroppedPath(e) is not string root) return;
                 e.Handled = true;
                 OpenGuide(false);
-                if (Tool.Content is PluginGuide guide) await guide.Scan(root);
+                if (Tool.Content is PluginGuide guide) await guide.ScanSelection(root);
             };
             Utilities.Click += (_, _) => OpenUtilities();
             Return.Click += (_, _) => CloseTool();
@@ -549,7 +549,7 @@ namespace GrasscutterTools.Modern
             guide.Query.Focus();
         }
 
-        private void OpenGuide(bool suggest = true)
+        internal void OpenGuide(bool suggest = true, PluginGuide.Inspection shortcut = null, bool ready = false)
         {
             PluginGuide local = null;
             local = new PluginGuide(Family.ToString(), CloseTool, host =>
@@ -571,12 +571,16 @@ namespace GrasscutterTools.Modern
             var location = Core.Storage.ServerDirectory.Current;
             if (location.Root != null)
             {
-                _ = local.Scan(location.Root, watch: false);
+                if (shortcut != null && Core.Storage.ServerDirectory.Same(location.Root, shortcut.Root))
+                    _ = local.FromHome(shortcut, ready);
+                else _ = local.Scan(location.Root, watch: false);
                 return;
             }
             if (location.Bound)
             {
                 if (location.Manual) local.Suggest(Properties.Settings.Default.ServerFolder);
+                if (location.Candidates.Length > 1) local.OfferServers(location.Candidates);
+                else if (location.Manual) local.DetectedMissing();
                 return;
             }
             var last = vault.Accounts.FirstOrDefault(p => !string.IsNullOrEmpty(p.LocalRoot));

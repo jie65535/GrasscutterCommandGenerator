@@ -15,7 +15,8 @@ namespace GrasscutterTools.Modern
 {
     internal partial class StudioWindow : Window
     {
-        internal string ServerRoot { get; } = Core.Storage.ServerDirectory.Current.Root;
+        private readonly Core.Storage.ServerDirectory location = Core.Storage.ServerDirectory.Current;
+        internal string ServerRoot => location.Root;
 
         internal StudioWindow(Workbench owner, string title, ImageSource image, UserControl editor)
         {
@@ -33,6 +34,7 @@ namespace GrasscutterTools.Modern
                 Body.MinHeight = 364;
             }
             Body.Content = editor;
+            InitializeServer(owner, editor);
             Loaded += (_, _) => Motion.Enter(Body);
             void RefreshPin()
             {
@@ -84,6 +86,7 @@ namespace GrasscutterTools.Modern
                     _ => throw new ArgumentOutOfRangeException(nameof(art))
                 };
                 var window = new StudioWindow(this, title, OnlineIcons.BundledThumbnail(HomeIcon(null, art)), editor);
+                window.Reopen = () => OpenTool(title, art);
                 new WindowInteropHelper(window) { Owner = form.Handle };
                 ElementHost.EnableModelessKeyboardInterop(window);
                 window.Closed += (_, _) => windows.Remove(key);

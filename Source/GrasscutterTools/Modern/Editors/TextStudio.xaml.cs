@@ -128,6 +128,7 @@ namespace GrasscutterTools.Modern
             var index = Locale.SelectedIndex;
             DirectoryLabel.Text = folder;
             DirectoryLabel.ToolTip = folder;
+            (Window.GetWindow(this) as StudioWindow)?.Document(folder);
             if (string.IsNullOrEmpty(folder))
             {
                 State(UiText.Editors.ChooseTheResourcesFolderContainingTextMap);
