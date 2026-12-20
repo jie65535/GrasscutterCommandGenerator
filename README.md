@@ -62,7 +62,7 @@ Overwriting a configuration, banner, shop, drop or activity file keeps one adjac
 
 **Hosting on this PC?** On the modern connection page, select **Connect to a local server**. Choose or drop your server folder if it wasn't detected. If changes are needed, stop the server before confirming. Start it again and connect once detected.
 
-- For Grasscutter, LunaGC and AstaPS, GcTools can install the bundled [OpenCommand 1.8.0](https://github.com/jie65535/gc-opencommand-plugin/releases/latest). It creates missing plugin settings with a random token, keeps existing settings and backs up the old plugin before an upgrade.
+- For Grasscutter, LunaGC and AstaPS, GcTools can install the bundled [OpenCommand 1.8.0](https://github.com/jie65535/gc-opencommand-plugin/releases/tag/v1.8.0). It creates missing plugin settings with a random token, keeps existing settings and backs up the old plugin before an upgrade.
 - For all-in-one Open-Shen, GcTools can back up the configuration and enable local administration. The new token grants full administrator access. Enter your in-game UID to connect. New game accounts need at least 3 characters for the username and 8 for the password.
 
 Keep files containing tokens private. Manual connections are still available for remote servers and custom setups.
@@ -82,6 +82,8 @@ Check quest progress before skipping one step. Read your position before leaving
 ## Quick start
 
 Download the release `.exe` and run it on Windows with .NET Framework 4.8. To switch back to the original interface, select **Classic** in the lower left.
+
+**Upgrading to [GcTools 2.2.0](https://github.com/jie65535/GrasscutterCommandGenerator/releases/tag/v2.2.0)**　In 2.1.0, select **Settings → General → Check for updates**. If you use a 2.2.0 preview, close the app and replace the old executable manually with `GcTools-v2.2.0.exe` from the stable release.
 
 **Sign in with an in-game code**
 
