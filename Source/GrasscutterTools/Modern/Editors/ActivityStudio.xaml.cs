@@ -221,7 +221,7 @@ namespace GrasscutterTools.Modern
             return true;
         }
 
-        private MessageBoxResult Ask(string prompt, MessageBoxButton buttons) => MessageBox.Show(host, prompt, host.Title, buttons, MessageBoxImage.Question,
+        private MessageBoxResult Ask(string prompt, MessageBoxButton buttons) => WorkbenchDialog.Ask(host, prompt, host.Title, buttons, MessageBoxImage.Question,
             buttons == MessageBoxButton.YesNo ? MessageBoxResult.No : MessageBoxResult.Cancel);
 
         private void Remove()

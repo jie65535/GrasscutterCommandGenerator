@@ -153,7 +153,7 @@ namespace GrasscutterTools.Modern
                     ? UiText.Builds.UpdateCommunityBuildsImportsAndPersonalLoadouts
                     : UiText.Builds.ImportAndReplaceMatchingCommunityBuildsPersonal;
                 var skipped = string.Join("\n", data.Skipped.Take(5).Select(s => s.Substring(0, Math.Min(90, s.Length))));
-                if (MessageBox.Show(owner, counts + "\n" + skipped + "\n" + prompt, CommunityLabel,
+                if (WorkbenchDialog.Ask(owner, counts + "\n" + skipped + "\n" + prompt, CommunityLabel,
                     MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes)
                 {
                     Status.Text = DefaultStatus;

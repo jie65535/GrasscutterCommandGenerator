@@ -87,7 +87,7 @@ namespace GrasscutterTools.Pages
             var selectedIds = GetSelectedIds();
             if (selectedIds == null)
             {
-                MessageBox.Show(Resources.SelectAnyItem, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.SelectAnyItem, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

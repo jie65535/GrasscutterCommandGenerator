@@ -85,13 +85,13 @@ namespace GrasscutterTools.Pages
 
             if (mail.Title == "" || mail.Sender == "" || mail.Content == "")
             {
-                MessageBox.Show(Resources.EmptyInputTip, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.EmptyInputTip, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
             if (mail.SendToAll)
             {
-                MessageBox.Show(Resources.MailSendToAllWarning, Resources.Warning, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Modern.WorkbenchDialog.ShowForm(Resources.MailSendToAllWarning, Resources.Warning, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
             var cmd = $"/sendMail {(mail.SendToAll ? "all" : mail.Recipient.ToString())} |" +
@@ -296,7 +296,7 @@ namespace GrasscutterTools.Pages
         private void BtnClearMail_Click(object sender, EventArgs e)
         {
             if (MailList.Count == 0) return;
-            if (MessageBox.Show(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (Modern.WorkbenchDialog.ShowForm(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 ListMailList.Items.Clear();
                 MailList.Clear();

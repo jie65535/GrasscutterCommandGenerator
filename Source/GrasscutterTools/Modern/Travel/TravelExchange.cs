@@ -207,6 +207,13 @@ namespace GrasscutterTools.Modern
 
         private bool ConfirmTravelImport(TravelImport preview, string fileName)
         {
+            var window = TravelImportWindow(preview, fileName);
+            new WindowInteropHelper(window) { Owner = form.Handle };
+            return window.ShowDialog() == true;
+        }
+
+        private Window TravelImportWindow(TravelImport preview, string fileName)
+        {
             string add = UiText.Travel.New;
             string keep = UiText.Travel.KeptExisting;
             string invalid = UiText.Travel.Invalid;
@@ -254,13 +261,9 @@ namespace GrasscutterTools.Modern
                 FontFamily = FontFamily, FontSize = FontSize, WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 Title = UiText.Travel.MergePreview + " · " + fileName
             };
-            window.Resources.MergedDictionaries.Add(Resources);
-            window.SetResourceReference(BackgroundProperty, "Paper");
-            window.SetResourceReference(ForegroundProperty, "Ink");
-            new WindowInteropHelper(window) { Owner = form.Handle };
+            WorkbenchDialog.ApplyFrame(window, this, MessageBoxImage.Information);
             merge.Click += (_, _) => window.DialogResult = true;
-            try { return window.ShowDialog() == true; }
-            finally { window.Resources.MergedDictionaries.Remove(Resources); }
+            return window;
         }
     }
 }

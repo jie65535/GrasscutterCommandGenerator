@@ -192,7 +192,7 @@ namespace GrasscutterTools.Modern
         {
             if (!dirty) return true;
             var target = string.IsNullOrEmpty(originalFile) ? SaveAs.Content : originalFile;
-            var answer = MessageBox.Show(owner, UiText.Wishes.SaveChangesToTheBanners + "\n" + target, Strings.Tips,
+            var answer = WorkbenchDialog.Ask(owner, UiText.Wishes.SaveChangesToTheBanners + "\n" + target, Strings.Tips,
                 MessageBoxButton.YesNoCancel, MessageBoxImage.Question);
             return FinishEditing(answer);
         }
@@ -225,12 +225,12 @@ namespace GrasscutterTools.Modern
             }
             catch (Exception ex)
             {
-                MessageBox.Show(owner, ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                WorkbenchDialog.Ask(owner, ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
         }
 
-        private bool? ConfirmPrice(string question) => MessageBox.Show(owner, question, Strings.Tips,
+        private bool? ConfirmPrice(string question) => WorkbenchDialog.Ask(owner, question, Strings.Tips,
             MessageBoxButton.YesNoCancel, MessageBoxImage.Warning, MessageBoxResult.Cancel) switch
         {
             MessageBoxResult.Yes => true,
@@ -303,7 +303,7 @@ namespace GrasscutterTools.Modern
                     return unchanged;
                 }
                 if (!dialogUsed && exists && (!sameFile || File.ReadAllText(path) != originalText) &&
-                    MessageBox.Show(owner, UiText.Wishes.OverwriteDifferentContentOnDisk + "\n" + path,
+                    WorkbenchDialog.Ask(owner, UiText.Wishes.OverwriteDifferentContentOnDisk + "\n" + path,
                         Strings.Tips, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
                     return false;
 
@@ -318,7 +318,7 @@ namespace GrasscutterTools.Modern
             }
             catch (Exception ex)
             {
-                MessageBox.Show(owner, ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                WorkbenchDialog.Ask(owner, ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
                 return false;
             }
         }
@@ -361,7 +361,7 @@ namespace GrasscutterTools.Modern
         private void Remove(bool all)
         {
             if (!(all ? ClearAll : Delete).IsEnabled) return;
-            if (MessageBox.Show(owner, (all ? ClearAll.Content + " · " + banners.Count : current.Title) +
+            if (WorkbenchDialog.Ask(owner, (all ? ClearAll.Content + " · " + banners.Count : current.Title) +
                 "\n" + Strings.AskConfirmDeletion, Strings.Tips, MessageBoxButton.YesNo, MessageBoxImage.Question,
                 MessageBoxResult.No) != MessageBoxResult.Yes) return;
             var index = banners.IndexOf(current);

@@ -151,7 +151,7 @@ namespace GrasscutterTools.Forms
             Logger.I(TAG, "FormMain FormClosed enter");
             var failures = SaveOnClose(Pages.Values);
             if (failures.Count > 0)
-                MessageBox.Show(string.Join(Environment.NewLine + Environment.NewLine, failures),
+                WorkbenchDialog.ShowForm(string.Join(Environment.NewLine + Environment.NewLine, failures),
                     Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             Logger.I(TAG, "FormMain FormClosed completed");
         }
@@ -793,7 +793,7 @@ namespace GrasscutterTools.Forms
                 confirming = true;
                 try
                 {
-                    if (MessageBox.Show(this, warning, BtnInvokeOpenCommand.Text, MessageBoxButtons.YesNo,
+                    if (WorkbenchDialog.ShowForm(this, warning, BtnInvokeOpenCommand.Text, MessageBoxButtons.YesNo,
                         MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes ||
                         !session.IsCurrent(CaptureOperationSession()) || CommandText != cmd)
                         return Task.FromResult(false);

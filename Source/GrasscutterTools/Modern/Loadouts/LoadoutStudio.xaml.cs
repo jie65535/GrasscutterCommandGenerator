@@ -166,7 +166,7 @@ namespace GrasscutterTools.Modern
             catch (Exception ex)
             {
                 canSave = false;
-                MessageBox.Show(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Warning);
+                WorkbenchDialog.Ask(Window.GetWindow(this), ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Warning);
             }
             InitializeQuick();
             Apply(start);
@@ -186,7 +186,7 @@ namespace GrasscutterTools.Modern
                 if (updating || Saved.SelectedItem is not Loadout plan) return;
                 if (!plan.Available)
                 {
-                    MessageBox.Show(Window.GetWindow(this), UiText.Builds.SomeItemsInThisLoadoutAreUnavailable, Caption);
+                    WorkbenchDialog.Ask(Window.GetWindow(this), UiText.Builds.SomeItemsInThisLoadoutAreUnavailable, Caption);
                     updating = true;
                     Saved.SelectedItem = initial;
                     updating = false;
@@ -228,7 +228,7 @@ namespace GrasscutterTools.Modern
                     else unavailable++;
                 }
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Warning); }
+            catch (Exception ex) { WorkbenchDialog.Ask(Window.GetWindow(this), ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Warning); }
             PiecesHint.Text = UiText.Builds.SavePresetsOnTheArtifactsPagePick;
             if (unavailable != 0)
                 PiecesHint.Text += "  ·  " + UiText.Builds.Unavailable + " " + unavailable;
@@ -272,7 +272,7 @@ namespace GrasscutterTools.Modern
             try { saved = ReadSaved(); }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Warning);
+                WorkbenchDialog.Ask(Window.GetWindow(this), ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Warning);
                 return;
             }
             string savedName = Saved.SelectedItem == initial ? null : (Saved.SelectedItem as Loadout)?.Name;
@@ -487,7 +487,7 @@ namespace GrasscutterTools.Modern
                 {
                     string prompt = delete ? Strings.AskConfirmDeletion :
                         UiText.Builds.ReplaceThisLoadout;
-                    if (MessageBox.Show(Window.GetWindow(this), prompt + "\n" + item.Name, Caption, MessageBoxButton.YesNo,
+                    if (WorkbenchDialog.Ask(Window.GetWindow(this), prompt + "\n" + item.Name, Caption, MessageBoxButton.YesNo,
                         MessageBoxImage.Question, MessageBoxResult.No) != MessageBoxResult.Yes) return;
                     list.Remove(existing);
                 }
@@ -509,7 +509,7 @@ namespace GrasscutterTools.Modern
             }
             catch (Exception ex)
             {
-                MessageBox.Show(Window.GetWindow(this), ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                WorkbenchDialog.Ask(Window.GetWindow(this), ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

@@ -120,7 +120,7 @@ namespace GrasscutterTools.Modern
             try { action(); }
             catch (Exception ex) when (ex is IOException || ex is UnauthorizedAccessException)
             {
-                MessageBox.Show(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                WorkbenchDialog.Ask(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
 

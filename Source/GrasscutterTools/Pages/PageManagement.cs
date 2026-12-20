@@ -58,7 +58,7 @@ namespace GrasscutterTools.Pages
             {
                 if (string.IsNullOrEmpty(perm))
                 {
-                    MessageBox.Show(Resources.PermissionCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Modern.WorkbenchDialog.ShowForm(Resources.PermissionCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
                 SetCommand($"/permission {act} @{uid} {perm}");
@@ -78,7 +78,7 @@ namespace GrasscutterTools.Pages
             var username = name.Trim();
             if (string.IsNullOrEmpty(username))
             {
-                MessageBox.Show(Resources.UsernameCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.UsernameCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             SetCommand($"/account {button.Tag} {username} {(includeUid ? NUDAccountUid.Value.ToString() : "")}");

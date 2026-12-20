@@ -183,10 +183,7 @@ namespace GrasscutterTools.Modern
                 WindowStartupLocation = WindowStartupLocation.CenterOwner,
                 FontFamily = FontFamily, FontSize = 14, UseLayoutRounding = true
             };
-            window.Resources.MergedDictionaries.Add(Resources);
-            window.Closed += (_, _) => window.Resources.MergedDictionaries.Remove(Resources);
-            window.SetResourceReference(BackgroundProperty, "Paper");
-            window.SetResourceReference(ForegroundProperty, "Ink");
+            WorkbenchDialog.ApplyFrame(window, this, MessageBoxImage.Warning);
             panel.Children.Add(new TextBlock
             {
                 Text = review.Summary, FontSize = 17, FontWeight = FontWeights.SemiBold, TextWrapping = TextWrapping.Wrap

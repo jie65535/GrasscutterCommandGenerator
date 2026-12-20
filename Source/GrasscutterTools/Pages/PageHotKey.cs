@@ -159,7 +159,7 @@ namespace GrasscutterTools.Pages
             var hotKey = TxtHotKey.Text;
             if (string.IsNullOrEmpty(tag) || string.IsNullOrEmpty(commands) || string.IsNullOrEmpty(hotKey))
             {
-                MessageBox.Show(Resources.EmptyInputTip, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.EmptyInputTip, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -170,7 +170,7 @@ namespace GrasscutterTools.Pages
             catch (Exception ex)
             {
                 Logger.E(TAG, "AddOrUpdate HotKey failed", ex);
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -225,7 +225,7 @@ namespace GrasscutterTools.Pages
             catch (Exception ex)
             {
                 Logger.E(TAG, "Remove HotKey failed", ex);
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -291,7 +291,7 @@ namespace GrasscutterTools.Pages
                 // 如果操作失败，还原选项，禁止设置
                 e.NewValue = e.CurrentValue;
                 Logger.E(TAG, (isEnable ? "Enable" : "Disable") + " HotKey failed", ex);
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -317,7 +317,7 @@ namespace GrasscutterTools.Pages
             catch (Exception ex)
             {
                 Logger.E(TAG, "Failed to switch global hotkeys", ex);
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
 
         }

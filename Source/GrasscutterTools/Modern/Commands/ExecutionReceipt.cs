@@ -260,7 +260,7 @@ namespace GrasscutterTools.Modern
             if (message == null || form.CurrentSession == null) return true;
             var session = form.CurrentSession;
             ShowLog();
-            return MessageBox.Show(message, labels.Log, MessageBoxButton.YesNo, MessageBoxImage.Warning,
+            return WorkbenchDialog.Ask(message, labels.Log, MessageBoxButton.YesNo, MessageBoxImage.Warning,
                 MessageBoxResult.No) == MessageBoxResult.Yes && session == form.CurrentSession &&
                 Command.Text == preview && CanInvokeCurrent();
         }

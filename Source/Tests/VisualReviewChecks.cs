@@ -26,10 +26,24 @@ namespace GrasscutterTools.Forms
             Directory.CreateDirectory(path);
             using var results = new StreamWriter(Path.Combine(path, "review.tsv"));
             results.WriteLine("Language\tWidth\tHeight\tPage\tMilliseconds");
-            foreach (int language in (mode is "all" or "travel" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
+            foreach (int language in (mode is "all" or "travel" or "popups" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
             {
                 ChangeLanguage(language);
                 workbench.ApplyTestTheme(language % 2 == 0 ? "Light" : "Dark");
+                if (mode == "popups")
+                {
+                    await workbench.CheckPopups((name, view) =>
+                    {
+                        var bitmap = new RenderTargetBitmap((int)Math.Ceiling(view.ActualWidth) + 24,
+                            (int)Math.Ceiling(view.ActualHeight) + 24, 96, 96, PixelFormats.Pbgra32);
+                        bitmap.Render(view);
+                        var encoder = new PngBitmapEncoder();
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                        using var file = File.Create(Path.Combine(path, $"{CultureInfo.CurrentUICulture.Name}-{name}.png"));
+                        encoder.Save(file);
+                    });
+                    continue;
+                }
                 foreach (int width in new[] { 910, 1150 })
                 {
                     int height = width == 910 ? 545 : 790;

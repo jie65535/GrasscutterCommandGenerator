@@ -56,12 +56,12 @@ namespace GrasscutterTools.Forms
             {
                 if (lines.Any(AstaCommands.UnsafeTarget))
                 {
-                    MessageBox.Show(this, P.Unsafe, P.Risk, MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    WorkbenchDialog.ShowForm(this, P.Unsafe, P.Risk, MessageBoxButtons.OK, MessageBoxIcon.Warning);
                     return (false, 0);
                 }
                 if (lines.Length > 1 && lines.Any(line => SkipStep.IsMatch(line)))
                 {
-                    MessageBox.Show(this, P.SingleStep, P.Skip);
+                    WorkbenchDialog.ShowForm(this, P.SingleStep, P.Skip);
                     return (false, 0);
                 }
                 var step = lines.SingleOrDefault(s => SkipStep.IsMatch(s));
@@ -72,7 +72,7 @@ namespace GrasscutterTools.Forms
                     if (string.IsNullOrEmpty(uid) || match.Groups[2].Value != (session.Target.PlayerUid == 0 ? uid : "") ||
                         !int.TryParse(match.Groups[1].Value, out quest))
                     {
-                        MessageBox.Show(this, UiText.Catalog.CheckTarget, P.Skip);
+                        WorkbenchDialog.ShowForm(this, UiText.Catalog.CheckTarget, P.Skip);
                         return (false, 0);
                     }
                     var reply = await QueryProgress(session, quest);
@@ -80,7 +80,7 @@ namespace GrasscutterTools.Forms
                     string progress = PlayerQueries.Progress(reply, quest, false);
                     if (PlayerQueries.QuestState(reply, quest) != 2)
                     {
-                        MessageBox.Show(this, progress, P.Progress + " #" + quest);
+                        WorkbenchDialog.ShowForm(this, progress, P.Progress + " #" + quest);
                         return (false, 0);
                     }
                     warnings.Add(progress);
@@ -96,7 +96,7 @@ namespace GrasscutterTools.Forms
             if (warnings.Count == 0) return (true, 0);
             var summary = string.Join("\n\n", warnings.Take(6));
             if (warnings.Count > 6) summary += "\n… +" + (warnings.Count - 6);
-            return (MessageBox.Show(this, target + "\n\n" + summary, P.Risk, MessageBoxButtons.YesNo,
+            return (WorkbenchDialog.ShowForm(this, target + "\n\n" + summary, P.Risk, MessageBoxButtons.YesNo,
                 MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes, quest);
         }
 

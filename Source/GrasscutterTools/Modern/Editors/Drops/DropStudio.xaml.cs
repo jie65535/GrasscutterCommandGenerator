@@ -347,7 +347,7 @@ namespace GrasscutterTools.Modern
                 !int.TryParse(MinWeight.Text, out int w1) || !int.TryParse(MaxWeight.Text, out int w2) ||
                 Math.Min(c1, c2) < 1 || Math.Max(c1, c2) > 1000000 || Math.Min(w1, w2) < 0 || Math.Max(w1, w2) > 10000)
             {
-                MessageBox.Show(window, ids.Length == 0 ? text.Select : text.Invalid, text.Drops, MessageBoxButton.OK, MessageBoxImage.Warning);
+                WorkbenchDialog.Ask(window, ids.Length == 0 ? text.Select : text.Invalid, text.Drops, MessageBoxButton.OK, MessageBoxImage.Warning);
                 return false;
             }
             var data = new DropData
@@ -453,11 +453,11 @@ namespace GrasscutterTools.Modern
 
         private void Error(Exception ex)
         {
-            if (!disposed) MessageBox.Show(window, ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+            if (!disposed) WorkbenchDialog.Ask(window, ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
         }
 
         private MessageBoxResult Ask(string message, bool canCancel = false) =>
-            MessageBox.Show(window, message, text.Drops, canCancel ? MessageBoxButton.YesNoCancel : MessageBoxButton.YesNo,
+            WorkbenchDialog.Ask(window, message, text.Drops, canCancel ? MessageBoxButton.YesNoCancel : MessageBoxButton.YesNo,
                 MessageBoxImage.Question, canCancel ? MessageBoxResult.Cancel : MessageBoxResult.No);
 
         private bool ResolveDraft()

@@ -251,7 +251,7 @@ namespace GrasscutterTools.Pages
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(Resources.QueryServerStatusFailed + ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Modern.WorkbenchDialog.ShowForm(Resources.QueryServerStatusFailed + ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
@@ -266,9 +266,9 @@ namespace GrasscutterTools.Pages
                 catch (Exception ex)
                 {
 #if DEBUG
-                    MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Modern.WorkbenchDialog.ShowForm(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 #else
-                    MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 #endif
                 }
 
@@ -287,7 +287,7 @@ namespace GrasscutterTools.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -312,7 +312,7 @@ namespace GrasscutterTools.Pages
             if (!BtnSendVerificationCode.Enabled) return;
             if (NUDRemotePlayerId.Value <= 0)
             {
-                MessageBox.Show(UiText.Connection.EnterTheUIDShownInTheGame, Resources.Error,
+                Modern.WorkbenchDialog.ShowForm(UiText.Connection.EnterTheUIDShownInTheGame, Resources.Error,
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
                 NUDRemotePlayerId.Focus();
                 NUDRemotePlayerId.Select(0, NUDRemotePlayerId.Text.Length);
@@ -339,7 +339,7 @@ namespace GrasscutterTools.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -395,7 +395,7 @@ namespace GrasscutterTools.Pages
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
             finally
             {
@@ -419,7 +419,7 @@ namespace GrasscutterTools.Pages
         {
             if (string.IsNullOrEmpty(TxtToken.Text))
             {
-                MessageBox.Show(Resources.TokenCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.TokenCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             await VerifyLogin(BtnConsoleConnect, TxtToken.Text);
@@ -438,7 +438,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LnkRCHelp_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            MessageBox.Show(Resources.OpenCommandHelp, Resources.Help, MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Modern.WorkbenchDialog.ShowForm(Resources.OpenCommandHelp, Resources.Help, MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         /// <summary>
@@ -473,7 +473,7 @@ namespace GrasscutterTools.Pages
                 "https://seelie.me/",
                 "https://www.mona-uranai.com/",
             };
-            MessageBox.Show(string.Join("\n", links), "Links", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            Modern.WorkbenchDialog.ShowForm(string.Join("\n", links), "Links", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         #region - 导入存档 GOOD -
@@ -495,7 +495,7 @@ namespace GrasscutterTools.Pages
             };
             if (openFileDialog1.ShowDialog() == DialogResult.OK)
             {
-                if (DialogResult.Yes != MessageBox.Show(Resources.GOODImportText + openFileDialog1.FileName + "?",
+                if (DialogResult.Yes != Modern.WorkbenchDialog.ShowForm(Resources.GOODImportText + openFileDialog1.FileName + "?",
                     Resources.GOODImportTitle, MessageBoxButtons.YesNo))
                     return;
                 try
@@ -607,15 +607,15 @@ namespace GrasscutterTools.Pages
                     }
                     msg += "Do you want to start?";
 
-                    if (DialogResult.Yes != MessageBox.Show(msg, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Information))
+                    if (DialogResult.Yes != Modern.WorkbenchDialog.ShowForm(msg, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Information))
                         return;
 
                     if (await RunCommands(commands_list.ToArray()))
-                        MessageBox.Show(Resources.GOODImportSuccess);
+                        Modern.WorkbenchDialog.ShowForm(Resources.GOODImportSuccess);
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Modern.WorkbenchDialog.ShowForm(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 }
             }
         }

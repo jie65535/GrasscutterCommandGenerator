@@ -43,7 +43,7 @@ namespace GrasscutterTools.Modern
         private string travelSource;
 
         private bool ConfirmBookmark(string question, TravelPoint point) =>
-            F.MessageBox.Show(form, question + "\n\n" + point, UiText.Travel.Bookmarks, F.MessageBoxButtons.YesNo,
+            WorkbenchDialog.ShowForm(form, question + "\n\n" + point, UiText.Travel.Bookmarks, F.MessageBoxButtons.YesNo,
                 F.MessageBoxIcon.Question, F.MessageBoxDefaultButton.Button2) == F.DialogResult.Yes;
 
         private bool SaveBookmark(string name, GameOperation trip)

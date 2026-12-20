@@ -401,7 +401,7 @@ namespace GrasscutterTools.Modern
                 var warning = UiText.Help.TypeCheckedOriginCannotBeVerifiedConfirm;
                 var message = NameForDisplay + " · OpenCommand " + candidate.version + "\n\n" + warning +
                               "\n\n" + source + "\n→ " + Path.Combine(report.PluginDirectory, InstalledName);
-                if (MessageBox.Show(message, Heading.Text, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
+                if (WorkbenchDialog.Ask(message, Heading.Text, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
                 var root = report.Root;
                 await Task.Run(() => CopyConfirmed(family, root, source, candidate.checksum));
                 await Scan(root);

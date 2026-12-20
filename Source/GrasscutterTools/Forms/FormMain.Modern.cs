@@ -21,6 +21,7 @@ namespace GrasscutterTools.Forms
         private Button switchLayout;
         private ElementHost modernHost;
         private Workbench workbench;
+        internal Workbench ActiveWorkbench => workbench;
         private BasePage currentPage;
         private Size classicMinimum;
         private Rectangle classicBounds;

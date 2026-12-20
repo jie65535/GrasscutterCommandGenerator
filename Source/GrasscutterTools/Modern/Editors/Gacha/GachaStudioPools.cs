@@ -150,7 +150,7 @@ namespace GrasscutterTools.Modern
         {
             if (current == null || Banners.SelectedItem != current) return;
             bool remove = item.Chosen;
-            if (remove && item.IsUnlisted && MessageBox.Show(owner,
+            if (remove && item.IsUnlisted && WorkbenchDialog.Ask(owner,
                 UiText.Wishes.RemoveYouCannotAddItBackFrom(item.Id),
                 Unlisted, MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes) return;
             int pool = remove || tab == 2 ? item.Pool : 5 - item.Stars;

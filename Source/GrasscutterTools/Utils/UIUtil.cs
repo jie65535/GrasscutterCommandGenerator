@@ -129,7 +129,7 @@ namespace GrasscutterTools.Utils
             }
             catch (Exception)
             {
-                MessageBox.Show(Resources.BrowserOpenFailedTip + "\n " + url,
+                Modern.WorkbenchDialog.ShowForm(Resources.BrowserOpenFailedTip + "\n " + url,
                     Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }

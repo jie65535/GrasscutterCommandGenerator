@@ -109,6 +109,42 @@
         </Setter>
     </Style>
 
+    <ControlTemplate x:Key="DialogFrame" TargetType="Window">
+        <Border x:Name="Frame">
+            <Grid>
+                <Border x:Name="Surface" Background="{TemplateBinding Background}" CornerRadius="12"
+                        BorderBrush="{DynamicResource Line}" BorderThickness="1"/>
+                <DockPanel Margin="1">
+                    <DockPanel DockPanel.Dock="Top" Margin="20,12,12,0">
+                        <Button x:Name="Dismiss" DockPanel.Dock="Right" FontFamily="Segoe MDL2 Assets"
+                                Content="&#xE711;" FontSize="12" Width="32" Height="32"
+                                WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{DynamicResource CloseLabel}"
+                                AutomationProperties.Name="{DynamicResource CloseLabel}"
+                                Command="{x:Static SystemCommands.CloseWindowCommand}"/>
+                        <TextBlock FontFamily="Segoe MDL2 Assets" FontSize="19" Margin="0,0,10,0"
+                                   Text="{DynamicResource DialogIcon}" Foreground="{DynamicResource IconBrush}"
+                                   VerticalAlignment="Center"/>
+                        <TextBlock Text="{TemplateBinding Title}" FontSize="17" FontWeight="SemiBold"
+                                   TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+                    </DockPanel>
+                    <AdornerDecorator>
+                        <ContentPresenter/>
+                    </AdornerDecorator>
+                </DockPanel>
+            </Grid>
+        </Border>
+        <ControlTemplate.Triggers>
+            <Trigger Property="ResizeMode" Value="NoResize">
+                <Setter TargetName="Frame" Property="Padding" Value="12"/>
+                <Setter TargetName="Surface" Property="Effect">
+                    <Setter.Value>
+                        <DropShadowEffect BlurRadius="16" ShadowDepth="3" Direction="270" Opacity=".25"/>
+                    </Setter.Value>
+                </Setter>
+            </Trigger>
+        </ControlTemplate.Triggers>
+    </ControlTemplate>
+
     <Style TargetType="ToolTip">
         <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/>
         <Setter Property="FontSize" Value="13"/>
@@ -134,48 +170,88 @@
         </Setter>
     </Style>
 
-    <!-- Only the application's own single-level menus opt in. Leave editing commands to WPF. -->
-    <Style x:Key="ActionMenu" TargetType="ContextMenu">
+    <!-- Includes the menus created on demand by the WPF text and scroll controls. -->
+    <Style TargetType="ContextMenu">
+        <Style.Resources>
+            <Style TargetType="Separator">
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Separator">
+                            <Border Height="1" Margin="10,4" Background="{DynamicResource Line}"/>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+            <Style TargetType="MenuItem">
+                <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
+                <Setter Property="Cursor" Value="Hand"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="MenuItem">
+                            <Grid Background="Transparent" MinHeight="34">
+                                <Border Background="{DynamicResource Selection}" CornerRadius="6"
+                                        Opacity="0" local:Motion.Hot="{TemplateBinding IsHighlighted}"/>
+                                <DockPanel Margin="11,5">
+                                    <Path x:Name="Check" DockPanel.Dock="Right" Width="12" Height="10" Margin="16,0,0,0"
+                                          Stroke="{DynamicResource Accent}" StrokeThickness="1.7" Data="M0 5 L4 9 11 1"
+                                          VerticalAlignment="Center" Visibility="Collapsed"/>
+                                    <TextBlock x:Name="Gesture" DockPanel.Dock="Right" Margin="20,0,0,0" FontSize="12"
+                                               Text="{TemplateBinding InputGestureText}" VerticalAlignment="Center"
+                                               Foreground="{DynamicResource Subtle}"/>
+                                    <ContentPresenter x:Name="Label" ContentSource="Header" VerticalAlignment="Center"
+                                                      MaxWidth="370" HorizontalAlignment="Left" RecognizesAccessKey="True"/>
+                                </DockPanel>
+                                <Popup x:Name="PART_Popup" Placement="Right" AllowsTransparency="True" Focusable="False"
+                                       IsOpen="{Binding IsSubmenuOpen, RelativeSource={RelativeSource TemplatedParent}}">
+                                    <Border Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}"
+                                            BorderThickness="1" CornerRadius="9" Padding="4">
+                                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                                    </Border>
+                                </Popup>
+                            </Grid>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="Command" Value="{x:Null}">
+                                    <Setter TargetName="Label" Property="ContentTemplate">
+                                        <Setter.Value>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" TextWrapping="Wrap"/>
+                                            </DataTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Trigger>
+                                <Trigger Property="InputGestureText" Value="">
+                                    <Setter TargetName="Gesture" Property="Visibility" Value="Collapsed"/>
+                                </Trigger>
+                                <Trigger Property="IsChecked" Value="True">
+                                    <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                                </Trigger>
+                                <Trigger Property="HasItems" Value="True">
+                                    <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+                                    <Setter TargetName="Check" Property="Data" Value="M3 0 L8 5 3 10"/>
+                                </Trigger>
+                                <Trigger Property="IsEnabled" Value="False">
+                                    <Setter Property="Opacity" Value=".55"/>
+                                    <Setter Property="Cursor" Value="Arrow"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+        </Style.Resources>
         <Setter Property="FontFamily" Value="Segoe UI, Microsoft YaHei UI"/>
         <Setter Property="FontSize" Value="14"/>
         <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
-        <Setter Property="MinWidth" Value="132"/>
-        <Setter Property="ItemContainerStyle">
-            <Setter.Value>
-                <Style TargetType="MenuItem">
-                    <Setter Property="Foreground" Value="{DynamicResource Ink}"/>
-                    <Setter Property="Cursor" Value="Hand"/>
-                    <Setter Property="Template">
-                        <Setter.Value>
-                            <ControlTemplate TargetType="MenuItem">
-                                <Grid Background="Transparent" MinHeight="34">
-                                    <Border Background="{DynamicResource Selection}" CornerRadius="6"
-                                            Opacity="0" local:Motion.Hot="{TemplateBinding IsHighlighted}"/>
-                                    <DockPanel Margin="11,5">
-                                        <Path x:Name="Check" DockPanel.Dock="Right" Width="12" Height="10" Margin="16,0,0,0"
-                                              Stroke="{DynamicResource Accent}" StrokeThickness="1.7" Data="M0 5 L4 9 11 1"
-                                              VerticalAlignment="Center" Visibility="Hidden"/>
-                                        <ContentPresenter ContentSource="Header" VerticalAlignment="Center"/>
-                                    </DockPanel>
-                                </Grid>
-                                <ControlTemplate.Triggers>
-                                    <Trigger Property="IsChecked" Value="True">
-                                        <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
-                                    </Trigger>
-                                    <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".55"/></Trigger>
-                                </ControlTemplate.Triggers>
-                            </ControlTemplate>
-                        </Setter.Value>
-                    </Setter>
-                </Style>
-            </Setter.Value>
-        </Setter>
+        <Setter Property="MinWidth" Value="148"/>
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="ContextMenu">
                     <Border x:Name="MenuBody" Background="{DynamicResource Card}" BorderBrush="{DynamicResource Line}"
                             BorderThickness="1" CornerRadius="9" Padding="4">
-                        <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        <ScrollViewer MaxHeight="420" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                                      Focusable="False">
+                            <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Cycle"/>
+                        </ScrollViewer>
                     </Border>
                 </ControlTemplate>
             </Setter.Value>

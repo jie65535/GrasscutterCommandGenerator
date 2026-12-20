@@ -38,12 +38,7 @@ namespace GrasscutterTools.Modern
             WindowStartupLocation = WindowStartupLocation.CenterOwner;
             FontFamily = owner?.FontFamily ?? new FontFamily("Segoe UI, Microsoft YaHei UI");
             FontSize = 14;
-            if (owner != null)
-            {
-                Resources.MergedDictionaries.Add(owner.Resources);
-                SetResourceReference(BackgroundProperty, "Paper");
-                SetResourceReference(ForegroundProperty, "Ink");
-            }
+            if (owner != null) WorkbenchDialog.ApplyFrame(this, owner, MessageBoxImage.Information);
             var panel = new DockPanel { Margin = new Thickness(22, 18, 22, 16) };
             Content = panel;
             var version = new TextBlock { Text = "Grasscutter Tools  ·  v" + Common.AppVersion.ToString(3),

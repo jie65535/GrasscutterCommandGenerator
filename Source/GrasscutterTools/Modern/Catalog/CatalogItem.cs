@@ -163,7 +163,7 @@ namespace GrasscutterTools.Modern
                 }
                 catch (Exception ex)
                 {
-                    MessageBox.Show(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                    WorkbenchDialog.Ask(ex.Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
                     return false;
                 }
             }
@@ -216,7 +216,7 @@ namespace GrasscutterTools.Modern
             };
             clear.Click += (_, _) =>
             {
-                if (MessageBox.Show(Strings.AskConfirmDeletion, title.Text, MessageBoxButton.YesNo,
+                if (WorkbenchDialog.Ask(Strings.AskConfirmDeletion, title.Text, MessageBoxButton.YesNo,
                     MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes) Persist(new List<GameCommand>());
             };
             Reload();

@@ -1,0 +1,14 @@
+<Window x:Class="GrasscutterTools.Modern.WorkbenchDialog" x:ClassModifier="internal"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        ShowInTaskbar="False" WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        SizeToContent="Height" UseLayoutRounding="True" FontSize="14">
+    <DockPanel>
+        <StackPanel x:Name="Actions" DockPanel.Dock="Bottom" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="12,18,20,18"/>
+        <TextBox x:Name="Message" Style="{x:Null}" Margin="20,10,20,0" Padding="0"
+                 Background="Transparent" BorderThickness="0" Foreground="{DynamicResource Ink}"
+                 TextWrapping="Wrap" IsReadOnly="True" IsTabStop="False"
+                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"/>
+    </DockPanel>
+</Window>

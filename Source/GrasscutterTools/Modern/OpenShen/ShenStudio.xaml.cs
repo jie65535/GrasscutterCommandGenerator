@@ -152,7 +152,7 @@ namespace GrasscutterTools.Modern
                 string question = UiText.Shen.SendThisCommand;
                 string message = $"{question}\n{Region.Text}   ·   {Stage.Text}\n\n{line}";
                 if (selected == Operation.Native) message += "\n\n" + Hint.Text;
-                if (MessageBox.Show(message, "Open-Shen", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
+                if (WorkbenchDialog.Ask(message, "Open-Shen", MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
                     != MessageBoxResult.Yes) return;
             }
 

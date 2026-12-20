@@ -47,7 +47,7 @@ namespace GrasscutterTools.Modern
                 }
                 catch (System.Runtime.InteropServices.COMException)
                 {
-                    MessageBox.Show(UiText.Editors.CouldnTOpenTheFolderPickerPaste, title);
+                    WorkbenchDialog.Ask(UiText.Editors.CouldnTOpenTheFolderPickerPaste, title);
                     input.Focus();
                     return;
                 }

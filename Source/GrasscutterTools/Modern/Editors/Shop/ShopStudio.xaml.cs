@@ -238,14 +238,14 @@ namespace GrasscutterTools.Modern
                 + "\n" + Title.Text + "  ·  " + goods.Text, Commit);
         }
         private bool ConfirmDiscard() => Confirm(UiText.Editors.DiscardChangesToThisProduct);
-        private bool Ask(string text, Func<bool> save) => MessageBox.Show(owner, text, "Shop.json", MessageBoxButton.YesNoCancel, MessageBoxImage.Question) switch
+        private bool Ask(string text, Func<bool> save) => WorkbenchDialog.Ask(owner, text, "Shop.json", MessageBoxButton.YesNoCancel, MessageBoxImage.Question) switch
         {
             MessageBoxResult.Yes => save(), MessageBoxResult.No => true, _ => false
         };
-        private bool Confirm(string message) => MessageBox.Show(owner, message, "Shop.json", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
+        private bool Confirm(string message) => WorkbenchDialog.Ask(owner, message, "Shop.json", MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) == MessageBoxResult.Yes;
         private bool Error(string message)
         {
-            MessageBox.Show(owner, message, Properties.Resources.Error, MessageBoxButton.OK, MessageBoxImage.Warning);
+            WorkbenchDialog.Ask(owner, message, Properties.Resources.Error, MessageBoxButton.OK, MessageBoxImage.Warning);
             return false;
         }
 

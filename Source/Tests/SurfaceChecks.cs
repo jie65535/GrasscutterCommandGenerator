@@ -64,7 +64,7 @@ namespace GrasscutterTools.Modern
                     tip.ActualWidth <= 408 && tip.ActualHeight > 48, "wrapped help follows the active theme");
             }
             finally { tip.IsOpen = false; }
-            var menu = NewMenu();
+            var menu = new ContextMenu();
             menu.PlacementTarget = text;
             var option = new MenuItem { Header = "简体中文", IsChecked = true };
             menu.Items.Add(option);

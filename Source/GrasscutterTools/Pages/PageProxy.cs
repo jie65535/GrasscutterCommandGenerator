@@ -84,7 +84,7 @@ namespace GrasscutterTools.Pages
             catch (Exception ex)
             {
 #if DEBUG
-                MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
 #endif
                 Logger.E("PageProxy", "Stop Proxy Failed.", ex);
             }
@@ -117,7 +117,7 @@ namespace GrasscutterTools.Pages
                     // 创建根证书并检查信任
                     if (!ProxyHelper.CheckAndCreateCertificate())
                     {
-                        MessageBox.Show(Resources.TrustedBeforeContinuing, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                        Modern.WorkbenchDialog.ShowForm(Resources.TrustedBeforeContinuing, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                         return;
                     }
 
@@ -130,7 +130,7 @@ namespace GrasscutterTools.Pages
             catch (Exception ex)
             {
                 Logger.E(Name, "Start Proxy failed.", ex);
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -157,7 +157,7 @@ namespace GrasscutterTools.Pages
         {
             Logger.I(Name, "DestroyCertificate");
             ProxyHelper.DestroyCertificate();
-            MessageBox.Show("OK", Resources.Tips);
+            Modern.WorkbenchDialog.ShowForm("OK", Resources.Tips);
         }
 
         /// <summary>

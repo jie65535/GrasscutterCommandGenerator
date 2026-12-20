@@ -219,7 +219,7 @@ namespace GrasscutterTools.Modern
                 };
                 var item = new MenuItem();
                 item.Click += (_, _) => TogglePin(page);
-                button.ContextMenu = NewMenu();
+                button.ContextMenu = new ContextMenu();
                 button.ContextMenu.Items.Add(item);
             }
             links[page] = button;

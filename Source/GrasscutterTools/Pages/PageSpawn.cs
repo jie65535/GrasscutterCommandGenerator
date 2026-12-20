@@ -300,7 +300,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LblClearSpawnLogs_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (Modern.WorkbenchDialog.ShowForm(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 SpawnCommands.Clear();
                 ListSpawnLogs.Items.Clear();

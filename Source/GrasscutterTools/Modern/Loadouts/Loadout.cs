@@ -135,7 +135,7 @@ namespace GrasscutterTools.Modern
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.GetBaseException().Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
+                WorkbenchDialog.Ask(ex.GetBaseException().Message, Strings.Error, MessageBoxButton.OK, MessageBoxImage.Error);
             }
         }
     }

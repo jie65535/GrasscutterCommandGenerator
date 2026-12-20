@@ -194,19 +194,38 @@ namespace GrasscutterTools.Modern
             return true;
         }
 
-        private ContextMenu NewMenu()
+        static Workbench()
         {
-            // A popup lives in its own window. Share the active palette and use
-            // the normal UI font even when the launching button holds a glyph.
-            var menu = new ContextMenu { Style = (Style)FindResource("ActionMenu") };
-            menu.Resources.MergedDictionaries.Add(Resources);
-            menu.Opened += (_, _) => Motion.Enter(Motion.Part(menu, "MenuBody"), -4);
-            return menu;
+            // WPF creates private ContextMenu subclasses for editing and scrolling. Resolve the
+            // style from the opening control so those menus keep their original command targets.
+            EventManager.RegisterClassHandler(typeof(ContextMenu), ContextMenu.OpenedEvent,
+                new RoutedEventHandler(OnMenuOpened), true);
+        }
+
+        private static void OnMenuOpened(object sender, RoutedEventArgs e)
+        {
+            var menu = (ContextMenu)sender;
+            if (menu.PlacementTarget is not FrameworkElement target ||
+                target.TryFindResource(typeof(ContextMenu)) is not Style style ||
+                style.Resources[typeof(MenuItem)] is not Style entryStyle) return;
+            if (menu.Style != style) menu.Style = style;
+            // Implicit styles only match the exact type. Keep the original derived items,
+            // command targets and CanExecute checks supplied by WPF.
+            foreach (var item in menu.Items.OfType<MenuItem>())
+            {
+                if (item.GetType() == typeof(MenuItem)) continue;
+                item.Style = entryStyle;
+                if (item.Command == ApplicationCommands.Cut) item.Header = UiText.Common.Cut;
+                else if (item.Command == ApplicationCommands.Copy) item.Header = UiText.Common.Copy;
+                else if (item.Command == ApplicationCommands.Paste) item.Header = UiText.Common.Paste;
+            }
+            menu.ApplyTemplate();
+            Motion.Enter(Motion.Part(menu, "MenuBody"), -4);
         }
 
         private void Menu(Button anchor, string[] labels, Action<int> select, int selected)
         {
-            var menu = NewMenu();
+            var menu = new ContextMenu();
             menu.PlacementTarget = anchor;
             menu.Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom;
             for (int i = 0; i < labels.Length; i++)

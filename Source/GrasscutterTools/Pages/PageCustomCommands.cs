@@ -113,10 +113,10 @@ namespace GrasscutterTools.Pages
             var link = FLPCustomCommands.Controls.OfType<LinkLabel>().FirstOrDefault(item => item.Text == name);
             if (link == null)
             {
-                MessageBox.Show(Resources.CommandNotFound, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.CommandNotFound, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return false;
             }
-            if (MessageBox.Show(Resources.AskConfirmDeletion + Environment.NewLine + name, Resources.Tips,
+            if (Modern.WorkbenchDialog.ShowForm(Resources.AskConfirmDeletion + Environment.NewLine + name, Resources.Tips,
                 MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes)
                 return false;
             FLPCustomCommands.Controls.Remove(link);
@@ -175,13 +175,13 @@ namespace GrasscutterTools.Pages
             var name = TxtCustomName.Text.Trim();
             if (string.IsNullOrEmpty(name))
             {
-                MessageBox.Show(Resources.CommandTagCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.CommandTagCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             var command = GetCommand().Trim();
             if (string.IsNullOrEmpty(command))
             {
-                MessageBox.Show(Resources.CommandContentCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.CommandContentCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -213,7 +213,7 @@ namespace GrasscutterTools.Pages
         {
             if (string.IsNullOrWhiteSpace(TxtCustomName.Text))
             {
-                MessageBox.Show(Resources.CommandTagCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.CommandTagCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
             var name = TxtCustomName.Text.Trim();
@@ -253,7 +253,7 @@ namespace GrasscutterTools.Pages
             try
             {
                 var rows = ReadImport(File.ReadAllText(dialog.FileName, new UTF8Encoding(false, true)));
-                if (MessageBox.Show(UiText.Commands.ImportingWillReplaceYourCurrentCommandsContinue,
+                if (Modern.WorkbenchDialog.ShowForm(UiText.Commands.ImportingWillReplaceYourCurrentCommandsContinue,
                     UiText.Common.Import, MessageBoxButtons.YesNo, MessageBoxIcon.Question,
                     MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
                 FLPCustomCommands.Controls.Clear();
@@ -263,7 +263,7 @@ namespace GrasscutterTools.Pages
             }
             catch (Exception ex) when (ex is InvalidDataException or IOException or UnauthorizedAccessException or DecoderFallbackException)
             {
-                MessageBox.Show(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.Message, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 
@@ -288,7 +288,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LnkResetCustomCommands_LinkClicked(object sender, LinkLabelLinkClickedEventArgs e)
         {
-            if (MessageBox.Show(Resources.RestoreCustomCommands, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+            if (Modern.WorkbenchDialog.ShowForm(Resources.RestoreCustomCommands, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
             {
                 if (File.Exists(CustomCommandsFilePath))
                     File.Delete(CustomCommandsFilePath);
@@ -305,7 +305,7 @@ namespace GrasscutterTools.Pages
             var name = TxtCustomName.Text.Trim();
             if (string.IsNullOrEmpty(name))
             {
-                MessageBox.Show(Resources.CommandTagCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.CommandTagCannotBeEmpty, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 

@@ -166,6 +166,7 @@ namespace GrasscutterTools.Modern
             Add("updates", RunReleaseDownloadChecks);
             Add("editors", RunStudioLayoutChecks);
             Add("controls", RunSurfaceChecks);
+            Add("controls", RunPopupChecks);
             Add("controls", RunPendingFeedbackChecks);
             Add("editors", LoadoutStudio.CheckReview);
             Add("workflow", RunPersistenceChecks);

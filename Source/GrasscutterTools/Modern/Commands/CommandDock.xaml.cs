@@ -150,7 +150,7 @@ namespace GrasscutterTools.Modern
             ClearQueue.Click += (_, _) =>
             {
                 var confirm = UiText.Commands.RemoveAllCommandsFromTheQueue;
-                if (MessageBox.Show(confirm, clearTitle, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
+                if (WorkbenchDialog.Ask(confirm, clearTitle, MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No)
                     == MessageBoxResult.Yes) form.CommandQueue.Clear();
             };
             UndoRemove.Click += (_, _) =>

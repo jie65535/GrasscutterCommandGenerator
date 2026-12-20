@@ -256,7 +256,7 @@ namespace GrasscutterTools.Pages
         /// </summary>
         private void LblClearGiveItemLogs_Click(object sender, EventArgs e)
         {
-            if (MessageBox.Show(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
+            if (Modern.WorkbenchDialog.ShowForm(Resources.AskConfirmDeletion, Resources.Tips, MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
                 SaveItemRecords(new List<GameCommand>());
             }

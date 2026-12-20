@@ -161,7 +161,7 @@ namespace GrasscutterTools.Pages
             var count = (int)NUDTriggerCount.Value;
             if (string.IsNullOrEmpty(tag) || string.IsNullOrWhiteSpace(commands) || delay.TotalSeconds < 1)
             {
-                MessageBox.Show(Resources.EmptyInputTip, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.EmptyInputTip, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -185,7 +185,7 @@ namespace GrasscutterTools.Pages
                 // 已存在的任务，确认是否正在运行中
                 if (ListTasks.Items[i].Checked || RunningTasks.ContainsKey(tag))
                 {
-                    MessageBox.Show(Resources.TaskRunningCannotOperated, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    Modern.WorkbenchDialog.ShowForm(Resources.TaskRunningCannotOperated, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                     return;
                 }
 
@@ -210,7 +210,7 @@ namespace GrasscutterTools.Pages
 
             if (ListTasks.Items[i].Checked || RunningTasks.ContainsKey(tag))
             {
-                MessageBox.Show(Resources.TaskRunningCannotOperated, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(Resources.TaskRunningCannotOperated, Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
             }
 
@@ -288,7 +288,7 @@ namespace GrasscutterTools.Pages
             catch (Exception ex)
             {
                 Logger.E(Name, "Start or Stop Task failed.", ex);
-                MessageBox.Show(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
+                Modern.WorkbenchDialog.ShowForm(ex.ToString(), Resources.Error, MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
 

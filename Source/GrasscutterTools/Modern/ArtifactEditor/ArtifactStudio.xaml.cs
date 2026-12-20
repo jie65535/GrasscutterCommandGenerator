@@ -735,7 +735,7 @@ namespace GrasscutterTools.Modern
                 {
                     if (!presets[index].Available)
                     {
-                        MessageBox.Show(UiText.Artifacts.SomeIDsAreMissingInTheCurrent, Strings.Error);
+                        WorkbenchDialog.Ask(Window.GetWindow(this), UiText.Artifacts.SomeIDsAreMissingInTheCurrent, Strings.Error);
                         return;
                     }
                     build = presets[index].Copy();
@@ -745,7 +745,7 @@ namespace GrasscutterTools.Modern
                     NextStep.Text = UiText.Artifacts.Loaded + "  ·  " + build.Name;
                 }, true);
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Strings.Error); }
+            catch (Exception ex) { WorkbenchDialog.Ask(Window.GetWindow(this), ex.Message, Strings.Error); }
         }
 
         private void SavePreset()
@@ -772,14 +772,14 @@ namespace GrasscutterTools.Modern
             if (Persist(next)) OpenPresets();
         }
 
-        private bool Confirm(string action, string name) => MessageBox.Show($"{action}  “{name}” ?",
+        private bool Confirm(string action, string name) => WorkbenchDialog.Ask(Window.GetWindow(this), $"{action}  “{name}” ?",
             Presets.Content.ToString(), MessageBoxButton.YesNo, MessageBoxImage.Question, MessageBoxResult.No) == MessageBoxResult.Yes;
 
         private bool Persist(List<ArtifactBuild> next)
         {
             try
             {
-                if (presetFile.Conflicts(PresetPath) && MessageBox.Show(UiText.Wishes.OverwriteDifferentContentOnDisk +
+                if (presetFile.Conflicts(PresetPath) && WorkbenchDialog.Ask(Window.GetWindow(this), UiText.Wishes.OverwriteDifferentContentOnDisk +
                     Environment.NewLine + PresetPath, Presets.Content.ToString(), MessageBoxButton.YesNo,
                     MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
                     return false;
@@ -788,7 +788,7 @@ namespace GrasscutterTools.Modern
                 HidePicker();
                 return true;
             }
-            catch (Exception ex) { MessageBox.Show(ex.Message, Strings.Error); return false; }
+            catch (Exception ex) { WorkbenchDialog.Ask(Window.GetWindow(this), ex.Message, Strings.Error); return false; }
         }
 
         public void Dispose()
