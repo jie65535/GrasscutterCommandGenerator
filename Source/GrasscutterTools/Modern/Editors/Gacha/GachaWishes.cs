@@ -12,7 +12,7 @@ namespace GrasscutterTools.Modern
 {
     internal partial class GachaStudio
     {
-        private sealed class Wish
+        internal sealed class Wish
         {
             public string Phase { get; }
             public int Type { get; }
@@ -48,6 +48,12 @@ namespace GrasscutterTools.Modern
             }
         }
 
+        internal static Wish[] ReadWishes()
+        {
+            using var tables = new GameText();
+            return JArray.Parse(tables.ReadWishHistory()).Cast<JObject>().Select(x => new Wish(x)).ToArray();
+        }
+
         private Wish[] wishes;
         private void SetupWishes()
         {
@@ -81,8 +87,7 @@ namespace GrasscutterTools.Modern
             if (!visible) { BrowseWishes.Focus(); return; }
             if (wishes == null)
             {
-                using var tables = new GameText();
-                wishes = JArray.Parse(tables.ReadWishHistory()).Cast<JObject>().Select(x => new Wish(x)).ToArray();
+                wishes = ReadWishes();
                 FilterWishes();
             }
             PreviewWish();

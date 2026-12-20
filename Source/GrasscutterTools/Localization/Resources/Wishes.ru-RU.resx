@@ -53,4 +53,36 @@
   <data name="WeightsPity" xml:space="preserve"><value>Веса и гарант</value></data>
   <data name="WishHistory" xml:space="preserve"><value>Баннеры по версиям</value></data>
   <data name="WishLimit" xml:space="preserve"><value>Лимит молитв</value></data>
+  <data name="Unconfirmed" xml:space="preserve"><value>Нет подтверждения</value></data>
+  <data name="Closed" xml:space="preserve"><value>Расписание удалено</value></data>
+  <data name="Expired" xml:space="preserve"><value>Срок истёк</value></data>
+  <data name="BadTime" xml:space="preserve"><value>Укажите будущее местное время, например 2028-01-01 18:00.</value></data>
+  <data name="BadSchedule" xml:space="preserve"><value>Укажите положительный ID расписания, не занятый постоянными баннерами.</value></data>
+  <data name="BadUp" xml:space="preserve"><value>Проверьте повторы и редкость. Для каждого типа должен остаться обычный предмет с ненулевым весом.</value></data>
+  <data name="SelectPack" xml:space="preserve"><value>Выбрать ресурсы</value></data>
+  <data name="PackHint" xml:space="preserve"><value>Выберите папку Open-Shen, пакета ресурсов или его папку Server.</value></data>
+  <data name="PackError" xml:space="preserve"><value>Пакет не загружен. Проверьте файлы JSON GachaScheduleConfig, GachaPool и GachaProbRuleConfig в папке Server.</value></data>
+  <data name="ReloadTables" xml:space="preserve"><value>Обновить на сервере</value></data>
+  <data name="ReloadNote" xml:space="preserve"><value>Все игровые серверы региона перечитают свои файлы баннеров. Расписания сохранятся. Локальные файлы не отправляются.</value></data>
+  <data name="DefaultUntil" xml:space="preserve"><value>По умолчанию до {0}</value></data>
+  <data name="AutoId" xml:space="preserve"><value>Пусто для нового ID</value></data>
+  <data name="LocalHistory" xml:space="preserve"><value>История на этом ПК</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>Здесь только операции с этого ПК. Проверяйте доступность в игре.</value></data>
+  <data name="ResetUp" xml:space="preserve"><value>Вернуть состав</value></data>
+  <data name="Featured" xml:space="preserve"><value>Предметы с повышенным шансом</value></data>
+  <data name="SameArt" xml:space="preserve"><value>Замена предметов не меняет рисунок баннера.</value></data>
+  <data name="LocalEnd" xml:space="preserve"><value>Окончание (местное время)</value></data>
+  <data name="ScheduleId" xml:space="preserve"><value>ID расписания</value></data>
+  <data name="ReplaceSchedule" xml:space="preserve"><value>Повторный ID заменит баннер, время и условия. Для нового запуска оставьте поле пустым.</value></data>
+  <data name="StopBanner" xml:space="preserve"><value>Закрыть баннер</value></data>
+  <data name="StartBanner" xml:space="preserve"><value>Открыть сейчас</value></data>
+  <data name="UpdateBanner" xml:space="preserve"><value>Применить</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Пропущено баннеров без рисунка или с ошибками данных — {0}.</value></data>
+  <data name="HistoryError" xml:space="preserve"><value>Не удалось прочитать историю. Проверьте файл ShenBanners в папке данных программы.</value></data>
+  <data name="CheckBeforeRetry" xml:space="preserve"><value>Нет подтверждения. Проверьте результат в игре перед повтором.</value></data>
+  <data name="SessionChanged" xml:space="preserve"><value>Подключение изменилось. Откройте окно баннеров заново.</value></data>
+  <data name="WholeRegion" xml:space="preserve"><value>Это затронет всех игроков региона.</value></data>
+  <data name="RemoveById" xml:space="preserve"><value>Проверьте ID перед удалением. Сервер не сообщает, какой баннер сейчас использует этот ID.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Запись не сохранена. Запишите ID расписания.</value></data>
+  <data name="Accepted" xml:space="preserve"><value>Сервер принял запись. Откройте молитвы в игре заново для проверки.</value></data>
 </root>

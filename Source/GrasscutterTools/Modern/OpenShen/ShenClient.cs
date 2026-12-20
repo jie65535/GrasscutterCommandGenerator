@@ -93,6 +93,12 @@ namespace GrasscutterTools.Modern
             return Request("RunCommand", uid, command, cancellationToken);
         }
 
+        internal Task ChangeBannerAsync(ShenSchedule entry, bool remove, CancellationToken cancellationToken = default)
+        {
+            entry.Validate(remove);
+            return Request((channel, ct) => channel.ChangeBannerAsync(Region, entry, remove, ct), cancellationToken);
+        }
+
         private Task<string> Request(string method, uint uid, string line, CancellationToken cancellationToken) =>
             Request((channel, ct) => channel.CallAsync(method, Region, uid, line, ct), cancellationToken);
 
@@ -143,6 +149,7 @@ namespace GrasscutterTools.Modern
     internal interface IShenTransport
     {
         Task<string> CallAsync(string method, string region, uint uid, string line, CancellationToken cancellationToken);
+        Task<bool> ChangeBannerAsync(string region, ShenSchedule entry, bool remove, CancellationToken cancellationToken);
         Task<ShenFeatures> ListCommandsAsync(string region, CancellationToken cancellationToken);
     }
 }

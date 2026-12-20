@@ -37,15 +37,31 @@ namespace GrasscutterTools.Modern
         }
 
         public Task<string> CallAsync(string method, string region, uint uid, string line, CancellationToken cancellationToken) =>
-            CallAsync(method, region, uid, line, bytes => Redact(Decode(method, uid, bytes)), cancellationToken);
+            CallAsync(method, Encode(region, uid, line), bytes => Redact(Decode(method, uid, bytes)), cancellationToken);
 
         public Task<ShenFeatures> ListCommandsAsync(string region, CancellationToken cancellationToken) =>
-            CallAsync("ListCommands", region, 0, null, ShenDiscovery.Decode, cancellationToken);
+            CallAsync("ListCommands", Encode(region, 0, null), ShenDiscovery.Decode, cancellationToken);
+
+        public async Task<bool> ChangeBannerAsync(string region, ShenSchedule entry, bool remove, CancellationToken cancellationToken)
+        {
+            bool sending = false;
+            try
+            {
+                return await CallAsync(remove ? "RemoveCalendarEntries" : "SetCalendarEntries",
+                    ShenCalendar.Encode(region, entry, remove), bytes => bytes.Length == 0 ? true :
+                        throw new InvalidDataException("Expected an empty calendar reply."), cancellationToken,
+                    () => sending = true).ConfigureAwait(false);
+            }
+            catch (Exception ex) when (sending && ex is not Rejected)
+            {
+                throw new CalendarUnconfirmedException(ex);
+            }
+        }
 
         // Each unary call owns its socket. Closing one cancels a blocked handshake
         // or read without retrying a command or interrupting another player's call.
-        private async Task<T> CallAsync<T>(string method, string region, uint uid, string line,
-            Func<byte[], T> decode, CancellationToken cancellationToken)
+        private async Task<T> CallAsync<T>(string method, byte[] payload,
+            Func<byte[], T> decode, CancellationToken cancellationToken, Action sending = null)
         {
             int seconds = method switch { "RunCommand" => 25, "ListCommands" => 3, _ => 10 };
             using var deadline = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
@@ -69,8 +85,7 @@ namespace GrasscutterTools.Modern
                 var connection = new Connection(config, io.ReadableStream, io.WriteableStream, null);
                 try
                 {
-                    var payload = Encode(region, uid, line);
-                    var bytes = await Exchange(connection, method, seconds, payload, deadline.Token).ConfigureAwait(false);
+                    var bytes = await Exchange(connection, method, seconds, payload, deadline.Token, sending).ConfigureAwait(false);
                     return decode(bytes);
                 }
                 finally
@@ -86,7 +101,7 @@ namespace GrasscutterTools.Modern
             }
         }
 
-        private async Task<byte[]> Exchange(Connection connection, string method, int seconds, byte[] payload, CancellationToken token)
+        private async Task<byte[]> Exchange(Connection connection, string method, int seconds, byte[] payload, CancellationToken token, Action sending)
         {
             static HeaderField Header(string name, string value) => new() { Name = name, Value = value };
             var headers = new[]
@@ -106,6 +121,7 @@ namespace GrasscutterTools.Modern
             Buffer.BlockCopy(BitConverter.GetBytes(IPAddress.HostToNetworkOrder(payload.Length)), 0, frame, 1, 4);
             Buffer.BlockCopy(payload, 0, frame, 5, payload.Length);
             token.ThrowIfCancellationRequested();
+            sending?.Invoke();
             await rpc.WriteAsync(new ArraySegment<byte>(frame), true).ConfigureAwait(false);
             var response = (await rpc.ReadHeadersAsync().ConfigureAwait(false)).ToArray();
             using var body = new MemoryStream();
@@ -138,6 +154,11 @@ namespace GrasscutterTools.Modern
             return reply;
         }
 
+        private sealed class Rejected : InvalidOperationException
+        {
+            internal Rejected(string message) : base(message) { }
+        }
+
         private InvalidOperationException RpcFailure(int status, string message)
         {
             string title = status switch
@@ -150,7 +171,7 @@ namespace GrasscutterTools.Modern
                 _ => "gRPC " + status
             };
             string detail = string.IsNullOrWhiteSpace(message) ? "" : "  ·  " + Redact(Uri.UnescapeDataString(message));
-            return new InvalidOperationException(title + detail);
+            return status is 3 or 5 or 7 or 9 or 12 or 16 ? new Rejected(title + detail) : new InvalidOperationException(title + detail);
         }
 
         private string Redact(string value) => value.Replace(secret, "***");

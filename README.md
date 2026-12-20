@@ -61,6 +61,8 @@ GcTools (Grasscutter Tools) is a Windows desktop app for players and server host
 
 Keep files containing tokens private. Manual connections are still available for remote servers and custom setups.
 
+After connecting to Open-Shen, open **Gacha Editor** on the home page. Local setup tries to find the resource pack automatically. You can also choose a pack matching your region. Select a character or weapon banner, optionally change the featured items and end time, then select **Open now**. Use **Local schedule history** to update or close a banner. Changes affect the entire region. The server cannot list schedules, so check availability in the game.
+
 In Teams, **Restore party** heals the party and refills energy where supported. Grasscutter spawns energy orbs. AstaPS offers a DPS test under More. It restores the party and starts a shared scene challenge. Read the result in game.
 
 To repeat a fight, enable party recovery before spawning. Right-click **Spawn again** to assign the displayed setup to a shortcut. Switching accounts clears temporary records.

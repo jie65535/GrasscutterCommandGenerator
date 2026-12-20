@@ -144,7 +144,7 @@ namespace GrasscutterTools.Modern
             if (result.CanLogin && IsVisible) Watch(result);
         }
 
-        private static void RequireLocal(string path, bool directory)
+        internal static void RequireLocal(string path, bool directory)
         {
             var full = Path.GetFullPath(path);
             if (!Regex.IsMatch(full, @"^[A-Za-z]:\\") || full.IndexOf(':', 2) >= 0 ||

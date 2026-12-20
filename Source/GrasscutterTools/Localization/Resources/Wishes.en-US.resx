@@ -53,4 +53,36 @@
   <data name="WeightsPity" xml:space="preserve"><value>Weights &amp; pity</value></data>
   <data name="WishHistory" xml:space="preserve"><value>Wish history</value></data>
   <data name="WishLimit" xml:space="preserve"><value>Wish limit</value></data>
+  <data name="Unconfirmed" xml:space="preserve"><value>Unconfirmed</value></data>
+  <data name="Closed" xml:space="preserve"><value>Schedule removed</value></data>
+  <data name="Expired" xml:space="preserve"><value>Expired</value></data>
+  <data name="BadTime" xml:space="preserve"><value>Enter a future local time, e.g. 2028-01-01 18:00.</value></data>
+  <data name="BadSchedule" xml:space="preserve"><value>Enter a positive schedule ID outside the permanent banners.</value></data>
+  <data name="BadUp" xml:space="preserve"><value>Check duplicates and rarity. Leave a non-featured item with positive weight for each draw type.</value></data>
+  <data name="SelectPack" xml:space="preserve"><value>Choose resource pack</value></data>
+  <data name="PackHint" xml:space="preserve"><value>Choose the Open-Shen server folder, the resource pack or its Server folder.</value></data>
+  <data name="PackError" xml:space="preserve"><value>Pack not loaded. Check GachaScheduleConfig, GachaPool and GachaProbRuleConfig JSON files under Server.</value></data>
+  <data name="ReloadTables" xml:space="preserve"><value>Reload server banners</value></data>
+  <data name="ReloadNote" xml:space="preserve"><value>All game servers in the region will reread their own banner files. Schedules are kept. Local files stay on this PC.</value></data>
+  <data name="DefaultUntil" xml:space="preserve"><value>Default end · {0}</value></data>
+  <data name="AutoId" xml:space="preserve"><value>Blank for a new ID</value></data>
+  <data name="LocalHistory" xml:space="preserve"><value>Local schedule history</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>Only changes from this PC are recorded. Check active banners in the game.</value></data>
+  <data name="ResetUp" xml:space="preserve"><value>Reset featured items</value></data>
+  <data name="Featured" xml:space="preserve"><value>Featured items</value></data>
+  <data name="SameArt" xml:space="preserve"><value>Changing featured items keeps the original banner art.</value></data>
+  <data name="LocalEnd" xml:space="preserve"><value>End time (local)</value></data>
+  <data name="ScheduleId" xml:space="preserve"><value>Schedule ID</value></data>
+  <data name="ReplaceSchedule" xml:space="preserve"><value>Reusing an ID replaces its banner, times and conditions. Leave blank for a new run.</value></data>
+  <data name="StopBanner" xml:space="preserve"><value>Close banner</value></data>
+  <data name="StartBanner" xml:space="preserve"><value>Open now</value></data>
+  <data name="UpdateBanner" xml:space="preserve"><value>Apply schedule</value></data>
+  <data name="Skipped" xml:space="preserve"><value>Skipped {0} banners with missing artwork or invalid settings.</value></data>
+  <data name="HistoryError" xml:space="preserve"><value>Cannot read schedule history. Check the ShenBanners file in the app data folder.</value></data>
+  <data name="CheckBeforeRetry" xml:space="preserve"><value>Result unconfirmed. Check in the game before retrying.</value></data>
+  <data name="SessionChanged" xml:space="preserve"><value>Connection changed. Reopen the banner manager.</value></data>
+  <data name="WholeRegion" xml:space="preserve"><value>This affects every player in this region.</value></data>
+  <data name="RemoveById" xml:space="preserve"><value>Check the ID before removal. The server cannot report which banner currently uses it.</value></data>
+  <data name="SaveError" xml:space="preserve"><value>Could not save locally. Note the schedule ID.</value></data>
+  <data name="Accepted" xml:space="preserve"><value>Accepted by the server. Reopen the wish menu in the game to check.</value></data>
 </root>

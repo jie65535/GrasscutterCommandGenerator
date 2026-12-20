@@ -26,10 +26,28 @@ namespace GrasscutterTools.Forms
             Directory.CreateDirectory(path);
             using var results = new StreamWriter(Path.Combine(path, "review.tsv"));
             results.WriteLine("Language\tWidth\tHeight\tPage\tMilliseconds");
-            foreach (int language in (mode is "all" or "travel" or "popups" or "local" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
+            foreach (int language in (mode is "all" or "travel" or "popups" or "local" or "banners" ? new[] { 0, 2, 3, 1 } : new[] { 0, 3 }))
             {
                 ChangeLanguage(language);
                 workbench.ApplyTestTheme(language % 2 == 0 ? "Light" : "Dark");
+                if (mode == "banners")
+                {
+                    int index = 0;
+                    await workbench.ReviewShenBanners(view =>
+                    {
+                        var bitmap = new RenderTargetBitmap((int)view.ActualWidth + 36, (int)view.ActualHeight + 26, 96, 96, PixelFormats.Pbgra32);
+                        var background = new DrawingVisual();
+                        using (var draw = background.RenderOpen())
+                            draw.DrawRectangle((Brush)view.FindResource("Paper"), null, new System.Windows.Rect(0, 0, bitmap.PixelWidth, bitmap.PixelHeight));
+                        bitmap.Render(background);
+                        bitmap.Render(view);
+                        var encoder = new PngBitmapEncoder();
+                        encoder.Frames.Add(BitmapFrame.Create(bitmap));
+                        using var file = File.Create(Path.Combine(path, $"{CultureInfo.CurrentUICulture.Name}-{++index}-ShenBanners.png"));
+                        encoder.Save(file);
+                    });
+                    continue;
+                }
                 if (mode == "popups")
                 {
                     await workbench.CheckPopups((name, view) =>

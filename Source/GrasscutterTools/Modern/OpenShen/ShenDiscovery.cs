@@ -47,6 +47,7 @@ namespace GrasscutterTools.Modern
                             "give <player> <item> [count] [lv=<level>] [asc=<ascension>] [r=<refinement>]" => ShenFeatures.Weapon,
                             "artifact give <player> <item> [level=<level>] [main=<main>] [sub=<sub>]" => ShenFeatures.Artifact,
                             "avatar skill <player> <avatar> <normal> <elemental> <burst>" => ShenFeatures.Skill,
+                            "gacha reload" => ShenFeatures.GachaReload,
                             "team set <player> <avatars>..." => ShenFeatures.TeamSet,
                             _ => ShenFeatures.None
                         };
@@ -65,6 +66,7 @@ namespace GrasscutterTools.Modern
                 "give" => paths & ShenFeatures.Weapon,
                 "artifact" => paths & ShenFeatures.Artifact,
                 "avatar" => paths & ShenFeatures.Skill,
+                "gacha" => paths & ShenFeatures.GachaReload,
                 "team" => paths & ShenFeatures.TeamSet,
                 _ => ShenFeatures.None
             };

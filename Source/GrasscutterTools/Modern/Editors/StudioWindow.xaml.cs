@@ -25,6 +25,11 @@ namespace GrasscutterTools.Modern
             Heading.Text = title;
             Width = Math.Min(Width, SystemParameters.WorkArea.Width);
             Height = Math.Min(Height, SystemParameters.WorkArea.Height);
+            if (editor is ShenBanners)
+            {
+                Body.MinWidth = 738;
+                Body.MinHeight = 364;
+            }
             Body.Content = editor;
             Loaded += (_, _) => Motion.Enter(Body);
             void RefreshPin()
@@ -50,7 +55,12 @@ namespace GrasscutterTools.Modern
 
         private void OpenTool(string title, string art)
         {
-            if (windows.TryGetValue(art, out var existing))
+            var session = art == "Wish" ? ActiveShen : null;
+            string key = session == null ? art : "ShenBanners";
+            if (session != null && windows.TryGetValue(key, out var previous) &&
+                previous.Body.Content is ShenBanners panel && !panel.IsCurrent)
+                previous.Close();
+            if (windows.TryGetValue(key, out var existing))
             {
                 if (existing.WindowState == WindowState.Minimized) existing.WindowState = WindowState.Normal;
                 existing.Activate();
@@ -60,6 +70,7 @@ namespace GrasscutterTools.Modern
             {
                 UserControl editor = art switch
                 {
+                    "Wish" when session != null => new ShenBanners(session, connections.Active.LocalRoot, () => ActiveShen),
                     "Wish" => new GachaStudio(),
                     "Market" => new ShopStudio(),
                     "Loot" => new DropStudio(),
@@ -70,9 +81,9 @@ namespace GrasscutterTools.Modern
                 var window = new StudioWindow(this, title, OnlineIcons.BundledThumbnail(HomeIcon(null, art)), editor);
                 new WindowInteropHelper(window) { Owner = form.Handle };
                 ElementHost.EnableModelessKeyboardInterop(window);
-                window.Closed += (_, _) => windows.Remove(art);
+                window.Closed += (_, _) => windows.Remove(key);
                 window.Show();
-                windows.Add(art, window);
+                windows.Add(key, window);
             }
             catch (Exception ex)
             {

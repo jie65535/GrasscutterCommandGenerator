@@ -9,7 +9,7 @@ namespace GrasscutterTools.Servers
     [Flags]
     internal enum ShenFeatures
     {
-        None = 0, Weapon = 1, Artifact = 2, Skill = 4, TeamSet = 8, Energy = 16, ClearEnemies = 32
+        None = 0, Weapon = 1, Artifact = 2, Skill = 4, TeamSet = 8, Energy = 16, ClearEnemies = 32, GachaReload = 64
     }
 
     /// <summary>Actions the selected adapter can express. Server permissions still apply.</summary>

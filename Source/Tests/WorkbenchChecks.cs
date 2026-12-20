@@ -122,6 +122,7 @@ namespace GrasscutterTools.Modern
             Add("server", RunAstaChecks);
             Sync("workflow", RunConvenienceChecks);
             Add("server", RunShenChecks);
+            Add("server", RunShenBannerChecks);
             Add("server", RunShenTlsChecks);
             Add("server", RunPluginChecks);
             Add("server", RunLocalServerChecks);

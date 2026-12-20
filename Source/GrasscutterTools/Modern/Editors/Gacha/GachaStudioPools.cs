@@ -48,7 +48,7 @@ namespace GrasscutterTools.Modern
             return "Item/" + id;
         }
 
-        private sealed class Prize
+        internal sealed class Prize
         {
             public int Id { get; }
             public int Stars { get; }

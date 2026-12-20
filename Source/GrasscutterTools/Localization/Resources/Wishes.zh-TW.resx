@@ -53,4 +53,36 @@
   <data name="WeightsPity" xml:space="preserve"><value>權重與保底</value></data>
   <data name="WishHistory" xml:space="preserve"><value>歷期祈願</value></data>
   <data name="WishLimit" xml:space="preserve"><value>祈願上限</value></data>
+  <data name="Unconfirmed" xml:space="preserve"><value>結果待核對</value></data>
+  <data name="Closed" xml:space="preserve"><value>已移除排程</value></data>
+  <data name="Expired" xml:space="preserve"><value>已到期</value></data>
+  <data name="BadTime" xml:space="preserve"><value>請填未來的本機時間，如 2028-01-01 18:00。</value></data>
+  <data name="BadSchedule" xml:space="preserve"><value>請填正整數排程 ID，避開新手池和常駐池。</value></data>
+  <data name="BadUp" xml:space="preserve"><value>請檢查 UP 物品是否重複、星級是否符合。每種抽取類型都要保留可抽的非 UP 物品。</value></data>
+  <data name="SelectPack" xml:space="preserve"><value>選擇資源包</value></data>
+  <data name="PackHint" xml:space="preserve"><value>選擇 Open-Shen 伺服器目錄、資源包目錄或其中的 Server 資料夾。</value></data>
+  <data name="PackError" xml:space="preserve"><value>未載入新資源。請檢查 Server 下的 GachaScheduleConfig、GachaPool 和 GachaProbRuleConfig 三個 JSON 檔案。</value></data>
+  <data name="ReloadTables" xml:space="preserve"><value>重載伺服器卡池</value></data>
+  <data name="ReloadNote" xml:space="preserve"><value>區服內所有遊戲服務將重新讀取各自的卡池檔案。保留已有排程，不上傳本機檔案。</value></data>
+  <data name="DefaultUntil" xml:space="preserve"><value>留空至 {0}</value></data>
+  <data name="AutoId" xml:space="preserve"><value>留空自動分配新 ID</value></data>
+  <data name="LocalHistory" xml:space="preserve"><value>本機排程記錄</value></data>
+  <data name="HistoryHint" xml:space="preserve"><value>只記錄本機提交的操作。實際開放情況請在遊戲內核對。</value></data>
+  <data name="ResetUp" xml:space="preserve"><value>還原預設 UP</value></data>
+  <data name="Featured" xml:space="preserve"><value>UP 物品</value></data>
+  <data name="SameArt" xml:space="preserve"><value>替換 UP 不會更換遊戲內宣傳圖。</value></data>
+  <data name="LocalEnd" xml:space="preserve"><value>結束時間（本機）</value></data>
+  <data name="ScheduleId" xml:space="preserve"><value>排程 ID</value></data>
+  <data name="ReplaceSchedule" xml:space="preserve"><value>使用已有 ID 會覆蓋該排程的卡池、時間和條件。新一期請留空。</value></data>
+  <data name="StopBanner" xml:space="preserve"><value>關閉卡池</value></data>
+  <data name="StartBanner" xml:space="preserve"><value>立即開放</value></data>
+  <data name="UpdateBanner" xml:space="preserve"><value>套用排程</value></data>
+  <data name="Skipped" xml:space="preserve"><value>已略過 {0} 個用戶端缺圖或設定無效的卡池。</value></data>
+  <data name="HistoryError" xml:space="preserve"><value>排程記錄無法讀取。請檢查本機資料目錄的 ShenBanners 檔案。</value></data>
+  <data name="CheckBeforeRetry" xml:space="preserve"><value>結果未確認，請先在遊戲內核對再重試。</value></data>
+  <data name="SessionChanged" xml:space="preserve"><value>連線已變更，請重新開啟卡池管理器。</value></data>
+  <data name="WholeRegion" xml:space="preserve"><value>此操作影響該區服的所有玩家。</value></data>
+  <data name="RemoveById" xml:space="preserve"><value>將按排程 ID 移除卡池。請先核對 ID，伺服器無法傳回該排程目前對應的卡池。</value></data>
+  <data name="SaveError" xml:space="preserve"><value>本機記錄儲存失敗，請記下排程 ID。</value></data>
+  <data name="Accepted" xml:space="preserve"><value>伺服器已接收。重新開啟遊戲內祈願介面核對。</value></data>
 </root>
