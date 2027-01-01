@@ -76,6 +76,13 @@ namespace GrasscutterTools.Modern
                 ShenCheck(await client.ExecuteAsync("gacha reload") == "OK", "banner reload");
                 using var other = new ShenClient(endpoint, token, "other");
                 using var fixture = new BannerFixture();
+                string pack = Path.Combine(fixture.Root, "pack", "7.2");
+                string manifest = Path.Combine(pack, "pack.toml");
+                File.WriteAllText(manifest, "[pack]\nclient_version = \"7.3.0\"  # release\n");
+                ShenCheck(ShenBannerPack.Read(fixture.Root).Banners.Any(b => b.Id == 316) &&
+                    ShenBannerPack.Read(Path.Combine(pack, "Server")).Skipped == 0, "7.3 panels follow the manifest");
+                File.WriteAllText(manifest, "[pack]\nclient_version = '7.2.0'\n");
+                ShenCheck(ShenBannerPack.Read(pack).Banners.All(b => b.Id != 316), "7.2 panels remain filtered");
                 ShenClient current = client;
                 using var view = new ShenBanners(client, fixture.Root, () => current);
                 await view.CheckAsync(fixture.Root, () => current = other);

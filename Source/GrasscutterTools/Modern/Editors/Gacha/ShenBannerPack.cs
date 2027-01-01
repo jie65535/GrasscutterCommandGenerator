@@ -35,6 +35,32 @@ namespace GrasscutterTools.Modern
             return folder;
         }
 
+        // Only the 7.2 codec lacks panel A316 onwards. Prefer the pack manifest
+        // over the installation directory, including when Server was picked directly.
+        private static bool Uses72Panels(string folder)
+        {
+            var pack = new DirectoryInfo(folder);
+            if (pack.Name.Equals("Server", StringComparison.OrdinalIgnoreCase)) pack = pack.Parent;
+            if (pack == null) return true;
+            string manifest = Path.Combine(pack.FullName, "pack.toml");
+            if (!File.Exists(manifest)) return !Regex.IsMatch(pack.Name, @"^7\.3(?:\.|$)");
+            ServerDirectory.RequireLocal(manifest, false);
+            using var input = File.OpenRead(manifest);
+            if (input.Length > 1024 * 1024) throw new InvalidDataException();
+            using var reader = new StreamReader(input);
+            bool inPack = false;
+            while (reader.ReadLine() is string raw)
+            {
+                string line = raw.Trim();
+                if (line.StartsWith("[")) inPack = Regex.IsMatch(line, @"^\[pack\]\s*(?:#.*)?$");
+                if (!inPack) continue;
+                var version = Regex.Match(line, @"^client_version\s*=\s*([""'])(\d+\.\d+(?:\.\d+)?)\1\s*(?:#.*)?$");
+                if (version.Success && Version.TryParse(version.Groups[2].Value, out var client))
+                    return client.Major == 7 && client.Minor == 2;
+            }
+            return true;
+        }
+
         internal static ShenBannerPack Read(string root)
         {
             var pack = new ShenBannerPack { Folder = Resolve(root) };
@@ -55,6 +81,7 @@ namespace GrasscutterTools.Modern
                 g => g.Select(r => new ShenBanner.Item((int)r["itemId"], (string)r["itemType"], (uint)r["weight"])).ToArray());
             var rules = Rows("GachaProbRuleConfig").ToDictionary(r => (uint)r["gachaProbRuleId"],
                 r => r["itemTypes"].Select(t => (string)t["gachaItemType"]).ToArray());
+            bool use72 = Uses72Panels(pack.Folder);
             var ids = new HashSet<uint>();
             foreach (var row in Rows("GachaScheduleConfig"))
             {
@@ -82,8 +109,9 @@ namespace GrasscutterTools.Modern
                     Pool = pools[(uint)row["gachaPoolId"]], Draws = rules[(uint)row["gachaProbRuleId"]]
                 };
                 // Same client art cutoff as open-shen-feature-gacha::banner::client_ships.
-                static bool Missing(string path)
+                bool Missing(string path)
                 {
+                    if (!use72) return false;
                     var hit = Regex.Match(path ?? "", @"^(?:UI_Tab_)?GachaShowPanel_A(\d+)$");
                     return uint.TryParse(hit.Groups[1].Value, out uint n) && n >= 316;
                 }
