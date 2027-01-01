@@ -84,7 +84,7 @@ namespace GrasscutterTools.Modern
                 ? UiText.Artifacts.ReplaceMatchingRows(replace)
                 : UiText.Artifacts.AddTheseRolls;
             suggestion = null;
-            if (CustomRolls && CheckCustomRolls(true, 1, out limit) is string issue)
+            if (Exact && CheckRollBudget(true, 1, out limit) is string issue)
             {
                 TargetScope.Text = issue;
                 TargetResult.Text = TargetDetails.Text = "";

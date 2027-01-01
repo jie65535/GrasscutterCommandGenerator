@@ -13,6 +13,7 @@ namespace GrasscutterTools.Modern
         private void CheckShenArtifactEditor()
         {
             CheckShenArtifactMainIds();
+            CheckShenArtifactFit();
             static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var oldDraft = BasicArtifactDraft;
             var piece = new ArtifactBuild
@@ -27,8 +28,8 @@ namespace GrasscutterTools.Modern
                     new ArtifactBuild.Roll { Id = 501234, Count = 1 }
                 }
             };
-            string expected = $"artifact give @{ShenUid} 20544 level=20 main=14001 " +
-                "sub=501224,501034,501094,501234,501224,501224,501224,501224,501223";
+            string expected = $"artifact give @{ShenUid} 20544 14001 " +
+                "501224 501034 501094 501234 501224 501224 501224 501224 501223 lv=20";
             ShenCheck(ShenArtifacts.Artifact(piece, ShenUid, out var error) == expected && error == null &&
                 piece.Rolls[0].Count == 5 && piece.Rolls[1].Id == 501223, "four groups before upgrades without mutating the build");
             ShenCheck(ShenArtifacts.Artifact(piece, 0, out error) == null && !string.IsNullOrWhiteSpace(error), "missing UID");
@@ -53,28 +54,10 @@ namespace GrasscutterTools.Modern
             Reject(p => p.Rolls.Clear(), "missing all rolls on a max-level piece");
             Reject(p => p.Rolls[0].Count = 10, "fourteen rolls");
 
-            var finished = piece.Copy();
-            finished.MainId = 30960;
-            finished.SourceId = 20543;
-            finished.Rolls.Clear();
-            finished.Rolls.Add(new ArtifactBuild.Roll { Id = 501204, Count = 1 });
-            for (int count = 1; count <= 13; count++)
-            {
-                finished.Rolls[0].Count = count;
-                string ids = string.Join(",", Enumerable.Repeat("501204", count));
-                ShenCheck(ShenArtifacts.Artifact(finished, ShenUid, out error) ==
-                    $"artifact give @{ShenUid} 20543 level=20 main=13007 sub={ids}" &&
-                    error == null && finished.MainId == 30960 && finished.SourceId == 20543,
-                    $"cross-slot crit and {count} matching rolls preserve the exact item");
-            }
-            finished.MainId = 15005;
-            ShenCheck(ShenArtifacts.Artifact(finished, ShenUid, out error)?.Contains(" main=10005 ") == true,
-                "flat DEF uses one canonical main ID");
-            var four = piece.Copy();
-            four.Rolls[0].Count = 9;
-            four.Rolls[2].Id = 501024;
-            ShenCheck(ShenArtifacts.Artifact(four, ShenUid, out error) != null && error == null,
-                "four groups including the main stat and thirteen rolls");
+            Reject(p => p.MainId = 30960, "wrong slot at +20");
+            Reject(p => p.Rolls[2].Id = 501024, "matching main and substat at +20");
+            Reject(p => p.Rolls[0].Count--, "missing roll at +20");
+            Reject(p => p.Rolls[0].Count++, "extra roll at +20");
 
             // An unfinished piece must still survive ordinary future upgrades.
             piece.Level = 19;
@@ -97,14 +80,14 @@ namespace GrasscutterTools.Modern
             lower.Rolls.RemoveAt(1);
             lower.Rolls.RemoveAt(3);
             ShenCheck(ShenArtifacts.Artifact(lower, ShenUid, out error) ==
-                $"artifact give @{ShenUid} 20543 level=3 main=14001 sub=501224,501034,501094",
+                $"artifact give @{ShenUid} 20543 14001 501224 501034 501094 lv=3",
                 "lower starting count and exact item ID before the first upgrade");
             lower.Level++;
             ShenCheck(ShenArtifacts.Artifact(lower, ShenUid, out error) == null &&
                 error == UiText.Catalog.ArtifactRollBudget(3, 1, 4, 3), "first upgrade is at displayed +4");
 
             var empty = new ArtifactBuild { SetId = 51, Slot = 1, Stars = 1, MainId = 15008, SourceId = 51110 };
-            ShenCheck(ShenArtifacts.Artifact(empty, ShenUid, out error) == $"artifact give @{ShenUid} 51110 level=0 main=15008",
+            ShenCheck(ShenArtifacts.Artifact(empty, ShenUid, out error) == $"artifact give @{ShenUid} 51110 15008 lv=0",
                 "omit sub for zero starting rolls");
             empty.Level = 5;
             ShenCheck(ShenArtifacts.Artifact(empty, ShenUid, out error) == null &&
@@ -148,6 +131,43 @@ namespace GrasscutterTools.Modern
             }
         }
 
+        private static void CheckShenArtifactFit()
+        {
+            var source = new ArtifactBuild
+            {
+                SetId = 20, Slot = 4, Stars = 5, Level = 20, MainId = 14001, SourceId = 20544,
+                Rolls = new()
+                {
+                    new() { Id = 501204, Count = 2 }, new() { Id = 501224, Count = 2 },
+                    new() { Id = 501064, Count = 2 }, new() { Id = 501234, Count = 1 }
+                }
+            };
+            var fit = ShenArtifacts.ForLoadout(source, 12345);
+            // At eight rolls, 3 × 2.72% is closer to 2 × 3.89% in roll units
+            // than changing the ATK% or damage rolls. A ninth roll only adds error.
+            ShenCheck(fit.ItemId == 20543 && fit.Rolls.Single(r => r.Id == 501201).Count == 3 &&
+                fit.Rolls.Single(r => r.Id == 501224).Count == 2 && fit.Rolls.Single(r => r.Id == 501064).Count == 2 &&
+                fit.Rolls.Single(r => r.Id == 501234).Count == 1, "compare tier sums across all initial counts");
+            ShenCheck(source.ItemId == 20544 && source.Rolls[0].Count == 2 && ShenArtifacts.ForLoadout(fit, 12345) == fit,
+                "fitting is stable and leaves the requested item intact");
+
+            source.Rolls[0].Count = source.Rolls[2].Count = 1;
+            source.Rolls[1].Count = 4;
+            fit = ShenArtifacts.ForLoadout(source, 12345);
+            ShenCheck(fit.ItemId == 20543 && fit.Rolls.Where(r => r.Id / 10 == 50122)
+                .Sum(r => ArtifactRolls.Value(r.Id).Value * r.Count) == 31.08m &&
+                LoadoutStats.Changes(source, fit) == UiText.Builds.ShenFitSameTotal, "mixed tiers can preserve exact totals");
+
+            source.Rolls[0].Id = 501024;
+            source.Rolls[1].Count = 6;
+            fit = ShenArtifacts.ForLoadout(source, 12345);
+            ShenCheck(fit.Rolls.Any(r => r.Id == 501034 && r.Count == 1) && fit.Rolls.All(r => r.Id != 501024),
+                "same-property conflict uses its percentage counterpart");
+            source.MainId = 13007;
+            ShenCheck(ShenArtifacts.ForLoadout(source, 12345) == source && ShenArtifacts.Validate(source, 12345) != null,
+                "cannot infer an unrelated main stat");
+        }
+
         private void CheckShenArtifactMainIds()
         {
             void Check(int slot, int expected, params int[] aliases)
@@ -158,7 +178,7 @@ namespace GrasscutterTools.Modern
                     var piece = new ArtifactBuild { SetId = 51, Stars = 1, Slot = slot, SourceId = item, MainId = id };
                     string line = ShenArtifacts.Artifact(piece, ShenUid, out var error);
                     bool valid = expected > 0
-                        ? line == $"artifact give @{ShenUid} {item} level=0 main={expected}" && error == null
+                        ? line == $"artifact give @{ShenUid} {item} {expected} lv=0" && error == null
                         : line == null && error == UiText.Catalog.ArtifactChooseMain;
                     ShenCheck(valid && piece.MainId == id, $"slot {slot}, main {id} maps to {expected} without changing the build");
                 }
@@ -236,38 +256,22 @@ namespace GrasscutterTools.Modern
         {
             static void Click(Button button) => button.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             var options = PrimaryOptions().Select(it => it.Id).ToArray();
-            check(options.Contains(13008) && options.Contains(10005) && !options.Contains(15005) &&
-                !options.Contains(30950) && !options.Contains(10010), "finished picker lists each valid main once");
-            Click(PickMain);
-            Options.SelectedItem = Options.Items.Cast<Choice>().Single(it => it.Id == 13008);
-            AcceptChoice();
-            check(build.MainId == 13008 && Generate.IsEnabled, "crit damage on a finished flower");
-            Click(PickStat);
-            Options.SelectedItem = Options.Items.Cast<Choice>().Single(it => it.Id / 10 == 50122);
-            AcceptChoice();
-            Count.Text = "5";
-            check(!AddRoll.IsEnabled && !CountPlus.IsEnabled, "cannot append a fourteenth roll");
-            Count.Text = "4";
-            check(AddRoll.IsEnabled && !CountPlus.IsEnabled, "remaining capacity for manual rolls");
-            Click(ToggleTarget);
-            TargetValue.Text = "100%";
-            check(suggestion?.Rolls.Sum(r => r.Count) == 10, "replacement keeps the other three rolls");
-            Click(ApplyTarget);
-            check(build.Rolls.Sum(r => r.Count) == 13 && Generate.IsEnabled, "target can use all thirteen rolls");
+            check(options.SequenceEqual(new[] { 14001 }), "flower has only flat HP");
+            check(!StatOptions().Any(it => it.Id / 10 % 100 == 2), "no duplicate main stat");
+            check(!AddRoll.IsEnabled && !CountPlus.IsEnabled, "full roll budget");
             var original = build.Rolls.Select(r => (r.Id, r.Count)).ToArray();
             Click(LevelMinus);
-            check(!Generate.IsEnabled && !PrimaryOptions().Any(it => it.Id == 13008) &&
-                build.MainId == 13008 && original.SequenceEqual(build.Rolls.Select(r => (r.Id, r.Count))),
-                "dropping below max preserves the cross-slot draft for correction");
+            check(!Generate.IsEnabled && original.SequenceEqual(build.Rolls.Select(r => (r.Id, r.Count))),
+                "level changes keep the original rolls for correction");
             Click(MaxLevel);
-            check(Generate.IsEnabled && PrimaryOptions().Any(it => it.Id == 13008), "max restores the custom options");
+            check(Generate.IsEnabled, "max restores the roll budget");
             Click((Button)Stars.Children[3]);
             Click(MaxLevel);
             check(build.Level == 16 && !Generate.IsEnabled && StatOptions().All(it => it.Id / 100000 == 4) &&
                 original.SequenceEqual(build.Rolls.Select(r => (r.Id, r.Count))), "new rarity keeps existing tiers and offers only its own");
             Click((Button)Stars.Children[4]);
             Click(MaxLevel);
-            check(Generate.IsEnabled && build.Level == 20 && build.MainId == 13008, "restored rarity keeps the original stat");
+            check(Generate.IsEnabled && build.Level == 20 && build.MainId == 14001, "restored rarity keeps the original stat");
         }
     }
 }

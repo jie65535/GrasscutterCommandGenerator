@@ -12,17 +12,18 @@ namespace GrasscutterTools.Modern
 {
     internal partial class Workbench
     {
-        private static (string Title, string Hint) HomeAction(BasePage page, string fallback, bool shen) => page switch
+        private (string Title, string Hint) HomeAction(BasePage page, string fallback, bool shen) => page switch
         {
             PageGiveItem => (GameActions.GiveItem, UiText.Help.GemsAndMora),
-            PageAvatar when shen => (GameActions.GiveAvatar, UiText.Help.LevelAndConstellations),
+            PageAvatar when shen && !Capabilities.AvatarSkills => (GameActions.GiveAvatar, UiText.Help.LevelAndConstellations),
             PageAvatar => (GameActions.GiveAvatar, UiText.Help.TalentsAndStats),
             PageGiveArtifact => (UiText.Help.BuildArtifacts,
                 UiText.Help.SetsAndStats),
-            PageGiveWeapon when shen => (GameActions.GiveWeapon, UiText.Help.Level1Refinement1),
+            PageGiveWeapon when shen && !Capabilities.WeaponUpgrades => (GameActions.GiveWeapon, UiText.Help.Level1Refinement1),
             PageGiveWeapon => (GameActions.GiveWeapon, UiText.Help.LevelAndRefinement),
             PageScene => (GameActions.Teleport, UiText.Help.PlacesAndDomains),
-            PageWeather when shen => (page.Text, WeatherStudio.LocalWeather),
+            PageWeather when shen => HasShen(ShenUsage.Clock) ? (WeatherStudio.Caption, UiText.Shen.Clock)
+                : (page.Text, WeatherStudio.LocalWeather),
             PageWeather => (WeatherStudio.Caption, UiText.Help.WeatherAndClock),
             PageQuest => (fallback, UiText.Help.StartOrFinish),
             PageAchievement when shen => (fallback, UiText.Help.BrowseOnly),
@@ -31,9 +32,11 @@ namespace GrasscutterTools.Modern
             PageOpenCommand => (ConnectionCenter.Caption, null),
             PageProxy => (UiText.Help.NetworkProxy, null),
             PageCustomCommands => (UiText.Help.SavedCommands, null),
+            PageSetProp when shen => (UiText.Help.PlayerSettings, UiText.Shen.Property),
             PageSetProp => (UiText.Help.PlayerSettings,
                 UiText.Help.WorldLevelAndStamina),
             PageSceneTag => (UiText.Help.SceneFlags, null),
+            PageManagement when shen => (page.Text, UiText.Shen.PlayerStatus + " · " + UiText.Shen.Servers),
             PageManagement => (UiText.Help.PlayerAccess, null),
             PageTasks => (UiText.Help.RepeatActions, null),
             PageMail => (UiText.Help.InGameMail, null),

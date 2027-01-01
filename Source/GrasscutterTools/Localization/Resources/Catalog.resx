@@ -51,7 +51,7 @@
   <data name="GrantAchievement" xml:space="preserve"><value>达成成就</value></data>
   <data name="Grid" xml:space="preserve"><value>网格</value></data>
   <data name="Hidden" xml:space="preserve"><value>筛选外</value></data>
-  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>武器以 1 级、精炼 1 阶发放，请在游戏内强化和精炼。</value></data>
+  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>武器以 1 级、精炼 1 阶发放。若需指定等级和精炼，请检查服务端版本和令牌权限。</value></data>
   <data name="DirectItemOnly" xml:space="preserve"><value>物品直接放入背包，无法在角色身边生成掉落物。</value></data>
   <data name="UseEquipmentOrCharacterPage" xml:space="preserve"><value>请前往对应的角色、武器或圣遗物页面发放。</value></data>
   <data name="GiveBasicArtifact" xml:space="preserve"><value>发放 +0 圣遗物</value></data>
@@ -61,12 +61,12 @@
   <data name="KeepQueryAndSearchAll" xml:space="preserve"><value>保留关键词，搜索全部分类</value></data>
   <data name="KeepSearchAndClearFilters" xml:space="preserve"><value>保留关键词，取消筛选</value></data>
   <data name="List" xml:space="preserve"><value>列表</value></data>
-  <data name="LocalEditingOnlyUseTheAdminPanel" xml:space="preserve"><value>这里只能在本地编辑。要执行 Open-Shen 原生命令，请打开连接页的管理工具。</value></data>
+  <data name="LocalEditingOnly" xml:space="preserve"><value>本页仅支持本地编辑。原生命令可在「管理」页填写。</value></data>
   <data name="Lock" xml:space="preserve"><value>锁定</value></data>
   <data name="MarkOnlyAsCompleteThisMaySkip" xml:space="preserve"><value>仅标记 {0} 完成，可能跳过这段剧情。</value></data>
   <data name="MarkQuestAsComplete" xml:space="preserve"><value>标记任务完成</value></data>
   <data name="NameIDPinyinOrTool" xml:space="preserve"><value>名称、ID、拼音或功能</value></data>
-  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>仅新增角色。已拥有时停止，天赋等级需在游戏内提升。</value></data>
+  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>仅新增角色，已拥有时停止。若需设置天赋，请检查服务端版本和令牌权限。</value></data>
   <data name="NoCreaturesOrSceneObjectsFoundTry" xml:space="preserve"><value>没有匹配的生物或场景物件。试试部分名称或完整编号。</value></data>
   <data name="Object" xml:space="preserve"><value>场景物件</value></data>
   <data name="OneOfEachItemWillNotBe" xml:space="preserve"><value>不会自动为每种物品保留一件。</value></data>
@@ -126,7 +126,7 @@
   <data name="Unlock" xml:space="preserve"><value>解锁</value></data>
   <data name="Unsave" xml:space="preserve"><value>取消收藏</value></data>
   <data name="UseAgain" xml:space="preserve"><value>再次准备</value></data>
-  <data name="UseTheOpenShenPanelForNative" xml:space="preserve"><value>请在 Open-Shen 操作台执行原生命令，或在支持的页面重新选择操作。</value></data>
+  <data name="UseNativeCommands" xml:space="preserve"><value>请在「管理」页填写原生命令，或重新选择工作台操作。</value></data>
   <data name="YouCanBrowseOrEditHereThis" xml:space="preserve"><value>本页可查看或编辑，暂不支持向 Open-Shen 发送操作。</value></data>
   <data name="YourRecentlyUsedEntriesWillAppearHere" xml:space="preserve"><value>最近使用过的条目会显示在这里</value></data>
   <data name="FullAvatarID" xml:space="preserve"><value>完整角色编号</value></data>
@@ -145,7 +145,6 @@
   <data name="OwnedSkillsOnly" xml:space="preserve"><value>已有角色，只调整天赋</value></data>
   <data name="SetSkills" xml:space="preserve"><value>设置天赋</value></data>
   <data name="BaseSkillLevels" xml:space="preserve"><value>三项基础天赋统一设为所选等级，保留命座加成。</value></data>
-  <data name="ArtifactCustomRolls" xml:space="preserve"><value>满级圣遗物可添加 1 至 {0} 次副属性，当前共 {1} 次。</value></data>
   <data name="ArtifactTooManyStats" xml:space="preserve"><value>最多选择 4 种副属性。</value></data>
   <data name="GrantNow" xml:space="preserve"><value>立即发放</value></data>
   <data name="QuickGrantItem" xml:space="preserve"><value>点击按钮或双击物品，立即发放给 {0}。</value></data>

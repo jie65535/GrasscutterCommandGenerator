@@ -21,6 +21,7 @@ namespace GrasscutterTools.Modern
 
             void Add(int id, bool gadget, string name)
             {
+                if (IsShen && !HasShen(gadget ? ShenUsage.Gadget : ShenUsage.Monster)) return;
                 var kind = gadget ? UiText.Catalog.Object
                     : UiText.Catalog.Creature;
                 string hint = UiText.Catalog.OpenSpawnSelectTheEntryThereTo;

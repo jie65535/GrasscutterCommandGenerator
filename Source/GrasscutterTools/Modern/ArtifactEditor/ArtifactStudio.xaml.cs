@@ -25,7 +25,7 @@ namespace GrasscutterTools.Modern
         private readonly Workbench owner;
         private bool native, basic;
         private bool Exact => native && !basic && RandomArtifact.IsChecked != true;
-        private bool CustomRolls => Exact && ShenArtifacts.IsMaxLevel(build);
+        private int RollBudget => ShenArtifacts.RollBudget(build);
         private int LevelCap => Exact ? ArtifactBuild.MaxLevel(build.Stars) : page.MaxLevel;
         private ArtifactBuild build;
         private readonly Dictionary<int, Button> slotButtons = new();
@@ -269,9 +269,9 @@ namespace GrasscutterTools.Modern
             bool valid = int.TryParse(Count.Text, out var count) && count is >= 1 and <= 1000;
             AddRoll.IsEnabled = !Exact || valid && ShenArtifacts.SubAllowed(build, selectedRoll);
             CountPlus.IsEnabled = !valid || count < 1000;
-            if (CustomRolls)
+            if (Exact)
             {
-                string issue = CheckCustomRolls(false, count, out int remaining);
+                string issue = CheckRollBudget(false, count, out int remaining);
                 CountPlus.IsEnabled = remaining > 0 && count < remaining;
                 if (issue != null)
                 {
@@ -299,7 +299,7 @@ namespace GrasscutterTools.Modern
         }
 
         // Manual edits replace one row. A target value replaces every tier of the selected stat.
-        private string CheckCustomRolls(bool replaceStat, int count, out int remaining)
+        private string CheckRollBudget(bool replaceStat, int count, out int remaining)
         {
             var groups = new HashSet<int> { selectedRoll / 10 % 100 };
             long used = 0;
@@ -310,11 +310,16 @@ namespace GrasscutterTools.Modern
                 groups.Add(roll.Id / 10 % 100);
                 used += roll.Count;
             }
-            remaining = (int)Math.Max(0, ShenArtifacts.MaxCustomRolls - used);
-            if (remaining == 0) return UiText.Artifacts.SelectASubstatToEditItUse;
+            int required = Math.Min(4, RollBudget);
+            // Reserve a roll for each missing stat, including when editing several tiers of one stat.
+            int reserve = Math.Max(0, required - groups.Count);
+            remaining = (int)Math.Max(0, RollBudget - used - reserve);
             if (groups.Count > 4) return UiText.Catalog.ArtifactTooManyStats;
-            return count < 1 || count > remaining
-                ? UiText.Catalog.ArtifactCustomRolls(ShenArtifacts.MaxCustomRolls, used + count) : null;
+            if (used >= RollBudget) return UiText.Artifacts.SelectASubstatToEditItUse;
+            if (count > remaining && reserve > 0)
+                return UiText.Catalog.ArtifactDistinctStats(required, groups.Count);
+            return count > remaining
+                ? UiText.Catalog.ArtifactRollBudget(build.ItemId % 10, build.Level / 4, RollBudget, used + count) : null;
         }
 
         private IEnumerable<Choice> StatOptions()
@@ -442,8 +447,8 @@ namespace GrasscutterTools.Modern
                                           : UiText.Artifacts.UpdateSubstat;
             CancelEdit.Visibility = editing < 0 ? Visibility.Collapsed : Visibility.Visible;
             SubLabel.Text = Exact ? UiText.Catalog.ArtifactSubstats : UiText.Artifacts.SubstatsOptional;
-            if (CustomRolls) SubLabel.Text += $"  ·  {build.Rolls.Sum(roll => (long)roll.Count)}/{ShenArtifacts.MaxCustomRolls}";
-            Count.ToolTip = CountLabel.Text + $"   ·   1 – {(CustomRolls ? ShenArtifacts.MaxCustomRolls : 1000)}";
+            if (Exact) SubLabel.Text += $"  ·  {build.Rolls.Sum(roll => (long)roll.Count)}/{RollBudget}";
+            Count.ToolTip = CountLabel.Text + $"   ·   1 – {(Exact ? RollBudget : 1000)}";
             RandomInfo.Visibility = !Exact && showStats && random ? Visibility.Visible : Visibility.Collapsed;
             SubEditor.Visibility = showStats && !random ? Visibility.Visible : Visibility.Collapsed;
             SubEditor.IsEnabled = !random;
@@ -492,7 +497,9 @@ namespace GrasscutterTools.Modern
                 }
             }
             Generate.IsEnabled = Presets.IsEnabled && error == null;
-            BasicNotice.Text = native && !Exact ? UiText.Catalog.BasicArtifactNotice : error;
+            BasicNotice.Text = native && !Exact
+                ? UiText.Catalog.BasicArtifactNotice + (basic ? " " + UiText.Shen.LimitedCommands : "")
+                : error;
             BasicNotice.Visibility = string.IsNullOrEmpty(BasicNotice.Text) ? Visibility.Collapsed : Visibility.Visible;
             NextStep.Visibility = error == null || editing >= 0 || matching ? Visibility.Visible : Visibility.Collapsed;
         }

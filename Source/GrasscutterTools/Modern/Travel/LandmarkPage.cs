@@ -377,7 +377,7 @@ namespace GrasscutterTools.Modern
                 var point = active.Point;
                 if (active.Kind == "scene") return new GameOperation { Kind = OperationKind.Scene, Id = int.Parse(point.SceneId) };
                 if (!point.Valid || point.IncludeSceneId && !IsTravelSceneId(point.SceneId)) return null;
-                if (IsShen && !point.Coordinates.All(ShenStudio.IsAbsoluteCoordinate))
+                if (IsShen && !point.Coordinates.All(ShenActions.IsAbsoluteCoordinate))
                 {
                     if (explain) Notify(UiText.Travel.OpenShenNeedsAbsoluteCoordinates);
                     return null;

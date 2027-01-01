@@ -31,16 +31,52 @@ namespace GrasscutterTools.Modern
                 await Dispatcher.Yield(DispatcherPriority.ContextIdle);
                 var center = (ConnectionCenter)EditorSlot.Content;
                 center.ServerType.SelectedIndex = 0;
-                center.Install.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
-                var guide = (PluginGuide)center.Tool.Content;
+                if (center.ChooseLocal.IsVisible) center.OpenGuide();
+                var guide = center.Local;
+                if (guide == null || !guide.SelectRoot.IsVisible || !guide.Intro.Text.Contains("Grasscutter") ||
+                    !guide.Intro.Text.Contains("Open-Shen") || center.Address.IsVisible || !center.ChooseManual.IsVisible)
+                    throw new Exception("Local first run and folder examples");
+                center.ChooseManual.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                center.Address.Text = "https://example.invalid";
+                string pack = Directory.CreateDirectory(Path.Combine(root, "Pack")).FullName;
+                foreach (string name in new[] { "Open-Shen", "Second" })
+                {
+                    string path = Directory.CreateDirectory(Path.Combine(pack, name)).FullName;
+                    File.WriteAllText(Path.Combine(path, "open-shen.toml"), "[server]\n");
+                }
+                await center.SelectFolder(pack);
+                if (!center.LocalSlot.IsVisible || center.Address.IsVisible || guide.Choices.Children.Count != 2 ||
+                    center.Address.Text != "https://example.invalid" || server.Pending())
+                    throw new Exception("Dropping a bundle preserves the manual draft and asks which server to use");
+                ((Button)guide.Choices.Children[0]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                for (int i = 0; i < 100 && !guide.Body.IsEnabled; i++) await Task.Delay(20);
+                if (!guide.ConfigureLocal.IsVisible || guide.LocalLogin.IsVisible || guide.Choices.Children.Count != 0 ||
+                    File.ReadAllText(Path.Combine(pack, "Open-Shen", "open-shen.toml")) != "[server]\n")
+                    throw new Exception("Open-Shen requires explicit confirmation before setup");
+                var toml = Path.Combine(pack, "Open-Shen", "open-shen.toml");
+                File.AppendAllText(toml, $"[admin]\nlisten = \"127.0.0.1:{port}\"\n[[admin.tokens]]\ntoken = \"fixture-only\"\n");
+                await center.SelectFolder(toml);
+                for (int i = 0; i < 100 && !server.Pending(); i++) await Task.Delay(20);
+                if (!server.Pending() || !guide.Target.IsVisible || !guide.LocalLogin.IsVisible || center.KeyBox.IsVisible ||
+                    center.Address.IsVisible || guide.ConfigureLocal.IsVisible || guide.Options.IsExpanded)
+                    throw new Exception("Local Open-Shen only asks for the UID");
+                using (var portCheck = await server.AcceptTcpClientAsync())
+                {
+                    var received = portCheck.GetStream().ReadAsync(new byte[1], 0, 1);
+                    if (await Task.WhenAny(received, Task.Delay(2000)) != received || await received != 0)
+                        throw new Exception("Open-Shen probe sent data or kept the connection open");
+                }
+                guide.LocalLogin.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                if (!guide.InstallStatus.Text.Contains("UID") || center.Connecting || server.Pending())
+                    throw new Exception("No login without a target UID");
+                guide.Target.Text = "100000001";
                 string secret = (string)JObject.Parse(File.ReadAllText(Path.Combine(root, "plugins", "opencommand-plugin", "config.json")))["consoleToken"];
                 var first = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
-                await guide.Scan(root);
+                await center.SelectFolder(Path.Combine(root, "config.json"));
                 await first;
                 for (int i = 0; i < 80 && !guide.Reachable.Text.Contains("AstaPS"); i++) await Task.Delay(20);
                 if (!guide.Reachable.Text.Contains("AstaPS") || !guide.LocalLogin.IsVisible ||
-                    guide.Instruction.Text.Contains(secret) || server.Pending())
+                    guide.Instruction.Text.Contains(secret) || guide.Target.Text != "" || server.Pending())
                     throw new Exception("Local detection should use only anonymous ping");
                 var probe = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
                 var verify = ReplyOnce(server, 200, "verify", secret);
@@ -64,12 +100,15 @@ namespace GrasscutterTools.Modern
                 if (LocalReload(root, shop).api != null) throw new Exception("Detached local reload");
                 center.Address.Text = "https://example.invalid";
                 if (center.KeyBox.Password.Length != 0) throw new Exception("Changed host must detach local secret");
-                center.Install.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                var reopened = (PluginGuide)center.Tool.Content;
+                if (!center.LastCard.IsVisible || !center.Reconnect.IsVisible || center.Address.IsVisible || server.Pending())
+                    throw new Exception("Remembered server with explicit reconnect");
+                var check = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
+                center.ChooseLocal.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+                var reopened = center.Local;
+                await check;
                 for (int i = 0; i < 150 && !reopened.Body.IsEnabled; i++) await Task.Delay(20);
                 if (!reopened.Body.IsEnabled || reopened.Folder.Text != root || !reopened.LocalLogin.IsVisible || server.Pending())
                     throw new Exception("Inspect the remembered directory without reconnecting");
-                center.CloseTool();
                 var homePing = ReplyOnce(server, 200, "ping", "", "1.8.0", "AstaPS");
                 form.NavigateTo<PageHome>();
                 await homePing;

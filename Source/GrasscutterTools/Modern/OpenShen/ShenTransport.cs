@@ -39,8 +39,8 @@ namespace GrasscutterTools.Modern
         public Task<string> CallAsync(string method, string region, uint uid, string line, CancellationToken cancellationToken) =>
             CallAsync(method, Encode(region, uid, line), bytes => Redact(Decode(method, uid, bytes)), cancellationToken);
 
-        public Task<ShenFeatures> ListCommandsAsync(string region, CancellationToken cancellationToken) =>
-            CallAsync("ListCommands", Encode(region, 0, null), ShenDiscovery.Decode, cancellationToken);
+        public Task<ShenCatalog> ListCommandsAsync(string region, CancellationToken cancellationToken) =>
+            CallAsync("ListCommands", Encode(region, 0, null), bytes => ShenDiscovery.Read(bytes, Redact), cancellationToken);
 
         public async Task<bool> ChangeBannerAsync(string region, ShenSchedule entry, bool remove, CancellationToken cancellationToken)
         {
@@ -222,7 +222,13 @@ namespace GrasscutterTools.Modern
                 return lines.Count == 1 ? result : throw new InvalidDataException($"GetPlayerStatus · UID {uid}");
             // OpReply can carry a command error even when the RPC itself succeeded.
             if (status >= 4)
+            {
+                // Preserve the server's suggested dungeon IDs. Several instances can
+                // share a scene, so never convert a refused teleport automatically.
+                if (result.IndexOf("dungeon @", StringComparison.OrdinalIgnoreCase) >= 0)
+                    result = UiText.Shen.DungeonHint + Environment.NewLine + result;
                 throw new InvalidOperationException(Redact(UiText.Shen.CommandFailed + $" ({status})  ·  " + result));
+            }
             if (status == 3) return UiText.Shen.Warning + "  ·  " + result;
             return string.IsNullOrEmpty(result) ? UiText.Shen.ServerReturnedNoText : result;
         }

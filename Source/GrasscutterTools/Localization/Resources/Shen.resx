@@ -7,24 +7,21 @@
   <data name="CheckInput" xml:space="preserve"><value>请检查输入</value></data>
   <data name="CheckPlayerAvailabilityAndGameNode" xml:space="preserve"><value>查询玩家是否在线及所在游戏节点。</value></data>
   <data name="CheckTheHTTPSEndpointAndPEMCertificate" xml:space="preserve"><value>请检查 HTTPS 地址和 PEM 证书文件。</value></data>
-  <data name="ChooseAnActionAndReviewTheParameters" xml:space="preserve"><value>选择操作，检查参数后发送请求。</value></data>
   <data name="CommandFailed" xml:space="preserve"><value>命令失败</value></data>
   <data name="ConnectedNoServerNodes" xml:space="preserve"><value>已连接，暂无服务节点。</value></data>
   <data name="Default" xml:space="preserve"><value>默认 </value></data>
   <data name="EnterASingleOpenShenCommand" xml:space="preserve"><value>请填写一行 Open-Shen 原生命令。</value></data>
-  <data name="EnterAbsoluteCoordinatesWithADecimalPoint" xml:space="preserve"><value>请填写目的地的绝对坐标，小数用点。远程管理没有起点，无法使用 ~ 相对移动。</value></data>
   <data name="EnterAnAdminTokenOfAtLeast" xml:space="preserve"><value>请填写至少 32 位的管理令牌，不含 Bearer 前缀或空格。</value></data>
   <data name="EnterAnHTTPOrHTTPSEndpointWithout" xml:space="preserve"><value>请输入完整的 HTTP 或 HTTPS 地址和端口，不含路径或账号。</value></data>
   <data name="Heal" xml:space="preserve"><value>恢复生命</value></data>
-  <data name="HealTheSpecifiedPlayer" xml:space="preserve"><value>恢复目标玩家的生命值。</value></data>
   <data name="InvalidToken" xml:space="preserve"><value>令牌无效</value></data>
   <data name="ItemID" xml:space="preserve"><value>物品 ID</value></data>
   <data name="ListThisRegionSNodesLoadAnd" xml:space="preserve"><value>查询当前区域服务节点、负载和状态。</value></data>
   <data name="NativeCommand" xml:space="preserve"><value>原生命令</value></data>
-  <data name="NativeCommandLabel" xml:space="preserve"><value>原生命令</value></data>
+  <data name="ManualInput" xml:space="preserve"><value>手动输入</value></data>
   <data name="NoDefaultUID" xml:space="preserve"><value>未指定默认 UID</value></data>
   <data name="Offline" xml:space="preserve"><value>离线</value></data>
-  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>仅发送一条 Open-Shen 命令。命令内的目标优先于下方 UID。留空则不提供默认 UID。</value></data>
+  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>命令中指定的目标优先。UID 留空时不设置默认目标。</value></data>
   <data name="Online" xml:space="preserve"><value>在线</value></data>
   <data name="PermissionDenied" xml:space="preserve"><value>权限不足</value></data>
   <data name="PlayerStatus" xml:space="preserve"><value>玩家状态</value></data>
@@ -32,19 +29,118 @@
   <data name="RegionMustStartWithALowercaseLetter" xml:space="preserve"><value>区域名需以小写字母开头，只能包含小写字母、数字及下划线。</value></data>
   <data name="RemoteAdministrationRequiresHTTPS" xml:space="preserve"><value>远程管理必须使用 HTTPS。</value></data>
   <data name="RequestTimedOut" xml:space="preserve"><value>请求超时</value></data>
-  <data name="Review" xml:space="preserve"><value>确认执行…</value></data>
   <data name="SendThisCommand" xml:space="preserve"><value>向服务端发送此命令？</value></data>
   <data name="ServerResponse" xml:space="preserve"><value>服务端回复</value></data>
   <data name="ServerReturnedNoText" xml:space="preserve"><value>服务端未返回文本。</value></data>
   <data name="Servers" xml:space="preserve"><value>服务节点</value></data>
   <data name="StoppedWaiting" xml:space="preserve"><value>已取消等待。</value></data>
-  <data name="Teleport" xml:space="preserve"><value>坐标传送</value></data>
   <data name="UnavailableCheckTheAddressAndCertificate" xml:space="preserve"><value>无法连接，请检查地址和证书</value></data>
   <data name="Unknown" xml:space="preserve"><value>未知</value></data>
   <data name="UnsupportedServerMethod" xml:space="preserve"><value>服务版本不支持此操作</value></data>
-  <data name="UseAnItemIDFromTheOpen" xml:space="preserve"><value>使用 Open-Shen 服务端的物品编号。</value></data>
-  <data name="VerifyTheResultBeforeRetrying" xml:space="preserve"><value>重试前请核实服务端执行结果。</value></data>
   <data name="WaitingForReply" xml:space="preserve"><value>等待回复…</value></data>
   <data name="WaitingForSave" xml:space="preserve"><value>等待保存</value></data>
   <data name="Warning" xml:space="preserve"><value>警告</value></data>
+  <data name="Commands" xml:space="preserve"><value>可用命令</value></data>
+  <data name="FilterCommands" xml:space="preserve"><value>搜索操作或命令，选择后填写参数。</value></data>
+  <data name="NoCommands" xml:space="preserve"><value>没有匹配的操作</value></data>
+  <data name="ServerScope" xml:space="preserve"><value>服务器操作，无默认 UID</value></data>
+  <data name="DungeonHint" xml:space="preserve"><value>请从「旅行」的副本列表进入。下方列出可用的副本命令或 ID。</value></data>
+  <data name="SearchId" xml:space="preserve"><value>输入名称搜索，或直接填写 ID</value></data>
+  <data name="Optional" xml:space="preserve"><value>可选</value></data>
+  <data name="SpaceSeparated" xml:space="preserve"><value>用空格分隔</value></data>
+  <data name="GodOn" xml:space="preserve"><value>开启无敌</value></data>
+  <data name="GodOff" xml:space="preserve"><value>关闭无敌</value></data>
+  <data name="Health" xml:space="preserve"><value>队伍生命值 %</value></data>
+  <data name="Property" xml:space="preserve"><value>设置玩家属性</value></data>
+  <data name="PropertyName" xml:space="preserve"><value>属性名，例如 player_level</value></data>
+  <data name="Value" xml:space="preserve"><value>数值</value></data>
+  <data name="OpenState" xml:space="preserve"><value>功能开放状态</value></data>
+  <data name="OpenAll" xml:space="preserve"><value>开放全部功能</value></data>
+  <data name="ResetStates" xml:space="preserve"><value>重置开放状态</value></data>
+  <data name="Unlock" xml:space="preserve"><value>解锁地图</value></data>
+  <data name="AddBuff" xml:space="preserve"><value>添加增益</value></data>
+  <data name="RemoveBuff" xml:space="preserve"><value>移除增益</value></data>
+  <data name="BuffId" xml:space="preserve"><value>增益 ID</value></data>
+  <data name="Monster" xml:space="preserve"><value>生成魔物</value></data>
+  <data name="Gadget" xml:space="preserve"><value>生成物件</value></data>
+  <data name="MonsterId" xml:space="preserve"><value>魔物名称或 ID</value></data>
+  <data name="GadgetId" xml:space="preserve"><value>物件名称或 ID</value></data>
+  <data name="Affixes" xml:space="preserve"><value>魔物词缀 ID</value></data>
+  <data name="Distance" xml:space="preserve"><value>前方距离（米）</value></data>
+  <data name="Level" xml:space="preserve"><value>等级</value></data>
+  <data name="ClearEnemies" xml:space="preserve"><value>清除魔物</value></data>
+  <data name="WholeScene" xml:space="preserve"><value>整个场景</value></data>
+  <data name="Mail" xml:space="preserve"><value>发送邮件</value></data>
+  <data name="MailTitle" xml:space="preserve"><value>邮件标题</value></data>
+  <data name="Body" xml:space="preserve"><value>正文</value></data>
+  <data name="Attachments" xml:space="preserve"><value>附件，最多 10 组，例如 202:1000</value></data>
+  <data name="LimitType" xml:space="preserve"><value>物品限制类型</value></data>
+  <data name="Relog" xml:space="preserve"><value>让玩家重新登录</value></data>
+  <data name="Kick" xml:space="preserve"><value>断开玩家连接</value></data>
+  <data name="OnlineCount" xml:space="preserve"><value>在线人数</value></data>
+  <data name="Announce" xml:space="preserve"><value>向全服发布公告</value></data>
+  <data name="Seconds" xml:space="preserve"><value>持续秒数</value></data>
+  <data name="Clock" xml:space="preserve"><value>调整玩家世界时间</value></data>
+  <data name="SetTime" xml:space="preserve"><value>设置分区时间</value></data>
+  <data name="ShiftTime" xml:space="preserve"><value>偏移分区时间</value></data>
+  <data name="ResetTime" xml:space="preserve"><value>恢复分区实时时间</value></data>
+  <data name="TimeOfDay" xml:space="preserve"><value>游戏时间，例如 18:30</value></data>
+  <data name="Timestamp" xml:space="preserve"><value>时间含时区，例如 2026-12-31T08:00:00+08:00</value></data>
+  <data name="Duration" xml:space="preserve"><value>偏移量，例如 +2h 或 -30m</value></data>
+  <data name="Accept" xml:space="preserve"><value>接取任务</value></data>
+  <data name="Finish" xml:space="preserve"><value>完成任务</value></data>
+  <data name="Rollback" xml:space="preserve"><value>回退主任务</value></data>
+  <data name="ClearQuest" xml:space="preserve"><value>清除主任务进度</value></data>
+  <data name="Fail" xml:space="preserve"><value>使任务失败</value></data>
+  <data name="FinishMain" xml:space="preserve"><value>完成主任务</value></data>
+  <data name="Report" xml:space="preserve"><value>诊断任务</value></data>
+  <data name="QuestId" xml:space="preserve"><value>子任务 ID</value></data>
+  <data name="MainQuestId" xml:space="preserve"><value>主任务 ID</value></data>
+  <data name="Force" xml:space="preserve"><value>强制执行</value></data>
+  <data name="Artifact" xml:space="preserve"><value>指定圣遗物词条</value></data>
+  <data name="Dungeon" xml:space="preserve"><value>进入副本</value></data>
+  <data name="Destination" xml:space="preserve"><value>目标 UID 或 X Y Z 加可选场景 ID</value></data>
+  <data name="AvatarId" xml:space="preserve"><value>角色名称或 ID</value></data>
+  <data name="Attack" xml:space="preserve"><value>普通攻击</value></data>
+  <data name="Skill" xml:space="preserve"><value>元素战技</value></data>
+  <data name="Burst" xml:space="preserve"><value>元素爆发</value></data>
+  <data name="Ascension" xml:space="preserve"><value>突破阶段</value></data>
+  <data name="WaypointsOnly" xml:space="preserve"><value>仅传送锚点</value></data>
+  <data name="DomainsOnly" xml:space="preserve"><value>仅副本入口</value></data>
+  <data name="StatuesOnly" xml:space="preserve"><value>神像、区域和迷雾</value></data>
+  <data name="WorldMap" xml:space="preserve"><value>锚点、神像、副本和区域</value></data>
+  <data name="AllMap" xml:space="preserve"><value>全部地图内容</value></data>
+  <data name="WorldGroup" xml:space="preserve"><value>指定群组</value></data>
+  <data name="DefaultRange" xml:space="preserve"><value>默认范围</value></data>
+  <data name="SceneId" xml:space="preserve"><value>场景 ID</value></data>
+  <data name="Points" xml:space="preserve"><value>传送点 ID</value></data>
+  <data name="LevelTag" xml:space="preserve"><value>场景标签 ID</value></data>
+  <data name="LockPoints" xml:space="preserve"><value>锁定传送点</value></data>
+  <data name="SwitchTag" xml:space="preserve"><value>切换场景标签</value></data>
+  <data name="ChatBan" xml:space="preserve"><value>禁言</value></data>
+  <data name="Unmute" xml:space="preserve"><value>解除禁言</value></data>
+  <data name="BlockCoop" xml:space="preserve"><value>限制联机</value></data>
+  <data name="Daily" xml:space="preserve"><value>刷新每日委托</value></data>
+  <data name="Claim" xml:space="preserve"><value>领取每日奖励</value></data>
+  <data name="SetTeam" xml:space="preserve"><value>替换出战队伍</value></data>
+  <data name="MainStat" xml:space="preserve"><value>主词条 ID</value></data>
+  <data name="SubStats" xml:space="preserve"><value>副词条 ID，含每次强化</value></data>
+  <data name="ChangeLevel" xml:space="preserve"><value>设置角色等级</value></data>
+  <data name="Constellations" xml:space="preserve"><value>解锁命座</value></data>
+  <data name="GrantCharacter" xml:space="preserve"><value>发放角色</value></data>
+  <data name="ArtifactId" xml:space="preserve"><value>圣遗物名称或 ID</value></data>
+  <data name="ScopeHint" xml:space="preserve"><value>范围</value></data>
+  <data name="CommandSearch" xml:space="preserve"><value>搜索命令</value></data>
+  <data name="ToPlayer" xml:space="preserve"><value>传送到另一位玩家或坐标</value></data>
+  <data name="ToScene" xml:space="preserve"><value>传送到场景出生点</value></data>
+  <data name="SpawnRange" xml:space="preserve"><value>数量 1–50，等级 1–200，距离 0–100 米</value></data>
+  <data name="ServerClockNote" xml:space="preserve"><value>影响整个分区的时间和活动安排</value></data>
+  <data name="MailLimits" xml:space="preserve"><value>仅发给当前 UID，最多 10 组普通附件。标题和正文限单行，请勿使用 @ 或 |。</value></data>
+  <data name="ChatDuration" xml:space="preserve"><value>禁言时长（如 10m 或 1h）</value></data>
+  <data name="ForceAccept" xml:space="preserve"><value>强制接取</value></data>
+  <data name="SetClock" xml:space="preserve"><value>调整时间</value></data>
+  <data name="QuestProgressWarning" xml:space="preserve"><value>此操作会修改任务进度，可能无法撤销。</value></data>
+  <data name="BrowseOnly" xml:space="preserve"><value>本页仅可查看或编辑。服务端未提供所需命令，或管理令牌权限不足。</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>当前服务端未提供此命令，或管理令牌缺少相应权限。</value></data>
+  <data name="LimitedCommands" xml:space="preserve"><value>部分操作不可用，请检查服务端版本和管理令牌权限。</value></data>
 </root>

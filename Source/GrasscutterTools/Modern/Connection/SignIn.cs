@@ -35,7 +35,7 @@ namespace GrasscutterTools.Modern
             ServerHint.Visibility = Visibility.Collapsed;
             RefreshConnection();
             Motion.Enter(SignIn);
-            connections.Address.Focus();
+            connections.FocusEntry();
         }
 
         private void RefreshHeldAction()

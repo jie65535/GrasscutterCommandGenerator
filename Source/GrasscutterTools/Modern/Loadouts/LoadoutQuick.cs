@@ -22,7 +22,7 @@ namespace GrasscutterTools.Modern
         {
             internal CommunityBuilds.Set Set;
             internal Loadout SavedPlan;
-            internal bool NeedsChanges;
+            internal bool NeedsChanges, Adjusted;
             public string Title { get; set; }
             public string Main { get; set; }
             public string Stats { get; set; }
@@ -33,6 +33,9 @@ namespace GrasscutterTools.Modern
         private static string MainStat(ArtifactBuild piece) => piece.MainId == 0
             ? UiText.Builds.Random
             : GameData.ArtifactMainAttribution[piece.MainId].Trim();
+
+        private ArtifactBuild DeliveryPiece(ArtifactBuild piece) =>
+            ShenMode && ShenCapabilities.CustomArtifacts ? ShenArtifacts.ForLoadout(piece, ShenUid) : piece;
 
         private string PieceIssue(ArtifactBuild piece)
         {
@@ -52,7 +55,9 @@ namespace GrasscutterTools.Modern
 
         private Choice Describe(CommunityBuilds.Set set, Loadout saved)
         {
-            var pieces = set?.Pieces ?? saved.Pieces;
+            var source = set?.Pieces ?? saved.Pieces;
+            var pieces = source.Select(DeliveryPiece).ToList();
+            int adjusted = pieces.Except(source).Count();
             var summary = LoadoutStats.Summary(pieces).Split(new[] { Environment.NewLine }, StringSplitOptions.None);
             var main = new[] { 5, 1, 3 }.Select(slot => pieces.FirstOrDefault(p => p.Slot == slot)).Where(p => p != null);
             var flower = pieces.FirstOrDefault(p => p.Slot == 4) ?? pieces.FirstOrDefault();
@@ -60,11 +65,12 @@ namespace GrasscutterTools.Modern
             return new Choice
             {
                 Set = set, SavedPlan = saved,
-                NeedsChanges = problem != null,
+                NeedsChanges = problem != null, Adjusted = adjusted != 0,
                 Title = set != null && set.Weapon != 0 ? GameData.Weapons[set.Weapon] + "  ·  " + summary[0]
                     : saved == null ? summary[0] : "★  " + saved.Name,
                 Main = string.Join("   /   ", main.Select(MainStat)),
                 Stats = problem != null ? (ShenMode ? UiText.Builds.ShenNeedsChanges : UiText.Builds.PartialStats)
+                    : adjusted != 0 ? UiText.Builds.ShenFitted(adjusted)
                     : saved == null ? summary.ElementAtOrDefault(1) : summary[0],
                 Hint = (problem == null ? "" : problem + Environment.NewLine) +
                     (set?.Name ?? saved.Name) + Environment.NewLine + LoadoutStats.Summary(pieces, true),
@@ -198,7 +204,7 @@ namespace GrasscutterTools.Modern
         {
             var choices = Saved.Items.OfType<Loadout>().Where(s => s != initial && s.Available).Select(s => Describe(null, s))
                 .Concat(Community.Items.OfType<CommunityBuilds.Set>().Select(s => Describe(s, null))
-                    .OrderBy(c => c.NeedsChanges)).ToList();
+                    .OrderBy(c => c.NeedsChanges).ThenBy(c => c.Adjusted)).ToList();
             choosing = true;
             Choices.ItemsSource = choices;
             choosing = false;
@@ -225,7 +231,7 @@ namespace GrasscutterTools.Modern
         private string WeaponDetails(Loadout plan) => ShenMode && !ShenCapabilities.WeaponUpgrades ? UiText.Builds.BasicWeapon :
             "Lv." + plan.WeaponLevel + "   ·   " + RefineLabel.Text + " " + plan.Refinement;
 
-        private void UpdateQuick(Loadout plan)
+        private void UpdateQuick(Loadout plan, List<ArtifactBuild> delivery, int adjusted)
         {
             GiveAvatar.IsChecked = plan.IncludeAvatar;
             QuickLevel.Text = !plan.IncludeAvatar ? UiText.Builds.CharacterExcluded : CharacterStats(plan);
@@ -243,8 +249,8 @@ namespace GrasscutterTools.Modern
             if (hasPieces) lastPieces = plan.Pieces;
             GivePieces.IsChecked = hasPieces;
             GivePieces.IsEnabled = lastPieces != null;
-            QuickPiecesTitle.Text = hasPieces ? LoadoutStats.Summary(plan.Pieces).Split('\n')[0].Trim() : PiecesLabel.Text;
-            QuickPiecesTitle.ToolTip = LoadoutStats.Summary(plan.Pieces, true);
+            QuickPiecesTitle.Text = hasPieces ? Summary.Text.Split('\n')[0].Trim() : PiecesLabel.Text;
+            QuickPiecesTitle.ToolTip = Summary.ToolTip;
             PieceStrip.Opacity = hasPieces ? 1 : .65;
             PieceStrip.Children.Clear();
             if (!ShenMode)
@@ -252,11 +258,11 @@ namespace GrasscutterTools.Modern
             ReviewPieces.Visibility = ShenMode && lastPieces != null ? Visibility.Visible : Visibility.Collapsed;
             ReviewPieces.IsEnabled = ready;
             MatchChoice(plan);
-            QuickStats.Text = hasPieces ? LoadoutStats.Summary(plan.Pieces).Split('\n').ElementAtOrDefault(1) ?? "" : None;
+            QuickStats.Text = hasPieces ? Summary.Text.Split('\n').ElementAtOrDefault(1) ?? "" : None;
             if (RandomArtifacts && hasPieces && QuickStats.Text.Length != 0)
                 QuickStats.Text = UiText.Builds.BasicReference + "   ·   " + QuickStats.Text;
             QuickStats.ToolTip = Summary.ToolTip;
-            UpdateReview(plan);
+            UpdateReview(plan, delivery, adjusted);
             UpdateDeliveryAction();
             if (preview.Length == 0)
                 Status.Text = ShenMode && ShenUid == 0 ? UiText.Builds.NoUIDSpecified

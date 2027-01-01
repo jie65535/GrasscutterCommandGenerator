@@ -117,19 +117,9 @@ namespace GrasscutterTools.Modern
                 else await Submit(false);
             };
             Disconnect.Click += (_, _) => DisconnectActive();
-            Resume.Click += (_, _) => OpenTools();
             Trouble.Content = SupportGuide.Caption;
             Trouble.Click += (_, _) => ShowSupport();
-            Install.Click += (_, _) => OpenGuide();
-            Install.AllowDrop = true;
-            Install.PreviewDragOver += PluginGuide.DragFolder;
-            Install.PreviewDrop += async (_, e) =>
-            {
-                if (request != null || PluginGuide.DroppedPath(e) is not string root) return;
-                e.Handled = true;
-                OpenGuide(false);
-                if (Tool.Content is PluginGuide guide) await guide.ScanSelection(root);
-            };
+            InitializeEntry();
             Utilities.Click += (_, _) => OpenUtilities();
             Return.Click += (_, _) => CloseTool();
             var legacy = page.CurrentProfile();
@@ -156,6 +146,13 @@ namespace GrasscutterTools.Modern
             Active = previous.Connected ? previous.Active : null;
             shen = previous.shen;
             previous.shen = null;
+            entry = previous.entry;
+            switching = previous.switching;
+            if (previous.Local != null)
+            {
+                CreateGuide();
+                Local.RestoreDraft(previous.Local);
+            }
             // The draft can address a different server from the active session.
             // Restore its exact fields together so edit handlers cannot invalidate a pending code.
             loading = true;
@@ -277,6 +274,7 @@ namespace GrasscutterTools.Modern
         {
             Feedback.ToolTip = Feedback.Text = text;
             Feedback.Visibility = Show(!string.IsNullOrEmpty(text));
+            RefreshStatus();
         }
 
         private bool SavedPlayer => !console && !string.IsNullOrWhiteSpace(selected?.Secret);
@@ -330,7 +328,7 @@ namespace GrasscutterTools.Modern
             request = operation;
             RefreshResend();
             var cancel = operation.Token;
-            SessionBar.IsEnabled = Inputs.IsEnabled = RecentCard.IsEnabled = Install.IsEnabled = Trouble.IsEnabled = Utilities.IsEnabled = false;
+            SetRequestBusy(true);
             Connect.IsEnabled = true;
             Connect.Content = UiText.Common.Cancel;
             Notice(UiText.Connection.Connecting);
@@ -440,7 +438,7 @@ namespace GrasscutterTools.Modern
                 request = null;
                 if (!closed)
                 {
-                    SessionBar.IsEnabled = Inputs.IsEnabled = RecentCard.IsEnabled = Install.IsEnabled = Trouble.IsEnabled = Utilities.IsEnabled = true;
+                    SetRequestBusy(false);
                     ConfigureForm();
                     if (pending != null && IsVisible && !cancel.IsCancellationRequested)
                     {
@@ -473,6 +471,9 @@ namespace GrasscutterTools.Modern
             Active = null;
             SessionBar.Visibility = Visibility.Collapsed;
             SessionText.ToolTip = SessionText.Text = "";
+            switching = false;
+            if (editingExpired && entry == Entry.Recent) entry = Entry.Manual;
+            RefreshEntry();
             if (!editingExpired) return;
             selected = null;
             ResetCode();
@@ -499,6 +500,7 @@ namespace GrasscutterTools.Modern
                 finally { loading = false; }
             }
             Active = selected = profile;
+            switching = false;
             if (!startup && !string.IsNullOrEmpty(profile.LocalRoot) && Core.Storage.ServerDirectory.Current is { Manual: false, Root: null })
                 Properties.Settings.Default.ServerFolder = profile.LocalRoot;
             page.UseModernProfile(profile, api);
@@ -508,7 +510,6 @@ namespace GrasscutterTools.Modern
             Notice(!stored ? StorageError : restored
                 ? UiText.Connection.SessionRestoredTheNextActionChecksExpiry
                 : "");
-            if (next != null && !startup) OpenTools();
         }
 
         private void DisconnectActive()
@@ -517,7 +518,12 @@ namespace GrasscutterTools.Modern
             if (InTool) CloseTool();
             // The form can already hold a different server, including a pending verification.
             // End only the live session. Never refill the form from Active on disconnect.
-            if (IsActiveDraft) Notice("");
+            if (IsActiveDraft)
+            {
+                Notice("");
+                if (vault.Accounts.Count != 0) entry = Entry.Recent;
+            }
+            switching = false;
             shen?.Dispose();
             shen = null;
             Active = null;
@@ -528,63 +534,21 @@ namespace GrasscutterTools.Modern
 
         internal void RefreshSession()
         {
+            RefreshEntry();
             SessionBar.Visibility = Show(Active != null && Connected);
-            Resume.Visibility = Show(Active?.Family == ServerFamily.OpenShen && Connected);
-            SessionText.ToolTip = SessionText.Text = Active == null ? "" : ConnectedLabel + "  ·  " + AccountLabel(Active);
+            SessionText.ToolTip = SessionText.Text = Active == null ? "" : AccountLabel(Active);
             refresh();
-        }
-
-        private void OpenTools()
-        {
-            if (Active?.Family == ServerFamily.OpenShen && Connected)
-                OpenTool(new ShenStudio(shen, Active.Uid), Active.ToString());
         }
 
         internal void ShowSupport()
         {
             if (request != null) return;
             if (InTool) CloseTool();
-            var guide = new SupportGuide(Grpc, CloseTool, () => OpenGuide());
+            bool shenHelp = LocalSlot.IsVisible && Local?.Details.IsVisible == true ? Local.IsOpenShen :
+                Connected && !switching ? Active.Family == ServerFamily.OpenShen : Grpc;
+            var guide = new SupportGuide(shenHelp, CloseTool, () => OpenGuide());
             OpenTool(guide, SupportGuide.Caption);
             guide.Query.Focus();
-        }
-
-        internal void OpenGuide(bool suggest = true, PluginGuide.Inspection shortcut = null, bool ready = false)
-        {
-            PluginGuide local = null;
-            local = new PluginGuide(Family.ToString(), CloseTool, host =>
-            {
-                CloseTool();
-                if (local.IsOpenShen != Grpc)
-                    LoadProfile(new ServerProfile { Family = local.IsOpenShen ? ServerFamily.OpenShen : ServerFamily.Grasscutter, Address = host });
-                else Address.Text = host;
-                Address.Focus();
-            }, async profile =>
-            {
-                if (closed || request != null || !InTool) return;
-                CloseTool();
-                LoadProfile(profile);
-                await Submit(false);
-            });
-            OpenTool(local, UiText.Help.LocalServer);
-            if (!suggest) return;
-            var location = Core.Storage.ServerDirectory.Current;
-            if (location.Root != null)
-            {
-                if (shortcut != null && Core.Storage.ServerDirectory.Same(location.Root, shortcut.Root))
-                    _ = local.FromHome(shortcut, ready);
-                else _ = local.Scan(location.Root, watch: false);
-                return;
-            }
-            if (location.Bound)
-            {
-                if (location.Manual) local.Suggest(Properties.Settings.Default.ServerFolder);
-                if (location.Candidates.Length > 1) local.OfferServers(location.Candidates);
-                else if (location.Manual) local.DetectedMissing();
-                return;
-            }
-            var last = vault.Accounts.FirstOrDefault(p => !string.IsNullOrEmpty(p.LocalRoot));
-            if (last != null) local.Suggest(last.LocalRoot);
         }
 
         private void OpenUtilities()
@@ -603,7 +567,6 @@ namespace GrasscutterTools.Modern
 
         private void OpenTool(FrameworkElement content, string section)
         {
-            SectionBar.Visibility = Show(content is not PluginGuide);
             Section.ToolTip = Section.Text = section;
             Setup.Visibility = Visibility.Collapsed;
             Subpage.Visibility = Visibility.Visible;
@@ -628,6 +591,7 @@ namespace GrasscutterTools.Modern
             closed = true;
             resendTimer.Stop();
             request?.Cancel();
+            Local?.Dispose();
             (Tool.Content as IDisposable)?.Dispose();
             shen?.Dispose();
         }

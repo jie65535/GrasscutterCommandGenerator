@@ -61,6 +61,34 @@ namespace GrasscutterTools.Modern
             return sets + Environment.NewLine + SubLabel + "  " + string.Join(full ? Environment.NewLine : "  ·  ", terms);
         }
 
+        // Sum tiers by property before comparing. A change of roll order alone
+        // does not change the value shown in the review.
+        internal static string Changes(ArtifactBuild before, ArtifactBuild after)
+        {
+            var changes = new List<string>();
+            if (before.Level != after.Level) changes.Add($"+{before.Level} → +{after.Level}");
+            string oldMain = Lookup(GameData.ArtifactMainAttribution, before.MainId).Trim();
+            string newMain = Lookup(GameData.ArtifactMainAttribution, after.MainId).Trim();
+            if (oldMain != newMain) changes.Add(UiText.Builds.MainStat + " " + oldMain + " → " + newMain);
+
+            static Dictionary<int, decimal> Totals(ArtifactBuild piece) => piece.Rolls
+                .GroupBy(r => r.Id / 10 % 100).ToDictionary(g => g.Key, g => g.Sum(r => ArtifactRolls.Value(r.Id).Value * r.Count));
+            var oldValues = Totals(before);
+            var newValues = Totals(after);
+            foreach (var group in before.Rolls.Concat(after.Rolls).GroupBy(r => r.Id / 10 % 100))
+            {
+                oldValues.TryGetValue(group.Key, out decimal oldValue);
+                newValues.TryGetValue(group.Key, out decimal newValue);
+                if (oldValue == newValue) continue;
+                int id = group.First().Id;
+                bool percent = ArtifactRolls.Percent(id);
+                var name = Lookup(GameData.ArtifactSubAttribution, id).Split('+')[0].Trim();
+                changes.Add(name + " " + ArtifactRolls.Format(oldValue, percent) + " → " + ArtifactRolls.Format(newValue, percent));
+            }
+            if (changes.Count == 0) return UiText.Builds.ShenFitSameTotal;
+            return UiText.Builds.ShenFitChanges + "  ·  " + string.Join("  ·  ", changes);
+        }
+
         internal static string Review(ArtifactBuild piece)
         {
             var lines = Detail(piece).Split(new[] { Environment.NewLine }, StringSplitOptions.RemoveEmptyEntries);

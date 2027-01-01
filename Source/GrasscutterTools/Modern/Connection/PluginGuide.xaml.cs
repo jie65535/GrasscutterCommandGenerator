@@ -37,7 +37,7 @@ namespace GrasscutterTools.Modern
         }
 
         private Inspection report;
-        internal PluginGuide(string family, Action back, Action<string> useHost, Func<ServerProfile, Task> login = null)
+        internal PluginGuide(string family, Action<string> useHost, Func<ServerProfile, Task> login = null)
         {
             if (family is not ("Grasscutter" or "LunaGC" or "OpenShen" or "AstaPS"))
                 throw new ArgumentOutOfRangeException(nameof(family));
@@ -45,9 +45,10 @@ namespace GrasscutterTools.Modern
             InitializeComponent();
             this.login = login;
             Heading.Text = UiText.Help.LocalServer;
-            Return.Content = UiText.Help.Back;
-            Find.Text = UiText.Help.WhereIsYourServerFolder;
-            Intro.Text = UiText.Help.LocalFolder;
+            Find.Text = UiText.Help.LocalDrop;
+            Intro.Text = UiText.Connection.FolderExamples;
+            Markers.Text = UiText.Help.LocalFolder;
+            ChangeRoot.Content = UiText.Connection.ChangeFolder;
             ShowRoot.ToolTip = UiText.Help.OpenFolder;
             System.Windows.Automation.AutomationProperties.SetName(ShowRoot, (string)ShowRoot.ToolTip);
             ShowPlugins.Content = UiText.Help.OpenPlugins;
@@ -57,15 +58,18 @@ namespace GrasscutterTools.Modern
             System.Windows.Automation.AutomationProperties.SetName(Target, TargetLabel.Text);
             ConfigureLocal.Click += async (_, _) => await PrepareServer();
             LocalLogin.Click += async (_, _) => await ConnectLocal();
-            AllowDrop = true;
-            PreviewDragOver += DragFolder;
-            PreviewDrop += DropFolder;
             IsVisibleChanged += (_, _) => { if (!IsVisible) StopWatching(); };
-            Return.Click += (_, _) => back();
             UseAddress.Click += (_, _) => { if (report.Host != null) useHost(report.Host); };
-            FolderInput.Attach(Folder, SelectRoot, Refresh,
-                UiText.Help.ChooseServerFolder,
-                async root => await ScanSelection(root));
+            FolderInput.Attach(Folder, SelectRoot, Refresh, UiText.Help.ChooseServerFolder,
+                async root => await ScanSelection(root), ChangeRoot);
+            SelectRoot.Content = UiText.Connection.ChooseFolder;
+            Folder.RequestBringIntoView += (_, _) => Options.IsExpanded = true;
+            Target.PreviewKeyDown += async (_, e) =>
+            {
+                if (e.Key != System.Windows.Input.Key.Enter) return;
+                e.Handled = true;
+                if (!e.IsRepeat) await ConnectLocal();
+            };
             Folder.TextChanged += (_, _) =>
             {
                 if (report?.Root == Folder.Text) return;
@@ -98,6 +102,14 @@ namespace GrasscutterTools.Modern
         {
             report = result;
             static Visibility Show(bool condition) => condition ? Visibility.Visible : Visibility.Collapsed;
+            bool found = result.Root != null && result.PluginNote != null;
+            DropZone.Visibility = Show(!found);
+            ChangeRoot.Visibility = Details.Visibility = Show(found);
+            Location.Text = result.Root;
+            Location.ToolTip = result.Root;
+            Options.Header = found ? UiText.Connection.ConnectionDetails : UiText.Connection.EnterFolderPath;
+            candidates = null;
+            Choices.Children.Clear();
             ShowRoot.Visibility = Show(result.Root != null);
             ShowPlugins.Visibility = Show(result.PluginDirectory != null && Directory.Exists(result.PluginDirectory));
             Install.Visibility = Show(result.CanInstall);
@@ -106,11 +118,10 @@ namespace GrasscutterTools.Modern
             Refresh.Content = result.Root == null ? UiText.Help.Check : UiText.Help.CheckAgain;
             Detected.Text = result.Note;
             Detected.Visibility = Show(result.Host == null && !string.IsNullOrEmpty(result.Note));
-            Details.Visibility = Show(result.Root != null && result.PluginNote != null);
             Prepare.Text = Shen ? "Open-Shen" : "OpenCommand";
             ConfigureLocal.SetResourceReference(StyleProperty, result.CanLogin ? (object)typeof(Button) : "PrimaryAction");
-            Instruction.Text = result.PluginNote;
-            if (Shen && result.CanLogin) Instruction.Text += " " + UiText.Help.ShenNewAccount;
+            Instruction.Text = result.CanEnable ? UiText.Help.LocalShenOff : result.PluginNote;
+            if (result.CanEnable) Detected.Visibility = Visibility.Collapsed;
             InstallStatus.Text = "";
             InstallStatus.ToolTip = null;
             Visit.Content = Shen ? UiText.Help.OfficialExample : UiText.Help.PluginReleases;
@@ -121,11 +132,11 @@ namespace GrasscutterTools.Modern
             ConfigureLocal.Visibility = Show(result.CanPrepare);
             ConfigureLocal.Content = ActionName(result);
             LocalLogin.Visibility = Show(result.CanLogin && login != null);
-            LocalLogin.Content = Shen ? UiText.Common.Connect : UiText.Help.LocalConsole;
+            LocalLogin.Content = UiText.Common.Connect;
             TargetPanel.Visibility = Show(Shen && result.CanLogin);
             Visit.Visibility = Show(!result.CanLogin && !result.CanInstall && !result.CanEnable);
             Endpoint.Text = result.Host;
-            AddressHint.Text = UiText.Help.LocalCredentials;
+            AddressHint.Text = UiText.Help.LocalCredentials + (Shen ? "\n" + UiText.Help.ShenNewAccount : "");
             AddressHint.Visibility = Show(result.CanLogin);
         }
 
@@ -142,6 +153,8 @@ namespace GrasscutterTools.Modern
             if (disposed || id != scanId) return;
             Present(result);
             SetBusy(false);
+            if (result.CanLogin && result.IsShen && Target.Text.Length == 0 && LastUid?.Invoke(result.Root) is uint uid)
+                Target.Text = uid.ToString();
             if (watch && result.CanLogin && IsVisible) Watch(result);
         }
 

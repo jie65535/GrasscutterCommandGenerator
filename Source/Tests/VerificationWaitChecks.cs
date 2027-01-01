@@ -34,7 +34,7 @@ namespace GrasscutterTools.Modern
             // Simulate a successful send. No ping, code request or verification is needed.
             var profile = new ServerProfile { Family = ServerFamily.Grasscutter, Address = "https://example.invalid", Uid = 12345 };
             var key = profile.Address + "/" + profile.Uid;
-            LoadProfile(profile);
+            ShowManual(profile);
             var probe = Test.Content;
             PlayerId.Text = "0012345";
             pending = new OpenCommandAPI(profile.Address);
@@ -67,12 +67,12 @@ namespace GrasscutterTools.Modern
             Check(Test.IsEnabled && Equals(Test.Content, resend), "new UID has its own deadline");
             Address.Text = "https://other.invalid";
             Check(Test.IsEnabled && Equals(Test.Content, probe) && pending == null, "address change");
-            LoadProfile(profile);
+            ShowManual(profile);
             pending = new OpenCommandAPI(profile.Address);
             ConfigureForm();
             SetMode(true);
             Check(Test.IsEnabled && Equals(Test.Content, probe) && !resendTimer.IsEnabled, "console mode");
-            LoadProfile(profile);
+            ShowManual(profile);
             pending = new OpenCommandAPI(profile.Address);
             ConfigureForm();
             Check(resendTimer.IsEnabled, "pending before close");

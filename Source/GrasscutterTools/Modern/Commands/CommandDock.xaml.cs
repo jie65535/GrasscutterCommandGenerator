@@ -325,7 +325,8 @@ namespace GrasscutterTools.Modern
             Run.IsEnabled = !busy && !empty && blocked == null;
             Run.ToolTip = blocked ?? NextStep;
             ToolTipService.SetShowOnDisabled(Run, true);
-            Add.IsEnabled = CopyButton.IsEnabled = !empty;
+            Add.IsEnabled = !empty && form.PreviewOrigin?.Invocation == null;
+            CopyButton.IsEnabled = !empty;
             var summary = empty ? null : CommandPreview.Friendly(text, labels, PreviewSyntax);
             ActionText.Text = summary ?? text;
             if (active == Panel.Preview)
@@ -690,7 +691,7 @@ namespace GrasscutterTools.Modern
 
         internal void AppendDrafts(string[] commands, CommandOrigin origin = null)
         {
-            if (commands.Length == 0) return;
+            if (commands.Length == 0 || origin?.Invocation != null) return;
             adding = true;
             try
             {

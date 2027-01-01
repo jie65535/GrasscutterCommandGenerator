@@ -69,6 +69,12 @@ namespace GrasscutterTools.Modern
 
         internal static bool Percent(int id) => id / 10 % 100 is 3 or 6 or 9 or 20 or 22 or 23;
 
+        internal static int[] TierIds(int stars, int group)
+        {
+            int key = (stars * 100 + 1) * 100 + group;
+            return Tiers.TryGetValue(key, out var values) ? Enumerable.Range(key * 10 + 1, values.Length).ToArray() : Array.Empty<int>();
+        }
+
         internal static decimal? Value(int id)
         {
             int tier = id % 10;
@@ -94,37 +100,43 @@ namespace GrasscutterTools.Modern
             internal List<ArtifactBuild.Roll> Rolls;
         }
 
-        // Four tiers yield 209 combinations at six rolls and 2379 at thirteen.
-        // Ties prefer fewer rolls, then fewer IDs.
         internal static Match Nearest(IEnumerable<int> candidates, int stars, int limit, decimal target)
+        {
+            if (target <= 0) return null;
+            return NearestByCount(candidates, stars, limit, target).Where(m => m != null)
+                .OrderBy(m => Math.Abs(m.Sum - target)).FirstOrDefault();
+        }
+
+        // Four tiers yield only 209 combinations through six rolls. Keep the closest
+        // sum for each length so a loadout can share a fixed budget across stats.
+        internal static Match[] NearestByCount(IEnumerable<int> candidates, int stars, int limit, decimal target)
         {
             var options = candidates.Distinct().Where(id => id / 100000 == stars && Value(id).HasValue)
                 .OrderByDescending(id => id).ToArray();
-            if (options.Length is < 1 or > 4 || limit is < 1 or > ShenArtifacts.MaxCustomRolls || target <= 0)
-                return null;
+            if (options.Length is < 1 or > 4 || limit is < 1 or > 6 || target < 0)
+                return Array.Empty<Match>();
             var values = options.Select(id => Value(id).Value).ToArray();
             var used = new int[options.Length];
-            var best = new Match();
-            decimal closest = decimal.MaxValue;
-            int bestLength = int.MaxValue, bestKinds = int.MaxValue;
+            var best = new Match[limit + 1];
             void Search(int start, int length, int kinds, decimal sum)
             {
                 for (int i = start; i < options.Length; i++)
                 {
                     decimal next = sum + values[i];
                     int distinct = kinds + (used[i]++ == 0 ? 1 : 0);
+                    var previous = best[length];
                     decimal difference = Math.Abs(next - target);
-                    if (difference < closest || difference == closest &&
-                        (length < bestLength || length == bestLength && distinct < bestKinds))
+                    if (previous == null || difference < Math.Abs(previous.Sum - target) ||
+                        difference == Math.Abs(previous.Sum - target) && distinct < previous.Rolls.Count)
                     {
-                        closest = difference;
-                        bestLength = length;
-                        bestKinds = distinct;
-                        best.Sum = next;
-                        best.Rolls = options.Select((id, n) => new ArtifactBuild.Roll { Id = id, Count = used[n] })
-                            .Where(r => r.Count > 0).ToList();
+                        best[length] = new Match
+                        {
+                            Sum = next,
+                            Rolls = options.Select((id, n) => new ArtifactBuild.Roll { Id = id, Count = used[n] })
+                                .Where(r => r.Count > 0).ToList()
+                        };
                     }
-                    if (next < target && length < limit) Search(i, length + 1, distinct, next);
+                    if (length < limit) Search(i, length + 1, distinct, next);
                     used[i]--;
                 }
             }

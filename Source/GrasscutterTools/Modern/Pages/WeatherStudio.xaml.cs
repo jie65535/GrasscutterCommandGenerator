@@ -77,13 +77,38 @@ namespace GrasscutterTools.Modern
 
             if (shen)
             {
-                // The climate-only view has no region lists to reserve space for.
+                // Only the local world clock belongs here. Region time affects everyone.
                 WeatherBody.ClearValue(HeightProperty);
                 WeatherBody.MinHeight = 0;
                 ClimateLabel.Text = LocalWeather;
                 AreaHint.Text = UiText.Travel.AffectsEveryoneInTheTargetPlayerS;
                 AreaHint.Visibility = Visibility.Visible;
-                WeatherTools.Visibility = TimePanel.Visibility = RegionPanel.Visibility = Visibility.Collapsed;
+                WeatherTools.Visibility = TimeLocks.Visibility = RegionPanel.Visibility = Visibility.Collapsed;
+                if (owner?.HasShen(ShenUsage.Clock) == true)
+                {
+                    TimeHeading.Text = GameTime;
+                    ClockControls.Visibility = Visibility.Visible;
+                    ClockValue.ToolTip = UiText.Shen.TimeOfDay;
+                    AutomationProperties.SetName(ClockValue, UiText.Shen.TimeOfDay);
+                    ApplyClock.Content = UiText.Shen.SetClock;
+                    ApplyClock.ToolTip = UiText.Shen.Clock;
+                    CommandOrigin draft = null;
+                    ClockValue.TextChanged += (_, _) =>
+                    {
+                        if (disposed) return;
+                        var request = new ShenRequest(ShenUsage.Clock, ClockValue.Text);
+                        ApplyClock.IsEnabled = request.Build(owner.PlayerSession) != null;
+                        if (draft != null && owner.CurrentPreview == draft)
+                            draft = owner.EditShenDraft(request, draft);
+                    };
+                    QuickInput.Bind(ApplyClock, owner, () =>
+                    {
+                        var request = new ShenRequest(ShenUsage.Clock, ClockValue.Text);
+                        Apply(() => owner.PrepareShen(request));
+                        draft = owner.OwnedPreview(request);
+                    });
+                }
+                else TimePanel.Visibility = Visibility.Collapsed;
                 return;
             }
 

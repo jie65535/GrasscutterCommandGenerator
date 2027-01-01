@@ -78,8 +78,7 @@ namespace GrasscutterTools.Modern
                 return new byte[] { 10, checked((byte)record.Length) }.Concat(record).ToArray();
             }
             var upgrades = CommandEntry("give", "give <player> <item> [count] [lv=<level>] [asc=<ascension>] [r=<refinement>]");
-            var fullCatalog = upgrades
-                .Concat(CommandEntry("artifact", "artifact give <player> <item> [level=<level>] [main=<main>] [sub=<sub>]"))
+            var fullCatalog = upgrades.Concat(ShenForms.SelectMany(line => CommandEntry(line.Split(' ')[0], line)))
                 .Concat(CommandEntry("avatar", "avatar skill <player> <avatar> <normal> <elemental> <burst>")).ToArray();
             var gear = new System.Collections.Concurrent.ConcurrentQueue<string>();
             // A field with a multi-byte length crosses DATA frames and the initial HTTP/2 flow-control window.
@@ -136,6 +135,8 @@ namespace GrasscutterTools.Modern
                     .AddMethod(Rpc("RunCommand"), async (byte[] request, ServerCallContext context) =>
                     {
                         Auth(context);
+                        if (request.SequenceEqual(region.Concat(new byte[] { 26, 4, 108, 105, 115, 116 })))
+                            return new byte[] { 10, 1, 53, 24, 1 };
                         var prefix = region.Concat(new byte[] {16}).Concat(uid).Concat(new byte[] {26}).ToArray();
                         ShenCheck(request.Take(prefix.Length).SequenceEqual(prefix), "RunCommand target");
                         ShenCheck(request[prefix.Length] == request.Length - prefix.Length - 1, "RunCommand length");
@@ -153,6 +154,9 @@ namespace GrasscutterTools.Modern
                             case "quest finish @100000001 100000":
                             case "help":
                                 return new byte[] { 10, 2, 79, 75, 10, 1, 33, 24, 1 };
+                            case "tp @100000001 scene 1234":
+                                var refusal = Encoding.UTF8.GetBytes("Use dungeon @100000001 42");
+                                return new byte[] { 10, (byte)refusal.Length }.Concat(refusal).Concat(new byte[] { 24, 4 }).ToArray();
                             case "warning":
                                 return new byte[] { 10, 1, 33, 24, 3 };
                             case "avatar add @100000001 10000002":
@@ -181,48 +185,26 @@ namespace GrasscutterTools.Modern
             {
                 string address = "http://127.0.0.1:" + server.Ports.Single().BoundPort;
                 using var client = new ShenClient(address, token, "test");
-                using (var panel = new ShenStudio(client, 100000001))
-                {
-                    panel.Measure(new Size(640, 360));
-                    panel.Arrange(new Rect(0,0,640,360));
-                    ShenCheck(panel.Preview.Text.Contains("100000001") && calls == 0, "passive status preview");
-                    ((Button)panel.Choices.Children[2]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    ShenCheck(panel.Preview.Text == "give @100000001 202 1" && calls == 0, "give preview");
-                    panel.Item.Text = "202 @123";
-                    ShenCheck(!panel.Submit.IsEnabled, "invalid item");
-                    panel.Player.Text = "0";
-                    ShenCheck(!panel.Submit.IsEnabled, "zero UID");
-                    panel.Player.Text = "100000001";
-                    ((Button)panel.Choices.Children[4]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    ShenCheck(panel.X.Text == "" && panel.Y.Text == "" && panel.Z.Text == "" &&
-                        !panel.Submit.IsEnabled, "no implicit teleport destination");
-                    panel.X.Text = "-120.5";
-                    panel.Y.Text = "30";
-                    panel.Z.Text = "0";
-                    ShenCheck(panel.Preview.Text == "tp @100000001 -120.5 30 0" && panel.Submit.IsEnabled,
-                        "absolute teleport preview");
-                    foreach (var axis in new[] { panel.X, panel.Y, panel.Z })
-                    {
-                        string valid = axis.Text;
-                        foreach (string invalid in new[] { "", "~", "~10", "NaN", "Infinity", "-Infinity", "1e39", "2,5", "1 2" })
-                        {
-                            axis.Text = invalid;
-                            ShenCheck(!panel.Submit.IsEnabled && panel.Preview.Text == "—", "reject invalid coordinate");
-                        }
-                        axis.Text = valid;
-                    }
-                    panel.Y.Text = "2.5e1";
-                    ShenCheck(panel.Submit.IsEnabled && calls == 0, "finite exponent in passive preview");
-                    ((Button)panel.Choices.Children[5]).RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                    panel.Native.Text = "heal @100000002";
-                    ShenCheck(panel.Preview.Text == panel.Native.Text && calls == 0, "explicit target");
-                }
+                foreach (string invalid in new[] { "", "~", "~10", "NaN", "Infinity", "-Infinity", "1e39", "2,5", "1 2" })
+                    ShenCheck(!ShenActions.IsAbsoluteCoordinate(invalid), "reject invalid coordinate");
+                ShenCheck(ShenActions.IsAbsoluteCoordinate("-120.5") && ShenActions.IsAbsoluteCoordinate("2.5e1") &&
+                    calls == 0, "absolute coordinates need no RPC");
 
                 ShenCheck((await client.ProbeAsync()).Contains("6/12"), "server load");
                 ShenCheck((await client.PlayerStatusAsync(100000001)).Contains("Game #8"), "player status");
                 ShenCheck(await client.ExecuteAsync("help", 100000001) == "OK" + Environment.NewLine + "!", "plain reply");
                 ShenCheck((await client.ExecuteAsync("warning", 100000001)).Contains("!"), "warning");
                 await ExpectShenFailure<InvalidOperationException>(() => client.ExecuteAsync("error", 100000001));
+                try
+                {
+                    await client.ExecuteAsync("tp @100000001 scene 1234", 100000001);
+                    ShenCheck(false, "dungeon teleport should fail");
+                }
+                catch (InvalidOperationException ex)
+                {
+                    ShenCheck(ex.Message.Contains(UiText.Shen.DungeonHint) && ex.Message.Contains("dungeon @100000001 42"),
+                        "dungeon hint retains server IDs");
+                }
                 await ExpectShenFailure<System.IO.IOException>(() => client.ExecuteAsync("bad", 100000001));
                 try
                 {
@@ -271,7 +253,7 @@ namespace GrasscutterTools.Modern
                 connections.Region.Text = "test";
                 connections.KeyBox.Password = token;
                 await connections.Submit(false);
-                ShenCheck(connections.Connected && connections.Tool.Content is ShenStudio && Utils.Common.OC == null &&
+                ShenCheck(connections.Connected && !connections.InTool && connections.Tool.Content == null && Utils.Common.OC == null &&
                     connections.SessionText.Text.Contains("test") && discoveries == 1 && Capabilities.Features == ShenFeatures.None,
                     "connect through workbench");
                 var accounts = new ServerVault().Accounts;
@@ -279,12 +261,9 @@ namespace GrasscutterTools.Modern
                     accounts[0].Family == ServerFamily.OpenShen && accounts[0].Address == address &&
                     accounts[0].Uid == 100000001 && accounts[0].Region == "test" && accounts[0].Secret == token,
                     "autosave target ahead of other servers");
-                connections.CloseTool();
                 await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ApplicationIdle);
-                ShenCheck(connections.Resume.IsVisible && !connections.SecretHint.IsVisible &&
-                    !connections.Connect.IsEnabled, "admin tools, no plugin hints or duplicate connection");
-                connections.Resume.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
-                ShenCheck(connections.Tool.Content is ShenStudio, "reopen admin tools");
+                ShenCheck(connections.SessionBar.IsVisible && connections.Setup.IsVisible && !connections.SecretHint.IsVisible &&
+                    !connections.Connect.IsEnabled, "Open-Shen stays on connection settings without plugin hints");
                 int beforeWalk = calls;
                 var weatherPage = form.Pages[nameof(Pages.PageWeather)];
                 ShenCheck(links[weatherPage].ToolTip as string == weatherPage.Text, "sidebar matches local weather");
@@ -374,7 +353,7 @@ namespace GrasscutterTools.Modern
                 ShenCheck(!connections.Connected && connections.PlayerId.Text == "100000001" &&
                     connections.KeyBox.Password == token && connections.Region.Text == "test", "select saved target");
                 await connections.Submit(false);
-                ShenCheck(connections.Connected && connections.Tool.Content is ShenStudio &&
+                ShenCheck(connections.Connected && !connections.InTool && connections.Tool.Content == null &&
                     new ServerVault().Accounts.Count == previousCount + 1, "reconnect without duplicating history");
                 int afterReconnect = calls;
                 ShenCheck(!timerTarget() && calls == afterReconnect && !DockBar.PrepareUnsent.IsEnabled,
@@ -382,7 +361,9 @@ namespace GrasscutterTools.Modern
                 ShenCheck(!await form.InvokePreview() && calls == afterReconnect, "reconnect requires fresh selection");
                 ShenCheck(discoveries == 2 && Capabilities.WeaponUpgrades && Capabilities.AvatarSkills &&
                     Capabilities.CustomArtifacts, "all available operations discovered after reconnect");
-                connections.CloseTool();
+                await CheckShenPages(() => Volatile.Read(ref calls), gear);
+                ShenCheck(calls == afterReconnect + 5, "two shared F5 actions and three read-only queries");
+                afterReconnect = calls;
                 CheckShenArtifactEditor();
                 ShowLoadout(new Loadout { AvatarId = 1033, IncludeAvatar = false });
                 ShenCheck(loadoutEditor.Generate.IsEnabled, "recommended gear can be granted exactly: " +
@@ -391,9 +372,9 @@ namespace GrasscutterTools.Modern
                     loadoutEditor.Generate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 loadoutEditor.Generate.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 var exact = form.CommandText.Split('|').Select(line => line.Trim()).ToArray();
-                ShenCheck(exact.Length == 6 && exact[0] == "give @100000001 15507 1 level=90 refinement=5" &&
+                ShenCheck(exact.Length == 6 && exact[0] == "give @100000001 15507 1 lv=90 r=5" &&
                     exact.Skip(1).All(line => line.StartsWith("artifact give @100000001 ") &&
-                        line.Contains(" level=20 main=") && line.Contains(" sub=")) &&
+                        line.EndsWith(" lv=20") && line.Split(' ').Length is 14 or 15) &&
                     form.PreviewOrigin?.Native == true && calls == afterReconnect,
                     "the same selection uses all available stats after reconnect");
                 foreach (var line in exact) gear.Enqueue(line);
@@ -401,28 +382,36 @@ namespace GrasscutterTools.Modern
                     "exact gear sent once per selected item");
                 int afterLoadout = calls;
                 var library = await CommunityBuilds.Bundled.Value;
-                int validSets = 0, exactGcSets = 0;
+                int validSets = 0, exactGcSets = 0, exactSets = 0, changedPieces = 0;
                 foreach (var preset in library.Sets)
                 {
                     var plan = new Loadout { AvatarId = preset.Avatar, IncludeAvatar = false, Pieces = preset.Pieces };
                     var beforeGrant = plan.Commands();
                     if (preset.Pieces.All(p => Loadout.DeliveryNote(p) == null)) exactGcSets++;
-                    var prepared = plan.ShenCommands(ShenUid, Capabilities, out var problem);
+                    var prepared = plan.ShenCommands(ShenUid, Capabilities, out var problem, out var delivery);
+                    int changes = delivery.Except(preset.Pieces).Count();
+                    if (changes == 0) exactSets++;
+                    changedPieces += changes;
+                    ShenCheck(prepared.Length == preset.Pieces.Count, "could not fit " + preset.Name + " " + problem);
                     ShenCheck(plan.Commands().SequenceEqual(beforeGrant), "preserve bundled build " + preset.Name);
-                    ShenCheck(prepared.Length == preset.Pieces.Count || prepared.Length == 0 && problem != null,
-                        "validate the complete set or explain the offending piece: " + preset.Name);
-                    if (prepared.Length == 0) continue;
                     validSets++;
                     foreach (var piece in preset.Pieces)
                     {
+                        var fit = delivery.Single(p => p.Slot == piece.Slot);
+                        string exactLine = ShenArtifacts.Artifact(piece.ForDelivery(), ShenUid, out _);
+                        ShenCheck(exactLine == null ? fit != piece : fit == piece && prepared.Contains(exactLine),
+                            "only adjust incompatible pieces: " + preset.Name);
+                        ShenCheck(fit.SetId == piece.SetId && fit.Stars == piece.Stars &&
+                            fit.Level == Math.Min(piece.Level, ArtifactBuild.MaxLevel(piece.Stars)) &&
+                            ShenArtifacts.Validate(fit.ForDelivery(), ShenUid) == null, "valid delivery: " + preset.Name);
                         var part = new Loadout { AvatarId = preset.Avatar, IncludeAvatar = false, Pieces = new() { piece } };
                         var line = part.ShenCommands(ShenUid, Capabilities, out _).Single();
                         ShenCheck(prepared.Contains(line), "unchanged when selected alone: " + preset.Name);
                     }
                 }
                 Console.WriteLine($"GC bundled sets without random fill or level caps: {exactGcSets}/{library.Sets.Count}");
-                ShenCheck(validSets >= 439 && exactGcSets >= 438, "bundled preset coverage");
-                Console.WriteLine($"Open-Shen exact bundled sets: {validSets}/{library.Sets.Count} passed preflight");
+                Console.WriteLine($"Open-Shen: {validSets} loadouts, {exactSets} exact, {changedPieces} adjusted pieces");
+                ShenCheck(validSets == library.Sets.Count && exactSets == 244 && exactGcSets >= 438, "bundled preset coverage");
                 form.NavigateTo<Pages.PageGiveWeapon>();
                 Filter.Text = "15507";
                 Results.SelectedItem = Results.Items.OfType<Entry>().First(it => it.Key == "Weapon/15507");
@@ -430,7 +419,7 @@ namespace GrasscutterTools.Modern
                 fields["Level"].Input.Text = "90";
                 fields["Refine"].Input.Text = "5";
                 MakeCommand();
-                const string bow = "give @100000001 15507 1 level=90 refinement=5";
+                const string bow = "give @100000001 15507 1 lv=90 r=5";
                 ShenCheck(form.CommandText == bow && calls == afterLoadout, "upgraded weapon preview");
                 gear.Enqueue(bow);
                 ShenCheck(await form.InvokePreview() && gear.IsEmpty, "upgraded weapon delivery");
@@ -466,12 +455,19 @@ namespace GrasscutterTools.Modern
                 ShenCheck(discoveries == 3 && Capabilities.WeaponUpgrades &&
                     !Capabilities.CustomArtifacts && !Capabilities.AvatarSkills && !await form.InvokePreview(),
                     "partial permissions never inherit capabilities or a previous login's preview");
-                connections.CloseTool();
+                var previewBefore = form.CommandText;
+                form.NavigateTo<Pages.PageSpawn>();
+                ShenCheck(editor.Available.CanSpawn == false && ServerHint.IsVisible && ServerHint.Text == UiText.Shen.BrowseOnly &&
+                    IndexFeatures(true)["spawn"].Description == UiText.Shen.BrowseOnly && !IndexFeatures(true).ContainsKey("godmode") &&
+                    new ShenRequest(ShenUsage.Kick).Build(PlayerSession) == null && form.CommandText == previewBefore,
+                    "restricted login restores the original editor without stale actions or drafts");
+                form.NavigateTo<Pages.PageOpenCommand>();
+                // Let the previous visit's deferred Unloaded run before starting a new handshake.
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ContextIdle);
                 connections.Disconnect.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
                 await connections.Submit(false);
                 ShenCheck(discoveries == 4 && IsShen && Capabilities.Features == ShenFeatures.None,
-                    "permission refusal leaves a basic connection");
-                connections.CloseTool();
+                    "permission refusal leaves a basic connection " + discoveries + " / " + Family + " / " + Capabilities.Features);
                 await CheckShenQuickGrants(() => Volatile.Read(ref calls), gear);
                 catalogVisits.Clear();
                 foreach (var visit in visits) catalogVisits.Add(visit.Key, visit.Value);
@@ -479,7 +475,6 @@ namespace GrasscutterTools.Modern
                 foreach (var draft in earlierQueue) form.CommandQueue.Add(draft);
                 form.MergedQueueText = earlierLink;
                 form.CommandText = earlierText;
-                connections.CloseTool();
                 connections.Disconnect.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             }
             finally { await server.ShutdownAsync(); }
@@ -497,7 +492,9 @@ namespace GrasscutterTools.Modern
                 bool Delivered() => DockBar.Results.Items.Count == 1 &&
                     DockBar.Results.Items[0] is ExecutionReceipt receipt && receipt.Command == command &&
                     receipt.Reply == "OK" && !receipt.NeedsReview;
-                for (int i = 0; i < 200 && !Delivered(); ++i) await Task.Delay(20);
+                // QuickReply folds the dock only after the batch has returned its receipt.
+                for (int i = 0; i < 200 && (!Delivered() || DockBar.LastAction.Visibility != Visibility.Visible); ++i)
+                    await Task.Delay(20);
                 ShenCheck(Delivered() && expected.IsEmpty && requests() == baseline + sent,
                     $"one successful quick delivery for {command}, RPCs {requests() - baseline}/{sent}");
             }

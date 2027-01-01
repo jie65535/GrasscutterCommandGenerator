@@ -9,7 +9,6 @@
   <data name="AdminConnection" xml:space="preserve"><value>Служба управления</value></data>
   <data name="AdminEndpoint" xml:space="preserve"><value>Адрес управления</value></data>
   <data name="AdminToken" xml:space="preserve"><value>Токен администратора</value></data>
-  <data name="AdminTools" xml:space="preserve"><value>Управление</value></data>
   <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>Уже есть код? Введите его и войдите.</value></data>
   <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>Для своего ПК выберите «Подключить локальный сервер». Для удалённого входа запросите адрес gRPC и токен у администратора.</value></data>
   <data name="Back" xml:space="preserve"><value>Назад</value></data>
@@ -99,4 +98,13 @@
   <data name="ViewReply" xml:space="preserve"><value>Ответ</value></data>
   <data name="WaitBeforeRequestingAnotherCodeCheckThe" xml:space="preserve"><value>Подождите перед повторным запросом. Проверьте сообщение в игре.</value></data>
   <data name="YourAccountLacksPermissionForThisAction" xml:space="preserve"><value>Недостаточно прав для этого действия</value></data>
+  <data name="ManualConnection" xml:space="preserve"><value>Подключиться вручную</value></data>
+  <data name="ManualHint" xml:space="preserve"><value>По адресу сервера с кодом или токеном</value></data>
+  <data name="LastConnection" xml:space="preserve"><value>Последнее подключение</value></data>
+  <data name="SwitchServer" xml:space="preserve"><value>Сменить сервер</value></data>
+  <data name="FolderExamples" xml:space="preserve"><value>Например, Grasscutter, Open-Shen или папку распакованной сборки.</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>Выбрать папку</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Сменить папку</value></data>
+  <data name="ConnectionDetails" xml:space="preserve"><value>Сведения о подключении</value></data>
+  <data name="EnterFolderPath" xml:space="preserve"><value>Ввести путь к папке</value></data>
 </root>

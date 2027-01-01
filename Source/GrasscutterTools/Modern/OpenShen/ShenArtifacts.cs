@@ -9,11 +9,9 @@ using GrasscutterTools.Game;
 
 namespace GrasscutterTools.Modern
 {
-    internal static class ShenArtifacts
+    internal static partial class ShenArtifacts
     {
-        internal const int MaxCustomRolls = 13;
-
-        internal static bool IsMaxLevel(ArtifactBuild piece) => piece.Level == ArtifactBuild.MaxLevel(piece.Stars);
+        internal static int RollBudget(ArtifactBuild piece) => piece.ItemId % 10 + piece.Level / 4;
 
         // Offer each stat once, preferring the ID used by this slot.
         internal static bool MainAllowed(ArtifactBuild piece, int main) =>
@@ -31,11 +29,15 @@ namespace GrasscutterTools.Modern
         };
 
         // Preserve the property type when translating trial and community IDs.
-        // A finished piece never rolls again, so it may use another slot's stat.
         private static int ResolveMain(ArtifactBuild piece, int main)
         {
-            int slot = piece.Slot;
-            int id = main switch
+            int id = MainIdForSlot(piece.Slot, main);
+            return CanRoll(piece.Slot, id) ? id : 0;
+        }
+
+        private static int MainIdForSlot(int slot, int main)
+        {
+            return main switch
             {
                 10001 or 13001 or 14001 or 15001 => 14001,
                 10003 or 12001 or 13003 or 15003 => 12001,
@@ -58,11 +60,6 @@ namespace GrasscutterTools.Modern
                 50890 => 15015,
                 _ => main
             };
-            if (CanRoll(slot, id)) return id;
-            if (!IsMaxLevel(piece)) return 0;
-            // Only fire resistance has a value in the standard level tables.
-            return id is 14001 or 12001 or 10005 or 10009 ||
-                CanRoll(1, id) || CanRoll(3, id) || CanRoll(5, id) ? id : 0;
         }
 
         // Compare property types by ID. Translations can share names for flat and percentage stats.
@@ -82,7 +79,7 @@ namespace GrasscutterTools.Modern
 
         internal static bool SubAllowed(ArtifactBuild piece, int id) =>
             id / 100000 == piece.Stars && ArtifactRolls.Value(id).HasValue &&
-            (IsMaxLevel(piece) || id / 10 % 100 != MainGroup(ResolveMain(piece, piece.MainId)));
+            id / 10 % 100 != MainGroup(ResolveMain(piece, piece.MainId));
 
         /// <summary>Validates one exact piece and orders the rolls without changing the saved build.</summary>
         internal static string Artifact(ArtifactBuild piece, uint uid, out string error)
@@ -99,10 +96,29 @@ namespace GrasscutterTools.Modern
                 if (first == 1) initial.Add(roll.Id);
                 for (int i = first; i < roll.Count; i++) upgrades.Add(roll.Id);
             }
-            var line = FormattableString.Invariant($"artifact give @{uid} {piece.ItemId} level={piece.Level} main={main}");
-            if (initial.Count == 0) return line;
             var ids = initial.Concat(upgrades).Select(id => id.ToString(CultureInfo.InvariantCulture));
-            return line + " sub=" + string.Join(",", ids);
+            string subs = initial.Count == 0 ? "" : " " + string.Join(" ", ids);
+            return FormattableString.Invariant($"artifact give @{uid} {piece.ItemId} {main}{subs} lv={piece.Level}");
+        }
+
+        // The raw form supplies individual rolls in server order. Unlike an imported build,
+        // it must already contain the right main ID and all distinct stats before upgrades.
+        internal static bool AcceptsRolls(uint uid, int item, int main, string[] rolls, int level)
+        {
+            if (rolls.Length > 9 || rolls.Length != item % 10 + level / 4) return false;
+            var piece = new ArtifactBuild
+            {
+                SourceId = item, SetId = item / 1000, Stars = item / 100 % 10, Slot = item / 10 % 10,
+                MainId = main, Level = level
+            };
+            var initial = new HashSet<int>();
+            foreach (string value in rolls)
+            {
+                if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int id) ||
+                    initial.Count < 4 && !initial.Add(id / 10 % 100)) return false;
+                piece.Rolls.Add(new ArtifactBuild.Roll { Id = id, Count = 1 });
+            }
+            return Validate(piece, uid, out int resolved) == null && resolved == main;
         }
 
         internal static string Validate(ArtifactBuild piece, uint uid) => Validate(piece, uid, out _);
@@ -136,23 +152,17 @@ namespace GrasscutterTools.Modern
                 if (roll.Id / 100000 != piece.Stars || !ArtifactRolls.Value(roll.Id).HasValue)
                     return UiText.Catalog.ArtifactWrongTier(stat.Trim(), piece.Stars);
                 int group = roll.Id / 10 % 100;
-                if (!IsMaxLevel(piece) && group == MainGroup(main))
+                if (group == MainGroup(main))
                     return UiText.Catalog.ArtifactStatConflict(GameData.ArtifactMainAttribution[piece.MainId]);
                 groups.Add(group);
                 count += roll.Count;
-            }
-
-            if (IsMaxLevel(piece))
-            {
-                if (count is < 1 or > MaxCustomRolls) return UiText.Catalog.ArtifactCustomRolls(MaxCustomRolls, count);
-                return groups.Count > 4 ? UiText.Catalog.ArtifactTooManyStats : null;
             }
 
             // For standard item IDs the last digit is appendPropNum. addPropLevels
             // start at internal level 5, i.e. displayed +4, and repeat every four levels.
             int initial = item % 10;
             int upgrades = piece.Level / 4;
-            if (initial <= 4 && count != initial + upgrades)
+            if (initial > 4 || count != initial + upgrades)
                 return UiText.Catalog.ArtifactRollBudget(initial, upgrades, initial + upgrades, count);
             int required = (int)Math.Min(4, count);
             if (groups.Count != required) return UiText.Catalog.ArtifactDistinctStats(required, groups.Count);

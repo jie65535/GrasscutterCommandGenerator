@@ -83,4 +83,9 @@
   <data name="ConfirmGrant" xml:space="preserve"><value>Confirm and give</value></data>
   <data name="EquipAfterGrant" xml:space="preserve"><value>Equip the items in game after delivery.</value></data>
   <data name="CheckDelivery" xml:space="preserve"><value>Review what you’ll receive before confirming.</value></data>
+  <data name="ShenFitted" xml:space="preserve"><value>Artifacts adjusted automatically · {0}</value></data>
+  <data name="ShenFitNote" xml:space="preserve"><value>Only this grant changes. The original build is preserved.</value></data>
+  <data name="ShenFitGroup" xml:space="preserve"><value>Artifacts · adjusted stats</value></data>
+  <data name="ShenFitChanges" xml:space="preserve"><value>Changes</value></data>
+  <data name="ShenFitSameTotal" xml:space="preserve"><value>Roll counts adjusted. All stat totals are unchanged.</value></data>
 </root>

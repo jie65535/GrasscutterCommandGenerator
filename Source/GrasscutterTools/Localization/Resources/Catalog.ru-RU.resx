@@ -51,7 +51,7 @@
   <data name="GrantAchievement" xml:space="preserve"><value>Открыть достижение</value></data>
   <data name="Grid" xml:space="preserve"><value>Сетка</value></data>
   <data name="Hidden" xml:space="preserve"><value>Скрыто</value></data>
-  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>Оружие выдаётся с уровнем 1 и рангом пробуждения 1. Улучшайте его в игре.</value></data>
+  <data name="InitialLevelAndRefinement" xml:space="preserve"><value>Оружие выдаётся с уровнем 1 и рангом пробуждения 1. Чтобы задать их, проверьте версию сервера и права токена.</value></data>
   <data name="DirectItemOnly" xml:space="preserve"><value>Предметы попадают сразу в инвентарь. Оставить их рядом с персонажем нельзя.</value></data>
   <data name="UseEquipmentOrCharacterPage" xml:space="preserve"><value>Для выдачи откройте раздел персонажей, оружия или артефактов.</value></data>
   <data name="GiveBasicArtifact" xml:space="preserve"><value>Выдать артефакт +0</value></data>
@@ -61,12 +61,12 @@
   <data name="KeepQueryAndSearchAll" xml:space="preserve"><value>Искать во всех категориях</value></data>
   <data name="KeepSearchAndClearFilters" xml:space="preserve"><value>Искать без фильтров</value></data>
   <data name="List" xml:space="preserve"><value>Список</value></data>
-  <data name="LocalEditingOnlyUseTheAdminPanel" xml:space="preserve"><value>Только редактирование. Введите команду в панели управления на странице подключения.</value></data>
+  <data name="LocalEditingOnly" xml:space="preserve"><value>Здесь доступно только локальное редактирование. Команды Open-Shen можно вводить в разделе «Аккаунты».</value></data>
   <data name="Lock" xml:space="preserve"><value>Закрепить</value></data>
   <data name="MarkOnlyAsCompleteThisMaySkip" xml:space="preserve"><value>Завершить только {0}. Возможен пропуск сюжета.</value></data>
   <data name="MarkQuestAsComplete" xml:space="preserve"><value>Отметить как выполненное</value></data>
   <data name="NameIDPinyinOrTool" xml:space="preserve"><value>Название, ID или инструмент</value></data>
-  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>Если персонаж уже есть, выдача остановится. Повышайте уровень талантов в игре.</value></data>
+  <data name="NewAvatarsOnlyLevelAndConstellationsAre" xml:space="preserve"><value>Если персонаж уже есть, выдача остановится. Чтобы задать таланты, проверьте версию сервера и права токена.</value></data>
   <data name="NoCreaturesOrSceneObjectsFoundTry" xml:space="preserve"><value>Существа или объекты не найдены. Введите часть названия или полный ID.</value></data>
   <data name="Object" xml:space="preserve"><value>Объект</value></data>
   <data name="OneOfEachItemWillNotBe" xml:space="preserve"><value>По одному предмету каждого вида автоматически не сохраняется.</value></data>
@@ -126,7 +126,7 @@
   <data name="Unlock" xml:space="preserve"><value>Снять</value></data>
   <data name="Unsave" xml:space="preserve"><value>Убрать из избранного</value></data>
   <data name="UseAgain" xml:space="preserve"><value>Повторить</value></data>
-  <data name="UseTheOpenShenPanelForNative" xml:space="preserve"><value>Используйте панель Open-Shen для своих команд или заново выберите действие.</value></data>
+  <data name="UseNativeCommands" xml:space="preserve"><value>Введите команду Open-Shen в разделе «Аккаунты» или выберите действие заново.</value></data>
   <data name="YouCanBrowseOrEditHereThis" xml:space="preserve"><value>Можно просматривать и редактировать. Отправка в Open-Shen здесь недоступна.</value></data>
   <data name="YourRecentlyUsedEntriesWillAppearHere" xml:space="preserve"><value>Здесь появятся недавно использованные записи</value></data>
   <data name="FullAvatarID" xml:space="preserve"><value>Полный ID персонажа</value></data>
@@ -145,7 +145,6 @@
   <data name="OwnedSkillsOnly" xml:space="preserve"><value>Персонаж уже есть · Только таланты</value></data>
   <data name="SetSkills" xml:space="preserve"><value>Настроить таланты</value></data>
   <data name="BaseSkillLevels" xml:space="preserve"><value>У всех трёх талантов будет выбранный базовый уровень. Бонусы созвездий сохранятся.</value></data>
-  <data name="ArtifactCustomRolls" xml:space="preserve"><value>Для артефакта максимального уровня нужно от 1 до {0} значений доп. характеристик. Сейчас их {1}.</value></data>
   <data name="ArtifactTooManyStats" xml:space="preserve"><value>Выберите до 4 разных доп. характеристик.</value></data>
   <data name="GrantNow" xml:space="preserve"><value>Выдать сразу</value></data>
   <data name="QuickGrantItem" xml:space="preserve"><value>Нажмите кнопку или дважды щёлкните по предмету, чтобы сразу выдать его игроку {0}.</value></data>

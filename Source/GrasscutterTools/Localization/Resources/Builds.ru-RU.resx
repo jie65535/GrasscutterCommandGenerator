@@ -83,4 +83,9 @@
   <data name="ConfirmGrant" xml:space="preserve"><value>Подтвердить выдачу</value></data>
   <data name="EquipAfterGrant" xml:space="preserve"><value>Наденьте снаряжение в игре после выдачи.</value></data>
   <data name="CheckDelivery" xml:space="preserve"><value>Проверьте, что получите, и подтвердите выдачу.</value></data>
+  <data name="ShenFitted" xml:space="preserve"><value>Автоматически изменено артефактов · {0}</value></data>
+  <data name="ShenFitNote" xml:space="preserve"><value>Изменения действуют только при этой выдаче. Исходная сборка сохранена.</value></data>
+  <data name="ShenFitGroup" xml:space="preserve"><value>Артефакты · с изменёнными характеристиками</value></data>
+  <data name="ShenFitChanges" xml:space="preserve"><value>Изменения</value></data>
+  <data name="ShenFitSameTotal" xml:space="preserve"><value>Число усилений изменено. Итоговые значения всех характеристик сохранены.</value></data>
 </root>

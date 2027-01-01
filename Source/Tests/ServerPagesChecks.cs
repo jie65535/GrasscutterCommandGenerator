@@ -62,11 +62,15 @@ namespace GrasscutterTools.Modern
                         !panel.Children.OfType<StackPanel>().SelectMany(p => p.Children.OfType<TextBlock>()).Any(t => t.Text == hint))
                         throw new InvalidOperationException($"Incorrect home shortcuts on {expected}");
                 }
-                bool unavailable = page is PageMail or PageManagement or PageTasks or PageHotKey or PageSceneTag
-                    or PageSetProp or PageSpawn or PageCustomCommands;
+                bool unavailable = page is PageMail or PageTasks or PageHotKey or PageSceneTag
+                    or PageSetProp or PageSpawn or PageCustomCommands or PageTeams or PageWeather or PageManagement;
                 if (ServerHint.IsVisible != (expected == ServerFamily.OpenShen && unavailable))
                     throw new InvalidOperationException($"Incorrect capability hint on {expected} {page.Name}");
                 if (expected != ServerFamily.OpenShen) continue;
+                if (page is PageSpawn or PageMail or PageSetProp && ServerHint.Text != UiText.Shen.BrowseOnly)
+                    throw new InvalidOperationException("Missing command explanation for " + page.Name);
+                if (page is PageTasks or PageHotKey or PageCustomCommands && ServerHint.Text != UiText.Catalog.LocalEditingOnly)
+                    throw new InvalidOperationException("Local editing is independent of permissions");
                 if (page is PageGiveWeapon && (fields.ContainsKey("Level") || fields.ContainsKey("Refine")))
                     throw new InvalidOperationException("Open-Shen weapon fields");
                 if (page is PageAvatar && fields.ContainsKey("Skill"))

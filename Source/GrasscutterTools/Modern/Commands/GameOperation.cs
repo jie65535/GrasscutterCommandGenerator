@@ -38,6 +38,10 @@ namespace GrasscutterTools.Modern
             return null;
         }
 
+        /// <summary>Generate only a usage advertised for the selected region and token.</summary>
+        internal static string ShenLine(OperationTarget target, ShenCatalog catalog, ShenCommand command, string[] values) =>
+            command != null && catalog.Commands.Contains(command) ? command.Build(target, values) : null;
+
         internal OperationKind Kind;
         internal int Id, Count = 1, Level = 1, Refinement = 1, Constellation, Skill;
         internal string[] Coordinates;
@@ -172,23 +176,35 @@ namespace GrasscutterTools.Modern
             else form.PrepareLines(new[] { line }, session);
         }
 
+        private string ShenPageHint(BasePage page)
+        {
+            var available = ActiveShen?.Catalog ?? ShenCatalog.Empty;
+            return page switch
+            {
+                PageHotKey or PageTasks or PageCustomCommands => UiText.Catalog.LocalEditingOnly,
+                PageSceneTag => UiText.Catalog.YouCanBrowseOrEditHereThis,
+                PageSpawn when !available.CanSpawn => UiText.Shen.BrowseOnly,
+                PageSetProp when !available.CanEditPlayer => UiText.Shen.BrowseOnly,
+                PageMail when !available.Has(ShenUsage.Mail) => UiText.Shen.BrowseOnly,
+                PageSetProp when !available.HasAllPlayerTools => UiText.Shen.LimitedCommands,
+                PageManagement when !available.HasAllManagementTools => UiText.Shen.LimitedCommands,
+                PageWeather when !available.Has(ShenUsage.Clock) => UiText.Shen.Clock + "  ·  " + UiText.Shen.MissingCommand,
+                PageTeams when !Capabilities.TeamSet || !Capabilities.Features.HasFlag(ShenFeatures.Energy) =>
+                    UiText.Shen.LimitedCommands,
+                _ => null
+            };
+        }
+
         private void UpdateServerHint()
         {
             RefreshAutomationCapabilities();
-            string hint = !IsShen ? null : current switch
-            {
-                PageHotKey or PageTasks or PageCustomCommands =>
-                    UiText.Catalog.LocalEditingOnlyUseTheAdminPanel,
-                PageManagement or PageSetProp or PageSpawn or PageSceneTag or PageMail =>
-                    UiText.Catalog.YouCanBrowseOrEditHereThis,
-                _ => null
-            };
+            string hint = IsShen ? ShenPageHint(current) : null;
             ServerHint.Text = hint;
             ServerHint.Visibility = VisibleIf(hint != null && CatalogView.Visibility != Visibility.Visible && !OnConnectionPage);
         }
 
         internal static string UnsupportedAction => UiText.Catalog.ThisActionIsUnavailableOnTheCurrent;
-        internal static string NativeOnly => UiText.Catalog.UseTheOpenShenPanelForNative;
+        internal static string NativeOnly => UiText.Catalog.UseNativeCommands;
     }
 
     /// <summary>
@@ -201,8 +217,9 @@ namespace GrasscutterTools.Modern
         private readonly object login;
         private readonly uint playerUid;
         private readonly decimal? offlineUid;
-        private CommandOrigin(object value, decimal? offlineUid = null)
+        private CommandOrigin(object value, decimal? offlineUid = null, ShenInvocation invocation = null)
         {
+            Invocation = invocation;
             if (value != null) session = new WeakReference<object>(value);
             if (value is OpenCommand.OpenCommandAPI api)
             {
@@ -214,6 +231,10 @@ namespace GrasscutterTools.Modern
             Native = value is ShenClient;
             if (Native) Syntax = ServerFamily.OpenShen;
         }
+        internal ShenInvocation Invocation { get; }
+        internal static CommandOrigin ForInvocation(ShenClient client, ShenInvocation invocation) =>
+            new(client, invocation: invocation);
+
         internal bool Native { get; }
         internal ServerFamily Syntax { get; } = ServerFamily.Grasscutter;
         /// <summary>Marks incompatible origins so the combined preview cannot run on any session.</summary>
@@ -244,6 +265,7 @@ namespace GrasscutterTools.Modern
         internal static CommandOrigin Combine(IEnumerable<CommandOrigin> values)
         {
             var origins = values.Distinct().ToArray();
+            if (origins.Any(o => o?.Invocation != null)) return Invalid;
             if (origins.Length <= 1) return origins.FirstOrDefault();
             var first = origins.FirstOrDefault(o => o != null && !o.offlineUid.HasValue);
             if (first == null)

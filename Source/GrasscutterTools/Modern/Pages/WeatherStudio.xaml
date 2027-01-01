@@ -45,7 +45,11 @@
                 <DockPanel MinWidth="110">
                     <TextBlock DockPanel.Dock="Top" x:Name="TimeHeading" FontWeight="SemiBold" FontSize="15"
                                Height="32" Padding="0,5,0,0" Margin="0,0,0,9" HorizontalAlignment="Center"/>
-                    <UniformGrid Rows="2">
+                    <StackPanel x:Name="ClockControls" Visibility="Collapsed" DockPanel.Dock="Top">
+                        <TextBox x:Name="ClockValue" Text="12:00" MaxLength="5" TextAlignment="Center" MinHeight="34"/>
+                        <Button x:Name="ApplyClock" Background="{DynamicResource Paper}" Margin="0,8,0,0" MinHeight="34"/>
+                    </StackPanel>
+                    <UniformGrid x:Name="TimeLocks" Rows="2">
                         <Button x:Name="FreezeTime" Background="{DynamicResource Paper}" Padding="6,4" Margin="0,0,0,4">
                             <StackPanel Orientation="Horizontal">
                                 <Path Data="M2 0 V12 M9 0 V12" Stroke="{DynamicResource Accent}" StrokeThickness="3"

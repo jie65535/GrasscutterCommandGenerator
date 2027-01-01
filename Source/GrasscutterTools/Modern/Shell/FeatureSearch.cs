@@ -53,24 +53,20 @@ namespace GrasscutterTools.Modern
             {
                 if (page is PageHome) continue;
                 var (title, hint) = HomeAction(page, page.Text, shen);
-                if (shen && page is PageHotKey or PageTasks or PageCustomCommands)
-                    hint = UiText.Catalog.LocalEditingOnlyUseTheAdminPanel;
-                if (shen && page is PageSetProp or PageManagement or PageSpawn or PageSceneTag or PageMail)
-                    hint = UiText.Catalog.YouCanBrowseOrEditHereThis;
+                if (shen) hint = ShenPageHint(page) ?? hint;
                 string terms = page switch
                 {
                     PageGiveItem => "发物品|發物品|give item|give items|выдать предмет",
                     PageAvatar => "获取角色|取得角色|角色|characters|avatars|персонажи",
                     PageGiveWeapon => "武器|weapons|оружие",
                     PageGiveArtifact => "圣遗物|聖遺物|artifact|artifacts|артефакты",
-                    PageSpawn when shen => "monsters|монстры",
                     PageSpawn => "刷怪|生成魔物|召唤怪物|召喚怪物|spawn|monsters|монстры",
                     PageTeams => "编队|編隊|配队|配隊|队伍|隊伍|上场|出队|teams|party|roster|squad|отряд|команда",
                     PageSetProp => "账号属性|帳號屬性|player properties|свойства игрока",
                     PageQuest => "任务|任務|quests|задания",
                     PageAchievement => "成就|achievements|достижения",
                     PageOpenCommand => "连接|連線|验证码|驗證碼|opencommand|gc-opencommand|token|connect|connect to server|код подтверждения|подключение",
-                    PageWeather when shen => "天气|天氣|weather|погода",
+                    PageWeather when shen && !HasShen(ShenUsage.Clock) => "天气|天氣|weather|погода",
                     PageWeather => "天气|天氣|weather|погода|天气与时间|天氣與時間|weather and time|weather & time|погода и время",
                     PageMail => "邮件|郵件|mail|почта",
                     PageSettings => "设置|設定|settings|настройки",
@@ -124,12 +120,36 @@ namespace GrasscutterTools.Modern
             void Section<T>(string name, string control, string terms) where T : BasePage
             {
                 var page = visiblePages.OfType<T>().FirstOrDefault();
-                if (page == null || shen && page is PageSetProp) return;
+                if (page == null) return;
+                if (shen && page is PageSetProp)
+                {
+                    bool enabled = control switch
+                    {
+                        "NUDWorldLevel" => HasShen(ShenUsage.Prop),
+                        "LblGodMode" => HasShen(ShenUsage.GodOn),
+                        "BtnUnlockMap" => ShenUsage.Maps.Any(HasShen),
+                        "NUDOpenStateValue" => HasShen(ShenUsage.State),
+                        _ => false
+                    };
+                    if (!enabled) return;
+                }
                 Add(name, Icon(page), page.Text, () =>
                 {
                     form.SelectPage(page);
                     editor?.Reveal(control);
                 }, terms);
+            }
+            if (shen)
+            {
+                Section<PageManagement>(UiText.Shen.PlayerStatus, "PlayerStatus",
+                    "玩家状态|玩家狀態|在线状态|player status|статус игрока");
+                Section<PageManagement>(UiText.Shen.Servers, "ServerNodes",
+                    "服务节点|服務節點|server nodes|listservers|узлы сервера");
+                Section<PageManagement>(UiText.Shen.NativeCommand, "NativeCommand",
+                    "原生命令|native command|консольная команда" +
+                    (ActiveShen?.Catalog.Commands.Count > 0 ? "|" + UiText.Shen.Commands + "|可用命令|available commands" : ""));
+                if (HasShen(ShenUsage.List))
+                    Section<PageManagement>(UiText.Shen.OnlineCount, "OnlineCount", "在线人数|線上人數|online count");
             }
             Section<PageSetProp>(UiText.Common.WorldLevel, "NUDWorldLevel",
                 "世界等级|世界等級|world level|уровень мира");
@@ -141,14 +161,14 @@ namespace GrasscutterTools.Modern
                 "无限能量|無限能量|无限大招|無限大招|infinite energy|unlimited energy|бесконечная энергия");
             Section<PageSetProp>(UiText.Common.FreezeGameTime, "ChkTimeFreeze",
                 "时间冻结|時間凍結|冻结时间|凍結時間|锁定游戏时间|鎖定遊戲時間|恢复时间|恢復時間|freeze time|resume time|остановить время");
-            if (!shen && visiblePages.OfType<PageWeather>().FirstOrDefault() is PageWeather weather)
+            if ((!shen || HasShen(ShenUsage.Clock)) && visiblePages.OfType<PageWeather>().FirstOrDefault() is PageWeather weather)
             {
                 Add(WeatherStudio.GameTime, Icon(weather), WeatherStudio.Caption, () =>
                 {
                     form.SelectPage(weather);
                     if (EditorSlot.Content is WeatherStudio view)
                         view.TimePanel.SetResourceReference(Border.BorderBrushProperty, "Accent");
-                }, "游戏时间|遊戲時間|暂停游戏时间|暫停遊戲時間|暂停时间|暫停時間|恢复时间|恢復時間|恢复游戏时间|恢復遊戲時間|game time|pause time|pause game time|resume time|resume game time|игровое время|возобновить ход времени|возобновить время");
+                }, shen ? "游戏时间|遊戲時間|调时间|調時間|game time|clock|игровое время" : "游戏时间|遊戲時間|暂停游戏时间|暫停遊戲時間|暂停时间|暫停時間|恢复时间|恢復時間|恢复游戏时间|恢復遊戲時間|game time|pause time|pause game time|resume time|resume game time|игровое время|возобновить ход времени|возобновить время");
             }
             Section<PageSetProp>(UiText.Common.MapAndUnlocks, "BtnUnlockMap",
                 "解锁地图|解鎖地圖|地图解锁|地圖解鎖|解锁锚点|解鎖錨點|传送锚点|傳送錨點|unlock map|unlock waypoints|открыть карту|точки телепортации");
@@ -185,7 +205,7 @@ namespace GrasscutterTools.Modern
                     {
                         form.SelectPage(connection);
                         if (connections.InTool) connections.CloseTool();
-                        connections.PlayerId.BringIntoView();
+                        connections.RevealTarget();
                     }, uidTerms);
             }
             else Section<PageSettings>(uidTitle, "ChkIncludeUID", uidTerms);
@@ -220,7 +240,7 @@ namespace GrasscutterTools.Modern
             if (category != null || scope != 0 || subgroup != null) return;
             string term = IdQuery.Normalize(Filter.Text.Trim());
             if (term.Length == 0) return;
-            if (Capabilities.UsesOpenCommand) AddSpawnMatches(matches, term);
+            if (Capabilities.UsesOpenCommand || ActiveShen?.Catalog.CanSpawn == true) AddSpawnMatches(matches, term);
             if (term.All(char.IsDigit)) return;
             if (featureNames == null || indexedShen != IsShen)
             {

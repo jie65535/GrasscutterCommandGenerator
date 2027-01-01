@@ -9,7 +9,6 @@
   <data name="AdminConnection" xml:space="preserve"><value>Admin connection</value></data>
   <data name="AdminEndpoint" xml:space="preserve"><value>Admin endpoint</value></data>
   <data name="AdminToken" xml:space="preserve"><value>Admin token</value></data>
-  <data name="AdminTools" xml:space="preserve"><value>Admin tools</value></data>
   <data name="AlreadyHaveACodeVerifyItNow" xml:space="preserve"><value>Already have a code? Verify it now.</value></data>
   <data name="AskTheAdminForTheGRPCEndpoint" xml:space="preserve"><value>On this PC, select Connect to a local server above. For remote access, ask the host for the gRPC address and admin token.</value></data>
   <data name="Back" xml:space="preserve"><value>Back</value></data>
@@ -99,4 +98,13 @@
   <data name="ViewReply" xml:space="preserve"><value>View reply</value></data>
   <data name="WaitBeforeRequestingAnotherCodeCheckThe" xml:space="preserve"><value>Wait before requesting another code. Check the previous message in game.</value></data>
   <data name="YourAccountLacksPermissionForThisAction" xml:space="preserve"><value>Your account lacks permission for this action</value></data>
+  <data name="ManualConnection" xml:space="preserve"><value>Connect manually</value></data>
+  <data name="ManualHint" xml:space="preserve"><value>Use a server address and a code or token</value></data>
+  <data name="LastConnection" xml:space="preserve"><value>Last connection</value></data>
+  <data name="SwitchServer" xml:space="preserve"><value>Switch server</value></data>
+  <data name="FolderExamples" xml:space="preserve"><value>For example, Grasscutter, Open-Shen or the folder of an extracted server pack.</value></data>
+  <data name="ChooseFolder" xml:space="preserve"><value>Choose folder</value></data>
+  <data name="ChangeFolder" xml:space="preserve"><value>Change folder</value></data>
+  <data name="ConnectionDetails" xml:space="preserve"><value>Connection details</value></data>
+  <data name="EnterFolderPath" xml:space="preserve"><value>Enter a folder path</value></data>
 </root>

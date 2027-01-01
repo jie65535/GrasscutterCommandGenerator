@@ -38,6 +38,8 @@ namespace GrasscutterTools.Modern
         private readonly HashSet<F.Control> commandControls = new();
         private readonly Dictionary<F.Button, Action> localButtons = new();
         internal bool UsesOpenCommand => workbench?.Capabilities.UsesOpenCommand ?? true;
+        internal bool IsShen => workbench?.IsShen == true;
+        internal ShenCatalog Available => workbench?.ActiveShen?.Catalog ?? ShenCatalog.Empty;
         private bool updating, pending, disposed;
         internal F.TextBox Capture { get; set; }
         internal Grid View { get; } = new Grid();
@@ -48,7 +50,7 @@ namespace GrasscutterTools.Modern
             if (page is PageSpawn or PageSetProp) localDraftPage = page;
             resourceList = page.ResourceList;
             page.BuildEditor(this);
-            if (page is PageSpawn spawn) workbench?.SpawnOptions(columns[1], this, spawn);
+            if (page is PageSpawn spawn && !Available.CanSpawn) workbench?.SpawnOptions(columns[1], this, spawn);
             int count = columns[1].Children.Count == 0 ? 1 : 2;
             for (int i = 0; i < count; i++)
             {
@@ -573,7 +575,7 @@ namespace GrasscutterTools.Modern
             if (field.Multiline)
             {
                 box.Height = 90;
-                box.AcceptsReturn = true;
+                box.AcceptsReturn = field.Name != "TxtMailContent" || !Available.Has(ShenUsage.Mail);
                 box.TextWrapping = TextWrapping.Wrap;
                 box.VerticalContentAlignment = VerticalAlignment.Top;
                 box.VerticalScrollBarVisibility = ScrollBarVisibility.Auto;
@@ -622,12 +624,20 @@ namespace GrasscutterTools.Modern
                 AutomationProperties.SetLabeledBy(box, label);
             }
             box.TextAlignment = TextAlignment.Center;
+            bool spawnField = field.Name is ("NUDEntityAmout" or "NUDEntityLevel") && Available.CanSpawn;
+            var maximum = spawnField && field.Name == "NUDEntityAmout" ? 50 : field.Maximum;
             var format = field.DecimalPlaces == 0 ? NumberStyles.Integer : NumberStyles.Number;
             bool Parse(out decimal value) => decimal.TryParse(box.Text, format, CultureInfo.CurrentCulture, out value)
-                && value >= field.Minimum && value <= field.Maximum;
+                && value >= field.Minimum && value <= maximum;
             void Reset() => box.Text = field.Value.ToString("F" + field.DecimalPlaces);
-            var minus = ActionButton("−", field.DownButton);
-            var plus = ActionButton("+", field.UpButton);
+            void Step(bool up)
+            {
+                if (spawnField) invalidSpawnFields.Remove(field);
+                if (!up) field.DownButton();
+                else if (field.Value < maximum) field.UpButton();
+            }
+            var minus = ActionButton("−", () => Step(false));
+            var plus = ActionButton("+", () => Step(true));
             minus.Width = plus.Width = 29;
             DockPanel.SetDock(plus, Dock.Right);
             row.Children.Add(minus);
@@ -635,20 +645,31 @@ namespace GrasscutterTools.Modern
             row.Children.Add(box);
             bindings.Add(() =>
             {
-                if (!box.IsKeyboardFocused || (Parse(out var n) && n != field.Value)) Reset();
-                box.ToolTip = $"{field.Minimum} – {field.Maximum}";
+                if ((!spawnField || !invalidSpawnFields.Contains(field)) &&
+                    (!box.IsKeyboardFocused || Parse(out var n) && n != field.Value)) Reset();
+                box.ToolTip = $"{field.Minimum} – {maximum}";
                 minus.IsEnabled = field.Value > field.Minimum;
-                plus.IsEnabled = field.Value < field.Maximum;
+                plus.IsEnabled = field.Value < maximum;
             });
             box.TextChanged += (_, _) =>
             {
-                if (Parse(out var value)) ChangeText(() => field.Value = value);
+                if (disposed) return;
+                if (Parse(out var value))
+                {
+                    if (spawnField) invalidSpawnFields.Remove(field);
+                    ChangeText(() => field.Value = value);
+                }
+                else if (spawnField)
+                {
+                    invalidSpawnFields.Add(field);
+                    Refresh();
+                }
             };
-            box.LostKeyboardFocus += (_, _) => Reset();
+            box.LostKeyboardFocus += (_, _) => { if (!spawnField || !invalidSpawnFields.Contains(field)) Reset(); };
             box.PreviewKeyDown += (_, e) =>
             {
-                if (e.Key == Key.Up) Change(field.UpButton);
-                else if (e.Key == Key.Down) Change(field.DownButton);
+                if (e.Key == Key.Up) Change(() => Step(true));
+                else if (e.Key == Key.Down) Change(() => Step(false));
                 else return;
                 e.Handled = true;
             };

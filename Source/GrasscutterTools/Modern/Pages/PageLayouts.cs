@@ -141,6 +141,11 @@ namespace GrasscutterTools.Pages
     {
         internal override void BuildEditor(PageEditor ui)
         {
+            if (ui.IsShen)
+            {
+                ui.PlayerManagement();
+                return;
+            }
             ui.OpenCommandOnly(BtnPermAdd, BtmPermRemove, BtnPermList, BtnBan, BtnUnban);
             bool SpecificPermission() => NUDPermUID.Value > 0 && !string.IsNullOrWhiteSpace(CmbPerm.Text);
             ui.ButtonState(BtnPermAdd, () => UiText.Player.Grant, SpecificPermission);
@@ -163,12 +168,14 @@ namespace GrasscutterTools.Pages
         {
             ui.Icons(ListMailSelectableItems, MailIcon);
             ui.Icons(ListMailItems, MailIcon);
+            bool single = ui.Available.Has(ShenUsage.Mail);
             ui.ShowWhen(NUDMailRecipient, () => RbMailSendToPlayer.Checked);
             ui.ShowWhen(LblMailItemsLabel, () => ListMailItems.Items.Count > 0);
             ui.ShowWhen(ListMailItems, () => ListMailItems.Items.Count > 0);
             ui.ShowWhen(BtnDeleteMailItem, () => ListMailItems.Items.Count > 0);
             ui.ButtonState(BtnAddMailItem, () => UiText.Player.AttachItem,
-                () => ListMailSelectableItems.SelectedIndex >= 0);
+                () => ListMailSelectableItems.SelectedIndex >= 0 &&
+                    (!single || MailItems.Count < 10 && NUDMailItemCount.Value <= 1_000_000));
             ui.ButtonState(BtnDeleteMailItem, () => UiText.Player.RemoveSelectedItem,
                 () => ListMailItems.SelectedIndex >= 0);
             bool Everyone() => RbMailSendToAll.Checked;
@@ -193,13 +200,27 @@ namespace GrasscutterTools.Pages
             ui.Tab(TPMailList,
                 Row(ListMailList),
                 Row(BtnRemoveMail, BtnClearMail));
+            if (single)
+            {
+                ui.LocalButton(BtnAddMailItem, () =>
+                {
+                    if (ListMailSelectableItems.SelectedItem is not string row || !ItemMap.TryToId(row, out int id)) return;
+                    AddAttachment(new MailItem { ItemId = id, ItemCount = (int)NUDMailItemCount.Value, ItemLevel = 1 });
+                });
+            }
             ui.Tab(TPMailSelectableItemList,
                 Row(TxtMailSelectableItemFilter),
                 Row(ListMailSelectableItems),
                 Row(LblMailItemCount, NUDMailItemCount),
-                Row(LblMailItemLevel, NUDMailItemLevel),
+                single ? Row() : Row(LblMailItemLevel, NUDMailItemLevel),
                 Row(BtnAddMailItem));
-            ui.Section(0, UiText.Player.ComposeMail,
+            if (single)
+            {
+                ui.PlayerMail(TxtMailTitle, TxtMailContent, MailItems,
+                    Row(LblMailTitleLabel, TxtMailTitle), Row(LblMailContentLabel), Row(TxtMailContent),
+                    Row(LblMailItemsLabel), Row(ListMailItems), Row(BtnDeleteMailItem));
+            }
+            else ui.Section(0, UiText.Player.ComposeMail,
                 Row(LblMailSenderLabel, TxtMailSender),
                 Row(LblMailTitleLabel, TxtMailTitle),
                 Row(LblMailContentLabel),
@@ -288,6 +309,14 @@ namespace GrasscutterTools.Pages
             });
             ui.Icons(ListEntity, id => GameData.Monsters[id] != ItemMap.EmptyName ? "Monster/" + id : null);
             ui.Click(LblClearSpawnLogs, LblClearSpawnLogs_Click);
+            if (ui.Available.CanSpawn)
+            {
+                TCSpawnItems.SelectedTab = TPSpawnItems;
+                TCSpawnSettings.SelectedTab = TPSpawnArgs;
+                ui.Section(0, null, Row(CmbFilterEntity), Row(TxtEntityFilter), Row(ListEntity));
+                ui.SpawnParameters(ListEntity, LblEntityAmount, NUDEntityAmout, LblEntityLevel, NUDEntityLevel);
+                return;
+            }
             ui.Tab(TPSpawnItems,
                 Row(CmbFilterEntity),
                 Row(TxtEntityFilter),

@@ -6,10 +6,9 @@
   <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms</value></resheader>
   <data name="AdvancedSettings" xml:space="preserve"><value>进阶设置</value></data>
   <data name="AllThreeTalents" xml:space="preserve"><value>普攻、战技和爆发</value></data>
-  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>本机开服，点「连接本地服务器」，选择含 open-shen.toml 的目录。&#10;向服主要 gRPC 管理地址和静态管理令牌，填上要操作的玩家 UID。点「检测」需要 admin.server.list 权限。&#10;远程连接用 HTTPS。用私有证书时，核对地址里的主机名和服主提供的 CA 证书。</value></data>
-  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>自己开服，点「连接本地服务器」。玩别人的服，问服主要 OpenCommand 地址。</value></data>
+  <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>本地服务端可选择包含 open-shen.toml 的目录。&#10;手动连接请填写管理员提供的 gRPC 地址、静态管理令牌和目标玩家 UID。「检测」需要 admin.server.list 权限。&#10;远程连接请使用 HTTPS。使用私有证书时，请核对主机名和 CA 证书。</value></data>
+  <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>本地服务端可直接选择目录。远程连接请向管理员获取 OpenCommand 地址。</value></data>
   <data name="AutomaticallyCopyGeneratedCommandsToTheClipboard" xml:space="preserve"><value>生成命令后自动复制到剪贴板</value></data>
-  <data name="Back" xml:space="preserve"><value>返回连接</value></data>
   <data name="BackToConnection" xml:space="preserve"><value>回到连接设置</value></data>
   <data name="BrowseBySceneRegionOrType" xml:space="preserve"><value>按场景、地区或类型找地点。</value></data>
   <data name="BrowseOnly" xml:space="preserve"><value>仅查看成就</value></data>
@@ -20,10 +19,10 @@
   <data name="Check" xml:space="preserve"><value>检查</value></data>
   <data name="CheckAgain" xml:space="preserve"><value>重新检查</value></data>
   <data name="CheckAndCopyLocalJAR" xml:space="preserve"><value>检查并复制本地 JAR…</value></data>
-  <data name="CheckIncompleteChooseALocalFolderWith" xml:space="preserve"><value>读不到配置。先看看路径有没有写错，尽量直接选本机硬盘上的服务端文件夹。</value></data>
+  <data name="CheckIncompleteChooseALocalFolderWith" xml:space="preserve"><value>无法读取配置。请检查服务端目录是否正确，确认配置文件可读。</value></data>
   <data name="CheckServerAddress" xml:space="preserve"><value>问服主要 OpenCommand 地址，连同端口一起填好，点「检测地址」。看结果里有没有 OpenCommand 和版本号。&#10;只有在线人数，说明服务器能查到。请服主再看一下启动日志，确认 OpenCommand 插件加载成功。</value></data>
   <data name="CheckServerFolder" xml:space="preserve"><value>检查服务端目录</value></data>
-  <data name="CheckTheUIDInTheBottomRight" xml:space="preserve"><value>对一下游戏右下角的 UID，别填成登录名。再问服主，工具里的地址和你玩的服是不是同一个。&#10;自己开了几个服？看你进游戏时，哪个服务端窗口里出现了登录记录。工具也要连到那一个。</value></data>
+  <data name="CheckTheUIDInTheBottomRight" xml:space="preserve"><value>请核对游戏画面右下角的 UID 和服务器地址。&#10;如果本机有多个服务端，请查看登录记录，确认工具连接到了当前游戏使用的服务端。</value></data>
   <data name="CheckWhichFileYourServerReadsSome" xml:space="preserve"><value>先确认这个服读的是哪份文件。LunaGC-Renewed 有的版本会用另一套掉落表。&#10;按 Ctrl + K 搜「掉落编辑器」。怪物按等级查 MonsterDrop.json，宝箱查 ChestDrop.json。记下掉落表 ID，再到对应表里改物品和权重。备份原文件后再替换。</value></data>
   <data name="Checking" xml:space="preserve"><value>正在检查…</value></data>
   <data name="ChooseACharacterThenAWeaponAnd" xml:space="preserve"><value>已经有这个角色了？选好角色，只领武器和圣遗物就行。</value></data>
@@ -32,14 +31,14 @@
   <data name="ConstellationLimit" xml:space="preserve"><value>满命选 6</value></data>
   <data name="CustomPluginPathCheckFolderStructurePluginsAnd" xml:space="preserve"><value>已自定义插件目录。请按 folderStructure.plugins 手动检查和安装。</value></data>
   <data name="DoINeedAConsoleTokenTo" xml:space="preserve"><value>只给自己发东西，也要控制台令牌吗？</value></data>
-  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>启用自带的管理服务</value></data>
+  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>启用管理服务</value></data>
   <data name="ExamplesOpenAPageWithoutSendingAn" xml:space="preserve"><value>点下面的例子只会打开页面。选好后，看一眼底部的操作，再点「执行」。</value></data>
   <data name="ExploreANewArea" xml:space="preserve"><value>换个地方探索</value></data>
   <data name="FindScenicSpotsFromTheArchive" xml:space="preserve"><value>查找观景图鉴中的地点。</value></data>
   <data name="ForOpenShenEnterTheAdminEndpoint" xml:space="preserve"><value>Open-Shen 要填管理服务地址、管理令牌和目标玩家 UID。</value></data>
   <data name="GemsAndMora" xml:space="preserve"><value>原石、摩拉和材料</value></data>
   <data name="GetPrimogemsFor10Wishes" xml:space="preserve"><value>领十连所需的原石</value></data>
-  <data name="GoUpOneLevelAndSelectThe" xml:space="preserve"><value>进深了一层。退回上一级，选能看到 config.json 的文件夹。</value></data>
+  <data name="GoUpOneLevelAndSelectThe" xml:space="preserve"><value>请选择上一级目录中包含 config.json 的服务端文件夹。</value></data>
   <data name="ICanSeeThePlayerCountWhy" xml:space="preserve"><value>能看到在线人数，怎么还连不上？</value></data>
   <data name="IMConnectedWhyDoIGet" xml:space="preserve"><value>连上了，发东西却提示「权限不足」？</value></data>
   <data name="IMInGameWhyDoesIt" xml:space="preserve"><value>我明明在线，怎么说找不到玩家？</value></data>
@@ -51,10 +50,10 @@
   <data name="LevelAndRefinement" xml:space="preserve"><value>等级和精炼</value></data>
   <data name="MapAndTeleport" xml:space="preserve"><value>地图与传送</value></data>
   <data name="MultipleOpenCommandJARsStopTheServerAnd" xml:space="preserve"><value>发现多个 OpenCommand 插件。请停服并仅保留一个兼容版本。</value></data>
-  <data name="MyServerWonTStartWhichError" xml:space="preserve"><value>第一次开服，报了一屏错，先看哪条？</value></data>
+  <data name="MyServerWonTStartWhichError" xml:space="preserve"><value>服务端首次启动报错，先看哪一条？</value></data>
   <data name="NetworkProxy" xml:space="preserve"><value>网络代理</value></data>
   <data name="NoChooseInGameCodeActionsApply" xml:space="preserve"><value>不用。选「游戏内验证码」，连上后默认发给你登录的角色，不用再填目标 UID。登录过期了，就点「改用验证码」。&#10;只有用控制台身份连接才需要 consoleToken。别把令牌或配置截图发出去。</value></data>
-  <data name="NoHereOnANewServerStart" xml:space="preserve"><value>这里没找到 {0}。第一次开服的话，先启动一次服务端再来检查。</value></data>
+  <data name="NoHereOnANewServerStart" xml:space="preserve"><value>目录中未找到 {0}。首次使用时，请先启动一次服务端，再重新检查。</value></data>
   <data name="NoLocalAdminListenerRecognizedCheckThe" xml:space="preserve"><value>未找到可用的本机 [admin] listen，请对照示例检查。</value></data>
   <data name="NoLocalHTTPPortRecognizedCheckServer" xml:space="preserve"><value>未识别本机 HTTP 端口。请检查服务端类型和监听地址。</value></data>
   <data name="NotInstalledCheckCompatibilityExistingFilesAnd" xml:space="preserve"><value>未安装。请检查插件是否匹配、文件是否已存在，以及目录写入权限。</value></data>
@@ -74,7 +73,7 @@
   <data name="RefinementLimit" xml:space="preserve"><value>满精选 5</value></data>
   <data name="RepeatActions" xml:space="preserve"><value>循环执行</value></data>
   <data name="ReturnToTeyvat" xml:space="preserve"><value>回到提瓦特</value></data>
-  <data name="RunTheToolFromAnyFolderIf" xml:space="preserve"><value>GM 工具放哪儿都行。能连上 OpenCommand 就不用重装。&#10;自己开服的话，Grasscutter、LunaGC 和 LunaGC-Renewed 都可以先试同一份 OpenCommand 插件。停服后把 .jar 放进服务端 config.json 旁的 plugins 文件夹。重启后点「检测地址」，确认插件版本。</value></data>
+  <data name="RunTheToolFromAnyFolderIf" xml:space="preserve"><value>GcTools 可以放在任意目录。已能连接 OpenCommand 时，无需重新安装。&#10;本地服务端可直接选择目录安装插件。手动安装时，请先停止服务端，将插件 .jar 放入与 config.json 同级的 plugins 文件夹。重新启动服务端后，点「检测地址」确认插件版本。</value></data>
   <data name="SavedCommands" xml:space="preserve"><value>自定义命令</value></data>
   <data name="SceneFlags" xml:space="preserve"><value>场景开关</value></data>
   <data name="ScrollUpToTheFirstStartupError" xml:space="preserve"><value>往上翻，找启动日志里第一条报错。MongoDB 超时就查数据库有没有启动、地址对不对。缺 resources 就看资源包放在哪，和服务端、游戏版本能不能对上。&#10;安装助手能查连接配置。缺的游戏资源需要另行准备。</value></data>
@@ -89,7 +88,7 @@
   <data name="StartOrFinish" xml:space="preserve"><value>接取或完成任务</value></data>
   <data name="StartWith1600PrimogemsCheckTheAmount" xml:space="preserve"><value>十连要 1600 原石。点进去数量就填好了，再点「发放物品」。</value></data>
   <data name="StartWith1600PrimogemsYouCanAdjust" xml:space="preserve"><value>选中原石并填入 1600，打开后可调整数量。</value></data>
-  <data name="StaySignedInTheCodeConfirmsWho" xml:space="preserve"><value>不用重新登录。账号已经连上了，发东西还需要单独的权限。在别人的服玩，告诉服主你的 UID 和想做的操作。&#10;自己开服？如果提示里有「查看授权方法」，点开照着做。控制台就是启动服务器后一直在刷日志的那个窗口。授权后再执行。</value></data>
+  <data name="StaySignedInTheCodeConfirmsWho" xml:space="preserve"><value>当前账号已连接，执行操作还需要相应权限。远程连接请把 UID 和需要执行的操作告知管理员。&#10;使用本地服务端时，可按「查看授权方法」中的说明，在显示服务端日志的控制台中授权，然后重试。</value></data>
   <data name="SummonCreatures" xml:space="preserve"><value>召唤怪物和生物</value></data>
   <data name="TalentsAndStats" xml:space="preserve"><value>命座、天赋和属性</value></data>
   <data name="TheTestPassesWhyDoesTheGame" xml:space="preserve"><value>检测通过了，游戏怎么还报 4201 或 502？</value></data>
@@ -109,24 +108,23 @@
   <data name="WhereDoIGetTheCodeDo" xml:space="preserve"><value>验证码在哪收？要先进游戏吗？</value></data>
   <data name="WhereDoIPutOpenCommandAndThe" xml:space="preserve"><value>OpenCommand 放哪？GM 工具也要一起放吗？</value></data>
   <data name="WhereDoITypeTheCommandTo" xml:space="preserve"><value>想给自己发原石，GM 命令在哪输？</value></data>
-  <data name="WhereIsYourServerFolder" xml:space="preserve"><value>服务端放在哪儿？</value></data>
   <data name="WhichAddressAndTokenDoesOpenShen" xml:space="preserve"><value>Open-Shen 的地址和令牌填什么？</value></data>
   <data name="WhyAreDropsUnchangedAfterEditingDrop" xml:space="preserve"><value>改了 Drop.json，怎么还掉原来的东西？</value></data>
   <data name="WishCount" xml:space="preserve"><value>{0} 抽</value></data>
   <data name="WorldLevelAndStamina" xml:space="preserve"><value>世界等级和无限体力</value></data>
   <data name="YesOnceYouCanMoveEnterThe" xml:space="preserve"><value>要。等角色能走动了，把画面右下角的 UID 填到工具里，点「发送验证码」。只点「检测地址」不会发码。&#10;切回游戏，找带 [Open Command] 的消息。把里面的 4 位数字填回来，点「验证并连接」。没看到就等倒计时结束再重发。</value></data>
   <data name="YouCanUseTheControlsConnectPress" xml:space="preserve"><value>直接在工具里选就行。连上服务器，按 Ctrl + K 搜「发物品」，选「原石」，填数量，点「发放物品」。&#10;看一眼底部的数量和对象，点「执行」或按 F5。</value></data>
-  <data name="LocalServer" xml:space="preserve"><value>连接本地服务器</value></data>
-  <data name="LocalFolder" xml:space="preserve"><value>选择或拖入服务端目录，里面应有 config.json 或 open-shen.toml。</value></data>
+  <data name="LocalServer" xml:space="preserve"><value>连接本地服务端</value></data>
+  <data name="LocalFolder" xml:space="preserve"><value>自动从 config.json 或 open-shen.toml 读取连接配置。</value></data>
   <data name="LocalConsole" xml:space="preserve"><value>以本机控制台连接</value></data>
   <data name="LocalCredentials" xml:space="preserve"><value>连接时读取本机管理令牌，仅用于上方地址。连接成功后在当前 Windows 账户下加密保存。</value></data>
-  <data name="LocalMissing" xml:space="preserve"><value>还没安装 OpenCommand，可以直接使用内置插件。</value></data>
+  <data name="LocalMissing" xml:space="preserve"><value>未安装 OpenCommand。请先关闭服务端，再安装内置插件。</value></data>
   <data name="LocalMissingConfig" xml:space="preserve"><value>未找到插件配置</value></data>
   <data name="LocalOlder" xml:space="preserve"><value>可升级到内置版本，也可继续使用当前版本。</value></data>
   <data name="LocalInstalled" xml:space="preserve"><value>已找到插件和配置</value></data>
-  <data name="LocalShenOff" xml:space="preserve"><value>Open-Shen 管理服务尚未启用</value></data>
+  <data name="LocalShenOff" xml:space="preserve"><value>管理服务尚未启用。请先关闭服务端，再启用管理服务。</value></data>
   <data name="LocalShenPlan" xml:space="preserve"><value>备份 open-shen.toml，仅在本机 127.0.0.1:22400 启用管理服务。生成的随机令牌拥有全部管理权限，请勿分享配置文件。</value></data>
-  <data name="LocalShenReady" xml:space="preserve"><value>填写游戏内 UID，即可使用本机管理令牌连接。</value></data>
+  <data name="LocalShenReady" xml:space="preserve"><value>输入游戏画面右下角的 UID 即可连接。</value></data>
   <data name="LocalEnv" xml:space="preserve"><value>令牌来自 OPEN_SHEN_ADMIN_TOKEN。若工具无法读取，请手动填写令牌的值。</value></data>
   <data name="LocalShenManual" xml:space="preserve"><value>已有配置需手动连接。请核对 [admin]，填写管理地址、令牌和目标 UID，按需选择 CA 证书。</value></data>
   <data name="LocalInstall" xml:space="preserve"><value>安装 OpenCommand</value></data>
@@ -139,10 +137,11 @@
   <data name="LocalRestart" xml:space="preserve"><value>配置完成。请启动服务端，助手会自动检测。</value></data>
   <data name="LocalFailed" xml:space="preserve"><value>未完成配置。请确认服务端已停止、文件可写，再重新检查目录。</value></data>
   <data name="LocalNoToken" xml:space="preserve"><value>无法读取管理令牌或配置已变化。请重新检查目录，或手动填写令牌。</value></data>
-  <data name="LocalWaiting" xml:space="preserve"><value>正在等待本机服务…</value></data>
+  <data name="LocalWaiting" xml:space="preserve"><value>正在等待服务端响应…</value></data>
   <data name="LocalListening" xml:space="preserve"><value>管理端口已响应</value></data>
   <data name="LocalReady" xml:space="preserve"><value>已响应</value></data>
   <data name="LocalTimeout" xml:space="preserve"><value>未收到响应，请启动服务端并重新检查。</value></data>
   <data name="LocalDrop" xml:space="preserve"><value>选择或拖入服务端目录</value></data>
   <data name="ShenNewAccount" xml:space="preserve"><value>新建游戏账号时，用户名至少 3 个字符，密码至少 8 个字符。</value></data>
+  <data name="LocalRetry" xml:space="preserve"><value>请确认服务端已启动，正在自动重试…</value></data>
 </root>

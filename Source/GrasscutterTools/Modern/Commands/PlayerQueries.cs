@@ -6,6 +6,7 @@ using System.Globalization;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text.RegularExpressions;
+using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Automation;
@@ -27,6 +28,14 @@ namespace GrasscutterTools.Modern
                 !(operation.Kind == OperationKind.Waypoints && operation.Id == 0)) return null;
             var line = operation.Build(session.Target).SingleOrDefault();
             return line == null ? null : await session.SendAsync(line.TrimStart('/'));
+        }
+
+        // A server query has no player selector. Never put it in a player's batch.
+        internal static Task<string> OnlineCount(OperationSession session, CancellationToken cancellation)
+        {
+            if (!session.Connected || session.Endpoint is not ShenClient client ||
+                !client.Catalog.Has(ShenUsage.List)) throw new InvalidOperationException(Workbench.UnsupportedAction);
+            return client.ExecuteAsync(ShenUsage.List, cancellationToken: cancellation);
         }
 
         internal static string Reply(string reply) => string.IsNullOrWhiteSpace(reply)
@@ -165,9 +174,67 @@ namespace GrasscutterTools.Modern
             else questReplies[id] = reply;
         }
 
+        private void AddShenQuestTools(Entry item)
+        {
+            var actions = new WrapPanel();
+            bool limited = false;
+            void Add(string path, string title, params string[] values)
+            {
+                if (!HasShen(path)) { limited = true; return; }
+                var button = ToolButton(actions, title);
+                button.SetResourceReference(BackgroundProperty, "Paper");
+                QuickInput.Bind(button, this, () =>
+                {
+                    if (selectedEntry == item && button.IsVisible) PrepareShen(path, values);
+                });
+            }
+            Add(ShenUsage.Force, UiText.Shen.ForceAccept, item.Id, "force");
+            Add(ShenUsage.Fail, UiText.Shen.Fail, item.Id);
+            if (actions.Children.Count > 0) Parameters.Children.Add(actions);
+
+            // A main quest ID cannot be inferred reliably from a step number.
+            var mains = new WrapPanel();
+            var main = NumberInput(mains, UiText.Shen.MainQuestId);
+            void MainAction(string path, string label)
+            {
+                if (!HasShen(path)) { limited = true; return; }
+                var button = ToolButton(mains, label);
+                button.SetResourceReference(BackgroundProperty, "Paper");
+                button.IsEnabled = false;
+                CommandOrigin draft = null;
+                main.TextChanged += (_, _) =>
+                {
+                    button.IsEnabled = uint.TryParse(main.Text, NumberStyles.None, CultureInfo.InvariantCulture,
+                        out var id) && id > 0;
+                    // Only the last action prepared by this field may update the dock.
+                    if (draft == null || draft != CurrentPreview || !draft.Matches(ActiveShen) || selectedEntry != item) return;
+                    draft = EditShenDraft(button.IsEnabled ? new ShenRequest(path, main.Text) : default, draft);
+                };
+                QuickInput.Bind(button, this, () =>
+                {
+                    if (selectedEntry != item || !button.IsVisible) return;
+                    var request = new ShenRequest(path, main.Text);
+                    PrepareShen(request);
+                    draft = OwnedPreview(request);
+                });
+            }
+            MainAction(ShenUsage.Rollback, UiText.Shen.Rollback);
+            MainAction(ShenUsage.FinishMain, UiText.Shen.FinishMain);
+            MainAction(ShenUsage.Clear, UiText.Shen.ClearQuest);
+            if (mains.Children.Count > 1)
+                Parameters.Children.Add(new Expander { Header = UiText.Shen.MainQuestId, Content = mains, Margin = new Thickness(0, 5, 0, 0) });
+            if (limited) Parameters.Children.Add(PlayerActions.Help(UiText.Shen.LimitedCommands));
+        }
+
         private void AddQuestTools(Entry item)
         {
-            if (!Capabilities.UsesOpenCommand || !int.TryParse(item.Id, out int id) || id <= 0) return;
+            if (!int.TryParse(item.Id, out int id) || id <= 0) return;
+            if (IsShen)
+            {
+                AddShenQuestTools(item);
+                return;
+            }
+            if (!Capabilities.UsesOpenCommand) return;
             var bar = new WrapPanel();
             Parameters.Children.Add(bar);
             var output = ResponseBox(Parameters);

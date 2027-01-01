@@ -61,7 +61,7 @@ namespace GrasscutterTools.Modern
             PieceStrip.Children.Add(button);
         }
 
-        private void UpdateReview(Loadout plan)
+        private void UpdateReview(Loadout plan, List<ArtifactBuild> delivery, int adjusted)
         {
             foreach (var piece in plan.Pieces) omitted.Remove(piece.Slot);
             int selectedCount = plan.Pieces.Count + (plan.WeaponId == 0 ? 0 : 1) + (plan.IncludeAvatar ? 1 : 0);
@@ -72,14 +72,14 @@ namespace GrasscutterTools.Modern
                 // Each unchecked piece can still be restored from its row.
                 int total = (lastPieces ?? Enumerable.Empty<ArtifactBuild>()).Select(p => p.Slot)
                     .Union(omitted.Keys).Count();
-                string label = (RandomArtifacts ? UiText.Builds.BasicArtifacts : UiText.Builds.ShenArtifacts) +
-                    $"   ·   {plan.Pieces.Count}/{total}";
+                string label = (RandomArtifacts ? UiText.Builds.BasicArtifacts :
+                    adjusted > 0 ? UiText.Builds.ShenFitGroup : UiText.Builds.ShenArtifacts) + $"   ·   {plan.Pieces.Count}/{total}";
                 BasicPieces.Text = ArtifactGroupLabel.Text = label;
                 AutomationProperties.SetName(ReviewPieces, label);
                 AutomationProperties.SetName(ArtifactGroup, label);
             }
             if (ReviewView.Visibility != Visibility.Visible || reviewing) return;
-            if (SkipIncompatible.Visibility == Visibility.Visible) ArtifactGroup.IsExpanded = true;
+            if (adjusted > 0 || SkipIncompatible.Visibility == Visibility.Visible) ArtifactGroup.IsExpanded = true;
             ReviewRows.Children.Clear();
             ArtifactRows.Children.Clear();
             reviewChecks.Clear();
@@ -97,11 +97,13 @@ namespace GrasscutterTools.Modern
                 var piece = selected ?? lastPieces?.FirstOrDefault(p => p.Slot == slot);
                 if (piece == null) omitted.TryGetValue(slot, out piece);
                 if (piece == null) continue;
-                string detail = LoadoutStats.Review(piece);
+                // Display what will be sent, but always toggle the unmodified source piece.
+                var actual = delivery.FirstOrDefault(p => p.Slot == slot) ?? DeliveryPiece(piece);
+                string detail = LoadoutStats.Review(actual);
                 if (RandomArtifacts) detail = UiText.Builds.BasicReference + $" +{Loadout.PieceLevel(piece)}   ·   " + detail;
-                ReviewRow(slot, "Artifact/" + piece.ItemId, (ImageSource)slots[slot].Tag,
-                    piece.PartName + $"   ·   {piece.Stars}★  +{(RandomArtifacts ? 0 : Loadout.PieceLevel(piece))}", detail, selected != null,
-                    value => SetIncluded(piece, value), PieceIssue(piece));
+                ReviewRow(slot, "Artifact/" + actual.ItemId, (ImageSource)slots[slot].Tag,
+                    actual.PartName + $"   ·   {actual.Stars}★  +{(RandomArtifacts ? 0 : Loadout.PieceLevel(actual))}", detail, selected != null,
+                    value => SetIncluded(piece, value), actual == piece ? PieceIssue(piece) : LoadoutStats.Changes(piece, actual));
             }
             UpdatePieceSelection();
             ArtifactGroup.Visibility = ArtifactRows.Children.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -113,7 +115,7 @@ namespace GrasscutterTools.Modern
         {
             if (!ShenMode || !ready) return;
             var plan = Current();
-            var unavailable = plan.Pieces.Where(p => PieceIssue(p) != null).ToList();
+            var unavailable = plan.Pieces.Where(p => PieceIssue(DeliveryPiece(p)) != null).ToList();
             if (unavailable.Count == 0) return;
             foreach (var piece in unavailable)
             {

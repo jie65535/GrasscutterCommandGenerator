@@ -33,7 +33,7 @@ namespace GrasscutterTools.Modern
                     if (op.Kind == OperationKind.Weapon && (op.Level != 1 || op.Refinement != 1))
                     {
                         if (op.Level is < 1 or > 90 || op.Refinement is < 1 or > 5) break;
-                        return new[] { $"give {target} {id} {op.Count} level={op.Level} refinement={op.Refinement}" };
+                        return new[] { $"give {target} {id} {op.Count} lv={op.Level} r={op.Refinement}" };
                     }
                     return new[] { $"give {target} {id} {op.Count}" };
 

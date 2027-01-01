@@ -33,7 +33,9 @@ namespace GrasscutterTools.Servers
             Target.ConsoleUid == current.Target.ConsoleUid;
 
         internal bool AllowsNativePreview(CommandOrigin origin, string[] commands) =>
-            Native && origin?.Native == true && origin.Matches(Endpoint) && Target.AcceptsNativeBatch(commands);
+            Native && origin?.Native == true && origin.Matches(Endpoint) &&
+            (origin.Invocation is { } single ? commands.Length == 1 && commands[0] == single.Line
+                : Target.AcceptsNativeBatch(commands));
 
         internal Task<string> SendAsync(string command) => Native
             ? ((ShenClient)Endpoint).ExecuteAsync(command, Target.PlayerUid)

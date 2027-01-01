@@ -9,7 +9,6 @@
   <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>На своём ПК выберите «Подключить локальный сервер» и укажите папку с open-shen.toml.&#10;Узнайте у владельца адрес gRPC и статический токен администратора. Укажите UID получателя. Для проверки нужно право admin.server.list.&#10;Для удалённого доступа нужен HTTPS. Если сертификат частный, сверьте имя узла и файл УЦ с владельцем.</value></data>
   <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>На своём ПК выберите «Подключить локальный сервер». Для чужого сервера узнайте адрес OpenCommand у владельца.</value></data>
   <data name="AutomaticallyCopyGeneratedCommandsToTheClipboard" xml:space="preserve"><value>Автоматически копировать созданные команды в буфер обмена</value></data>
-  <data name="Back" xml:space="preserve"><value>Назад</value></data>
   <data name="BackToConnection" xml:space="preserve"><value>К настройкам подключения</value></data>
   <data name="BrowseBySceneRegionOrType" xml:space="preserve"><value>Выберите сцену, регион или тип.</value></data>
   <data name="BrowseOnly" xml:space="preserve"><value>Только просмотр</value></data>
@@ -32,7 +31,7 @@
   <data name="ConstellationLimit" xml:space="preserve"><value>6 открывает все</value></data>
   <data name="CustomPluginPathCheckFolderStructurePluginsAnd" xml:space="preserve"><value>Другой путь плагинов. Проверьте folderStructure.plugins вручную.</value></data>
   <data name="DoINeedAConsoleTokenTo" xml:space="preserve"><value>Для выдачи предметов себе нужен токен консоли?</value></data>
-  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>Включите встроенную службу управления</value></data>
+  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>Включить службу управления</value></data>
   <data name="ExamplesOpenAPageWithoutSendingAn" xml:space="preserve"><value>Выбор примера только открывает страницу. Проверьте действие внизу и нажмите F5.</value></data>
   <data name="ExploreANewArea" xml:space="preserve"><value>Исследовать новое место</value></data>
   <data name="FindScenicSpotsFromTheArchive" xml:space="preserve"><value>Места из архива.</value></data>
@@ -109,7 +108,6 @@
   <data name="WhereDoIGetTheCodeDo" xml:space="preserve"><value>Где взять код? Нужно войти в игру?</value></data>
   <data name="WhereDoIPutOpenCommandAndThe" xml:space="preserve"><value>Куда положить OpenCommand и программу?</value></data>
   <data name="WhereDoITypeTheCommandTo" xml:space="preserve"><value>Куда ввести команду, чтобы получить камни истока?</value></data>
-  <data name="WhereIsYourServerFolder" xml:space="preserve"><value>Где папка сервера?</value></data>
   <data name="WhichAddressAndTokenDoesOpenShen" xml:space="preserve"><value>Какой адрес и токен нужны для Open-Shen?</value></data>
   <data name="WhyAreDropsUnchangedAfterEditingDrop" xml:space="preserve"><value>Почему после правки Drop.json выпадают прежние предметы?</value></data>
   <data name="WishCount" xml:space="preserve"><value>× {0}</value></data>
@@ -117,16 +115,16 @@
   <data name="YesOnceYouCanMoveEnterThe" xml:space="preserve"><value>Да. Когда персонаж сможет двигаться, введите UID из правого нижнего угла игры и нажмите «Получить код». Проверка адреса код не отправляет.&#10;Найдите в игре сообщение [Open Command]. Введите здесь четыре цифры и нажмите «Войти по коду». Если кода нет, дождитесь конца отсчёта и повторите.</value></data>
   <data name="YouCanUseTheControlsConnectPress" xml:space="preserve"><value>Можно обойтись без команды. Подключитесь, нажмите Ctrl + K и найдите «выдать предмет». Выберите камни истока, укажите количество и нажмите «Выдать предмет».&#10;Проверьте количество и получателя внизу, затем нажмите F5.</value></data>
   <data name="LocalServer" xml:space="preserve"><value>Подключить локальный сервер</value></data>
-  <data name="LocalFolder" xml:space="preserve"><value>Выберите или перетащите папку сервера с config.json или open-shen.toml.</value></data>
+  <data name="LocalFolder" xml:space="preserve"><value>Настройки подключения берутся из config.json или open-shen.toml.</value></data>
   <data name="LocalConsole" xml:space="preserve"><value>Войти через консоль</value></data>
   <data name="LocalCredentials" xml:space="preserve"><value>При входе локальный токен будет использован только для этого адреса и сохранён в зашифрованном виде для вашей учётной записи Windows.</value></data>
-  <data name="LocalMissing" xml:space="preserve"><value>OpenCommand не найден. Можно установить встроенный плагин.</value></data>
+  <data name="LocalMissing" xml:space="preserve"><value>Остановите сервер перед установкой встроенного плагина OpenCommand.</value></data>
   <data name="LocalMissingConfig" xml:space="preserve"><value>Нет конфигурации плагина</value></data>
   <data name="LocalOlder" xml:space="preserve"><value>Можно установить встроенную версию или оставить текущую.</value></data>
   <data name="LocalInstalled" xml:space="preserve"><value>Плагин и настройки найдены</value></data>
-  <data name="LocalShenOff" xml:space="preserve"><value>Служба управления Open-Shen отключена</value></data>
+  <data name="LocalShenOff" xml:space="preserve"><value>Остановите сервер перед включением службы управления Open-Shen.</value></data>
   <data name="LocalShenPlan" xml:space="preserve"><value>GcTools сохранит копию open-shen.toml и включит управление только на этом ПК (127.0.0.1:22400). Новый случайный токен даёт все права администратора. Не передавайте файл другим.</value></data>
-  <data name="LocalShenReady" xml:space="preserve"><value>Введите UID из игры для входа с локальным токеном.</value></data>
+  <data name="LocalShenReady" xml:space="preserve"><value>Введите UID из правого нижнего угла экрана игры.</value></data>
   <data name="LocalEnv" xml:space="preserve"><value>Используется OPEN_SHEN_ADMIN_TOKEN. Если переменная недоступна, введите её значение вручную.</value></data>
   <data name="LocalShenManual" xml:space="preserve"><value>Подключитесь вручную. Проверьте [admin], укажите адрес, токен и UID игрока. При необходимости выберите сертификат центра сертификации.</value></data>
   <data name="LocalInstall" xml:space="preserve"><value>Установить OpenCommand</value></data>
@@ -139,10 +137,11 @@
   <data name="LocalRestart" xml:space="preserve"><value>Готово. Запустите сервер. Проверка выполняется автоматически.</value></data>
   <data name="LocalFailed" xml:space="preserve"><value>Настройка не завершена. Остановите сервер, проверьте права на запись и повторите проверку.</value></data>
   <data name="LocalNoToken" xml:space="preserve"><value>Токен недоступен или настройки изменились. Проверьте папку ещё раз или введите токен вручную.</value></data>
-  <data name="LocalWaiting" xml:space="preserve"><value>Ожидание запуска сервера…</value></data>
+  <data name="LocalWaiting" xml:space="preserve"><value>Ожидание ответа сервера…</value></data>
   <data name="LocalListening" xml:space="preserve"><value>Порт управления доступен</value></data>
   <data name="LocalReady" xml:space="preserve"><value>В сети</value></data>
   <data name="LocalTimeout" xml:space="preserve"><value>Нет ответа. Запустите сервер и повторите проверку.</value></data>
   <data name="LocalDrop" xml:space="preserve"><value>Выберите или перетащите папку сервера</value></data>
   <data name="ShenNewAccount" xml:space="preserve"><value>Для нового игрового аккаунта нужно не менее 3 символов в имени и 8 в пароле.</value></data>
+  <data name="LocalRetry" xml:space="preserve"><value>Убедитесь, что сервер запущен. Повторная проверка…</value></data>
 </root>

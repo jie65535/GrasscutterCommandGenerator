@@ -7,6 +7,7 @@ using System.Net.Sockets;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Windows;
+using System.Windows.Controls;
 using GrasscutterTools.OpenCommand;
 
 namespace GrasscutterTools.Modern
@@ -17,8 +18,26 @@ namespace GrasscutterTools.Modern
         private CancellationTokenSource watcher;
         private bool disposed;
         private int scanId;
+        private string[] candidates;
 
         internal bool IsOpenShen => Shen;
+        internal Func<string, uint?> LastUid { get; set; }
+
+        internal void RestoreDraft(PluginGuide previous)
+        {
+            if (previous.candidates != null)
+            {
+                Suggest(previous.Folder.Text);
+                OfferServers(previous.candidates);
+            }
+            else if (previous.report.Root != null)
+            {
+                _ = Scan(previous.report.Root, watch: false);
+                Target.Text = previous.Target.Text;
+            }
+            else Suggest(previous.Folder.Text);
+            Options.IsExpanded = previous.Options.IsExpanded;
+        }
 
         internal void Suggest(string root)
         {
@@ -35,12 +54,6 @@ namespace GrasscutterTools.Modern
             e.Handled = true;
         }
 
-        private async void DropFolder(object sender, DragEventArgs e)
-        {
-            e.Handled = true;
-            if (Body.IsEnabled && DroppedPath(e) is string root) await ScanSelection(root);
-        }
-
         internal void DetectedMissing()
         {
             Detected.Text = UiText.Settings.FolderMissing;
@@ -49,17 +62,18 @@ namespace GrasscutterTools.Modern
 
         internal void OfferServers(string[] paths)
         {
+            candidates = paths;
             Detected.Text = UiText.Settings.MultipleServers;
             Detected.Visibility = Visibility.Visible;
-            var menu = new System.Windows.Controls.ContextMenu { PlacementTarget = Folder,
-                Placement = System.Windows.Controls.Primitives.PlacementMode.Bottom };
+            Choices.Children.Clear();
             foreach (var path in paths)
             {
-                var choice = new System.Windows.Controls.MenuItem { Header = Path.GetFileName(path), ToolTip = path };
+                var choice = new Button { Content = Path.GetFileName(path), ToolTip = path, Margin = new Thickness(0,8,8,0) };
+                choice.SetResourceReference(BackgroundProperty, "Paper");
+                choice.SetResourceReference(ForegroundProperty, "Accent");
                 choice.Click += async (_, _) => await Scan(path);
-                menu.Items.Add(choice);
+                Choices.Children.Add(choice);
             }
-            menu.IsOpen = true;
         }
 
         internal async Task ScanSelection(string path)
@@ -76,7 +90,7 @@ namespace GrasscutterTools.Modern
 
         private void SetBusy(bool busy)
         {
-            Body.IsEnabled = Return.IsEnabled = !busy;
+            Body.IsEnabled = !busy;
         }
 
         internal static string ActionName(Inspection plan) =>
@@ -130,7 +144,7 @@ namespace GrasscutterTools.Modern
         private async Task ConnectLocal()
         {
             var plan = report;
-            if (disposed || login == null || !plan.CanLogin) return;
+            if (disposed || !IsEnabled || !Body.IsEnabled || login == null || !plan.CanLogin) return;
             uint uid = 0;
             if (plan.IsShen && (!uint.TryParse(Target.Text.Trim(), out uid) || uid == 0))
             {
@@ -139,6 +153,7 @@ namespace GrasscutterTools.Modern
                 return;
             }
             StopWatching();
+            InstallStatus.Text = "";
             SetBusy(true);
             ServerProfile profile;
             try { profile = await Task.Run(() => LocalProfile(family, plan, uid)); }
@@ -148,7 +163,9 @@ namespace GrasscutterTools.Modern
                 return;
             }
             finally { SetBusy(false); }
-            if (!disposed && IsVisible && report == plan) await login(profile);
+            if (disposed || !IsVisible || report != plan) return;
+            await login(profile);
+            if (IsVisible && report == plan) ResumeWatching();
         }
 
         internal async Task FromHome(Inspection expected, bool ready)
@@ -166,6 +183,12 @@ namespace GrasscutterTools.Modern
                 }
             }
             else if (report.CanPrepare && ActionName(expected) == ActionName(report)) await PrepareServer();
+        }
+
+        internal void ResumeWatching()
+        {
+            if (!disposed && Body.IsEnabled && report.CanLogin && watcher == null && Reachable.Text.Length == 0)
+                Watch(report);
         }
 
         private void StopWatching()
@@ -211,6 +234,7 @@ namespace GrasscutterTools.Modern
                     }
                     catch (Exception) when (!cancel.IsCancellationRequested)
                     {
+                        Reachable.Text = UiText.Help.LocalRetry;
                         await Task.Delay(2500, cancel);
                     }
                 }

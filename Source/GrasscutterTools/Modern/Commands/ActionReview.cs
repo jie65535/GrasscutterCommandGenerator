@@ -10,6 +10,7 @@ using System.Windows.Forms;
 using GrasscutterTools.Modern;
 using GrasscutterTools.Servers;
 using P = GrasscutterTools.UiText.Play;
+using S = GrasscutterTools.UiText.Shen;
 
 namespace GrasscutterTools.Forms
 {
@@ -42,16 +43,52 @@ namespace GrasscutterTools.Forms
             };
         }
 
+        // Read the final command, including queued actions. A manual selector overrides the default UID.
+        internal static string ShenQuestChange(string line, out string player)
+        {
+            player = null;
+            var match = Regex.Match(line.Trim(),
+                @"\A[!/]?quest\s+(rollback|clear|finish-parent|fail|accept)\s+(?:@([0-9]+)\s+)?([0-9]+)(\s+force)?\z",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
+            if (!match.Success) return null;
+            string verb = match.Groups[1].Value.ToLowerInvariant();
+            string action = verb switch
+            {
+                "rollback" => S.Rollback,
+                "clear" => S.ClearQuest,
+                "finish-parent" => S.FinishMain,
+                "fail" => S.Fail,
+                "accept" when match.Groups[4].Success => S.ForceAccept,
+                _ => null
+            };
+            if (action == null) return null;
+            if (match.Groups[2].Success) player = "UID " + match.Groups[2].Value;
+            string label = verb is "fail" or "accept" ? S.QuestId : S.MainQuestId;
+            return $"{action}  ·  {label} {match.Groups[3].Value}";
+        }
+
         // Only one explicit subquest is eligible for the assisted skip flow.
         private static readonly Regex SkipStep = new(
             @"\A/?quest skip ([1-9][0-9]*) --steps 1(?: --tp)?(?: @([1-9][0-9]*))?\z", RegexOptions.CultureInvariant);
 
-        private async Task<(bool Continue, int Quest)> ReviewActions(OperationSession session, string[] commands)
+        private async Task<(bool Continue, int Quest)> ReviewActions(OperationSession session, string[] commands, ShenInvocation single)
         {
             var lines = commands.SelectMany(s => Regex.Split(s, @"\||\n(?=[/!])")).Select(s => s.Trim()).ToArray();
             var warnings = new List<string>();
             int quest = 0;
             string target = PlayerQueries.Heading(session.Target);
+            if (single != null)
+            {
+                var client = (ShenClient)session.Endpoint;
+                var region = string.IsNullOrEmpty(client.Region) ? client.Endpoint.Authority : client.Region;
+                var change = ShenQuestChange(single.Line, out string player);
+                var question = $"{S.SendThisCommand}\n{region}  ·  {player ?? single.Scope}\n\n{single.Line}";
+                if (change != null) question += $"\n\n{change}\n{S.QuestProgressWarning}";
+                if (single.Manual) question += "\n\n" + UiText.Shen.OneOpenShenCommandAnExplicitTarget;
+                if (ScopeWarning(single.Line) is string warning) question += "\n\n" + warning;
+                return (WorkbenchDialog.ShowForm(this, question, "Open-Shen", MessageBoxButtons.YesNo,
+                    MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes, 0);
+            }
             if (session.Target.Family == ServerFamily.AstaPS)
             {
                 if (lines.Any(AstaCommands.UnsafeTarget))
@@ -86,13 +123,18 @@ namespace GrasscutterTools.Forms
                     warnings.Add(progress);
                 }
             }
+            var changes = new List<string>();
             foreach (string line in lines)
             {
+                if (session.Native && ShenQuestChange(line, out _) is string change)
+                    changes.Add(change);
                 string warning = ScopeWarning(line);
                 if (warning != null) warnings.Add(warning + "\n" + line);
             }
             if (lines.Count(line => Regex.IsMatch(line, @"(?i)^[/!]?(?:q|quest|achievement) +(add|finish|grant|revoke)\b")) > 2)
                 warnings.Add(P.Bulk + "\n" + string.Join("\n", lines.Take(5)));
+            if (changes.Count > 0)
+                warnings.Insert(0, string.Join("\n", changes) + "\n\n" + S.QuestProgressWarning);
             if (warnings.Count == 0) return (true, 0);
             var summary = string.Join("\n\n", warnings.Take(6));
             if (warnings.Count > 6) summary += "\n… +" + (warnings.Count - 6);

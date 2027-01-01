@@ -271,6 +271,7 @@ namespace GrasscutterTools.Modern
         private OperationSession? displayedSession;
         private ServerFamily displayedFamily;
         private ShenFeatures displayedFeatures;
+        private ShenCatalog displayedCatalog;
 
         private void RefreshStatus()
         {
@@ -289,8 +290,12 @@ namespace GrasscutterTools.Modern
                 if (CatalogView.IsVisible && selectedEntry?.Page is PageQuest or PageScene) ShowSelection();
             }
             if (current is PageScene && (changed || online != connected || displayedFamily != Family || displayedFeatures != Capabilities.Features)) UpdateTravelBar();
-            if (displayedFamily != Family || displayedFeatures != Capabilities.Features)
+            var catalog = ActiveShen?.Catalog;
+            bool catalogChanged = displayedCatalog != catalog || changed && IsShen;
+            if (displayedFamily != Family || displayedFeatures != Capabilities.Features || catalogChanged)
             {
+                displayedCatalog = catalog;
+                featureNames = null;
                 displayedFamily = Family;
                 displayedFeatures = Capabilities.Features;
                 RefreshGrantCapabilities();
@@ -298,12 +303,16 @@ namespace GrasscutterTools.Modern
                 editor?.RefreshCapabilities();
                 if (links.TryGetValue(form.Pages[nameof(PageWeather)], out var weatherLink))
                     SetLinkCaption(form.Pages[nameof(PageWeather)], weatherLink);
+                if (catalogChanged) cardsForShen = null;
                 if (current is PageHome) RefreshCardMode();
                 if (current is PageWeather) Title.Text = PageCaption(current);
                 UpdateServerHint();
                 if (CatalogView.Visibility == Visibility.Visible && current != null) ShowSelection();
                 else if (CatalogView.Visibility == Visibility.Visible && selectedEntry is Feature) FilterResults();
-                if (EditorSlot.Content is WeatherStudio && current is PageWeather) SetEditorVisible(true);
+                // A held editor may outlive sign-in. Rebind its actions to the new token and UID.
+                if (EditorSlot.Content is WeatherStudio && current is PageWeather ||
+                    catalogChanged && editor != null && current is (PageSpawn or PageManagement or PageMail or PageSetProp))
+                    SetEditorVisible(true);
             }
             if (online == connected && !changed) return;
             online = connected;

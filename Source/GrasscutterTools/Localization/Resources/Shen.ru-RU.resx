@@ -7,24 +7,21 @@
   <data name="CheckInput" xml:space="preserve"><value>Проверьте ввод</value></data>
   <data name="CheckPlayerAvailabilityAndGameNode" xml:space="preserve"><value>Проверить статус игрока и игровой узел.</value></data>
   <data name="CheckTheHTTPSEndpointAndPEMCertificate" xml:space="preserve"><value>Проверьте адрес HTTPS и файл сертификата PEM.</value></data>
-  <data name="ChooseAnActionAndReviewTheParameters" xml:space="preserve"><value>Выберите действие и проверьте параметры.</value></data>
   <data name="CommandFailed" xml:space="preserve"><value>Ошибка команды</value></data>
   <data name="ConnectedNoServerNodes" xml:space="preserve"><value>Подключено. Нет узлов сервера.</value></data>
   <data name="Default" xml:space="preserve"><value>По умолчанию </value></data>
   <data name="EnterASingleOpenShenCommand" xml:space="preserve"><value>Введите одну команду Open-Shen.</value></data>
-  <data name="EnterAbsoluteCoordinatesWithADecimalPoint" xml:space="preserve"><value>Введите абсолютные координаты с точкой. У администратора нет позиции для смещения через ~.</value></data>
   <data name="EnterAnAdminTokenOfAtLeast" xml:space="preserve"><value>Введите токен администратора от 32 символов ASCII без Bearer и пробелов.</value></data>
   <data name="EnterAnHTTPOrHTTPSEndpointWithout" xml:space="preserve"><value>Укажите адрес HTTP или HTTPS без пути и учётных данных.</value></data>
   <data name="Heal" xml:space="preserve"><value>Лечение</value></data>
-  <data name="HealTheSpecifiedPlayer" xml:space="preserve"><value>Восстановить здоровье игрока.</value></data>
   <data name="InvalidToken" xml:space="preserve"><value>Неверный токен</value></data>
   <data name="ItemID" xml:space="preserve"><value>ID предмета</value></data>
   <data name="ListThisRegionSNodesLoadAnd" xml:space="preserve"><value>Узлы, нагрузка и состояние региона.</value></data>
   <data name="NativeCommand" xml:space="preserve"><value>Команда Open-Shen</value></data>
-  <data name="NativeCommandLabel" xml:space="preserve"><value>Своя команда</value></data>
+  <data name="ManualInput" xml:space="preserve"><value>Ввести вручную</value></data>
   <data name="NoDefaultUID" xml:space="preserve"><value>UID не указан</value></data>
   <data name="Offline" xml:space="preserve"><value>Не в сети</value></data>
-  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>Одна команда Open-Shen. Цель в команде важнее указанного ниже необязательного UID.</value></data>
+  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>Цель в команде имеет приоритет. Оставьте UID пустым, чтобы не задавать цель по умолчанию.</value></data>
   <data name="Online" xml:space="preserve"><value>В сети</value></data>
   <data name="PermissionDenied" xml:space="preserve"><value>Недостаточно прав</value></data>
   <data name="PlayerStatus" xml:space="preserve"><value>Статус игрока</value></data>
@@ -32,19 +29,118 @@
   <data name="RegionMustStartWithALowercaseLetter" xml:space="preserve"><value>Начните регион со строчной латинской буквы. Допустимы строчные буквы, цифры и подчёркивания.</value></data>
   <data name="RemoteAdministrationRequiresHTTPS" xml:space="preserve"><value>Для удалённого подключения нужен HTTPS.</value></data>
   <data name="RequestTimedOut" xml:space="preserve"><value>Время ожидания истекло</value></data>
-  <data name="Review" xml:space="preserve"><value>Проверить…</value></data>
   <data name="SendThisCommand" xml:space="preserve"><value>Отправить команду?</value></data>
   <data name="ServerResponse" xml:space="preserve"><value>Ответ сервера</value></data>
   <data name="ServerReturnedNoText" xml:space="preserve"><value>Сервер не вернул текст.</value></data>
   <data name="Servers" xml:space="preserve"><value>Серверы</value></data>
   <data name="StoppedWaiting" xml:space="preserve"><value>Ожидание отменено.</value></data>
-  <data name="Teleport" xml:space="preserve"><value>Телепортация</value></data>
   <data name="UnavailableCheckTheAddressAndCertificate" xml:space="preserve"><value>Проверьте адрес и сертификат</value></data>
   <data name="Unknown" xml:space="preserve"><value>Неизвестно</value></data>
   <data name="UnsupportedServerMethod" xml:space="preserve"><value>Метод не поддерживается сервером</value></data>
-  <data name="UseAnItemIDFromTheOpen" xml:space="preserve"><value>Введите ID предмета из Open-Shen.</value></data>
-  <data name="VerifyTheResultBeforeRetrying" xml:space="preserve"><value>Перед повтором проверьте результат на сервере.</value></data>
   <data name="WaitingForReply" xml:space="preserve"><value>Ожидание ответа…</value></data>
   <data name="WaitingForSave" xml:space="preserve"><value>Ожидание сохранения</value></data>
   <data name="Warning" xml:space="preserve"><value>Предупреждение</value></data>
+  <data name="Commands" xml:space="preserve"><value>Доступные команды</value></data>
+  <data name="FilterCommands" xml:space="preserve"><value>Найдите действие или команду и заполните поля.</value></data>
+  <data name="NoCommands" xml:space="preserve"><value>Действия не найдены</value></data>
+  <data name="ServerScope" xml:space="preserve"><value>На сервере, без UID</value></data>
+  <data name="DungeonHint" xml:space="preserve"><value>Откройте подземелье из списка на странице «Путешествия». Ниже указана команда или доступные ID.</value></data>
+  <data name="SearchId" xml:space="preserve"><value>Введите название для поиска или ID</value></data>
+  <data name="Optional" xml:space="preserve"><value>Необязательно</value></data>
+  <data name="SpaceSeparated" xml:space="preserve"><value>Через пробел</value></data>
+  <data name="GodOn" xml:space="preserve"><value>Включить неуязвимость</value></data>
+  <data name="GodOff" xml:space="preserve"><value>Отключить неуязвимость</value></data>
+  <data name="Health" xml:space="preserve"><value>HP отряда, %</value></data>
+  <data name="Property" xml:space="preserve"><value>Свойство игрока</value></data>
+  <data name="PropertyName" xml:space="preserve"><value>Свойство, например player_level</value></data>
+  <data name="Value" xml:space="preserve"><value>Значение</value></data>
+  <data name="OpenState" xml:space="preserve"><value>Состояние функции</value></data>
+  <data name="OpenAll" xml:space="preserve"><value>Открыть все функции</value></data>
+  <data name="ResetStates" xml:space="preserve"><value>Сбросить доступ</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Открыть карту</value></data>
+  <data name="AddBuff" xml:space="preserve"><value>Добавить эффект</value></data>
+  <data name="RemoveBuff" xml:space="preserve"><value>Убрать эффект</value></data>
+  <data name="BuffId" xml:space="preserve"><value>ID эффекта</value></data>
+  <data name="Monster" xml:space="preserve"><value>Создать монстров</value></data>
+  <data name="Gadget" xml:space="preserve"><value>Создать объекты</value></data>
+  <data name="MonsterId" xml:space="preserve"><value>Монстр или ID</value></data>
+  <data name="GadgetId" xml:space="preserve"><value>Объект или ID</value></data>
+  <data name="Affixes" xml:space="preserve"><value>ID свойств монстра</value></data>
+  <data name="Distance" xml:space="preserve"><value>Расстояние впереди (м)</value></data>
+  <data name="Level" xml:space="preserve"><value>Уровень</value></data>
+  <data name="ClearEnemies" xml:space="preserve"><value>Убрать монстров</value></data>
+  <data name="WholeScene" xml:space="preserve"><value>Вся сцена</value></data>
+  <data name="Mail" xml:space="preserve"><value>Отправить письмо</value></data>
+  <data name="MailTitle" xml:space="preserve"><value>Тема</value></data>
+  <data name="Body" xml:space="preserve"><value>Текст</value></data>
+  <data name="Attachments" xml:space="preserve"><value>До 10 вложений, например 202:1000</value></data>
+  <data name="LimitType" xml:space="preserve"><value>Тип лимита</value></data>
+  <data name="Relog" xml:space="preserve"><value>Повторный вход</value></data>
+  <data name="Kick" xml:space="preserve"><value>Отключить игрока</value></data>
+  <data name="OnlineCount" xml:space="preserve"><value>Игроков в сети</value></data>
+  <data name="Announce" xml:space="preserve"><value>Объявление всем</value></data>
+  <data name="Seconds" xml:space="preserve"><value>Длительность в секундах</value></data>
+  <data name="Clock" xml:space="preserve"><value>Время в мире игрока</value></data>
+  <data name="SetTime" xml:space="preserve"><value>Время региона</value></data>
+  <data name="ShiftTime" xml:space="preserve"><value>Сдвинуть время региона</value></data>
+  <data name="ResetTime" xml:space="preserve"><value>Вернуть реальное время</value></data>
+  <data name="TimeOfDay" xml:space="preserve"><value>Игровое время, например 18:30</value></data>
+  <data name="Timestamp" xml:space="preserve"><value>Время с часовым поясом, например 2026-12-31T08:00:00Z</value></data>
+  <data name="Duration" xml:space="preserve"><value>Сдвиг, например +2h или -30m</value></data>
+  <data name="Accept" xml:space="preserve"><value>Принять задание</value></data>
+  <data name="Finish" xml:space="preserve"><value>Завершить задание</value></data>
+  <data name="Rollback" xml:space="preserve"><value>Откатить цепочку</value></data>
+  <data name="ClearQuest" xml:space="preserve"><value>Сбросить цепочку</value></data>
+  <data name="Fail" xml:space="preserve"><value>Провалить задание</value></data>
+  <data name="FinishMain" xml:space="preserve"><value>Завершить цепочку</value></data>
+  <data name="Report" xml:space="preserve"><value>Диагностика заданий</value></data>
+  <data name="QuestId" xml:space="preserve"><value>ID этапа</value></data>
+  <data name="MainQuestId" xml:space="preserve"><value>ID цепочки</value></data>
+  <data name="Force" xml:space="preserve"><value>Принудительно</value></data>
+  <data name="Artifact" xml:space="preserve"><value>Свойства артефакта</value></data>
+  <data name="Dungeon" xml:space="preserve"><value>Войти в подземелье</value></data>
+  <data name="Destination" xml:space="preserve"><value>UID или X Y Z и необязательный ID сцены</value></data>
+  <data name="AvatarId" xml:space="preserve"><value>Персонаж или ID</value></data>
+  <data name="Attack" xml:space="preserve"><value>Обычная атака</value></data>
+  <data name="Skill" xml:space="preserve"><value>Элементальный навык</value></data>
+  <data name="Burst" xml:space="preserve"><value>Взрыв стихии</value></data>
+  <data name="Ascension" xml:space="preserve"><value>Возвышение</value></data>
+  <data name="WaypointsOnly" xml:space="preserve"><value>Только точки телепортации</value></data>
+  <data name="DomainsOnly" xml:space="preserve"><value>Только входы в подземелья</value></data>
+  <data name="StatuesOnly" xml:space="preserve"><value>Статуи, области и туман</value></data>
+  <data name="WorldMap" xml:space="preserve"><value>Телепорты, статуи, подземелья и области</value></data>
+  <data name="AllMap" xml:space="preserve"><value>Вся карта</value></data>
+  <data name="WorldGroup" xml:space="preserve"><value>По группе</value></data>
+  <data name="DefaultRange" xml:space="preserve"><value>По умолчанию</value></data>
+  <data name="SceneId" xml:space="preserve"><value>ID сцены</value></data>
+  <data name="Points" xml:space="preserve"><value>ID точек телепортации</value></data>
+  <data name="LevelTag" xml:space="preserve"><value>ID метки уровня</value></data>
+  <data name="LockPoints" xml:space="preserve"><value>Закрыть телепорты</value></data>
+  <data name="SwitchTag" xml:space="preserve"><value>Изменить метку уровня</value></data>
+  <data name="ChatBan" xml:space="preserve"><value>Запретить чат</value></data>
+  <data name="Unmute" xml:space="preserve"><value>Разрешить чат</value></data>
+  <data name="BlockCoop" xml:space="preserve"><value>Запретить совместную игру</value></data>
+  <data name="Daily" xml:space="preserve"><value>Обновить поручения</value></data>
+  <data name="Claim" xml:space="preserve"><value>Забрать награду дня</value></data>
+  <data name="SetTeam" xml:space="preserve"><value>Заменить отряд</value></data>
+  <data name="MainStat" xml:space="preserve"><value>ID основной характеристики</value></data>
+  <data name="SubStats" xml:space="preserve"><value>ID доп. характеристик с улучшениями</value></data>
+  <data name="ChangeLevel" xml:space="preserve"><value>Уровень персонажа</value></data>
+  <data name="Constellations" xml:space="preserve"><value>Открыть созвездия</value></data>
+  <data name="GrantCharacter" xml:space="preserve"><value>Выдать персонажа</value></data>
+  <data name="ArtifactId" xml:space="preserve"><value>Артефакт или ID</value></data>
+  <data name="ScopeHint" xml:space="preserve"><value>Область</value></data>
+  <data name="CommandSearch" xml:space="preserve"><value>Поиск команды</value></data>
+  <data name="ToPlayer" xml:space="preserve"><value>К игроку или по координатам</value></data>
+  <data name="ToScene" xml:space="preserve"><value>К точке появления в сцене</value></data>
+  <data name="SpawnRange" xml:space="preserve"><value>Количество 1–50, уровень 1–200, расстояние 0–100 м</value></data>
+  <data name="ServerClockNote" xml:space="preserve"><value>Изменит время и расписания событий во всём регионе</value></data>
+  <data name="MailLimits" xml:space="preserve"><value>Только текущему UID. До 10 вложений 1-го уровня. Тема и текст в одну строку без @ и |.</value></data>
+  <data name="ChatDuration" xml:space="preserve"><value>Срок запрета чата (например, 10m или 1h)</value></data>
+  <data name="ForceAccept" xml:space="preserve"><value>Принять принудительно</value></data>
+  <data name="SetClock" xml:space="preserve"><value>Изменить время</value></data>
+  <data name="QuestProgressWarning" xml:space="preserve"><value>Это изменит прогресс заданий. Отменить действие может быть невозможно.</value></data>
+  <data name="BrowseOnly" xml:space="preserve"><value>Доступны только просмотр и редактирование. Возможно, сервер не поддерживает нужные команды или токену не хватает прав.</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>Возможно, сервер не поддерживает эту команду или токену не хватает прав.</value></data>
+  <data name="LimitedCommands" xml:space="preserve"><value>Некоторые действия недоступны. Проверьте версию сервера и права токена.</value></data>
 </root>

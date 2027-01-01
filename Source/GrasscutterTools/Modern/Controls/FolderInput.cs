@@ -17,7 +17,8 @@ namespace GrasscutterTools.Modern
         internal static string PathText(string value) =>
             Environment.ExpandEnvironmentVariables(value.Trim().Trim('"').Trim());
 
-        internal static void Attach(TextBox input, Button browse, Button apply, string title, Action<string> submit)
+        internal static void Attach(TextBox input, Button browse, Button apply, string title, Action<string> submit,
+            Button alternateBrowse = null)
         {
             AutomationProperties.SetName(input, title);
             TextField.SetHint(input, UiText.Editors.PasteAFolderPathAndPressEnter);
@@ -37,7 +38,7 @@ namespace GrasscutterTools.Modern
                 e.Handled = true;
                 if (!e.IsRepeat) Apply();
             };
-            browse.Click += (_, _) =>
+            void ChooseFolder(object sender, RoutedEventArgs args)
             {
                 string path;
                 try
@@ -48,11 +49,14 @@ namespace GrasscutterTools.Modern
                 catch (System.Runtime.InteropServices.COMException)
                 {
                     WorkbenchDialog.Ask(UiText.Editors.CouldnTOpenTheFolderPickerPaste, title);
+                    input.BringIntoView();
                     input.Focus();
                     return;
                 }
                 if (path != null) submit(path);
-            };
+            }
+            browse.Click += ChooseFolder;
+            if (alternateBrowse != null) alternateBrowse.Click += ChooseFolder;
         }
     }
 }

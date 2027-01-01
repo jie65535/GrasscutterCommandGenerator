@@ -16,6 +16,7 @@ using GrasscutterTools.Game.Props;
 using GrasscutterTools.Modern;
 using GrasscutterTools.Pages;
 using GrasscutterTools.Presentation.Features.Player;
+using S = GrasscutterTools.UiText.Shen;
 
 namespace GrasscutterTools.Modern
 {
@@ -24,8 +25,23 @@ namespace GrasscutterTools.Modern
         internal void PlayerEditor(PlayerState player)
         {
             var labels = new ComponentResourceManager(typeof(PageSetProp));
-            var view = new PlayerView(player, id => labels.GetString(id + ".Text"), ChangeText);
-            bindings.Add(() => view.SetCommandAvailability(UsesOpenCommand));
+            var native = Available.CanEditPlayer ? workbench : null;
+            if (native != null)
+            {
+                void SetValue(PlayerNumber number, int value)
+                {
+                    if (disposed || !View.IsVisible) return;
+                    native.EditShenDraft(ShenRequest.Property(number, value));
+                }
+                void SetState(int id, bool value)
+                {
+                    if (!disposed && View.IsVisible)
+                        native.PrepareShen(ShenUsage.State, id.ToString(CultureInfo.InvariantCulture), value ? "1" : "0");
+                }
+                player = new PlayerState(SetValue, SetState);
+            }
+            var view = new PlayerView(player, id => labels.GetString(id + ".Text"), ChangeText, native);
+            bindings.Add(() => view.SetCommandAvailability(UsesOpenCommand || native != null));
             columns[0].Children.Add(view);
             detach.Add(view.Dispose);
         }
@@ -38,31 +54,71 @@ namespace GrasscutterTools.Presentation.Features.Player
     {
         private readonly PlayerViewModel model;
         private readonly Action<Action> editText;
-        private readonly ComboBox properties;
+        private ComboBox properties;
         private readonly List<FrameworkElement> commandControls = new();
         private readonly TextBlock prepareHint;
         private bool commandsAvailable = true;
         private readonly Dictionary<int, string> states = PlayerActions.States();
         private bool disposed;
 
-        internal PlayerView(PlayerState player, Func<string, string> label, Action<Action> editText)
+        internal PlayerView(PlayerState player, Func<string, string> label, Action<Action> editText, Workbench native)
         {
             this.editText = editText;
             DataContext = model = new PlayerViewModel(player, states);
-            var account = PageEditor.SectionCard(this, label("LblSetPropTitle"));
             prepareHint = PlayerActions.Help(PlayerActions.PrepareHint);
-            account.Children.Add(prepareHint);
-            void Level(string key, PlayerNumber field) =>
-                Row(account, Caption(label("Lbl" + key)), Number("NUD" + key, field, label("Lbl" + key)));
-            Level("WorldLevel", player.World);
-            Level("TowerLevel", player.Tower);
-            Level("BPLevel", player.Pass);
-            Row(account, Flag("LblGodMode", "godmode", label("LblGodMode")),
-                Flag("LblUnlimitedStamina", "unlimitedstamina", label("LblUnlimitedStamina")));
-            Row(account, Flag("LblUnlimitedEnergy", "unlimitedenergy", label("LblUnlimitedEnergy")),
-                Flag("ChkTimeFreeze", "IS_GAME_TIME_LOCKED", PlayerActions.FreezeTime));
-            Row(account, Flag("ChkFly", "fly", label("ChkFly")), Flag("ChkDive", "dive", label("ChkDive")));
+            bool props = native == null || native.HasShen(ShenUsage.Prop);
+            if (props || native.HasShen(ShenUsage.Hp) || native.HasShen(ShenUsage.GodOn) || native.HasShen(ShenUsage.GodOff))
+            {
+                var account = PageEditor.SectionCard(this, label("LblSetPropTitle"));
+                account.Children.Add(prepareHint);
+                void Level(string key, PlayerNumber field) =>
+                    Row(account, Caption(label("Lbl" + key)), Number("NUD" + key, field, label("Lbl" + key)));
+                if (props) Level("WorldLevel", player.World);
+                if (native == null)
+                {
+                    Level("TowerLevel", player.Tower);
+                    Level("BPLevel", player.Pass);
+                    Row(account, Flag("LblGodMode", "godmode", label("LblGodMode")),
+                        Flag("LblUnlimitedStamina", "unlimitedstamina", label("LblUnlimitedStamina")));
+                    Row(account, Flag("LblUnlimitedEnergy", "unlimitedenergy", label("LblUnlimitedEnergy")),
+                        Flag("ChkTimeFreeze", "IS_GAME_TIME_LOCKED", PlayerActions.FreezeTime));
+                    Row(account, Flag("ChkFly", "fly", label("ChkFly")), Flag("ChkDive", "dive", label("ChkDive")));
+                }
+                else
+                {
+                    if (native.HasShen(ShenUsage.Hp))
+                        Row(account, Caption(S.Health), Number("PartyHealth", new PlayerNumber("hp", 1, 100, 100), S.Health));
+                    var toggles = new WrapPanel();
+                    void God(string id, string title, string usage)
+                    {
+                        if (!native.HasShen(usage)) return;
+                        var button = MakeButton(id, title, () =>
+                        {
+                            if (!disposed && IsVisible) native.PrepareShen(usage);
+                        });
+                        button.Margin = new Thickness(0, 0, 6, 0);
+                        toggles.Children.Add(button);
+                    }
+                    God("LblGodMode", S.GodOn, ShenUsage.GodOn);
+                    God("GodOff", S.GodOff, ShenUsage.GodOff);
+                    if (toggles.Children.Count > 0) Row(account, toggles);
+                }
+            }
+            if (props) AddProperties(player, label);
+            if (native == null || native.HasShen(ShenUsage.State)) AddStates(player, label);
+            if (native != null)
+            {
+                AddMapActions(native);
+                return;
+            }
+            var maps = PageEditor.SectionCard(this, PlayerActions.UnlockTitle, true);
+            commandControls.Add(Row(maps, MakeButton("BtnUnlockMap", label("BtnUnlockMap"), player.RevealMap),
+                MakeButton("BtnUnlockMapBarrier", label("BtnUnlockMapBarrier"), player.UnlockBoundaries)));
+            commandControls.Add(Row(maps, MakeButton("BtnUnlockAll", label("BtnUnlockAll"), player.UnlockAll)));
+        }
 
+        private void AddProperties(PlayerState player, Func<string, string> label)
+        {
             var attrs = PageEditor.SectionCard(this, label("LblPlayerProperty"));
             properties = PropertyPicker(label("LblPlayerProperty"));
             var value = Number("NUDPlayerPropertyValue", player.Attribute, label("LblPlayerProperty"));
@@ -77,7 +133,10 @@ namespace GrasscutterTools.Presentation.Features.Player
                 MakeButton("BtnPlayerPropertyOff", PlayerActions.Disable, () => model.SetBinary(false)));
             ShowWhen(binary, nameof(model.Binary));
             commandControls.Add(binary);
+        }
 
+        private void AddStates(PlayerState player, Func<string, string> label)
+        {
             var open = PageEditor.SectionCard(this, label("LblOpenState"), true);
             Row(open, StatePicker());
             var apply = MakeButton("BtnSetOpenState", PlayerActions.Open, () => player.SetOpenState(true));
@@ -85,11 +144,24 @@ namespace GrasscutterTools.Presentation.Features.Player
             apply.SetBinding(IsEnabledProperty, nameof(model.CanApplyState));
             remove.SetBinding(IsEnabledProperty, nameof(model.CanApplyState));
             commandControls.Add(Row(open, apply, remove));
+        }
 
+        private void AddMapActions(Workbench native)
+        {
+            var options = ShenUsage.Maps.Where(native.HasShen).ToArray();
+            if (options.Length == 0) return;
             var maps = PageEditor.SectionCard(this, PlayerActions.UnlockTitle, true);
-            commandControls.Add(Row(maps, MakeButton("BtnUnlockMap", label("BtnUnlockMap"), player.RevealMap),
-                MakeButton("BtnUnlockMapBarrier", label("BtnUnlockMapBarrier"), player.UnlockBoundaries)));
-            commandControls.Add(Row(maps, MakeButton("BtnUnlockAll", label("BtnUnlockAll"), player.UnlockAll)));
+            var scope = new ComboBox { MinHeight = 36 };
+            AutomationProperties.SetName(scope, S.ScopeHint);
+            var labels = new[] { S.WaypointsOnly, S.StatuesOnly, S.DomainsOnly, S.WorldMap };
+            foreach (var path in options) scope.Items.Add(labels[Array.IndexOf(ShenUsage.Maps, path)]);
+            scope.SelectedIndex = 0;
+            Row(maps, scope, MakeButton("BtnUnlockMap", S.Unlock, () =>
+            {
+                if (disposed || !IsVisible || scope.SelectedIndex < 0) return;
+                var path = options[scope.SelectedIndex];
+                native.PrepareShen(path, native.ActiveShen.Catalog.Find(path).Fields[0].Name);
+            }));
         }
 
         internal void SetCommandAvailability(bool enabled)
@@ -191,7 +263,7 @@ namespace GrasscutterTools.Presentation.Features.Player
         public void Dispose()
         {
             disposed = true;
-            properties.IsDropDownOpen = false;
+            if (properties != null) properties.IsDropDownOpen = false;
             model.Dispose();
         }
 

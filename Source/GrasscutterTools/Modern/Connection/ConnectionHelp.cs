@@ -32,15 +32,20 @@ namespace GrasscutterTools.Modern
             PemLabel.Text = UiText.Connection.TrustedCAFile;
             RegionLabel.Text = UiText.Connection.Region;
             RecentTitle.Text = UiText.Connection.SavedServers;
+            SessionHeading.Text = ConnectedLabel;
             Disconnect.Content = UiText.Connection.Disconnect;
             Disconnect.ToolTip = UiText.Connection.KeepThisFormAndYourSavedServers;
-            Resume.Content = UiText.Connection.AdminTools;
             SecretHint.Text = UiText.Connection.HostingByDefaultConsoleTokenIsInPlugins;
             Return.Content = UiText.Connection.ConnectionTitle;
             LocalCaption.Text = UiText.Help.LocalServer;
             LocalHint.Text = UiText.Help.LocalDrop;
-            AutomationProperties.SetName(Install, LocalCaption.Text);
-            Install.ToolTip = UiText.Help.LocalFolder;
+            AutomationProperties.SetName(ChooseLocal, LocalCaption.Text);
+            ManualCaption.Text = UiText.Connection.ManualConnection;
+            ManualHint.Text = UiText.Connection.ManualHint;
+            AutomationProperties.SetName(ChooseManual, ManualCaption.Text);
+            LastTitle.Text = UiText.Connection.LastConnection;
+            Reconnect.Content = UiText.Connection.Reconnect;
+            CancelRequest.Content = UiText.Common.Cancel;
             Utilities.Content = UiText.Connection.ImportInventoryGOOD;
             Warning.Text = UiText.Connection.HTTPIsUnencryptedAskTheHostFor;
             AutomationProperties.SetName(ServerType, Heading.Text);
@@ -56,7 +61,7 @@ namespace GrasscutterTools.Modern
         {
             Modes.Visibility = Show(!Grpc);
             Extra.Visibility = Show(Grpc);
-            Utilities.Visibility = Show(!Grpc);
+            RefreshEntry();
             PlayerFields.Visibility = Show(!console || Grpc);
             TokenFields.Visibility = Show(console);
             SecretHint.Visibility = Show(!Grpc);
@@ -157,10 +162,12 @@ namespace GrasscutterTools.Modern
                 var load = new Button { Content = new TextBlock { Text = caption, FontSize = 13, TextTrimming = TextTrimming.CharacterEllipsis },
                     HorizontalContentAlignment = HorizontalAlignment.Stretch, ToolTip = caption, Padding = new Thickness(8,6,8,6) };
                 load.SetResourceReference(BackgroundProperty, "Paper");
-                load.Click += (_, _) => LoadProfile(profile);
+                load.Click += (_, _) => ShowManual(profile);
                 Saved.Children.Add(load);
             }
-            RecentCard.Visibility = Show(Saved.Children.Count > 0);
+            if (vault.Accounts.Count > 0)
+                LastIdentity.ToolTip = LastIdentity.Text = AccountLabel(vault.Accounts[0]);
+            RefreshEntry();
         }
 
         private string Explain(Exception ex) => ex switch

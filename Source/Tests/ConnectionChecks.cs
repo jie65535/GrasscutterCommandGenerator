@@ -187,10 +187,12 @@ namespace GrasscutterTools.Modern
                 }
                 Check(!server.Pending(), "offline guidance");
                 GoBack();
-                Click(center.Install);
-                Check(center.Tool.Content is PluginGuide, "guide");
-                GoBack();
-                Check(!center.InTool && current == remote, "return from guide");
+                center.OpenGuide();
+                await System.Windows.Threading.Dispatcher.Yield(System.Windows.Threading.DispatcherPriority.ContextIdle);
+                Check(!center.InTool && center.Local.IsVisible && !center.Address.IsVisible &&
+                    center.ChooseManual.IsVisible && center.Setup.AllowDrop, "inline local setup");
+                Click(center.ChooseManual);
+                Check(current == remote && center.Address.IsVisible && center.ChooseLocal.IsVisible, "manual setup");
                 center.ServerType.SelectedIndex = 0;
                 Click(center.ByPlayer);
                 center.Address.Text = host;
@@ -251,7 +253,7 @@ namespace GrasscutterTools.Modern
                     Common.OC.PlayerUid == 12345 && center.Active.Uid == 12345 && !center.Active.Console &&
                     center.SessionText.Text.Contains("12345") && !center.CodeFields.IsVisible, "verified identity");
                 CheckRecipient(true, "player account ignores the saved console UID");
-                Check(center.Code.Text == "" && !center.Connect.IsEnabled && center.Resume.Visibility == Visibility.Collapsed,
+                Check(center.Code.Text == "" && !center.Connect.IsEnabled && !center.InTool,
                     "clear one-time code and no redundant navigation or duplicate connection");
                 var file = Common.GetAppDataFile("Connections.dat");
                 var accounts = new ServerVault().Accounts;
@@ -266,6 +268,9 @@ namespace GrasscutterTools.Modern
                 Check(center.ServerType.Items.Count == 4 && (string)center.ServerType.Items[0] == "Grasscutter" &&
                     (string)center.ServerType.Items[1] == "LunaGC / LunaGC-Renewed" &&
                     (string)center.ServerType.Items[2] == "Open-Shen" && (string)center.ServerType.Items[3] == "AstaPS", "supported server names");
+                Check(center.SessionBar.IsVisible && !center.Address.IsVisible && !center.LocalSlot.IsVisible, "compact connected view");
+                Click(center.SwitchServer);
+                Check(center.Address.IsVisible && Common.OC == initial, "switch keeps the current account online");
                 center.ServerType.SelectedIndex = 1;
                 Check(center.Address.Text == "http://127.0.0.1:8088", "LunaGC default");
                 Click(center.ByKey);
@@ -427,9 +432,11 @@ namespace GrasscutterTools.Modern
                         QuickAction(() => remote.SetCommandBatch(new[] { "/give 202 x5 lv1" }));
                         Check(await Task.WhenAny(fromButton, Task.Delay(3000)) == fromButton &&
                             await fromButton == "give 202 x5 lv1", "explicit action uses authenticated GC player");
-                        for (int i = 0; i < 100 && DockBar.Results.Items[0] is ExecutionReceipt { Reply: null }; i++)
+                        // The receipt is updated before RunBatch re-enables the next action.
+                        for (int i = 0; i < 100 && (!DockBar.Run.IsEnabled ||
+                            DockBar.Results.Items[0] is ExecutionReceipt { Reply: null }); i++)
                             await Task.Delay(20);
-                        Check(DockBar.Results.Items[0] is ExecutionReceipt { Reply: "OK" } && !server.Pending(),
+                        Check(DockBar.Run.IsEnabled && DockBar.Results.Items[0] is ExecutionReceipt { Reply: "OK" } && !server.Pending(),
                             "the new action ran once and returned a receipt");
                     }
                     finally { SetQuickActions(false); }

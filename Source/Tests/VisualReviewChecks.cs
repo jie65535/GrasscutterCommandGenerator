@@ -183,8 +183,8 @@ namespace GrasscutterTools.Modern
         internal async Task ReviewLocal(Func<string, Task> capture)
         {
             var center = (ConnectionCenter)EditorSlot.Content;
-            center.Install.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
-            var guide = (PluginGuide)center.Tool.Content;
+            center.OpenGuide();
+            var guide = center.Local;
             await capture("LocalFolder");
             guide.ReviewFixture(false, false);
             await capture("LocalPlugin");
@@ -192,7 +192,9 @@ namespace GrasscutterTools.Modern
             await capture("LocalShen");
             guide.ReviewFixture(true, true);
             await capture("LocalReady");
-            center.CloseTool();
+            guide.Folder.Clear();
+            center.ChooseManual.RaiseEvent(new System.Windows.RoutedEventArgs(System.Windows.Controls.Button.ClickEvent));
+            await capture("ManualConnection");
         }
 
         internal void ReviewTravel(string state)

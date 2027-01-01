@@ -24,33 +24,66 @@
         </Style>
     </UserControl.Resources>
     <Grid>
-        <DockPanel x:Name="Setup">
-            <Border x:Name="SessionBar" DockPanel.Dock="Top" Visibility="Collapsed" CornerRadius="10" Background="{DynamicResource Selection}"
-                    Padding="12,6" Margin="0,0,0,10">
+        <DockPanel x:Name="Setup" Background="Transparent" AllowDrop="True">
+            <Border x:Name="SessionBar" DockPanel.Dock="Top" Visibility="Collapsed" Style="{StaticResource Panel}" Margin="0,0,0,8">
                 <DockPanel>
-                    <Button x:Name="Disconnect" DockPanel.Dock="Right" Padding="9,5" FontSize="13"
-                            Background="Transparent" Foreground="{DynamicResource Subtle}"/>
-                    <Button x:Name="Resume" DockPanel.Dock="Right" Padding="12,5" Margin="0,0,10,0"
-                            Visibility="Collapsed" Background="{DynamicResource Card}"/>
-                    <TextBlock x:Name="SessionText" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Margin="0,0,8,0"/>
+                    <Button x:Name="Disconnect" DockPanel.Dock="Right" Padding="9,6" FontSize="13"
+                            VerticalAlignment="Center" Background="Transparent" Foreground="{DynamicResource Subtle}"/>
+                    <Button x:Name="SwitchServer" DockPanel.Dock="Right" Padding="10,6" FontSize="13" VerticalAlignment="Center"
+                            Background="{DynamicResource Paper}" Foreground="{DynamicResource Accent}" Margin="0,0,8,0"/>
+                    <Border Width="36" Height="36" CornerRadius="18" Background="{DynamicResource Selection}" Margin="0,0,13,0">
+                        <Path Data="M1,8 L6,13 L17,2" Stroke="{DynamicResource Accent}" StrokeThickness="2"
+                              StrokeLineJoin="Round" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+                    </Border>
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock x:Name="SessionHeading" FontSize="16" FontWeight="SemiBold"/>
+                        <TextBlock x:Name="SessionText" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource Subtle}" Margin="0,5,8,0"/>
+                    </StackPanel>
                 </DockPanel>
             </Border>
             <ScrollViewer x:Name="FormScroll" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
                 <StackPanel>
-                    <Button x:Name="Install" Margin="0,0,0,10" Background="{DynamicResource Selection}"
-                            Padding="14,10" HorizontalContentAlignment="Stretch">
+                    <DockPanel x:Name="Status" Margin="0,0,0,10">
+                        <Button x:Name="CancelRequest" DockPanel.Dock="Right" Margin="10,0,0,0"/>
+                        <TextBlock Style="{StaticResource Note}" Text="{Binding Text, ElementName=Feedback}" VerticalAlignment="Center"
+                                   AutomationProperties.LiveSetting="Polite"/>
+                    </DockPanel>
+                    <Border x:Name="LastCard" Style="{StaticResource Panel}" Margin="0,0,0,10">
                         <DockPanel>
-                            <TextBlock DockPanel.Dock="Right" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets"
-                                       VerticalAlignment="Center" FontSize="12" Margin="8,0,0,0"/>
-                            <Path VerticalAlignment="Center" Margin="0,0,10,0" Data="M1,3 H7 L9,5 H17 V15 H1 Z M1,7 H17" Stroke="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Button}}" StrokeThickness="1.3" StrokeLineJoin="Round"/>
+                            <Button x:Name="Reconnect" DockPanel.Dock="Right" Style="{DynamicResource PrimaryAction}"
+                                    Margin="12,0,0,0" VerticalAlignment="Center"/>
+                            <StackPanel>
+                                <TextBlock x:Name="LastTitle" FontSize="16" FontWeight="SemiBold"/>
+                                <TextBlock x:Name="LastIdentity" Foreground="{DynamicResource Subtle}" Margin="0,5,0,0" TextTrimming="CharacterEllipsis"/>
+                            </StackPanel>
+                        </DockPanel>
+                    </Border>
+                    <ContentControl x:Name="LocalSlot" HorizontalContentAlignment="Stretch" Margin="0,0,0,10"/>
+                    <Button x:Name="ChooseLocal" Margin="0,0,0,10" Background="{DynamicResource Card}" Padding="19,13" HorizontalContentAlignment="Stretch">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" FontSize="12" Margin="8,0,0,0"/>
+                            <Path Data="M2,5 Q2,4 3,4 H10 L13,7 H26 Q27,7 27,8 V22 Q27,23 26,23 H3 Q2,23 2,22 Z M2,10 H27"
+                                  Stretch="Uniform" Stroke="{DynamicResource Accent}" StrokeThickness="1.4" StrokeLineJoin="Round"
+                                  VerticalAlignment="Center" Width="19" Height="16" Margin="0,0,12,0"/>
                             <WrapPanel>
                                 <TextBlock x:Name="LocalCaption" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
-                                <TextBlock x:Name="LocalHint" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource Subtle}"/>
+                                <TextBlock x:Name="LocalHint" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource Subtle}"/>
                             </WrapPanel>
                         </DockPanel>
                     </Button>
-                    <Border Style="{StaticResource Panel}">
+                    <Button x:Name="ChooseManual" Background="{DynamicResource Card}" Padding="19,14" HorizontalContentAlignment="Stretch">
+                        <DockPanel>
+                            <TextBlock DockPanel.Dock="Right" Text="&#xE76C;" FontFamily="Segoe MDL2 Assets" VerticalAlignment="Center" FontSize="12" Margin="8,0,0,0"/>
+                            <TextBlock Text="&#xE774;" FontFamily="Segoe MDL2 Assets" Foreground="{DynamicResource Accent}" FontSize="19" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                            <WrapPanel>
+                                <TextBlock x:Name="ManualCaption" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,14,0"/>
+                                <TextBlock x:Name="ManualHint" TextWrapping="Wrap" FontSize="13" VerticalAlignment="Center" Foreground="{DynamicResource Subtle}"/>
+                            </WrapPanel>
+                        </DockPanel>
+                    </Button>
+                    <Border x:Name="ManualCard" Style="{StaticResource Panel}">
                         <StackPanel>
+                            <TextBlock Text="{Binding Text, ElementName=ManualCaption}" FontWeight="SemiBold" FontSize="16" Margin="0,0,0,12"/>
                             <StackPanel x:Name="Inputs">
                                 <DockPanel>
                                     <TextBlock x:Name="Heading" Style="{StaticResource Label}"/>
@@ -117,7 +150,7 @@
                             <StackPanel x:Name="Saved"/>
                         </StackPanel>
                     </Border>
-                    <Border Style="{StaticResource Panel}" Padding="0" Margin="0,12,0,0">
+                    <Border x:Name="ManualHelp" Style="{StaticResource Panel}" Padding="0" Margin="0,12,0,0">
                         <StackPanel>
                             <Border x:Name="Cover" CornerRadius="13,13,0,0" MinHeight="68">
                                 <Border CornerRadius="13,13,0,0">
@@ -134,17 +167,18 @@
                             </Border>
                             <StackPanel Margin="18,6,18,16">
                                 <StackPanel x:Name="Steps"/>
-                                <WrapPanel Margin="0,4,0,0">
-                                    <Button x:Name="Trouble" Margin="0,8,10,0" Foreground="{DynamicResource Accent}" Padding="12,7"/>
-
-                                </WrapPanel>
                             </StackPanel>
                         </StackPanel>
                     </Border>
-                    <Button x:Name="Utilities" Background="{DynamicResource Card}" Margin="0,11,0,0" FontSize="13" Padding="8,9"/>
+                    <WrapPanel Margin="0,6,0,0">
+                        <Button x:Name="Trouble" Margin="0,4,8,0" FontSize="13" Foreground="{DynamicResource Subtle}" Padding="10,7"/>
+                        <Button x:Name="Utilities" Margin="0,4,0,0" FontSize="13" Foreground="{DynamicResource Subtle}" Padding="10,7"/>
+                    </WrapPanel>
                 </StackPanel>
             </ScrollViewer>
         </DockPanel>
+        <Border x:Name="DropHighlight" BorderBrush="{DynamicResource Accent}" BorderThickness="2"
+                CornerRadius="14" IsHitTestVisible="False" Visibility="Collapsed"/>
         <DockPanel x:Name="Subpage" Visibility="Collapsed">
             <DockPanel x:Name="SectionBar" DockPanel.Dock="Top" Margin="0,0,0,9">
                 <Button x:Name="Return" Background="{DynamicResource Card}" Margin="0,0,10,0"/>

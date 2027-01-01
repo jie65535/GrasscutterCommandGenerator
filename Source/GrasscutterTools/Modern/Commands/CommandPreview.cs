@@ -122,7 +122,7 @@ namespace GrasscutterTools.Modern
         {
             target = null;
             var a = line.Split(' ');
-            int at = a[0] is "avatar" or "talent" or "quest" or "artifact" or "team" ? 2 : 1;
+            int at = a[0] is "avatar" or "talent" or "quest" or "artifact" or "team" or "spawn" ? 2 : 1;
             if (a.Length <= at || a[at].Length < 2 || a[at][0] != '@' || a[at][1] == '0' ||
                 !uint.TryParse(a[at].Substring(1), NumberStyles.None, CultureInfo.InvariantCulture, out uint uid) || uid == 0)
                 return null;
@@ -146,12 +146,12 @@ namespace GrasscutterTools.Modern
                     return UiText.Commands.ReplaceEntireTeam + "  ·  " + string.Join(" → ", members);
                 case "give" when a.Length == 6 && Id(a[2], out int weaponId) && Id(a[3], out int amount):
                     if (amount > 1_000_000 || Known(GameData.Weapons?[weaponId]) is not string weaponName ||
-                        !Option(a[4], "level=", out int level) || level is < 1 or > 90 ||
-                        !Option(a[5], "refinement=", out int rank) || rank is < 1 or > 5) return null;
+                        !(Option(a[4], "lv=", out int level) || Option(a[4], "level=", out level)) || level is < 1 or > 90 ||
+                        !(Option(a[5], "r=", out int rank) || Option(a[5], "refinement=", out rank)) || rank is < 1 or > 5) return null;
                     return $"{GameActions.GiveWeapon}  {weaponName} × {amount}  ·  Lv.{level}  ·  " +
                         UiText.Commands.Refinement + " " + rank;
-                case "artifact" when a.Length is 6 or 7 && a[1] == "give" && Id(a[3], out int piece):
-                    return ShenArtifact(a, piece);
+                case "artifact" when a.Length >= 6 && a[1] == "give" && Id(a[3], out int piece):
+                    return ShenArtifact(a, piece, uid);
                 case "avatar" when a.Length == 7 && a[1] == "skill" && Id(a[3], out int skillAvatar):
                     int skillId = QuickCommands.AvatarCatalogId(skillAvatar);
                     if (skillId == skillAvatar || Known(GameData.Avatars?[skillId]) is not string owner ||
@@ -193,6 +193,65 @@ namespace GrasscutterTools.Modern
                     return Destination(GameData.Dungeons, a[2], labels.Domain);
                 case "quest" when a.Length == 4 && a[1] is "accept" or "finish" && Id(a[3], out _):
                     return Destination(GameData.Quests, a[3], GameActions.Quest(a[1] == "accept" ? 0 : 1));
+                case "quest" when a.Length == 5 && a[1] == "accept" && a[4] == "force" && Id(a[3], out _):
+                    return Destination(GameData.Quests, a[3], GameActions.Quest(0)) + "  ·  " + UiText.Shen.Force;
+                case "quest" when a.Length == 4 && a[1] == "fail" && Id(a[3], out _):
+                    return Destination(GameData.Quests, a[3], UiText.Shen.Fail);
+                case "quest" when a.Length == 4 && Id(a[3], out _):
+                    return a[1] switch
+                    {
+                        "clear" => UiText.Shen.ClearQuest + "  #" + a[3],
+                        "rollback" => UiText.Shen.Rollback + "  #" + a[3],
+                        "finish-parent" => UiText.Shen.FinishMain + "  #" + a[3],
+                        _ => null
+                    };
+                case "mail":
+                    return ShenMail(line, a[1]);
+                case "spawn" when a.Length is >= 5 and <= 7 && Id(a[3], out int entity):
+                    bool monster = a[1] == "monster";
+                    if (!monster && a[1] != "gadget") return null;
+                    int end = monster ? 6 : 5;
+                    if (a.Length < end || a.Length > end + 1 ||
+                        !Option(a[4], "x=", out int quantity) || quantity is < 1 or > 50) return null;
+                    string entityName = Known(monster ? GameData.Monsters?[entity] : GameData.Gadgets?[entity]);
+                    var spawn = (monster ? UiText.Shen.Monster : UiText.Shen.Gadget) + "  " + (entityName ?? "#" + entity) + " × " + quantity;
+                    if (monster)
+                    {
+                        if (!Option(a[5], "lv=", out int lv) || lv is < 1 or > 200) return null;
+                        spawn += "  ·  Lv." + lv;
+                    }
+                    if (a.Length == end) return spawn;
+                    return Option(a[end], "ah=", out int ahead) && ahead is >= 0 and <= 100
+                        ? spawn + "  ·  " + UiText.Shen.Distance + " " + ahead : null;
+                case "clock" when a.Length == 3 && ShenCommand.ValidClock(a[2]):
+                    return UiText.Shen.Clock + "  →  " + a[2];
+                case "kick" when a.Length == 2:
+                    return UiText.Shen.Kick;
+                case "chatban" when a.Length == 3:
+                    return a[2] == "off" ? UiText.Shen.Unmute :
+                        ShenCommand.ValidMute(a[2]) ? UiText.Shen.ChatBan + "  ·  " + a[2] : null;
+                case "prop" when a.Length == 4 && int.TryParse(a[3], NumberStyles.AllowLeadingSign, CultureInfo.InvariantCulture, out _):
+                    return PlayerActions.Describe(a[2], a[3]);
+                case "openstate" when a.Length == 4 && a[3] is "0" or "1" && Id(a[2], out _):
+                    return PlayerActions.Describe(a[3] == "1" ? "setopenstate" : "unsetopenstate", a[2]);
+                case "unlockmap" when a.Length == 3:
+                    string scope = a[2] switch
+                    {
+                        "waypoints" => UiText.Shen.WaypointsOnly, "statues" => UiText.Shen.StatuesOnly,
+                        "domains" => UiText.Shen.DomainsOnly, "world" => UiText.Shen.WorldMap, _ => null
+                    };
+                    return scope == null ? null : UiText.Shen.Unlock + "  ·  " + scope;
+                case "energy" when a.Length == 2:
+                    return UiText.Play.Energy;
+                case "relog" when a.Length == 2:
+                    return UiText.Shen.Relog;
+                case "godmode" when a.Length == 3:
+                    return a[2] switch { "on" => UiText.Shen.GodOn, "off" => UiText.Shen.GodOff, _ => null };
+                case "hp" when a.Length == 3 && Id(a[2], out int percent) && percent <= 100:
+                    return UiText.Shen.Health.Replace("%", percent + "%");
+                case "killall" when a.Length is 3 or 4 && a[2] == "all" && (a.Length == 3 || a[3] == "force"):
+                    return UiText.Shen.ClearEnemies + "  ·  " + UiText.Shen.WholeScene +
+                        (a.Length == 4 ? "  ·  " + UiText.Shen.Force : "");
                 case "heal" when a.Length == 2:
                     return UiText.Commands.ReviveAndHealTheParty;
                 case "weather" when a.Length == 3:
@@ -208,6 +267,29 @@ namespace GrasscutterTools.Modern
             }
         }
 
+        // Only summarize the exact single-recipient format emitted by the mail editor.
+        // Show the original command if either quoted field needs escape processing.
+        private static string ShenMail(string line, string player)
+        {
+            var fields = line.Substring(5 + player.Length).Split('"');
+            if (fields.Length != 5 || fields[0] != " " || fields[2] != " " ||
+                string.IsNullOrWhiteSpace(fields[1]) || string.IsNullOrWhiteSpace(fields[3]) ||
+                fields[1].Contains('@') || fields[3].Contains('@')) return null;
+            var text = UiText.Shen.Mail + "  ·  " + fields[1] + "  ·  " + fields[3];
+            if (fields[4] == "") return text;
+            var items = fields[4].Split(' ');
+            if (items[0] != "" || items.Length > 11) return null;
+            foreach (var item in items.Skip(1))
+            {
+                var pair = item.Split(':');
+                if (pair.Length != 2 || !Number(pair[0], out int id) || id <= 0 ||
+                    !Number(pair[1], out int amount) || amount is < 1 or > 1_000_000) return null;
+                var name = Known(GameData.Items?[id]) ?? Known(GameData.Weapons?[id]) ?? Known(GameData.Artifacts?[id]);
+                text += $"  ·  {name ?? "#" + id} × {amount}";
+            }
+            return text;
+        }
+
         private static bool Option(string text, string prefix, out int value)
         {
             value = 0;
@@ -216,17 +298,15 @@ namespace GrasscutterTools.Modern
                 text == prefix + value.ToString(CultureInfo.InvariantCulture);
         }
 
-        private static string ShenArtifact(string[] parts, int id)
+        private static string ShenArtifact(string[] parts, int id, uint uid)
         {
-            if (Known(GameData.Artifacts?[id]) is not string name ||
-                !Option(parts[4], "level=", out int level) || level is < 0 or > 20 ||
-                !Option(parts[5], "main=", out int main) || Known(GameData.ArtifactMainAttribution?[main]) is not string stat)
-                return null;
+            if (Known(GameData.Artifacts?[id]) is not string name) return null;
+            if (!Option(parts[parts.Length - 1], "lv=", out int level) ||
+                !Number(parts[4], out int main) || parts[4].StartsWith("0", StringComparison.Ordinal)) return null;
+            var rolls = parts.Skip(5).Take(parts.Length - 6).ToArray();
+            if (level is < 0 or > 20 || Known(GameData.ArtifactMainAttribution?[main]) is not string stat) return null;
             var text = $"{GameActions.GiveArtifact}  {name} (#{id})  ·  +{level}  ·  {stat}";
-            if (parts.Length == 6) return text;
-            if (!parts[6].StartsWith("sub=", StringComparison.Ordinal)) return null;
-            var rolls = parts[6].Substring(4).Split(',');
-            if (rolls.Length > ShenArtifacts.MaxCustomRolls) return null;
+            if (!ShenArtifacts.AcceptsRolls(uid, id, main, rolls, level)) return null;
             foreach (var group in rolls.GroupBy(s => s))
             {
                 if (!Number(group.Key, out int sub) || sub <= 0 || group.Key[0] == '0' ||

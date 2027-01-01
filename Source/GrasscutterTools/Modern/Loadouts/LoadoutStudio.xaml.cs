@@ -410,30 +410,32 @@ namespace GrasscutterTools.Modern
             WeaponFields.IsEnabled = plan.WeaponId != 0 && !initialWeapon;
             BasicWeaponHint.Visibility = initialWeapon && plan.WeaponId != 0 ? Visibility.Visible : Visibility.Collapsed;
             string problem = null;
-            preview = ShenMode ? plan.ShenCommands(ShenUid, ShenCapabilities, out problem)
+            var delivery = plan.Pieces;
+            preview = ShenMode ? plan.ShenCommands(ShenUid, ShenCapabilities, out problem, out delivery)
                 : plan.Commands().Select(command => recipient?.WithTarget(command) ?? FormMain.WithTarget(command)).ToArray();
-            int unavailable = ShenMode && problem != null ? plan.Pieces.Count(p => PieceIssue(p) != null) : 0;
+            int adjusted = delivery.Except(plan.Pieces).Count();
+            int unavailable = ShenMode && problem != null ? delivery.Count(p => PieceIssue(p) != null) : 0;
             SkipIncompatible.Visibility = unavailable > 0 ? Visibility.Visible : Visibility.Collapsed;
             if (unavailable > 0) SkipIncompatible.Content = UiText.Builds.UncheckPieces(unavailable);
             if (unavailable > 1) problem = UiText.Builds.SeveralIncompatible(unavailable);
-            string hint = problem ?? DeliveryHint(plan);
+            string hint = problem ?? DeliveryHint(plan, adjusted);
             adjustedDelivery = !string.IsNullOrEmpty(hint);
             BasicHint.Text = hint;
             BasicHint.Visibility = BasicHint.Text.Length == 0 ? Visibility.Collapsed : Visibility.Visible;
             Preview.Text = string.Join(Environment.NewLine, preview);
-            var summary = LoadoutStats.Summary(plan.Pieces);
+            var summary = LoadoutStats.Summary(delivery);
             Summary.Text = summary;
-            Summary.ToolTip = summary.Length == 0 ? null : LoadoutStats.Summary(plan.Pieces, true);
+            Summary.ToolTip = summary.Length == 0 ? null : LoadoutStats.Summary(delivery, true);
             ShareBuild.IsEnabled = plan.Pieces.Count == 5 && plan.Pieces.All(p => p.MainId != 0 && p.Level == 20);
             PiecesHint.Visibility = plan.Pieces.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
             PreviewLabel.Text = UiText.Builds.CommandPreview + "   ·   " + preview.Length;
             Queue.Content = UiText.Common.AddToQueue + "   (" + preview.Length + ")";
             Queue.IsEnabled = preview.Length != 0;
             Save.IsEnabled = canSave && (ShenMode ? plan.IncludeAvatar || plan.WeaponId != 0 || plan.Pieces.Count != 0 : Queue.IsEnabled);
-            UpdateQuick(plan);
+            UpdateQuick(plan, delivery, adjusted);
         }
 
-        private string DeliveryHint(Loadout plan)
+        private string DeliveryHint(Loadout plan, int adjusted)
         {
             if (!ShenMode) return FirstIssue(plan.Pieces) ?? "";
             if (BasicGear) return UiText.Builds.BasicSetup;
@@ -441,6 +443,7 @@ namespace GrasscutterTools.Modern
             if (plan.IncludeAvatar && !ShenCapabilities.AvatarSkills) limits.Add(UiText.Builds.BasicNoTalents);
             if (plan.WeaponId != 0 && !ShenCapabilities.WeaponUpgrades) limits.Add(UiText.Builds.BasicWeapon);
             if (plan.Pieces.Count != 0 && RandomArtifacts) limits.Add(UiText.Builds.BasicArtifacts);
+            if (adjusted > 0) limits.Add(UiText.Builds.ShenFitted(adjusted) + "   ·   " + UiText.Builds.ShenFitNote);
             return limits.Count == 0 ? "" : "Open-Shen   ·   " + string.Join("   ·   ", limits);
         }
 

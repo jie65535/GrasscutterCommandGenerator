@@ -9,7 +9,6 @@
   <data name="AskTheHostForTheGRPCAdmin" xml:space="preserve"><value>On this PC, select Connect to a local server and choose the folder containing open-shen.toml.&#10;Ask the host for the gRPC admin address and static admin token. Enter the target player’s UID. Test requires admin.server.list.&#10;Use HTTPS remotely. For a private certificate, check the hostname and the CA file from your host.</value></data>
   <data name="AskTheHostForTheOpenCommandAddress" xml:space="preserve"><value>On this PC, select Connect to a local server. Otherwise, ask the host for the OpenCommand address.</value></data>
   <data name="AutomaticallyCopyGeneratedCommandsToTheClipboard" xml:space="preserve"><value>Automatically copy generated commands to the clipboard</value></data>
-  <data name="Back" xml:space="preserve"><value>Back</value></data>
   <data name="BackToConnection" xml:space="preserve"><value>Back to connection</value></data>
   <data name="BrowseBySceneRegionOrType" xml:space="preserve"><value>Browse by scene, region or type.</value></data>
   <data name="BrowseOnly" xml:space="preserve"><value>Browse only</value></data>
@@ -32,7 +31,7 @@
   <data name="ConstellationLimit" xml:space="preserve"><value>6 unlocks all</value></data>
   <data name="CustomPluginPathCheckFolderStructurePluginsAnd" xml:space="preserve"><value>Custom plugin path. Check folderStructure.plugins and install manually.</value></data>
   <data name="DoINeedAConsoleTokenTo" xml:space="preserve"><value>Do I need a console token to give myself items?</value></data>
-  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>Enable the built-in admin service</value></data>
+  <data name="EnableTheBuiltInAdminService" xml:space="preserve"><value>Enable admin service</value></data>
   <data name="ExamplesOpenAPageWithoutSendingAn" xml:space="preserve"><value>Examples open a page without sending an action. Check the preview at the bottom, then click Run.</value></data>
   <data name="ExploreANewArea" xml:space="preserve"><value>Explore a new area</value></data>
   <data name="FindScenicSpotsFromTheArchive" xml:space="preserve"><value>Find scenic spots from the archive.</value></data>
@@ -109,7 +108,6 @@
   <data name="WhereDoIGetTheCodeDo" xml:space="preserve"><value>Where do I get the code? Do I need to be in game?</value></data>
   <data name="WhereDoIPutOpenCommandAndThe" xml:space="preserve"><value>Where do I put OpenCommand and the GM tool?</value></data>
   <data name="WhereDoITypeTheCommandTo" xml:space="preserve"><value>Where do I type the command to get Primogems?</value></data>
-  <data name="WhereIsYourServerFolder" xml:space="preserve"><value>Where is your server folder?</value></data>
   <data name="WhichAddressAndTokenDoesOpenShen" xml:space="preserve"><value>Which address and token does Open-Shen need?</value></data>
   <data name="WhyAreDropsUnchangedAfterEditingDrop" xml:space="preserve"><value>Why are drops unchanged after editing Drop.json?</value></data>
   <data name="WishCount" xml:space="preserve"><value>{0} wishes</value></data>
@@ -117,16 +115,16 @@
   <data name="YesOnceYouCanMoveEnterThe" xml:space="preserve"><value>Yes. Once you can move, enter the UID at the bottom right of the game screen and click Send code. Test address won’t send one.&#10;Look for an [Open Command] message in game. Enter the four digits here and click Verify and connect. If it’s missing, wait for the countdown before resending.</value></data>
   <data name="YouCanUseTheControlsConnectPress" xml:space="preserve"><value>You can use the controls. Connect, press Ctrl + K and search for “give item”. Select Primogem, enter the amount and click Give item.&#10;Check the amount and recipient at the bottom, then click Run or press F5.</value></data>
   <data name="LocalServer" xml:space="preserve"><value>Connect to a local server</value></data>
-  <data name="LocalFolder" xml:space="preserve"><value>Choose or drop the server folder containing config.json or open-shen.toml.</value></data>
+  <data name="LocalFolder" xml:space="preserve"><value>Reads connection settings from config.json or open-shen.toml.</value></data>
   <data name="LocalConsole" xml:space="preserve"><value>Connect as console</value></data>
   <data name="LocalCredentials" xml:space="preserve"><value>Connecting reads the local admin token for this address only. After sign-in it is encrypted for your Windows account.</value></data>
-  <data name="LocalMissing" xml:space="preserve"><value>OpenCommand is missing. Install the bundled plugin below.</value></data>
+  <data name="LocalMissing" xml:space="preserve"><value>Stop the server before installing the bundled OpenCommand plugin.</value></data>
   <data name="LocalMissingConfig" xml:space="preserve"><value>Plugin configuration missing</value></data>
   <data name="LocalOlder" xml:space="preserve"><value>Update to the bundled version or keep using this one.</value></data>
   <data name="LocalInstalled" xml:space="preserve"><value>Plugin and configuration found</value></data>
-  <data name="LocalShenOff" xml:space="preserve"><value>Open-Shen admin service is disabled</value></data>
+  <data name="LocalShenOff" xml:space="preserve"><value>Stop the server before enabling the Open-Shen admin service.</value></data>
   <data name="LocalShenPlan" xml:space="preserve"><value>Back up open-shen.toml and enable local administration on 127.0.0.1:22400. The new random token grants full administrator access. Keep the file private.</value></data>
-  <data name="LocalShenReady" xml:space="preserve"><value>Enter the in-game UID to use the local admin token.</value></data>
+  <data name="LocalShenReady" xml:space="preserve"><value>Enter the UID shown in the bottom right of the game screen.</value></data>
   <data name="LocalEnv" xml:space="preserve"><value>Uses OPEN_SHEN_ADMIN_TOKEN. If unavailable to GcTools, enter its value manually.</value></data>
   <data name="LocalShenManual" xml:space="preserve"><value>Connect manually. Check [admin], enter the endpoint, token and target UID, and select a CA certificate if needed.</value></data>
   <data name="LocalInstall" xml:space="preserve"><value>Install OpenCommand</value></data>
@@ -139,10 +137,11 @@
   <data name="LocalRestart" xml:space="preserve"><value>Ready. Start the server. Detection is automatic.</value></data>
   <data name="LocalFailed" xml:space="preserve"><value>Setup incomplete. Stop the server, check write access and scan the folder again.</value></data>
   <data name="LocalNoToken" xml:space="preserve"><value>The token is unavailable or the configuration changed. Check the folder again or enter the token manually.</value></data>
-  <data name="LocalWaiting" xml:space="preserve"><value>Waiting for the local server…</value></data>
+  <data name="LocalWaiting" xml:space="preserve"><value>Waiting for the server…</value></data>
   <data name="LocalListening" xml:space="preserve"><value>Admin port is listening</value></data>
   <data name="LocalReady" xml:space="preserve"><value>Online</value></data>
   <data name="LocalTimeout" xml:space="preserve"><value>No response. Start the server and check again.</value></data>
   <data name="LocalDrop" xml:space="preserve"><value>Select or drop a server folder</value></data>
   <data name="ShenNewAccount" xml:space="preserve"><value>New game accounts need at least 3 characters for the username and 8 for the password.</value></data>
+  <data name="LocalRetry" xml:space="preserve"><value>Make sure the server is running. Retrying…</value></data>
 </root>

@@ -7,24 +7,21 @@
   <data name="CheckInput" xml:space="preserve"><value>Check input</value></data>
   <data name="CheckPlayerAvailabilityAndGameNode" xml:space="preserve"><value>Check player availability and game node.</value></data>
   <data name="CheckTheHTTPSEndpointAndPEMCertificate" xml:space="preserve"><value>Check the HTTPS endpoint and PEM certificate file.</value></data>
-  <data name="ChooseAnActionAndReviewTheParameters" xml:space="preserve"><value>Choose an action and review the parameters.</value></data>
   <data name="CommandFailed" xml:space="preserve"><value>Command failed</value></data>
   <data name="ConnectedNoServerNodes" xml:space="preserve"><value>Connected. No server nodes.</value></data>
   <data name="Default" xml:space="preserve"><value>Default </value></data>
   <data name="EnterASingleOpenShenCommand" xml:space="preserve"><value>Enter a single Open-Shen command.</value></data>
-  <data name="EnterAbsoluteCoordinatesWithADecimalPoint" xml:space="preserve"><value>Enter absolute coordinates with a decimal point. Remote admins have no position for ~ offsets.</value></data>
   <data name="EnterAnAdminTokenOfAtLeast" xml:space="preserve"><value>Enter an admin token of at least 32 printable ASCII characters, without Bearer or spaces.</value></data>
   <data name="EnterAnHTTPOrHTTPSEndpointWithout" xml:space="preserve"><value>Enter an HTTP or HTTPS endpoint without a path or user information.</value></data>
   <data name="Heal" xml:space="preserve"><value>Heal</value></data>
-  <data name="HealTheSpecifiedPlayer" xml:space="preserve"><value>Heal the specified player.</value></data>
   <data name="InvalidToken" xml:space="preserve"><value>Invalid token</value></data>
   <data name="ItemID" xml:space="preserve"><value>Item ID</value></data>
   <data name="ListThisRegionSNodesLoadAnd" xml:space="preserve"><value>List this region’s nodes, load and status.</value></data>
   <data name="NativeCommand" xml:space="preserve"><value>Native command</value></data>
-  <data name="NativeCommandLabel" xml:space="preserve"><value>Native command</value></data>
+  <data name="ManualInput" xml:space="preserve"><value>Type a command</value></data>
   <data name="NoDefaultUID" xml:space="preserve"><value>No default UID</value></data>
   <data name="Offline" xml:space="preserve"><value>Offline</value></data>
-  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>One Open-Shen command. An explicit target overrides the optional default UID below.</value></data>
+  <data name="OneOpenShenCommandAnExplicitTarget" xml:space="preserve"><value>An explicit target takes priority. Leave the UID blank to omit the default target.</value></data>
   <data name="Online" xml:space="preserve"><value>Online</value></data>
   <data name="PermissionDenied" xml:space="preserve"><value>Permission denied</value></data>
   <data name="PlayerStatus" xml:space="preserve"><value>Player status</value></data>
@@ -32,19 +29,118 @@
   <data name="RegionMustStartWithALowercaseLetter" xml:space="preserve"><value>Region must start with a lowercase letter. Use lowercase letters, digits and underscores.</value></data>
   <data name="RemoteAdministrationRequiresHTTPS" xml:space="preserve"><value>Remote administration requires HTTPS.</value></data>
   <data name="RequestTimedOut" xml:space="preserve"><value>Request timed out</value></data>
-  <data name="Review" xml:space="preserve"><value>Review…</value></data>
   <data name="SendThisCommand" xml:space="preserve"><value>Send this command?</value></data>
   <data name="ServerResponse" xml:space="preserve"><value>Server response</value></data>
   <data name="ServerReturnedNoText" xml:space="preserve"><value>Server returned no text.</value></data>
   <data name="Servers" xml:space="preserve"><value>Servers</value></data>
   <data name="StoppedWaiting" xml:space="preserve"><value>Stopped waiting.</value></data>
-  <data name="Teleport" xml:space="preserve"><value>Teleport</value></data>
   <data name="UnavailableCheckTheAddressAndCertificate" xml:space="preserve"><value>Unavailable. Check the address and certificate</value></data>
   <data name="Unknown" xml:space="preserve"><value>Unknown</value></data>
   <data name="UnsupportedServerMethod" xml:space="preserve"><value>Unsupported server method</value></data>
-  <data name="UseAnItemIDFromTheOpen" xml:space="preserve"><value>Use an item ID from the Open-Shen server.</value></data>
-  <data name="VerifyTheResultBeforeRetrying" xml:space="preserve"><value>Verify the result before retrying.</value></data>
   <data name="WaitingForReply" xml:space="preserve"><value>Waiting for reply…</value></data>
   <data name="WaitingForSave" xml:space="preserve"><value>Waiting for save</value></data>
   <data name="Warning" xml:space="preserve"><value>Warning</value></data>
+  <data name="Commands" xml:space="preserve"><value>Available commands</value></data>
+  <data name="FilterCommands" xml:space="preserve"><value>Search by action or command, then fill in the fields.</value></data>
+  <data name="NoCommands" xml:space="preserve"><value>No matching actions</value></data>
+  <data name="ServerScope" xml:space="preserve"><value>Server action, no default UID</value></data>
+  <data name="DungeonHint" xml:space="preserve"><value>Enter through the dungeon list in Travel. See the suggested command or IDs below.</value></data>
+  <data name="SearchId" xml:space="preserve"><value>Search by name or enter an ID</value></data>
+  <data name="Optional" xml:space="preserve"><value>Optional</value></data>
+  <data name="SpaceSeparated" xml:space="preserve"><value>Separate with spaces</value></data>
+  <data name="GodOn" xml:space="preserve"><value>Enable invincibility</value></data>
+  <data name="GodOff" xml:space="preserve"><value>Disable invincibility</value></data>
+  <data name="Health" xml:space="preserve"><value>Team HP %</value></data>
+  <data name="Property" xml:space="preserve"><value>Set player property</value></data>
+  <data name="PropertyName" xml:space="preserve"><value>Property, e.g. player_level</value></data>
+  <data name="Value" xml:space="preserve"><value>Value</value></data>
+  <data name="OpenState" xml:space="preserve"><value>Open state</value></data>
+  <data name="OpenAll" xml:space="preserve"><value>Unlock all features</value></data>
+  <data name="ResetStates" xml:space="preserve"><value>Reset open states</value></data>
+  <data name="Unlock" xml:space="preserve"><value>Unlock map</value></data>
+  <data name="AddBuff" xml:space="preserve"><value>Add buff</value></data>
+  <data name="RemoveBuff" xml:space="preserve"><value>Remove buff</value></data>
+  <data name="BuffId" xml:space="preserve"><value>Buff ID</value></data>
+  <data name="Monster" xml:space="preserve"><value>Spawn monsters</value></data>
+  <data name="Gadget" xml:space="preserve"><value>Spawn objects</value></data>
+  <data name="MonsterId" xml:space="preserve"><value>Monster name or ID</value></data>
+  <data name="GadgetId" xml:space="preserve"><value>Object name or ID</value></data>
+  <data name="Affixes" xml:space="preserve"><value>Monster affix IDs</value></data>
+  <data name="Distance" xml:space="preserve"><value>Distance ahead (m)</value></data>
+  <data name="Level" xml:space="preserve"><value>Level</value></data>
+  <data name="ClearEnemies" xml:space="preserve"><value>Clear monsters</value></data>
+  <data name="WholeScene" xml:space="preserve"><value>Entire scene</value></data>
+  <data name="Mail" xml:space="preserve"><value>Send mail</value></data>
+  <data name="MailTitle" xml:space="preserve"><value>Subject</value></data>
+  <data name="Body" xml:space="preserve"><value>Message</value></data>
+  <data name="Attachments" xml:space="preserve"><value>Up to 10 attachments, e.g. 202:1000</value></data>
+  <data name="LimitType" xml:space="preserve"><value>Item limit type</value></data>
+  <data name="Relog" xml:space="preserve"><value>Force re-login</value></data>
+  <data name="Kick" xml:space="preserve"><value>Disconnect player</value></data>
+  <data name="OnlineCount" xml:space="preserve"><value>Online count</value></data>
+  <data name="Announce" xml:space="preserve"><value>Announce to all players</value></data>
+  <data name="Seconds" xml:space="preserve"><value>Duration in seconds</value></data>
+  <data name="Clock" xml:space="preserve"><value>Player world clock</value></data>
+  <data name="SetTime" xml:space="preserve"><value>Set region time</value></data>
+  <data name="ShiftTime" xml:space="preserve"><value>Shift region time</value></data>
+  <data name="ResetTime" xml:space="preserve"><value>Restore real time</value></data>
+  <data name="TimeOfDay" xml:space="preserve"><value>Game time, e.g. 18:30</value></data>
+  <data name="Timestamp" xml:space="preserve"><value>Time with zone, e.g. 2026-12-31T08:00:00Z</value></data>
+  <data name="Duration" xml:space="preserve"><value>Offset, e.g. +2h or -30m</value></data>
+  <data name="Accept" xml:space="preserve"><value>Accept quest</value></data>
+  <data name="Finish" xml:space="preserve"><value>Finish quest</value></data>
+  <data name="Rollback" xml:space="preserve"><value>Roll back main quest</value></data>
+  <data name="ClearQuest" xml:space="preserve"><value>Clear main quest progress</value></data>
+  <data name="Fail" xml:space="preserve"><value>Fail quest</value></data>
+  <data name="FinishMain" xml:space="preserve"><value>Finish main quest</value></data>
+  <data name="Report" xml:space="preserve"><value>Quest diagnostics</value></data>
+  <data name="QuestId" xml:space="preserve"><value>Quest step ID</value></data>
+  <data name="MainQuestId" xml:space="preserve"><value>Main quest ID</value></data>
+  <data name="Force" xml:space="preserve"><value>Force</value></data>
+  <data name="Artifact" xml:space="preserve"><value>Choose artifact stats</value></data>
+  <data name="Dungeon" xml:space="preserve"><value>Enter dungeon</value></data>
+  <data name="Destination" xml:space="preserve"><value>Player UID or X Y Z with optional scene ID</value></data>
+  <data name="AvatarId" xml:space="preserve"><value>Character name or ID</value></data>
+  <data name="Attack" xml:space="preserve"><value>Normal attack</value></data>
+  <data name="Skill" xml:space="preserve"><value>Elemental skill</value></data>
+  <data name="Burst" xml:space="preserve"><value>Elemental burst</value></data>
+  <data name="Ascension" xml:space="preserve"><value>Ascension</value></data>
+  <data name="WaypointsOnly" xml:space="preserve"><value>Waypoints only</value></data>
+  <data name="DomainsOnly" xml:space="preserve"><value>Domain entrances only</value></data>
+  <data name="StatuesOnly" xml:space="preserve"><value>Statues, areas and fog</value></data>
+  <data name="WorldMap" xml:space="preserve"><value>Waypoints, statues, domains and areas</value></data>
+  <data name="AllMap" xml:space="preserve"><value>Entire map</value></data>
+  <data name="WorldGroup" xml:space="preserve"><value>By group</value></data>
+  <data name="DefaultRange" xml:space="preserve"><value>Default range</value></data>
+  <data name="SceneId" xml:space="preserve"><value>Scene ID</value></data>
+  <data name="Points" xml:space="preserve"><value>Waypoint IDs</value></data>
+  <data name="LevelTag" xml:space="preserve"><value>Level tag ID</value></data>
+  <data name="LockPoints" xml:space="preserve"><value>Lock waypoints</value></data>
+  <data name="SwitchTag" xml:space="preserve"><value>Change level tag</value></data>
+  <data name="ChatBan" xml:space="preserve"><value>Mute player</value></data>
+  <data name="Unmute" xml:space="preserve"><value>Unmute player</value></data>
+  <data name="BlockCoop" xml:space="preserve"><value>Block co-op</value></data>
+  <data name="Daily" xml:space="preserve"><value>Refresh commissions</value></data>
+  <data name="Claim" xml:space="preserve"><value>Claim daily reward</value></data>
+  <data name="SetTeam" xml:space="preserve"><value>Replace team</value></data>
+  <data name="MainStat" xml:space="preserve"><value>Main stat ID</value></data>
+  <data name="SubStats" xml:space="preserve"><value>Substat IDs, including upgrades</value></data>
+  <data name="ChangeLevel" xml:space="preserve"><value>Set character level</value></data>
+  <data name="Constellations" xml:space="preserve"><value>Unlock constellations</value></data>
+  <data name="GrantCharacter" xml:space="preserve"><value>Grant character</value></data>
+  <data name="ArtifactId" xml:space="preserve"><value>Artifact name or ID</value></data>
+  <data name="ScopeHint" xml:space="preserve"><value>Scope</value></data>
+  <data name="CommandSearch" xml:space="preserve"><value>Find a command</value></data>
+  <data name="ToPlayer" xml:space="preserve"><value>Teleport to a player or coordinates</value></data>
+  <data name="ToScene" xml:space="preserve"><value>Go to scene spawn</value></data>
+  <data name="SpawnRange" xml:space="preserve"><value>Count 1–50, level 1–200, distance 0–100 m</value></data>
+  <data name="ServerClockNote" xml:space="preserve"><value>Changes the clock and event schedules for the entire region</value></data>
+  <data name="MailLimits" xml:space="preserve"><value>Current UID only. Up to 10 level-1 attachments. Use a single line for each field, without @ or |.</value></data>
+  <data name="ChatDuration" xml:space="preserve"><value>Mute duration (e.g. 10m or 1h)</value></data>
+  <data name="ForceAccept" xml:space="preserve"><value>Force accept</value></data>
+  <data name="SetClock" xml:space="preserve"><value>Set time</value></data>
+  <data name="QuestProgressWarning" xml:space="preserve"><value>This changes quest progress and may be irreversible.</value></data>
+  <data name="BrowseOnly" xml:space="preserve"><value>You can view or edit this page. The server may lack the required commands or your admin token may lack permission.</value></data>
+  <data name="MissingCommand" xml:space="preserve"><value>The server may not support this command or your admin token may lack permission.</value></data>
+  <data name="LimitedCommands" xml:space="preserve"><value>Some actions are unavailable. Check the server version and admin token permissions.</value></data>
 </root>

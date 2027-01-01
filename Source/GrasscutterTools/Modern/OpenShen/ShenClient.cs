@@ -22,11 +22,12 @@ namespace GrasscutterTools.Modern
         private readonly string host;
         private IShenTransport transport;
         private bool disposed;
-        private volatile ShenFeatures features;
+        private volatile ShenCatalog catalog = ShenCatalog.Empty;
+        internal ShenCatalog Catalog => catalog;
 
         internal Uri Endpoint { get; }
         internal string Region { get; }
-        internal ServerCapabilities Capabilities => ServerCapabilities.For(ServerFamily.OpenShen, features);
+        internal ServerCapabilities Capabilities => ServerCapabilities.For(ServerFamily.OpenShen, catalog.Features);
 
         internal ShenClient(string endpoint, string token, string region = "", string caFile = null)
         {
@@ -68,7 +69,7 @@ namespace GrasscutterTools.Modern
         internal async Task DiscoverAsync(CancellationToken cancellationToken)
         {
             cancellationToken.ThrowIfCancellationRequested();
-            ShenFeatures detected;
+            ShenCatalog detected;
             try
             {
                 detected = await Request((channel, ct) => channel.ListCommandsAsync(Region, ct), cancellationToken)
@@ -77,18 +78,21 @@ namespace GrasscutterTools.Modern
             catch (Exception ex) when (ex is not OperationCanceledException && ex is not ObjectDisposedException)
             {
                 // Older servers or restricted tokens can still use the original actions.
-                detected = ShenFeatures.None;
+                detected = ShenCatalog.Empty;
             }
             cancellationToken.ThrowIfCancellationRequested();
-            features = detected;
+            catalog = detected;
         }
 
         internal Task<string> PlayerStatusAsync(uint uid, CancellationToken cancellationToken = default) =>
             Request("GetPlayerStatus", uid != 0 ? uid : throw new ArgumentOutOfRangeException(nameof(uid)), null, cancellationToken);
 
+        internal static bool ValidLine(string command) => !string.IsNullOrWhiteSpace(command) &&
+            !command.Any(char.IsControl) && Encoding.UTF8.GetByteCount(command) <= 65536;
+
         internal Task<string> ExecuteAsync(string command, uint uid = 0, CancellationToken cancellationToken = default)
         {
-            if (string.IsNullOrWhiteSpace(command) || command.Any(char.IsControl) || Encoding.UTF8.GetByteCount(command) > 65536)
+            if (!ValidLine(command))
                 throw new ArgumentException(UiText.Shen.EnterASingleOpenShenCommand);
             return Request("RunCommand", uid, command, cancellationToken);
         }
@@ -150,6 +154,6 @@ namespace GrasscutterTools.Modern
     {
         Task<string> CallAsync(string method, string region, uint uid, string line, CancellationToken cancellationToken);
         Task<bool> ChangeBannerAsync(string region, ShenSchedule entry, bool remove, CancellationToken cancellationToken);
-        Task<ShenFeatures> ListCommandsAsync(string region, CancellationToken cancellationToken);
+        Task<ShenCatalog> ListCommandsAsync(string region, CancellationToken cancellationToken);
     }
 }

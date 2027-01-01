@@ -5,6 +5,7 @@ using System;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Threading;
 
 namespace GrasscutterTools.Modern
 {
@@ -63,6 +64,8 @@ namespace GrasscutterTools.Modern
                 dock.ReportAction(1, 3, first);
                 dock.ShowLog();
                 await Task.Delay(350);
+                // Opening the log can queue layout work ahead of the background wait timer.
+                await Dispatcher.Yield(DispatcherPriority.ContextIdle);
                 Check(dock.WaitMarker.IsVisible && dock.Status.Text.Contains("1/3"), "batch start");
                 dock.ReportAction(1, 3, first, "one");
                 dock.ReportAction(2, 3, next);

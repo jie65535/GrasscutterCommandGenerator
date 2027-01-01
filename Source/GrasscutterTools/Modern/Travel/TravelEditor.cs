@@ -128,7 +128,7 @@ namespace GrasscutterTools.Modern
                 var xyz = Axes.Select(t => t.Text.Trim()).ToArray();
                 for (int i = 0; i < 3; ++i)
                 {
-                    if (owner.IsShen ? ShenStudio.IsAbsoluteCoordinate(xyz[i]) : ParseCoordinate(xyz[i], out _, out _)) continue;
+                    if (owner.IsShen ? ShenActions.IsAbsoluteCoordinate(xyz[i]) : ParseCoordinate(xyz[i], out _, out _)) continue;
                     if (explain)
                     {
                         Axes[i].Focus();

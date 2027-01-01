@@ -764,6 +764,8 @@ namespace GrasscutterTools.Forms
             confirming = true;
             try { if (!dock.CanRunPreview()) return Task.FromResult(false); }
             finally { confirming = false; }
+            // Keep the exact native text, including literal escapes, for review and dispatch.
+            if (PreviewOrigin?.Invocation != null) return RunBatch(new[] { cmd }, cmd, quick);
             var prepared = dock.PreparedCommands(cmd);
             if (prepared != null) return RunBatch(prepared, cmd, quick);
             // Keep authored plugin groups intact. For generated player actions,
@@ -865,8 +867,8 @@ namespace GrasscutterTools.Forms
                 return false;
             }
 
-            // A raw command, hotkey or timer cannot enter the gRPC dispatcher.
-            // Review the entire preview before the first request leaves the client.
+            // Only the connected workbench can prepare gRPC requests. Unbound text,
+            // hotkeys and timers cannot be promoted to a native operation.
             if (session.Native && (preview == null || !session.AllowsNativePreview(PreviewOrigin, commands)))
             {
                 workbench.Notify(Workbench.NativeOnly);
@@ -877,15 +879,19 @@ namespace GrasscutterTools.Forms
                 workbench?.Notify(CommandDock.ChangedConnection);
                 return false;
             }
-            var batch = new CommandBatch(commands, session.SendAsync, StillConnected);
+            var single = session.Native ? PreviewOrigin?.Invocation : null;
+            if (single != null && (quick || preview != single.Line)) return false;
+            var batch = new CommandBatch(commands, single == null ? session.SendAsync :
+                _ => ((ShenClient)session.Endpoint).ExecuteAsync(single.Line, single.Uid), StillConnected);
             // Modal confirmation can pump a timer tick or a registered shortcut.
             confirming = true;
             int quest;
             try
             {
-                var review = await ReviewActions(session, commands);
+                var review = await ReviewActions(session, commands, single);
                 quest = review.Quest;
                 if (!review.Continue || !StillConnected() || IsModern && !workbench.ConfirmInventoryChanges(commands)) return false;
+                if (single != null && PreviewOrigin?.Invocation != single) return false;
             }
             finally { confirming = false; }
             if (!StillConnected() || !BtnInvokeOpenCommand.Enabled || preview != null && CommandText != preview) return false;

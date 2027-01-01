@@ -190,7 +190,7 @@ namespace GrasscutterTools.Modern
         {
             PageScene => UiText.Travel.Title,
             PageOpenCommand => ConnectionCenter.Caption,
-            PageWeather when !IsShen => WeatherStudio.Caption,
+            PageWeather when !IsShen || HasShen(ShenUsage.Clock) => WeatherStudio.Caption,
             _ => page.Text
         };
 

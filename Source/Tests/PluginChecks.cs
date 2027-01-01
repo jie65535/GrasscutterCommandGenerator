@@ -51,7 +51,7 @@ namespace GrasscutterTools.Modern
                 const string gcConfig = "{\"server\":{\"http\":{\"bindAddress\":\"0.0.0.0\",\"bindPort\":8421," +
                     "\"encryption\":{\"useEncryption\":false}},\"game\":{\"bindPort\":1000}},\"arbitrary\":\"SENSITIVE_TEST_MARKER\"}";
                 string applied = null;
-                var view = new PluginGuide("Grasscutter", () => { }, host => applied = host);
+                var view = new PluginGuide("Grasscutter", host => applied = host);
                 await view.Scan(root);
                 Check(!view.UseAddress.IsEnabled, "no default on missing file");
                 File.WriteAllText(config, gcConfig);
@@ -112,7 +112,7 @@ namespace GrasscutterTools.Modern
                 File.WriteAllText(config, "{broken:SENSITIVE_TEST_MARKER}");
                 Check(!Inspect("Grasscutter", root).Note.Contains("SENSITIVE_TEST_MARKER"), "invalid file details suppressed");
 
-                var shen = new PluginGuide("OpenShen", () => { }, _ => { });
+                var shen = new PluginGuide("OpenShen", _ => { });
                 var toml = Path.Combine(root, "open-shen.toml");
                 File.WriteAllText(toml, "# [admin]\n# listen = \"127.0.0.1:22400\"\n[game]\nlisten = \"127.0.0.1:9999\"");
                 await shen.Scan(root);

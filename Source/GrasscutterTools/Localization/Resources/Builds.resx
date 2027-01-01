@@ -83,4 +83,9 @@
   <data name="ConfirmGrant" xml:space="preserve"><value>确认发放</value></data>
   <data name="EquipAfterGrant" xml:space="preserve"><value>发放后，请在游戏中穿戴装备。</value></data>
   <data name="CheckDelivery" xml:space="preserve"><value>核对实际发放内容后再确认。</value></data>
+  <data name="ShenFitted" xml:space="preserve"><value>已自动调整 {0} 件圣遗物</value></data>
+  <data name="ShenFitNote" xml:space="preserve"><value>仅影响本次发放，原方案不变。</value></data>
+  <data name="ShenFitGroup" xml:space="preserve"><value>圣遗物 · 按调整后的词条发放</value></data>
+  <data name="ShenFitChanges" xml:space="preserve"><value>调整</value></data>
+  <data name="ShenFitSameTotal" xml:space="preserve"><value>已调整强化次数，各项属性总值不变。</value></data>
 </root>

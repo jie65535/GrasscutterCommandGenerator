@@ -27,7 +27,7 @@ namespace GrasscutterTools.Modern
         private static void CheckShenDiscoveryWire()
         {
             const string weapon = "give <player> <item> [count] [lv=<level>] [asc=<ascension>] [r=<refinement>]";
-            const string artifact = "artifact give <player> <item> [level=<level>] [main=<main>] [sub=<sub>]";
+            const string artifact = "artifact give <player> <artifact> <main_stat> [sub_stats...] [lv=<level>]";
             const string skill = "avatar skill <player> <avatar> <normal> <elemental> <burst>";
 
             static byte[] Field(byte tag, byte[] value)

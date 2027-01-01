@@ -260,6 +260,12 @@ namespace GrasscutterTools.Modern
             check(grants == 2 && ReviewView.Visibility == Visibility.Visible && BasicHint.Text.Length > 0,
                 "randomly filled stats need explicit review");
 
+            // Open-Shen requires an exact set of rolls, including at maximum level.
+            plan.Pieces[0].Rolls[0].Count = 6;
+            plan.Pieces[0].Rolls.Add(new() { Id = 501034, Count = 1 });
+            plan.Pieces[0].Rolls.Add(new() { Id = 501094, Count = 1 });
+            plan.Pieces[0].Rolls.Add(new() { Id = 501234, Count = 1 });
+            Apply(plan);
             var shen = new object();
             var caps = ServerCapabilities.For(ServerFamily.OpenShen,
                 ShenFeatures.Artifact | ShenFeatures.Weapon | ShenFeatures.Skill);
@@ -272,6 +278,14 @@ namespace GrasscutterTools.Modern
             check(grants == 3 && Equals(Generate.Content, UiText.Builds.GrantNow), "fully supported Open-Shen build");
             Click();
             check(grants == 4 && Queue.Visibility == Visibility.Visible, "Open-Shen also offers direct delivery and queue");
+            plan.Pieces[0].Rolls[0].Count = 7;
+            Apply(plan);
+            Click();
+            check(grants == 4 && ReviewView.Visibility == Visibility.Visible && ArtifactGroup.IsExpanded &&
+                BasicHint.Text.Contains(UiText.Builds.ShenFitted(1)) && Current().Pieces[0].Rolls[0].Count == 7,
+                "adjustments always require review before direct delivery");
+            plan.Pieces[0].Rolls[0].Count = 6;
+            Apply(plan);
             var partial = ServerCapabilities.For(ServerFamily.OpenShen, ShenFeatures.Weapon);
             SetDeliveryTarget(shen, new OperationTarget(ServerFamily.OpenShen, 12345, capabilities: partial), true);
             Click();
@@ -339,7 +353,7 @@ namespace GrasscutterTools.Modern
                     QuickLevel.Text.Contains(UiText.Builds.BasicNoTalents) != skills &&
                     preview.Contains("avatar skill @12345 10000002 10 10 10") == skills, "skill " + features);
                 check(WeaponFields.IsEnabled == weapon && (WeaponStats.Text == UiText.Builds.BasicWeapon) != weapon &&
-                    preview.Contains("give @12345 15507 1" + (weapon ? " level=90 refinement=5" : "")), "weapon " + features);
+                    preview.Contains("give @12345 15507 1" + (weapon ? " lv=90 r=5" : "")), "weapon " + features);
                 check(ArtifactGroupLabel.Text.Contains(artifacts ? UiText.Builds.ShenArtifacts : UiText.Builds.BasicArtifacts) &&
                     preview.Count(line => line.StartsWith("artifact give @12345 ")) == (artifacts ? 5 : 0) &&
                     preview.Count(line => line.StartsWith("give @12345 205")) == (artifacts ? 0 : 5), "artifacts " + features);
@@ -354,14 +368,36 @@ namespace GrasscutterTools.Modern
             plan.Skill = 10;
             plan.Pieces[0].Rolls[0].Count = 12;
             Apply(plan);
-            check(preview.Length == 0 && !Generate.IsEnabled && !Queue.IsEnabled &&
-                BasicHint.Text.Contains(plan.Pieces[0].PartName), "invalid artifact blocks the whole batch");
+            check(preview.Length > 0 && Generate.IsEnabled && BasicHint.Text.Contains(UiText.Builds.ShenFitted(1)) &&
+                Current().Pieces[0].Rolls[0].Count == 12 && preview.Any(s => s.StartsWith("artifact give @12345 20544 ") &&
+                s.Split(' ').Count(t => t == "501224") == 6), "fit an oversized roll count without editing the draft");
             plan.Pieces[0].Rolls[0].Count = 6;
             plan.Pieces[plan.Pieces.FindIndex(p => p.Slot == 1)] = new ArtifactBuild
             {
                 SetId = 57, Stars = 4, Slot = 1, Level = 16, MainId = 50980, SourceId = 57414,
                 Rolls = new() { new() { Id = 501024, Count = 2 } }
             };
+            var lower = plan.Pieces.Single(p => p.Slot == 1);
+            lower.Level = 20;
+            Apply(plan);
+            SwitchView(false, true);
+            var adjusted = preview.Single(s => s.StartsWith("artifact give @12345 5741"));
+            var row = System.Windows.Automation.AutomationProperties.GetName(reviewChecks[1]);
+            check(Generate.IsEnabled && Queue.IsEnabled && ArtifactGroup.IsExpanded &&
+                ArtifactGroupLabel.Text.Contains(UiText.Builds.ShenFitGroup) && row.Contains("+20 → +16") &&
+                adjusted.EndsWith("lv=16") && adjusted.Split(' ').Skip(5).TakeWhile(s => !s.StartsWith("lv=")).All(s => s.StartsWith("401")) &&
+                SkipIncompatible.Visibility == Visibility.Collapsed, "review actual level and tier changes");
+            var fitted = reviewChecks[1];
+            fitted.IsChecked = false;
+            fitted.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            check(!preview.Contains(adjusted) && BasicHint.Visibility == Visibility.Collapsed, "omit adjusted piece");
+            fitted.IsChecked = true;
+            fitted.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
+            check(preview.Contains(adjusted) && Current().Pieces.Single(p => p.Slot == 1).Level == 20 &&
+                Current().Pieces.Single(p => p.Slot == 1).Rolls.Single().Id == 501024, "restore the original draft and stable fit");
+
+            // Unknown trial affixes have no reliable value. Do not invent a replacement.
+            lower.Rolls[0].Id = 961004;
             Apply(plan);
             SwitchView(false, true);
             check(!Generate.IsEnabled && !Queue.IsEnabled && ArtifactGroup.IsExpanded &&
@@ -376,7 +412,7 @@ namespace GrasscutterTools.Modern
             invalid.IsChecked = true;
             invalid.RaiseEvent(new RoutedEventArgs(Button.ClickEvent));
             check(preview.Length == 0 && !Queue.IsEnabled, "restore the incompatible item and block delivery again");
-            plan.Pieces.Single(p => p.Slot == 3).Rolls[0].Count = 14;
+            plan.Pieces.Single(p => p.Slot == 3).MainId = 0;
             Apply(plan);
             check(BasicHint.Text == UiText.Builds.SeveralIncompatible(2) &&
                 SkipIncompatible.Visibility == Visibility.Visible, "show all incompatible pieces together");

@@ -45,6 +45,8 @@ namespace GrasscutterTools.Core.Player
     {
         private readonly Action<string, string> prepare;
         private readonly Action<string[]> prepareBatch;
+        private readonly Action<PlayerNumber, int> prepareValue;
+        private readonly Action<int, bool> prepareState;
         private readonly HashSet<string> enabled = new(StringComparer.Ordinal);
         internal event Action Changed;
 
@@ -60,7 +62,18 @@ namespace GrasscutterTools.Core.Player
         {
             this.prepare = prepare;
             this.prepareBatch = prepareBatch;
+            prepareValue = (field, value) => prepare("/prop", field.Key + " " + value.ToString(CultureInfo.InvariantCulture));
+            prepareState = (id, value) => prepare("/prop", (value ? "SetOpenState " : "UnsetOpenState ") +
+                id.ToString(CultureInfo.InvariantCulture));
             Select(PlayerProperty.Values[0]);
+        }
+
+        // Isolated drafts for servers that accept typed properties and individual open states.
+        internal PlayerState(Action<PlayerNumber, int> setValue, Action<int, bool> setState)
+        {
+            prepareValue = setValue;
+            prepareState = setState;
+            Select(PlayerProperty.Values.Find(p => p.Id == "PLAYER_LEVEL"));
         }
 
         internal void Select(PlayerProperty property)
@@ -77,7 +90,7 @@ namespace GrasscutterTools.Core.Player
             if (!number.Contains(value)) return;
             if (number.Change(value)) Changed?.Invoke();
             else if (!reuse) return;
-            prepare("/prop", number.Key + " " + value.ToString(CultureInfo.InvariantCulture));
+            prepareValue(number, value);
         }
 
         internal void Step(PlayerNumber number, int delta)
@@ -90,13 +103,16 @@ namespace GrasscutterTools.Core.Player
 
         internal void SetFlag(string key, bool value)
         {
-            if (!(value ? enabled.Add(key) : enabled.Remove(key))) return;
+            if (prepare == null || !(value ? enabled.Add(key) : enabled.Remove(key))) return;
             Changed?.Invoke();
             prepare("/prop", key + (value ? " on" : " off"));
         }
 
-        internal void SetPropertySwitch(bool value) =>
-            prepare("/prop", Attribute.Key + (value ? " on" : " off"));
+        internal void SetPropertySwitch(bool value)
+        {
+            if (prepare == null) prepareValue(Attribute, value ? 1 : 0);
+            else prepare("/prop", Attribute.Key + (value ? " on" : " off"));
+        }
 
         internal void SelectOpenState(int? id)
         {
@@ -107,12 +123,11 @@ namespace GrasscutterTools.Core.Player
 
         internal void SetOpenState(bool value)
         {
-            if (OpenState is int id)
-                prepare("/prop", (value ? "SetOpenState " : "UnsetOpenState ") + id.ToString(CultureInfo.InvariantCulture));
+            if (OpenState is int id) prepareState(id, value);
         }
 
-        internal void RevealMap() => prepare("/prop", "UnlockMap on");
-        internal void UnlockBoundaries() => prepareBatch(new[] { "/prop SetOpenState 47", "/prop SetOpenState 48" });
-        internal void UnlockAll() => prepare("/unlockall", "");
+        internal void RevealMap() => prepare?.Invoke("/prop", "UnlockMap on");
+        internal void UnlockBoundaries() => prepareBatch?.Invoke(new[] { "/prop SetOpenState 47", "/prop SetOpenState 48" });
+        internal void UnlockAll() => prepare?.Invoke("/unlockall", "");
     }
 }

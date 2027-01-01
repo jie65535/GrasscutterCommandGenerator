@@ -198,17 +198,22 @@ namespace GrasscutterTools.Modern
         internal string[] ShenCommands(uint uid) =>
             ShenCommands(uid, ServerCapabilities.For(ServerFamily.OpenShen), out _);
 
-        /// <summary>Reject the whole selection if an advertised operation cannot represent the build.</summary>
-        internal string[] ShenCommands(uint uid, ServerCapabilities caps, out string error)
+        internal string[] ShenCommands(uint uid, ServerCapabilities caps, out string error) =>
+            ShenCommands(uid, caps, out error, out _);
+
+        /// <summary>Preview and grant the same pieces. Reject the entire selection if any still fail validation.</summary>
+        internal string[] ShenCommands(uint uid, ServerCapabilities caps, out string error, out List<ArtifactBuild> delivery)
         {
+            delivery = Pieces;
             error = null;
             if (uid == 0 || !caps.NativeOnly) return Array.Empty<string>();
+            if (!Available) return Array.Empty<string>();
+            if (caps.CustomArtifacts) delivery = Pieces.Select(p => ShenArtifacts.ForLoadout(p, uid)).ToList();
             if (IncludeAvatar && caps.AvatarSkills && Skill is < 0 or > 10)
             {
                 error = UiText.Builds.ShenTalentRange;
                 return Array.Empty<string>();
             }
-            if (!Available) return Array.Empty<string>();
             var target = new OperationTarget(ServerFamily.OpenShen, uid, capabilities: caps);
             var result = new List<string>();
             bool Add(GameOperation action)
@@ -233,7 +238,7 @@ namespace GrasscutterTools.Modern
                 error = UiText.Builds.ShenWeaponInvalid;
                 return Array.Empty<string>();
             }
-            foreach (var piece in Pieces)
+            foreach (var piece in delivery)
             {
                 if (!caps.CustomArtifacts)
                 {

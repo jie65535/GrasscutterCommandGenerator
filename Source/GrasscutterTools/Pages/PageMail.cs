@@ -157,6 +157,11 @@ namespace GrasscutterTools.Pages
                 ItemCount = (int)NUDMailItemCount.Value,
                 ItemLevel = (int)NUDMailItemLevel.Value,
             };
+            AddAttachment(mailItem);
+        }
+
+        private void AddAttachment(MailItem mailItem)
+        {
             MailItems.Add(mailItem);
             ListMailItems.Items.Add(mailItem.ToString());
         }
